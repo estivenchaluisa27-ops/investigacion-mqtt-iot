@@ -1,0 +1,492 @@
+[
+ {
+  "n": 1,
+  "doi_pedido": "10.1109/iotm.001.2300198",
+  "titulo": "Ambient IoT: A Missing Link in 3GPP IoT Devices Landscape",
+  "autores": [
+   "Muhammad Majid Butt",
+   "Nitin R. Mangalvedhe",
+   "Nuno K. Pratas",
+   "Johannes Harrebek",
+   "John Kimionis",
+   "Muhammad Tayyab",
+   "Oana-Elena Barbu",
+   "Rapeepat Ratasuk",
+   "Benny Vejlgaard"
+  ],
+  "anio": 2024,
+  "revista": "IEEE Internet of Things Magazine",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/iotm.001.2300198",
+  "citas": 137,
+  "abstract": "Ambient internet of things (IoT) is the network of devices which harvest energy from ambient sources for powering their communication. After decades of research on operation of these devices, Third Generation Partnership Project (3GPP) has started discussing energy harvesting technology in cellular networks to support massive deployment of IoT devices at low operational cost. This article provides a timely update on 3GPP studies on ambient energy harvesting devices including device types, use cases, key requirements, and related design challenges. Supported by link budget analysis for backscattering energy harvesting devices, which are a key component of this study, we provide insight on system design and show how this technology will require a new system design approach as compared to New Radio (NR) system design in 5G.",
+  "error": ""
+ },
+ {
+  "n": 2,
+  "doi_pedido": "10.1109/mcom.001.2500034",
+  "titulo": "Challenges and Advances in Ambient IoT within 3GPP",
+  "autores": [
+   "Yuchul Kim",
+   "Le Liu",
+   "Kazuki Takeda",
+   "Bin Han",
+   "Ville Vintola",
+   "Chao Kun Wei",
+   "Piyush Gupta",
+   "Chengjin Zhang",
+   "Zhifei Fan",
+   "Kiran Mukkavilli",
+   "Péter Gaál",
+   "Juan I. Montojo",
+   "Tingfang Ji"
+  ],
+  "anio": 2025,
+  "revista": "IEEE Communications Magazine",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/mcom.001.2500034",
+  "citas": 16,
+  "abstract": "In this article, we present the latest advancements in Ambient IoT (A-IoT) research within 3GPP and explore the challenges of introducing A-IoT technology into 3GPP system. The diverse use cases, device types, design targets, and topologies of A-IoT pose significant design challenges due to factors such as energy harvesting, and the need for low cost, power efficiency, and complexity. Additionally, the mechanisms for A-IoT differ from existing 3GPP technologies. We introduce feasible high-level technical solutions, including waveform, modulation, multiplexing, duty-cycled monitoring, random access, continuous wave (CW) interference cancellation, and proximity determination for current and upcoming 3GPP releases.",
+  "error": ""
+ },
+ {
+  "n": 3,
+  "doi_pedido": "10.1109/mcomstd.2025.3573818",
+  "titulo": "Ambient Power-Enabled Internet of Things: 3GPP Physical Layer Standardization Overview",
+  "autores": [
+   "Saeedeh Moloudi",
+   "Talha Ahmed Khan",
+   "Giuseppe Moschetti",
+   "Revathy Narayanan",
+   "Hamza Khan",
+   "Abdullah Haskou",
+   "Johan Bergman",
+   "Boules A. Mouris",
+   "Andreas Höglund",
+   "Chunhui Zhang",
+   "Dennis Hui",
+   "Mehrnaz Afshang"
+  ],
+  "anio": 2025,
+  "revista": "IEEE Communications Standards Magazine",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/mcomstd.2025.3573818",
+  "citas": 15,
+  "abstract": "Zero-energy devices, also known as Ambient power-enabled Internet of Things (A-IoT) devices, rely on harvesting ambient energy to operate. These self-sustainable devices do not need manual battery recharging or replacement, making them easy to maintain. A-IoT can address new Internet of Things (IoT) use cases within the cellular ecosystem which the existing cellular IoT technologies were not designed for. To address these use cases, a technical study was conducted by the Third Generation Partnership Project (3GPP) in Release 19 to identify the challenges and develop solutions for a new cellular radio access technology for A-IoT devices that can be deployed in 5G New Radio (NR) spectrum using or coexisting with existing NR network infrastructure. The key challenges for cellular A-IoT devices include low power budget, intermittent energy availability, limited synchronization and computational capabilities due to simplified hardware, and coexistence with NR. In this paper, the 3GPP standardization work on A-IoT is reviewed, with a focus on the physical layer aspects considered in the aforementioned Release 19 study. First, the nomenclature for A-IoT device types, architectures, and deployment scenarios is summarized. This is complemented by a description of the A-IoT physical layer design for downlink and uplink, including aspects such as physical channels, waveform, modulation, coding, preamble, and multiple access. The issues related to coexistence of A-IoT and NR are also outlined. A brief discussion on the upcoming 3GPP A-IoT standardization work concludes the paper.",
+  "error": ""
+ },
+ {
+  "n": 4,
+  "doi_pedido": "10.1109/iccc59590.2023.10507628",
+  "titulo": "Ambient Power-enabled Internet of Things: 3GPP Standardization Process",
+  "autores": [
+   "Hua Song",
+   "Minpeng Qi",
+   "Li Su",
+   "Haitao Du"
+  ],
+  "anio": 2023,
+  "revista": "IEEE International Conference on Computer and Communications (ICCC)",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/iccc59590.2023.10507628",
+  "citas": 15,
+  "abstract": "Ambient IoT is an attractive technology due to its low or zero maintenance by using technologies such as Energy Harvesting, Energy Efficient (EE) communication and zero energy IoT technologies. An Ambient power-enabled IoT device refers to an IoT device powered by harvesting energy from ambient environment, being either battery-less or with limited energy storage capability. With its self-power, ultra low-cost and smaller size, maintenance free and long life span (e.g. more than 10 years) characteristics, the Ambient IoT is predicted to be the next generation of IoT. The concept of ambient IoT is originally coined by 3GPP to be a new kind of IoT service for the verticals which need enabling of ambient power-enabled IoT with cellular networks. This paper reports ongoing study on Ambient IoT work by the third generation partnership project service & system aspects work group 1 (3GPP SA WG1) and Radio Access Network work group 1 (3GPP RAN WG1), which aim to study specific use cases and service requirements for 5GS (5G System) in support of ambient IoT devices with lower complexity, smaller size, reduced capabilities and lower power consumption. In this paper, the objectives of the 3GPP SA1 Ambient power-enabled IoT study item (SI) are summarized and some of the most interesting proposed use cases and functions are discussed. Moreover, the new potential requirements including the security requirements for 5GS related to Ambient IoT are also introduced.",
+  "error": ""
+ },
+ {
+  "n": 5,
+  "doi_pedido": "10.1109/swc62898.2024.00333",
+  "titulo": "Ambient IoT in 3GPP Release 19: A Survey",
+  "autores": [
+   "Miao Qu",
+   "Yuelin Zhao",
+   "Xiaoyong Tang",
+   "Rongling Jian",
+   "Wenwen Huang",
+   "Tao Zhang",
+   "Jie Zeng"
+  ],
+  "anio": 2024,
+  "revista": "IEEE Smart World Congress (SWC)",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/swc62898.2024.00333",
+  "citas": 10,
+  "abstract": "The ambient Internet of Things (IoT) that utilizes harvest energy is gaining recognition as an innovative technology in the wireless communication industry. The devices associated with this technology, known as Ambient IoT devices, are characterized by being battery-less, low-cost, maintenance-free, smaller size, and low hardware complexity. Recently, the Third Generation Partnership Project (3GPP) has initiated a study on integrating Ambient IoT with the cellular network, to provide widespread and flexible connectivity, meeting the massive deployments of these class ultra-low power Ambient IoT devices. This paper outlines a timely survey of the Ambient IoT within 3GPP Radio Access Network (RAN) Release 19. It presents the technical foundations of Ambient IoT, encompassing representative use case, connectivity typology, service requirement, and device type. Furthermore, it delves into an analysis of the essential protocol functions and gives the signaling procedures for the Ambient IoT. In addition, the paper explores several potential considerations for Ambient IoT that might be explored in the future.",
+  "error": ""
+ },
+ {
+  "n": 6,
+  "doi_pedido": "10.1109/mcomstd.2025.3573065",
+  "titulo": "Fast Inventory for 3GPP Ambient IoT Considering Device Unavailability Due to Energy Harvesting",
+  "autores": [
+   "Zhikun Wu",
+   "Kazuk Takeda",
+   "Piyush Gupta",
+   "Ruiming Zheng",
+   "Luanxia Yang",
+   "Chengjin Zhang",
+   "Zhifei Fan",
+   "Hao Xu",
+   "Kiran Mukkavilli",
+   "Tingfang Ji"
+  ],
+  "anio": 2025,
+  "revista": "IEEE Communications Standards Magazine",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/mcomstd.2025.3573065",
+  "citas": 9,
+  "abstract": "With the growing demand for massive internet of things (IoT), new IoT technology, namely ambient IoT (A-IoT), has been studied in the 3rd Generation Partnership Project (3GPP). A-IoT devices are batteryless and consume ultra-low power, relying on energy harvesting and energy storage to capture a small amount of energy for communication. A promising use-case of A-IoT is inventory, where a reader communicates with hundreds of A-IoT devices to identify them. However, energy harvesting required before communication can significantly delay or even fail inventory completion. In this work, solutions including duty cycled monitoring (DCM), device grouping and low-power receiving chain are proposed. Evaluation results show that the time required for a reader to complete an inventory procedure for hundreds of A-IoT devices can be reduced by 50% to 83% with the proposed methods.",
+  "error": ""
+ },
+ {
+  "n": 7,
+  "doi_pedido": "10.1109/access.2022.3227499",
+  "titulo": "Link Budget Analysis for Backscatter-Based Passive IoT",
+  "autores": [
+   "Diluka Galappaththige",
+   "Fatemeh Rezaei",
+   "Chintha Tellambura",
+   "Sanjeewa P. Herath"
+  ],
+  "anio": 2022,
+  "revista": "IEEE Access",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/access.2022.3227499",
+  "citas": 67,
+  "abstract": "Massive connectivity of billions of communicating devices for fifth-generation (5G) and beyond networks requires the deployment of self-sustaining, maintenance-free, and low-cost communication paradigms. Could passive Internet of Things (IoT) solve these challenges? Passive IoT can be realized with the backscatter communication (BackCom) paradigm, which uses ultra-low power, inexpensive passive tags to support massive connectivity. However, a comprehensive link budget analysis for BackCom networks has not yet been available. It is something that is necessary for practitioners and researchers to evaluate the potential of BackCom. This survey is organized as follows. First, we describe the BackCom configurations, passive IoT design targets, backscatter channel statistics, and the different components and operations of the backscatter tag. Second, we develop the forward link budget and the overall link budget. All the relevant parameters are described in detail. Third, we give numerical and simulation results to get insights on the achievable performance of BackCom networks. Since additive path losses and excess fading can limit the performance of BackCom networks, we examine potential solutions to overcome the resulting limitations, enabling massive IoT networks. We also discuss integrating BackCom with existing wireless technologies. We further highlight some applications and address open issues, challenges, and future research directions.",
+  "error": ""
+ },
+ {
+  "n": 8,
+  "doi_pedido": "10.1109/comst.2018.2841964",
+  "titulo": "Ambient Backscatter Communications: A Contemporary Survey",
+  "autores": [
+   "Nguyễn Văn Huynh",
+   "Dinh Thai Hoang",
+   "Xiao Lu",
+   "Dusit Tao Niyato",
+   "Ping Wang",
+   "Dong In Kim"
+  ],
+  "anio": 2018,
+  "revista": "IEEE Communications Surveys & Tutorials",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/comst.2018.2841964",
+  "citas": 1053,
+  "abstract": "Recently, ambient backscatter communication has been introduced as a cutting-edge technology which enables smart devices to communicate by utilizing ambient radio frequency (RF) signals without requiring active RF transmission. This technology is especially effective in addressing communication and energy efficiency problems for low-power communications systems such as sensor networks, and thus it is expected to realize numerous Internet-of-Things applications. Therefore, this paper aims to provide a contemporary and comprehensive literature review on fundamentals, applications, challenges, and research efforts/progress of ambient backscatter communications. In particular, we first present fundamentals of backscatter communications and briefly review bistatic backscatter communications systems. Then, the general architecture, advantages, and solutions to address existing issues and limitations of ambient backscatter communications systems are discussed. Additionally, emerging applications of ambient backscatter communications are highlighted. Finally, we outline some open issues and future research directions.",
+  "error": ""
+ },
+ {
+  "n": 9,
+  "doi_pedido": "10.1109/jsen.2018.2861431",
+  "titulo": "A uW Backscatter-Morse-Leaf Sensor for Low-Power Agricultural Wireless Sensor Networks",
+  "autores": [
+   "Spyridon Nektarios Daskalakis",
+   "George Goussetis",
+   "Stylianos D. Asimonis",
+   "Manos M. Tentzeris",
+   "Apostolos Georgiadis"
+  ],
+  "anio": 2018,
+  "revista": "IEEE Sensors Journal",
+  "editorial": "IEEE Sensors Council",
+  "doi": "https://doi.org/10.1109/jsen.2018.2861431",
+  "citas": 170,
+  "abstract": "Nowadays, the monitoring of plant water stress is of high importance in smart agriculture. Instead of the traditional ground soil-moisture measurement, the leaf sensing is a new technology, which is used for the detection of plants needing water. In this paper, a novel, low-cost, and low-power system for leaf sensing using a new plant backscatter sensor node/tag is presented. The latter, can result in the prevention of water waste (water-use efficiency), when is connected to an irrigation system. Specifically, the sensor measures the temperature differential between the leaf and the air, which is directly related to the plant water stress. Next, the tag collects the information from the leaf sensor through an analog-to-digital converter, and then, communicates remotely with a low-cost software-defined radio reader using monostatic backscatter architecture. The tag consists of the sensor board, a microcontroller, an external timer, and an RF front-end for communication. The timer produces a subcarrier frequency for simultaneous access of multiple tags. The proposed work could be scaled and be a part of a large backscatter wireless sensor network. The communication protocol exploits the low-complexity Morse code modulation on a 868 MHz carrier signal. The presented novel proof-of-consent prototype is batteryless and was powered by a flexible solar panel consuming power around 20 μW. The performance was validated in an indoors environment where wireless communication was successfully achieved up to 2 m distance.",
+  "error": ""
+ },
+ {
+  "n": 10,
+  "doi_pedido": "10.1109/apwc.2019.8870568",
+  "titulo": "Low Cost Ambient Backscatter for Agricultural Applications",
+  "autores": [
+   "Spyridon Nektarios Daskalakis",
+   "Apostolos Georgiadis",
+   "George Goussetis",
+   "Manos M. Tentzeris"
+  ],
+  "anio": 2019,
+  "revista": "IEEE-APS Topical Conference on Antennas and Propagation in Wireless Communications (APWC)",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/apwc.2019.8870568",
+  "citas": 12,
+  "abstract": "In our days, the massive growth of Internet-of-Things related applications has required the design and fabrication of low-cost and low-power wireless sensors. The last decade, backscatter communication has been introduced as a cutting-edge technology that could address the above limitations. In high precision agricultural applications, the monitoring of plant-water-stress (PWS) is of high importance for smart sensing. Instead of the traditional ground soil moisture sensing, leaf sensing is an old technology, which is used for the detection of PWS. Considering the above topics, this work aims to mention the development of a novel sensor node/tag for environmental leaf sensing which uses backscattering communication over ambient frequency modulated signals (FM music signals). The work is based on our previous works [1], [2] and it is described how ambient backscatter technology could be exploited for the “one sensor/plant” concept in precision agriculture applications.",
+  "error": ""
+ },
+ {
+  "n": 11,
+  "doi_pedido": "10.1109/apusncursinrsm.2019.8889330",
+  "titulo": "The Future of Backscatter in Precision Agriculture",
+  "autores": [
+   "Spyridon Nektarios Daskalakis",
+   "Stylianos D. Asimonis",
+   "George Goussetis",
+   "Manos M. Tentzeris",
+   "Apostolos Georgiadis"
+  ],
+  "anio": 2019,
+  "revista": "Digest - IEEE Antennas and Propagation Society. International Symposium",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/apusncursinrsm.2019.8889330",
+  "citas": 14,
+  "abstract": "Nowadays, the explosive growth of Internet-of-Things-related applications has required the design of low-cost and ultra-low-power wireless sensors; backscatter communication has been introduced as a cutting-edge technology that could address the above constraints. For sensing applications, the monitoring of plant water stress is of high importance in smart agriculture. Instead of the traditional ground soil moisture measurements, leaf sensing is an old technology, which is used for the detection of plant water stress. Considering the above topics, this paper aims to provide a contemporary and literature review on fundamentals, applications and research efforts/progress on backscatter systems for leaf sensing applications. It is described how backscatter technology could be exploited for \"one sensor per plant\" applications in future precision agriculture.",
+  "error": ""
+ },
+ {
+  "n": 12,
+  "doi_pedido": "10.3390/agronomy11050820",
+  "titulo": "LoRa-LBO: An Experimental Analysis of LoRa Link Budget Optimization in Custom Build IoT Test Bed for Agriculture 4.0",
+  "autores": [
+   "Mahendra Swain",
+   "Dominik Zimon",
+   "Rajesh Singh",
+   "Mohammad Farukh Hashmi",
+   "Mamoon Ur Rashid",
+   "Saqib Hakak"
+  ],
+  "anio": 2021,
+  "revista": "Agronomy",
+  "editorial": "Multidisciplinary Digital Publishing Institute",
+  "doi": "https://doi.org/10.3390/agronomy11050820",
+  "citas": 75,
+  "abstract": "The Internet of Things (IoT) is transforming all applications into real-time monitoring systems. Due to the advancement in sensor technology and communication protocols, the implementation of the IoT is occurring rapidly. In agriculture, the IoT is encouraging implementation of real-time monitoring of crop fields from any remote location. However, there are several agricultural challenges regarding low power use and long-range transmission for effective implementation of the IoT. These challenges are overcome by integrating a long-range (LoRa) communication modem with customized, low-power hardware for transmitting agricultural field data to a cloud server. In this study, we implemented a custom-based sensor node, gateway, and handheld device for real-time transmission of agricultural data to a cloud server. Moreover, we calibrated certain LoRa field parameters, such as link budget, spreading factor, and receiver sensitivity, to extract the correlation of these parameters on a custom-built LoRa testbed in MATLAB. An energy harvesting mechanism is also presented in this article for analyzing the lifetime of the sensor node. Furthermore, this article addresses the significance and distinct kinds of localization algorithms. Based on the MATLAB simulation, we conclude that hybrid range-based localization algorithms are more reliable and scalable for deployment in the agricultural field. Finally, a real-time experiment was conducted to analyze the performance of custom sensor nodes, gateway, and handheld devices.",
+  "error": ""
+ },
+ {
+  "n": 13,
+  "doi_pedido": "10.3390/s23218859",
+  "titulo": "Coverage Analysis of LoRa and NB-IoT Technologies on LPWAN-Based Agricultural Vehicle Tracking Application",
+  "autores": [
+   "Hakkı Soy"
+  ],
+  "anio": 2023,
+  "revista": "Sensors",
+  "editorial": "Multidisciplinary Digital Publishing Institute",
+  "doi": "https://doi.org/10.3390/s23218859",
+  "citas": 56,
+  "abstract": "This study focuses on the recently emerged Internet of Vehicles (IoV) concept to provide an integrated agricultural vehicle/machinery tracking system through two leading low power wide area network (LPWAN) technologies, namely LoRa and NB-IoT. The main aim is to investigate the theoretical coverage limits by considering the urban, suburban, and rural environments. Two vehicle tracking units (VTUs) have been designed for LoRa and NB-IoT connectivity technologies that can be used as reference hardware in coverage analysis. On this basis, the closed-form explicit analytical expressions of the maximum transmission range have been derived using the Hata path loss model. Besides, the computer simulation results have been validated via the maps from XIRIO online radio planning tool. In light of the obtained findings, several evaluations have been made to enhance the LPWAN-based agricultural vehicle tracking feasibility in smart farms.",
+  "error": ""
+ },
+ {
+  "n": 14,
+  "doi_pedido": "10.1109/jsen.2020.2968351",
+  "titulo": "Wireless Underground Sensor Networks Path Loss Model for Precision Agriculture (WUSN-PLM)",
+  "autores": [
+   "Damien Wohwe Sambo",
+   "Anna Förster",
+   "Blaise Omer Yenké",
+   "Idrissa Sarr",
+   "Bamba Gueye",
+   "Paul Dayang"
+  ],
+  "anio": 2020,
+  "revista": "IEEE Sensors Journal",
+  "editorial": "IEEE Sensors Council",
+  "doi": "https://doi.org/10.1109/jsen.2020.2968351",
+  "citas": 106,
+  "abstract": "Despite a large number of applications in the field of health care, military, ecology or agriculture, the Wireless Underground Sensor Network (WUSN) faces the problem of wireless Underground Communication (WUC) which largely attenuate the signal on the ground. For the case of precision agriculture, the motes are buried and they have to check the good growth of plants by verifying data like the water content. However, due to soil composition, the wave signal is attenuated as it travels across the ground. Thus, before a real deployment of WUSN, the prediction of the path loss due to signal attenuation underground is an important asset for the good network functioning. In this paper, we proposed a WUSN path loss for precision agriculture called WUSN-PLM. To achieve it, the proposed model is based on an accurate prediction of the Complex Dielectric Constant (CDC). WUSN-PLM allows evaluating the path loss according to the different types of communication (Underground-to-Underground, Underground to Aboveground and Aboveground to Underground). On each communication type, WUSN-PLM takes into account reflective and refractive wave attenuation according to the sensor node burial depth. To evaluate WUSN-PLM, intensive measurements on real sensor nodes with two different pairs of transceivers have been conducted on the botanic garden of the University Cheikh Anta Diop in Senegal. The results show that the proposed model outperforms the existing path loss models in different communication types. The results show that our proposed approach can be used on real cheap sensor with 87.13% precision and 85% balanced accuracy.",
+  "error": ""
+ },
+ {
+  "n": 15,
+  "doi_pedido": "10.3390/s21217243",
+  "titulo": "A Wireless Sensor Network Deployment for Soil Moisture Monitoring in Precision Agriculture",
+  "autores": [
+   "Jaime Lloret",
+   "Sandra Sendra",
+   "Laura García",
+   "Jose Miguel Jimenez"
+  ],
+  "anio": 2021,
+  "revista": "Sensors",
+  "editorial": "Multidisciplinary Digital Publishing Institute",
+  "doi": "https://doi.org/10.3390/s21217243",
+  "citas": 198,
+  "abstract": "The use of precision agriculture is becoming more and more necessary to provide food for the world's growing population, as well as to reduce environmental impact and enhance the usage of limited natural resources. One of the main drawbacks that hinder the use of precision agriculture is the cost of technological immersion in the sector. For farmers, it is necessary to provide low-cost and robust systems as well as reliability. Toward this end, this paper presents a wireless sensor network of low-cost sensor nodes for soil moisture that can help farmers optimize the irrigation processes in precision agriculture. Each wireless node is composed of four soil moisture sensors that are able to measure the moisture at different depths. Each sensor is composed of two coils wound onto a plastic pipe. The sensor operation is based on mutual induction between coils that allow monitoring the percentage of water content in the soil. Several prototypes with different features have been tested. The prototype that has offered better results has a winding ratio of 1:2 with 15 and 30 spires working at 93 kHz. We also have developed a specific communication protocol to improve the performance of the whole system. Finally, the wireless network was tested, in a real, cultivated plot of citrus trees, in terms of coverage and received signal strength indicator (RSSI) to check losses due to vegetation.",
+  "error": ""
+ },
+ {
+  "n": 16,
+  "doi_pedido": "10.1371/journal.pone.0350236",
+  "titulo": "Ambient RF energy harvesting using voltage doubler rectifier for battery-free agricultural sensor networks: Design, statistical analysis, and machine learning validation",
+  "autores": [
+   "Md. Atik Hasan Nishat",
+   "Prithwiraj Biswas Pallab",
+   "Nowrin Jannat",
+   "Saleha Nasrin Mishu",
+   "Md. Fahad Ullah Utsho",
+   "Md. Bipul Islam",
+   "Riaz Uddin Mondal",
+   "Md. Firoz Ahmed",
+   "M. Hasnat Kabir"
+  ],
+  "anio": 2026,
+  "revista": "PLoS ONE",
+  "editorial": "Public Library of Science",
+  "doi": "https://doi.org/10.1371/journal.pone.0350236",
+  "citas": 0,
+  "abstract": "The growing adoption of precision agriculture requires sustainable power sources for wireless sensor networks (WSNs) deployed in remote and resource-constrained environments. Conventional battery-powered systems are constrained by limited-service life, maintenance requirements, and environmental concerns. This study presents the design, experimental validation, statistical evaluation, and machine learning (ML)-based modeling of an ambient radio-frequency (RF) energy harvesting system for agricultural monitoring applications. The proposed system harvests RF energy from AM/FM broadcasting (558 kHz-108 MHz) and cellular communication bands (800-2100 MHz) using a frequency-selective broadband antenna, an integrated diplexer, switchable L-section impedance-matching networks, and a Villard voltage-doubler rectifier based on low forward-voltage OA79 germanium diodes. Experimental measurements from 30 independent repeated trials yielded a mean open-circuit output voltage of 4.07 ± 0.08 V (95% CI: 4.04-4.10 V) and a loaded output voltage of 2.11 ± 0.11 V, corresponding to a harvested power of approximately 44.5 μW across a 100 kΩ load. One-way analysis of variance (ANOVA) demonstrated significant differences among diode types (F (2,87) = 687.4, p < 0.001), while Tukey's post hoc test confirmed the superior performance of OA79 diodes compared with 1N4148 and 1N5819 alternatives. Among the evaluated ML models, Gradient Boosting regression achieved the highest predictive accuracy, with R² = 0.963 and RMSE = 0.071 V. SHapley Additive exPlanations (SHAP) analysis identified diode forward voltage and ambient RF power density as the most influential factors affecting output voltage prediction. The results indicate the potential applicability of ambient multi-band RF energy harvesting as a supplementary energy source for low-power agricultural sensing applications operating under duty-cycled conditions. By combining broadband energy harvesting, statistical validation, and predictive modeling, the proposed framework establishes a systematic methodology for evaluating self-powered agricultural IoT systems operating under variable RF environments.",
+  "error": ""
+ },
+ {
+  "n": 17,
+  "doi_pedido": "10.1109/icict55905.2022.00047",
+  "titulo": "Comparative Analysis of IoT Communication Technologies for Monitoring Agricultural Areas in the Provinces of Cotopaxi and Tungurahua - Ecuador",
+  "autores": [
+   "Alexis Ramirez-Mosquera",
+   "Christian Ruales-Galarza",
+   "Freddy Acosta",
+   "David Rivas-Lalaleo"
+  ],
+  "anio": 2022,
+  "revista": "International Conference on Information and Computer Technologies (ICICT)",
+  "editorial": "",
+  "doi": "https://doi.org/10.1109/icict55905.2022.00047",
+  "citas": 1,
+  "abstract": "The development of agriculture is based on the improvement of living standards, at the national level in the provinces of Cotopaxi and Tungurahua represents a topic of special interest, currently the agricultural sector is impacted by climate change, temperature and humidity variation, and soil alteration. This is why the Internet of Things with the integration of wireless communication technologies and sensors offer the possibility of generating technological systems that collect data from crop fields. The present study was based on the comparative analysis of wireless communication technologies for IoT in the monitoring of agricultural areas, compiling studies of scientific databases identifying global, American continent and local trends. The communication technologies were evaluated with their characteristics based on the Hierarchical Analysis Process method, obtaining Sigfox, LoRa and Zigbee as the main alternatives for radio coverage simulations. Subsequently, the radiation pattern of the technologies was obtained, selecting Sigfox for its characteristics and performance as the technology to be implemented for the network and sensor node operation. It was concluded that Sigfox is suitable for monitoring agricultural crops due to its wide coverage range, economic cost and low data sending rate, being a communication alternative for early warning of frost detection.",
+  "error": ""
+ },
+ {
+  "n": 18,
+  "doi_pedido": "10.3390/agriculture15151679",
+  "titulo": "Smart Agriculture in Ecuador: Adoption of IoT Technologies by Farmers in Guayas to Improve Agricultural Yields",
+  "autores": [
+   "Ruth Rubí Peña Holguín",
+   "Carlos Andrés Vaca Coronel",
+   "Ruth Farías Lema",
+   "Sonnia Valeria Zapatier Castro",
+   "Juan Diego Valenzuela-Cobos"
+  ],
+  "anio": 2025,
+  "revista": "Agriculture",
+  "editorial": "Multidisciplinary Digital Publishing Institute",
+  "doi": "https://doi.org/10.3390/agriculture15151679",
+  "citas": 28,
+  "abstract": "The adoption of digital technologies, such as the Internet of Things (IoT), has emerged as a key strategy to improve efficiency, sustainability, and productivity in the agricultural sector, especially in contexts of modernization and digital transformation in developing regions. This study analyzes the key factors influencing the adoption of IoT technologies by farmers in the province of Guayas, Ecuador, and their impact on agricultural yields. The research is grounded in innovation diffusion theory and technology acceptance models, which emphasize the role of perception, usability, training, and economic viability in digital adoption. A total of 250 surveys were administered, with 232 valid responses (92.8% response rate), reflecting strong interest from the agricultural sector in digital transformation and precision agriculture. Using structural equation modeling (SEM), the results confirm that general perception of IoT (β = 0.514), practical functionality (β = 0.488), and technical training (β = 0.523) positively influence adoption, while high implementation costs negatively affect it (β = −0.651), all of which are statistically significant (p < 0.001). Furthermore, adoption has a strong positive effect on agricultural yield (β = 0.795). The model explained a high percentage of variance in both adoption (R2 = 0.771) and performance (R2 = 0.706), supporting its predictive capacity. These findings underscore the need for public and private institutions to implement targeted training and financing strategies to overcome economic barriers and foster the sustainable integration of IoT technologies in Ecuadorian agriculture.",
+  "error": ""
+ },
+ {
+  "n": 19,
+  "doi_pedido": "10.5281/zenodo.24817507",
+  "titulo": "Measured LoRa range in Colombian Andean terrain and the hop rule for agricultural sensor networks",
+  "autores": [
+   "Lucas Mateo Tabares Franco"
+  ],
+  "anio": 2026,
+  "revista": "Zenodo (CERN European Organization for Nuclear Research)",
+  "editorial": "European Organization for Nuclear Research",
+  "doi": "https://doi.org/10.5281/zenodo.24817507",
+  "citas": 0,
+  "abstract": "English version of the article deposited in Spanish as DOI 10.5281/zenodo.24267030. The range manufacturers advertise for LoRa technology — figures of 10 km or more — comes from conditions that seldom match a hillside farm: clear line of sight, tall antennas and tolerance for losing an important fraction of packets. This article gathers available and open field evidence on real LoRa and LoRaWAN range in environments relevant to Andean agriculture, orders it by environment and converts it into a verifiable planning rule. Long-range measurements over flat terrain and over water, the measured effect of obstruction and plant canopy, the energy cost of transmitting with high spreading factors and the Colombian regulatory framework of the 915–928 MHz band are contrasted. The empirical anchor is a LoRaWAN deployment in potato crops (Solanum tuberosum L.) of Boyacá and Cundinamarca, where reliable link quality was measured — thus defined by the study itself: positive signal-to-noise ratio and acceptable RSSI, without reported packet delivery rate — between 300 and 450 m in broken open field, possible operation up to about 945 m with negative signal-to-noise ratio, and stable connectivity of 1.6 to 1.7 km when the gateway overlooks terrain from a high point. From that evidence the hop rule is formulated: 300–450 m reliable per hop; up to ~1 km operative; 1.6–1.7 km only with the gateway overlooking terrain; always verified on site. Its limits, its energy cost and the design conditions making it applicable are discussed. Editorial Tabares Franco — full reading and catalogue: https://lucasmateo.cloud",
+  "error": ""
+ },
+ {
+  "n": 20,
+  "doi_pedido": "10.1109/lwc.2019.2911500",
+  "titulo": "Cooperative Ambient Backscatter System: A Symbiotic Radio Paradigm for Passive IoT",
+  "autores": [
+   "Huayan Guo",
+   "Ying‐Chang Liang",
+   "Ruizhe Long",
+   "Qianqian Zhang"
+  ],
+  "anio": 2019,
+  "revista": "IEEE Wireless Communications Letters",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/lwc.2019.2911500",
+  "citas": 131,
+  "abstract": "Cooperative ambient backscatter system is a novel symbiotic radio paradigm, in which the passive backscatter transmission shares not only the same spectrum but also the same radio-frequency source with the active primary transmission. By considering the unique features of the ambient backscatter system, three practical symbiotic transmission schemes are proposed, in which the relationships between the primary and backscatter transmissions are commensal, parasitic, and competitive, respectively. The achievable rates for both primary and backscatter transmissions are derived for particular fading state. Then, optimal power allocation is obtained for each transmission scheme under the average power constraint. Simulation results are provided to corroborate theoretical studies.",
+  "error": ""
+ },
+ {
+  "n": 21,
+  "doi_pedido": "10.1109/jiot.2018.2872515",
+  "titulo": "Optimal Resource Allocation in Full-Duplex Ambient Backscatter Communication Networks for Wireless-Powered IoT",
+  "autores": [
+   "Gang Yang",
+   "Dongdong Yuan",
+   "Ying‐Chang Liang",
+   "Rui Zhang",
+   "Victor C. M. Leung"
+  ],
+  "anio": 2018,
+  "revista": "IEEE Internet of Things Journal",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/jiot.2018.2872515",
+  "citas": 119,
+  "abstract": "This paper considers an ambient backscatter communication network in which a full-duplex access point (FAP) simultaneously transmits downlink orthogonal frequency division multiplexing signals to its legacy user (LU) and receives uplink signals backscattered from multiple backscatter devices (BDs) in a time-division-multiple-access manner. To maximize the system throughput and ensure fairness, we aim to maximize the minimum throughput among all BDs by jointly optimizing the backscatter time and reflection coefficients of the BDs, and the FAP's subcarrier power allocation, subject to the LU's throughput constraint, the BDs' harvested-energy constraints, and other practical constraints. For the case with a single BD, we obtain closed-form solutions and propose an efficient algorithm by using the Lagrange duality method. For the general case with multiple BDs, we propose an iterative algorithm by leveraging the block coordinated decent and successive convex optimization techniques. In addition, we study the throughput region which characterizes the Pareto-optimal throughput tradeoffs among all BDs. Finally, extensive simulation results show that the proposed joint design achieves significant throughput gain as compared to the benchmark schemes.",
+  "error": ""
+ },
+ {
+  "n": 22,
+  "doi_pedido": "10.1109/mwc.009.2100423",
+  "titulo": "Reconfigurable Intelligent Surface-Assisted Backscatter Communication: A New Frontier for Enabling 6G IoT Networks",
+  "autores": [
+   "Sarah Basharat",
+   "Syed Ali Hassan",
+   "Aamir Mahmood",
+   "Zhiguo Ding",
+   "Mikael Gidlund"
+  ],
+  "anio": 2022,
+  "revista": "IEEE Wireless Communications",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/mwc.009.2100423",
+  "citas": 113,
+  "abstract": "Backscatter Communication (BackCom), which is based on passive reflection and modulation of an incident radio-frequency (RF) wave, has emerged as a cutting-edge technological paradigm for self-sustainable Internet-of-things (IoT). Nevertheless, contemporary BackCom systems are limited to short-range and low data rate applications only, rendering them insufficient on their own to support pervasive connectivity among the massive number of IoT devices. Meanwhile, wireless networks are rapidly evolving toward the smart radio paradigm. In this regard, reconfigurable intelligent surfaces (RISs) have come to the forefront to transform the wireless propagation environment into a fully controllable and customizable space in a cost-effective and energy-efficient manner. Targeting the sixth-generation (6G) horizon, we anticipate the integration of RISs into BackCom systems as a new frontier for enabling 6G IoT networks. In this article, for the first time in the open literature, we provide a tutorial overview of RIS-assisted BackCom (RIS-BackCom) systems. Specifically, we introduce the three different variants of RIS-BackCom and identify the potential improvements that can be achieved by incorporating RISs into BackCom systems. In addition, owing to the unrivaled effectiveness of non-orthogonal multiple access (NOMA), we present a case study on a RIS-assisted NOMA-enhanced BackCom system. Finally, we outline the way forward for translating this disruptive concept into real-world applications.",
+  "error": ""
+ },
+ {
+  "n": 23,
+  "doi_pedido": "10.1145/3386367.3432883",
+  "titulo": "Multiprotocol backscatter for personal IoT sensors",
+  "autores": [
+   "Wei Gong",
+   "Longzhi Yuan",
+   "Qiwei Wang",
+   "Jia Mei Zhao"
+  ],
+  "anio": 2020,
+  "revista": "ACM International Conference on emerging Networking EXperiments and Technologies (CoNEXT)",
+  "editorial": "Association for Computing Machinery",
+  "doi": "https://doi.org/10.1145/3386367.3432883",
+  "citas": 86,
+  "abstract": "We present multiscatter, a novel backscatter design that can simultaneously work with multiple excitation signals for personal IoT sensors. Specifically, we show for the first time that the backscatter tag can identify various excitation signals in an ultra-low-power way, including WiFi, Bluetooth, and ZigBee. Further, we employ a new modulation approach, overlay modulation, that can leverage those excitation signals to convey tag data on top of productive data, which makes decoding both data possible with only a single personal radio. Since 2.4 GHz signals and personal radios are everywhere, multiscatter is readily deployable in our everyday IoT applications. We prototype multiscatter using an FPGA and various commodity radios. Extensive experiments show that for mixed 802.11b&n, Bluetooth and ZigBee signals, the average identification accuracy of four protocols is more than 93%. The maximal aggregate throughput of both productive and tag data is 278.4 kbps with a single Bluetooth radio, and the maximal backscatter ranges are 28 m, 22 m, and 20 m for WiFi, Bluetooth, and ZigBee, respectively. We also demonstrate that it can leverage excitation diversity to provide uninterrupted communication and greater throughput gains, whereas the single-protocol tag being idle when target carriers are not available.",
+  "error": ""
+ },
+ {
+  "n": 24,
+  "doi_pedido": "10.1109/jiot.2018.2799848",
+  "titulo": "Cooperative Ambient Backscatter Communications for Green Internet-of-Things",
+  "autores": [
+   "Gang Yang",
+   "Qianqian Zhang",
+   "Ying‐Chang Liang"
+  ],
+  "anio": 2018,
+  "revista": "IEEE Internet of Things Journal",
+  "editorial": "Institute of Electrical and Electronics Engineers",
+  "doi": "https://doi.org/10.1109/jiot.2018.2799848",
+  "citas": 437,
+  "abstract": "Ambient backscatter communication (AmBC) enables a passive backscatter device to transmit information to a reader using ambient RF signals, and has emerged as a promising solution to green Internet-of-Things (IoT). Conventional AmBC receivers are interested in recovering the information from the ambient backscatter device (A-BD) only. In this paper, we propose a cooperative AmBC (CABC) system in which the reader recovers information not only from the A-BD, but also from the RF source. We first establish the system model for the CABC system from spread spectrum and spectrum sharing perspectives. Then, for flat fading channels, we derive the optimal maximum-likelihood (ML) detector, suboptimal linear detectors as well as successive interference-cancellation (SIC) based detectors. For frequency-selective fading channels, the system model for the CABC system over ambient orthogonal frequency division multiplexing carriers is proposed, upon which a low-complexity optimal ML detector is derived. For both kinds of channels, the bit-error-rate expressions for the proposed detectors are derived in closed forms. Finally, extensive numerical results have shown that, when the A-BD signal and the RF-source signal have equal symbol period, the proposed SIC-based detectors can achieve near-ML detection performance for typical application scenarios, and when the A-BD symbol period is longer than the RF-source symbol period, the existence of backscattered signal in the CABC system can enhance the ML detection performance of the RF-source signal, thanks to the beneficial effect of the backscatter link when the A-BD transmits at a lower rate than the RF source.",
+  "error": ""
+ },
+ {
+  "n": 25,
+  "doi_pedido": "10.3390/plants11030432",
+  "titulo": "Flowering Mechanisms and Environmental Stimuli for Flower Transition: Bases for Production Scheduling in Greenhouse Floriculture",
+  "autores": [
+   "Simona Proietti",
+   "Valentina Scariot",
+   "Stefania De Pascale",
+   "Roberta Paradiso"
+  ],
+  "anio": 2022,
+  "revista": "Plants",
+  "editorial": "Multidisciplinary Digital Publishing Institute",
+  "doi": "https://doi.org/10.3390/plants11030432",
+  "citas": 99,
+  "abstract": "The scheduling of plant production is a critical aspect in modern floriculture since nowadays, sales are not oriented toward the recurring holidays as in the past, but always more toward impulse buying, implying a more diverse and constant demand on the market. This requires continuous production, often regulated by precise commercial agreements between growers and buyers, and between buyers and dealers, particularly in large-scale retail trade. In this scenario, diverse techniques to modulate the duration of the growing cycle, by hastening or slowing down plant growth and development, have been developed to match plant flowering to the market demand. Among the numerous approaches, the manipulation of climatic parameters in the growth environment is one of the most common in greenhouse floriculture. In this review, we summarize the physiological and biochemical bases underlying the main mechanisms of flowering, depending on the plant reaction to endogenous signals or environmental stimuli. In addition, the strategies based on the control of temperature (before or after planting) and light environment (as light intensity and spectrum, and the photoperiod) in the scheduling of flower and ornamental crop production are briefly described.",
+  "error": ""
+ }
+]

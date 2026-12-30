@@ -1,0 +1,594 @@
+[
+ {
+  "n": 1,
+  "doi": "10.3390/engproc2023047019",
+  "titulo": "Statistical Analysis of Handover Process Performance in a Cellular Mobile Network in the City of Quito, Ecuador",
+  "autores": [
+   "Ramiro Espinosa",
+   "Pablo Lupera",
+   "Valdemar Farré",
+   "Roberto Maldonado",
+   "Ricardo Llugsi"
+  ],
+  "anio": 2023,
+  "revista": "Conference on Electrical and Electronic Engineering",
+  "citas": 8,
+  "abstract": "This paper presents an overview of the findings in the handover (HO) process performance within three routes in Quito, Ecuador. We used the Net-Monitor Software to gather information from one of the three national mobile operators. Then, we used the R tool to analyze the HO performance. We analyze several performance metrics, such as HO types, HO conditions, and the ping-pong process. Analysis of the results of the outdoor drive tests demonstrate that the radio frequency (RF) parameters, such as Received Signal Strength Indicator (RSSI), Reference Signal Received Quality (RSRQ), power margin, times radio frequency measurements repeats, and HO percentage to nearest BS, are extremely important during different HO types and ping-pong processes because there are statistical differences in these measured RF parameters. The main measurement results demonstrate that RSSI difference between inter HO and intra HO is 20 dB, whereas HOs are performed when the mobile device (MS) gets farther from the base station (BS), approximately 50% of total HOs. Operator achieves a high ping-pong rate of approximately 10% of total HOs.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.3390/engproc2023047019",
+   "pdf": "https://www.mdpi.com/2673-4591/47/1/19/pdf?version=1701911510",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 2,
+  "doi": "10.3390/engproc2023047024",
+  "titulo": "5G NR Radio Network Planning at 3.5 GHz and 28 GHz in a Business/Dense Urban Area from the North Zone in Quito City",
+  "autores": [
+   "Valdemar Farré",
+   "José David Vega Sánchez",
+   "Henry Carvajal Mora"
+  ],
+  "anio": 2023,
+  "revista": "Conference on Electrical and Electronic Engineering",
+  "citas": 18,
+  "abstract": "This work presents an overview of fifth-generation (5G) technology, its key functionalities, and its applications. Then, we introduce the topic of 5G radio network planning, making analysis and design methods for coverage and capacity determinations, considering 3GPP standards. With these results, we apply the standards and procedures for a business/dense urban area in Quito city, considering the relevant parameters for calculations and simulations using the Atoll tool. Specifically, we consider the following: the key propagation models Macro/Micro, bandwidths, use cases, data rates, frequency bands (3.5/28 GHz), and modulation orders, etc. Finally, we discuss the proposed network planning and provide some useful insights regarding the 5G mobile network in Quito.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.3390/engproc2023047024",
+   "pdf": "https://www.mdpi.com/2673-4591/47/1/24/pdf?version=1702032267",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 3,
+  "doi": "10.1109/access.2024.3350182",
+  "titulo": "Comparative Evaluation of Radio Network Planning for Different 5G-NR Channel Models on Urban Macro Environments in Quito City",
+  "autores": [
+   "Valdemar Farré",
+   "José David Vega Sánchez",
+   "Martha Cecilia Paredes Paredes",
+   "Felipe Grijalva",
+   "Diana Pamela Moya Osorio"
+  ],
+  "anio": 2024,
+  "revista": "IEEE Access",
+  "citas": 20,
+  "abstract": "The 5th-Generation New Radio (5G-NR) network have been widely deployed around the world in the frequency range 1 /range 2 bands. Once specific frequency bands within these ranges can vary across different countries and regions due to regulatory differences, it should be carried out radio network planning to evaluate the 5G coverage considering the particularities of different locations. In this regard, this paper performs a throughly analysis of the following methods for modeling wireless channel propagation in Quito, Ecuador: 3rd Generation Partnership Project, Knife Edge Diffraction (KED), ASTER and Dominant Path model (DPM). Specifically, we focus on KED, ASTER and DPM for 3.5/28 GHz bands to determine the propagation models in three-Dimensional urban macro scenarios. In the radio network planning, the multiple-input multiple-output array antennas, 2 × 2/4 × 4 configuration radiation patterns are deployed using WINPROP tool and 64 × 64 array configuration with the ATOLL tool. 5G frequency specifications, path-loss, influence of diffraction, reflection, blocking, and fading between transmitter and receiver have been considered for scenarios of interest, such as dense urban and urban in Quito, by using fixed wireless access applications and Vehicular-to-Everything (V2X) communications. In addition, data rates, throughput, and the quality metrics of the received reference signal, i.e., the signal-to-noise plus interference ratio, the reference signal received quality, the reference signal received power, and the received signal strength indicator, are also assessed for each propagation model. Finally, we provide useful insights into propagation models and design usage rules for the bands mentioned in 5G networks for Quito city.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/access.2024.3350182",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10381695.pdf",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 4,
+  "doi": "10.1109/camad62243.2024.10942890",
+  "titulo": "Enhanced 5G/B5G Network Planning/Optimization Deploying RIS in Urban/Outdoor Scenarios",
+  "autores": [
+   "Valdemar Farré",
+   "Juan Carlos Estrada-Jiménez",
+   "José David Vega Sánchez",
+   "Juan Andres Vásquez-Peralvo",
+   "Symeon Chatzinotas"
+  ],
+  "anio": 2024,
+  "revista": "IEEE International Workshop on Computer Aided Modeling and Design of Communication Links and Networks (CAMAD)",
+  "citas": 3,
+  "abstract": "In recent years, the fifth-generation (5G) mobile network has been developed worldwide to remarkably improve network performance and spectral efficiency. Very recently, reconfigurable intelligent surfaces (RISs) technology has emerged as an innovative solution for controlling the propagation medium of the forthcoming sixth-generation (6G) networks. Specifically, RIS takes advantage of the reflected rays on the propagation environment to redirect them to a desired target, improving wireless coverage. To further improve RIS performance, an interesting technique called synchronized transmission with advanced reconfigurable surfaces (STARS) has appeared to allow simultaneous transmission and reflection of intelligent omni-surfaces. With that in mind, this paper introduces an enhanced strategy for the network planning of 5G and beyond (B5G) mobile networks in dense urban scenarios focused on the city of Quito-Ecuador. The efficacy of RIS and its cutting-edge STARS concept is emphasized, providing useful insights into coverage, quality, and throughput results. In particular, this work considers the 3.5/28 GHz frequency bands, optimizing the radio network and anticipating their applicability in B5G networks. Finally, simulation results are also shown, which allow the identification of the benefits of STAR RIS in terms of coverage, signal quality, and data performance.",
+  "oa": {
+   "is_oa": true,
+   "status": "green",
+   "landing": "http://arxiv.org/abs/2412.05385",
+   "pdf": "https://arxiv.org/pdf/2412.05385",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 5,
+  "doi": "10.3390/telecom7060145",
+  "titulo": "Comparative Performance Assessment of 4G and 5G Mobile Networks: Evidence from Municipal-Level Measurements in Colombia",
+  "autores": [
+   "Jessica María Rojas-Mora",
+   "Osnamir Bru-Cordero",
+   "Cristian David Correa-Álvarez"
+  ],
+  "anio": 2026,
+  "revista": "Telecom",
+  "citas": 1,
+  "abstract": "This study compares 4G and 5G mobile network performance across Colombian municipalities using regulatory crowdsourced data. The dataset contains 471,800 indicator records from June 2023 through June 2026. Download speed, upload speed, latency, jitter, and packet loss were matched by municipality, operator, and reporting period. Because published values are rolling three-month means, the primary analysis uses March and June 2026, yielding 1461 complete paired observations across 634 municipalities. Geometric mean ratios with equal municipality weights and municipality-block bootstrap intervals summarize the comparisons. The 5G/4G download ratio is 1.94 (95% bootstrap interval: 1.80–2.09); the corresponding ratios are 1.19 for upload, 0.90 for latency, 0.78 for jitter, and 0.68 for packet loss. All five indicators strictly favor 5G in 38.5% of municipality-weighted observations; this share is 25.9% when each indicator must improve by at least 10%. The download ratio rises to 2.59 with equal observation weights and to 5.49 in the 69 municipalities with complete reporting for all three 5G operators at both periods. Thus, average differences favor 5G, but their magnitude varies with sample composition and weighting, and improvements are not uniform across indicators. The findings describe a first-half-2026 performance snapshot, not causal deployment effects or long-term evolution; second-quarter data remain preliminary.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.3390/telecom7060145",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 6,
+  "doi": "10.14209/jcis.2025.2",
+  "titulo": "A Case Study of 5G gNodeB Throughput Analysis Using Practical KPIs",
+  "autores": [
+   "Rômulo Torres Serra",
+   "Maurício Dias"
+  ],
+  "anio": 2025,
+  "revista": "Journal of Communication and Information Systems",
+  "citas": 0,
+  "abstract": "Enhanced mobile broadband is one of the three major operating scenarios of 5G, directly impacting the average mobile user. Therefore, capacity planning is crucial for providing excellent user experience. The 3GPP, in its TS 38.306 specification, established a theoretical model to estimate maximum throughput values. However, this equation presents challenges for real usage analysis because capacity is tracked in practice using key performance indicators (KPIs) that do not entirely correspond to the model’s input parameters. This paper presents a case study of real 5G gNodeB throughput, integrating practical KPIs within the 3GPP model framework. Various tests were conducted in different usage scenarios, comparing real measured throughput with predictions using a proposed hybrid version of the 3GPP model. A good correlation between predictions and measurements was observed regarding hourly throughput variation. Additionally, it was found that considering the actual use of the available bandwidth, rather than assuming all resource blocks are fully occupied at all times, applying a scale factor can improve the predictions, leading to a good convergence with the measurements.",
+  "oa": {
+   "is_oa": true,
+   "status": "diamond",
+   "landing": "https://doi.org/10.14209/jcis.2025.2",
+   "pdf": "https://jcis.sbrt.org.br/jcis/article/download/912/619",
+   "license": "cc-by-nc"
+  }
+ },
+ {
+  "n": 7,
+  "doi": "10.1016/j.dib.2024.111146",
+  "titulo": "A multi-device and multi-operator dataset from mobile network coverage on Android devices",
+  "autores": [
+   "Vandermi João da Silva",
+   "Gabriel Tavares",
+   "Carlos Alberto Oliveira de Freitas",
+   "Felipe Maklouf Coelho",
+   "Chavdar Ivanov",
+   "Raimundo Barreto",
+   "Rosiane de Freitas"
+  ],
+  "anio": 2024,
+  "revista": "Data in Brief",
+  "citas": 4,
+  "abstract": "The demand for mobile coverage with adequate signal quality has triggered criticism due to the maturity of the Internet's diffusion in today's society. However, with the deployment of 5G networks, even 5G NSA by 4G LTE, the complexity of the operating environment of mobile networks has increased. To evaluate the behavior of mobile networks in terms of signal quality and other important metrics for mobile telephony, we developed a dataset consisting of 33 radio parameters that can collect up to 736,974 records generated daily by smartphones and tablets. The dataset comprises samples collected in cities situated on the banks of the Amazon and Negro rivers. To create the dataset, an application was designed for the Android operating system using the Kotlin programming language, which can collect data in real time and generate a CSV file. After post-processing the collected data with data science techniques, the filtered dataset was stored in the Mendeley public repository. We divided the data into three regions: the metropolitan area of Manaus, the middle Solimões River, and the middle Amazonas River. To improve the performance of the experiments, the database was separated according to the cities and locations collected.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1016/j.dib.2024.111146",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 8,
+  "doi": "10.1109/access.2021.3108423",
+  "titulo": "5G Campus Networks: A First Measurement Study",
+  "autores": [
+   "Justus Rischke",
+   "Peter Sossalla",
+   "Sebastian A.W. Itting",
+   "Frank H. P. Fitzek",
+   "Martin Reisslein"
+  ],
+  "anio": 2021,
+  "revista": "IEEE Access",
+  "citas": 207,
+  "abstract": "A 5G campus network is a 5G network for the users affiliated with the campus organization, e.g., an industrial campus, covering a prescribed geographical area. A 5G campus network can operate as a so-called 5G non-stand-alone (NSA) network (which requires 4G Long-Term Evolution (LTE) spectrum access) or as a 5G standalone (SA) network (without 4G LTE spectrum access). 5G campus networks are envisioned to enable new use cases, which require cyclic delay-sensitive industrial communication, such as robot control. We design a rigorous testbed for measuring the one-way packet delays between a 5G end device via a radio access network (RAN) to a packet core with sub-microsecond precision as well as for measuring the packet core delay with nanosecond precision. With our testbed design, we conduct detailed measurements of the one-way download (downstream, i.e., core to end device) as well as one-way upload (upstream, i.e., end device to core) packet delays and losses for both 5G standalone (SA) and 5G non-standalone (NSA) hardware and network operation. We also measure the corresponding 5G SA and 5G NSA packet core processing delays for download and upload. We find that typically 95% of the SA download packet delays are in the range from 4–10 ms, indicating a fairly wide spread of the packet delays. Also, existing packet core implementations regularly incur packet processing latencies up to 0.4 ms, with outliers above one millisecond. Our measurement results inform the further development and refinement of 5G SA and 5G NSA campus networks for industrial use cases. We make the measurement data traces publicly available as the IEEE DataPort 5G Campus Networks: Measurement Traces dataset (DOI 10.21227/xe3c-e968).",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/access.2021.3108423",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09524600.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 9,
+  "doi": "10.1109/access.2021.3097633",
+  "titulo": "Analysis and Optimization of 5G Coverage Predictions Using a Beamforming Antenna Model and Real Drive Test Measurements",
+  "autores": [
+   "Marco Sousa",
+   "André Alves",
+   "Pedro A. Vieira",
+   "Maria Paula Queluz",
+   "António Rodrigues"
+  ],
+  "anio": 2021,
+  "revista": "IEEE Access",
+  "citas": 72,
+  "abstract": "The ability to estimate radio coverage accurately is fundamental for planning and optimizing any wireless network, notably when a new generation, as the 5thGeneration (5G), is in an early deployment phase. The knowledge acquired from radio planning of previous generations must be revisited, particularly the used path loss and antennas models, as the 5G propagation is intrinsically distinct. This paper analyses a new beamforming antenna model and distinct path loss models - 3rdGeneration Partnership Project (3GPP) and Millimetre-Wave Based Mobile Radio Access Network for Fifth Generation Integrated Communications (mmMAGIC) - applying them to evaluate 5G coverage in 3-Dimensional (3D) synthetic and real scenarios, for outdoor and indoor environments. Further, real 5G Drive Tests (DTs) were used to evaluate the 3GPP path loss model accuracy in Urban Macro (UMa) scenarios. For the new antenna model, it is shown that the use of beamforming with multiple vertical beams is advantageous when the Base Station (BS) is placed below the surrounding buildings; in regular UMa surroundings, one vertical beam provides adequate indoor coverage and a maximized outdoor coverage after antenna tilt optimization. The 3GPP path loss model exhibited a Mean Absolute Error (MAE) of 21.05 dB for Line-of-Sight (LoS) and 14.48 dB for Non-Line-of-Sight (NLoS), compared with real measurements. After calibration, the MAE for LoS and NLoS decreased to 5.45 dB and 7.51 dB, respectively. Moreover, the non-calibrated 3GPP path loss model led to overestimations of the 5G coverage and user throughput up to 25% and 163%, respectively, when compared to the calibrated model predictions. The use of Machine Learning (ML) algorithms resulted in path loss MAEs within the range of 4.58 dB to 5.38 dB, for LoS, and within the range of 3.70 dB to 5.96 dB, for NLoS, with the Random Forest (RF) algorithm attaining the lowest error.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/access.2021.3097633",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09486925.pdf",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 10,
+  "doi": "10.1109/tmc.2023.3274708",
+  "titulo": "An Empirical Study of 5G: Effect of Edge on Transport Protocol and Application Performance",
+  "autores": [
+   "Hyoyoung Lim",
+   "Jinsung Lee",
+   "Jongyun Lee",
+   "Sandesh Dhawaskar Sathyanarayana",
+   "Junseon Kim",
+   "Anh Tuan Nguyen",
+   "Kwang Taik Kim",
+   "Youngbin Im",
+   "Mung Chiang",
+   "Dirk C. Grunwald",
+   "Kyunghan Lee",
+   "Sangtae Ha"
+  ],
+  "anio": 2023,
+  "revista": "IEEE Transactions on Mobile Computing",
+  "citas": 39,
+  "abstract": "In this paper, we conduct a measurement study on operational 5G networks deployed across different frequency bands (mmWave and sub-6GHz) and server locations (mobile edge and Internet cloud). Specifically, we assess 5G performance in both uplink and downlink across multiple operators’ networks. We then carry out extensive comparisons of transport-layer protocols using ten different algorithms in full-fledged 5G networks, including an edge computing environment. Finally, we evaluate representative mobile applications over the 5G network with and without edge servers. Our comprehensive measurements provide several insights that affect the experience of 5G users: (i) With a 5G edge server, existing TCP congestion control algorithms can achieve throughput up to 1.8Gbps with only a single flow. (ii) The maximum TCP receive buffer size, which is set by off-the-shelf 5G phones, can limit the throughput performance of 5G networks, which is not observed in 4G LTE-A networks. (iii) Despite significant latency gains in download-centric applications, the 5G edge service provides limited benefits to CPU-intensive tasks or those that use significant uplink bandwidth. To our knowledge, this is the first measurement-driven understanding of 5G edge computing “in the wild,” which can provide an answer to how edge computing would perform in real 5G networks.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1109/tmc.2023.3274708",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 11,
+  "doi": "10.1016/j.comnet.2024.110207",
+  "titulo": "Empirical performance analysis and ML-based modeling of 5G non-standalone networks",
+  "autores": [
+   "Konstantinos Kousias",
+   "Mohammad Rajiullah",
+   "Giuseppe Caso",
+   "Özgü Alay",
+   "Anna Brunström",
+   "Usman Ali",
+   "Luca De Nardis",
+   "Marco Neri",
+   "Maria‐Gabriella Di Benedetto"
+  ],
+  "anio": 2024,
+  "revista": "Computer Networks",
+  "citas": 34,
+  "abstract": "Fifth Generation (5G) networks are becoming the norm in the global telecommunications industry, and Mobile Network Operators (MNOs) are currently deploying 5G alongside their existing Fourth Generation (4G) networks. In this paper, we present results and insights from our large-scale measurement study on commercial 5G Non Standalone (NSA) deployments in a European country. We leverage the collected dataset, which covers two MNOs in Rome, Italy, to study network deployment and radio coverage aspects, and explore the performance of two use cases related to enhanced Mobile Broadband (eMBB) and Ultra-Reliable Low Latency Communication (URLLC). We further leverage a machine learning (ML)-based approach to model the Dual Connectivity (DC) feature enabled by 5G NSA. Our data-driven analysis shows that 5G NSA can provide higher downlink throughput and slightly lower latency compared to 4G. However, performance is influenced by several factors, including propagation conditions, system configurations, and handovers, ultimately highlighting the need for further system optimization. Moreover, by casting the DC modeling problem into a classification problem, we compare four supervised ML algorithms and show that a high model accuracy (up to 99%) can be achieved, in particular, when several radio coverage indicators from both access networks are used as input. Finally, we conduct analyses towards aiding the explainability of the ML models.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.comnet.2024.110207",
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S1389128624000392",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 12,
+  "doi": "10.1109/ojcoms.2024.3499370",
+  "titulo": "The Chronicles of 5G Non-Standalone: An Empirical Analysis of Performance and Service Evolution",
+  "autores": [
+   "Giuseppe Caso",
+   "Mohammad Rajiullah",
+   "Konstantinos Kousias",
+   "Usman Ali",
+   "Nadir Bouzar",
+   "Luca De Nardis",
+   "Anna Brunström",
+   "Özgü Alay",
+   "Marco Neri",
+   "Maria‐Gabriella Di Benedetto"
+  ],
+  "anio": 2024,
+  "revista": "IEEE Open Journal of the Communications Society",
+  "citas": 22,
+  "abstract": "Fifth Generation (5G) systems have been commercially available worldwide for at least a couple of years, with mid-band Non-Standalone (NSA) being the deployment mode preferred by Mobile Network Operators (MNOs). Empirical analyses have provided so far key insights on 5G NSA performance from different perspectives, but most of these works consider short time periods to drive conclusions. In this paper, we investigate the evolution of 5G NSA considering deployment, performance, and services, including positioning. We perform a large-scale measurement campaign in two phases (2021 and 2023), covering six MNOs in two European countries, Italy and Sweden. Our results show significant differences in network deployment and performance, with increasing network density and frequencies but, at times, decreasing downlink throughput performance. For the latter, we identify worse radio coverage and connectivity issues as root causes. By using a standardized methodology, we also evaluate the performance of new services such as real-time gaming and augmented/virtual reality, and reveal that stable 5G connectivity is key to meet their requirements. Similarly, we highlight the negative effects of roaming on performance. Finally, we evaluate 5G fingerprinting positioning systems and show that a higher accuracy is achievable in denser 5G deployments.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/ojcoms.2024.3499370",
+   "pdf": "",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 13,
+  "doi": "10.1109/access.2022.3229588",
+  "titulo": "Sectors, Beams and Environmental Impact on the Performance of Commercial 5G mmWave Cells: An Empirical Study",
+  "autores": [
+   "Salman Mohebi",
+   "Foivos Michelinakis",
+   "Ahmed Mustafa Elmokashfi",
+   "Ole Grøndalen",
+   "Kashif Mahmood",
+   "Andréa Zanella"
+  ],
+  "anio": 2022,
+  "revista": "IEEE Access",
+  "citas": 28,
+  "abstract": "millimeter wave (mmWave) communication is one of the cornerstones of future generations of mobile networks. While the performance of mmWave links has been thoroughly investigated by simulations and testbeds, the behavior of this technology in real-world commercial setups has not yet been thoroughly documented. In this paper, we address this gap and present the results of an empirical study to determine the actual performance of a commercial 5G mmWave cell through on-field measurements. We evaluate the signal and beam coverage map of an operational network as well as the end-to-end communication performance of a 5G mmWave connection, considering various scenarios, including human body blockage effects, foliage-caused and rain-induced attenuation, and water surface effects. To the best of our knowledge, this paper is the first to report on a commercial deployment while not treating the radio as a black box. Measurement results are compared with 3GPP’s statistical channel models for mmWave to check the possible gaps between simulated and actual performance. This measurement analysis provides valuable information for researchers and 5G verticals to fully understand how a 5G mmWave commercial access network operates in the real-world.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/access.2022.3229588",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 14,
+  "doi": "10.1109/ojcoms.2021.3107287",
+  "titulo": "Massive Measurements of 5G Exposure in a Town: Methodology and Results",
+  "autores": [
+   "Luca Chiaraviglio",
+   "Chiara Lodovisi",
+   "Daniele Franci",
+   "Settimio Pavoncello",
+   "Tommaso Aureli",
+   "Nicola Bléfari-Melazzi",
+   "Mohamed‐Slim Alouini"
+  ],
+  "anio": 2021,
+  "revista": "IEEE Open Journal of the Communications Society",
+  "citas": 42,
+  "abstract": "We target the problem of performing a large set of measurements over the territory to characterize the exposure from a 5G deployment. Since using a single Spectrum Analyzer (SA) is not practically feasible (due to the limited battery duration), in this work we adopt an integrated approach, based on the massive measurement of 5G metrics with a 5G smartphone, followed by a detailed analysis done with the SA and an ElectroMagnetic Field (EMF) meter in selected locations. Results, obtained over a real territory covered by 5G signal, reveal that 5G exposure is overall very limited for most of measurement locations, both in terms of field strength (up to 0.7 V/m) and as share w.r.t. other wireless technologies (typically lower than 15%). Moreover, our approach allows easily spotting measurement outliers, e.g., due to the exploitation of Dynamic Spectrum Sharing (DSS) techniques between 4G and 5G. In addition, the exposure metrics collected with the smartphone are overall a good proxy of the total exposure measured over the whole 5G channel. Moreover, the sight conditions and the distance from 5G base station play a great role in determining the level of exposure. Finally, a maximum of 130 W of power radiated by a 5G base station is estimated in the scenario under consideration.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/ojcoms.2021.3107287",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/8782661/8901158/09521570.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 15,
+  "doi": "10.1109/tmc.2023.3252662",
+  "titulo": "Dominance of Smartphone Exposure in 5G Mobile Networks",
+  "autores": [
+   "Luca Chiaraviglio",
+   "Chiara Lodovisi",
+   "Stefania Bartoletti",
+   "Ahmed Elzanaty",
+   "Mohamed‐Slim Alouini"
+  ],
+  "anio": 2023,
+  "revista": "IEEE Transactions on Mobile Computing",
+  "citas": 24,
+  "abstract": "The deployment of 5G networks is sometimes questioned due to the impact of ElectroMagnetic Field (EMF) generated by Radio Base Station (RBS) on users. The goal of this work is to analyze such issue from a novel perspective, by comparing RBS EMF against exposure generated by 5G smartphones in commercial deployments. The measurement of exposure from 5G is hampered by several implementation aspects, such as dual connectivity between 4G and 5G, spectrum fragmentation, and carrier aggregation. To face such issues, we deploy a novel framework, called5G-EA, tailored to the assessment of smartphone and RBS exposure through an innovative measurement algorithm, able to remotely control a programmable spectrum analyzer. Results, obtained in both outdoor and indoor locations, reveal that smartphone exposure (upon generation of uplink traffic) dominates over the RBS one. Moreover, Line-of-Sight locations experience a reduction of around one order of magnitude on the overall exposure compared to Non-Line-of-Sight ones. In addition, 5G exposure always represents a small share (up to 38%) compared to the total one radiated by the smartphone.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1109/tmc.2023.3252662",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/7755/4358975/10059235.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 16,
+  "doi": "10.1016/j.aej.2022.10.052",
+  "titulo": "Measurement analysis and performance evaluation of mobile broadband cellular networks in a populated city",
+  "autores": [
+   "Ayman A. El‐Saleh",
+   "Abdulraqeb Alhammadi",
+   "Ibraheem Abdullah Mohammed Shayea",
+   "Wan Haslina Hassan",
+   "Mohamed Shaik Honnurvali",
+   "Yousef Ibrahim Daradkeh"
+  ],
+  "anio": 2022,
+  "revista": "Alexandria Engineering Journal",
+  "citas": 62,
+  "abstract": "Enhanced mobile broadband is an essential target in fifth-generation (5G) networks with higher demands among service consumers. It offers very high-speed Internet connections for several geographical areas: urban, suburban, and rural. Many mobile network operators (MNOs) continuously monitor the quality of service in terms of multiple services to guarantee high network performance. To the best of our knowledge, no extensive studies and analyses are conducted on mobile broadband (MBB) services that cover various implementation scenarios and several performance metrics. This study comprehensively analyzes the existing MBB performance in an urban area: Cyberjaya City, Malaysia. The measurement data were collected through drive tests from various MNOs supporting 3G and 4G technologies: Maxis, Celcom, Digi, U Mobile, and Unifi. Several performance metrics, such as signal quality, throughput (downlink and uplink), ping, and handover, were measured during the drive tests. The data measurements were conducted in two scenarios: outdoor and indoor environments. Measurement results of the outdoor drive test demonstrate that the maximum average throughput with downlink and uplink data rates is 14.3 and 7.1 Mbps, respectively, whereas the minimum average ping and loss are 36.5 ms and 0.14, respectively, for all MNOs. However, the in-building measurements achieve an acceptable overall average data rate of 2 Mbps. This paper provides several suggestions and recommendations for MBB providers to improve their performance networks and quality of experience to meet customers’ satisfaction. Several limitations not considered in this study and can point to possible future work are presented.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1016/j.aej.2022.10.052",
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S1110016822007086/pdf",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 17,
+  "doi": "10.1155/2023/6205689",
+  "titulo": "Measurements and Analyses of 4G/5G Mobile Broadband Networks: An Overview and a Case Study",
+  "autores": [
+   "Ayman A. El‐Saleh",
+   "Majan Abdullah Al Jahdhami",
+   "Abdulraqeb Alhammadi",
+   "Zaid Ahmed Shamsan",
+   "Ibraheem Abdullah Mohammed Shayea",
+   "Wan Haslina Hassan"
+  ],
+  "anio": 2023,
+  "revista": "Wireless Communications and Mobile Computing",
+  "citas": 45,
+  "abstract": "Mobile data has become an integral part of everyday life, making Internet trends more and more profound and deeply embedded in life and the future. Mobile broadband (MBB) is one of the main aims of fifth-generation (5G) networks due to unprecedented growth in data demand. However, 5G networks are not yet deployed in many countries, whereas existing MBB networks, such as third generation (3G) and fourth generation (4G), are available in most world countries. As a result, there is a need to monitor and troubleshoot end-to-end network performance and ensure a better user experience. This paper provides an overview of MBB networks in terms of deployment environments, performance metrics, and implementation scenarios. It highlights the most important criteria for assessing MBB performance and the applications and measurement methods utilized, such as external and internal measurements and the classification of geographical areas. In addition, it provides measurement-based performance analyses of two existing mobile network operators (MNOs) (Omantel and Ooredoo) in the Sultanate of Oman. This performance analysis uses data measurements in various indoor and outdoor environments in five cities (Muscat, Ibra, Sur, Bahla, and Al kamil Wal Wafi). Several performance metrics are considered, such as signal level and quality, throughput, ping rate, and handover. Experimental results demonstrate that the 4G networks were the dominant networks in all measured locations for indoor and outdoor scenarios. Moreover, 5G data measurements are also recorded in the capital city of Oman, Muscat. The results of the 5G measurements show that both MNOs achieved a higher data rate with a lower ping rate.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1155/2023/6205689",
+   "pdf": "https://downloads.hindawi.com/journals/wcmc/2023/6205689.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 18,
+  "doi": "10.3390/s21196608",
+  "titulo": "5G Network Coverage Planning and Analysis of the Deployment Challenges",
+  "autores": [
+   "Md. Maruf Ahamed",
+   "Saleh Faruque"
+  ],
+  "anio": 2021,
+  "revista": "Sensors",
+  "citas": 132,
+  "abstract": "The 5G cellular network is no longer hype. Mobile network operators (MNO) around the world (e.g., Verizon and AT&T in the USA) started deploying 5G networks in mid-frequency bands (i.e., 3-6 GHz) with existing 4G cellular networks. The mid-frequency band can significantly boost the existing network performance additional spectrum (i.e., 50 MHz-100 MHz). However, the high-frequency bands (i.e., 24 GHz-100 GHz) can offer a wider spectrum (i.e., 400~800 MHz), which is needed to meet the ever-growing capacity demands, highest bitrates (~20 Gb/s), and lowest latencies. As we move to the higher frequency bands, the free space propagation loss increases significantly, which will limit the individual cell site radius to 100 m for the high-frequency band compared to several kilometers in 4G. Therefore, the MNOs will need to deploy hundreds of new small cells (e.g., 100 m cell radius) compared to one large cell site (e.g., Macrocell with several km in radius) to ensure 100% network coverage for the same area. It will be a big challenge for the MNOs to accurately plan and acquire these massive numbers of new cell site locations to provide uniform 5G coverage. This paper first describes the 5G coverage planning with a traditional three-sector cell. It then proposes an updated cell architecture with six sectors and an advanced antenna system that provides better 5G coverage. Finally, it describes the potential challenges of 5G network deployment with future research directions.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.3390/s21196608",
+   "pdf": "https://www.mdpi.com/1424-8220/21/19/6608/pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 19,
+  "doi": "10.1109/ojcoms.2026.3756807",
+  "titulo": "Throughput Prediction in Indoor Private 5G: A Measurement-Based Assessment of Ray Tracing and Learning-Based Models",
+  "autores": [
+   "Nils Jörgensen"
+  ],
+  "anio": 2026,
+  "revista": "IEEE Open Journal of the Communications Society",
+  "citas": 0,
+  "abstract": "Communication-aware robot planning requires accurate predictions of wireless network performance. Current approaches rely on channel-level metrics such as received signal strength and signal-to-noise ratio, assuming these translate reliably into end-to-end throughput. We challenge this assumption through a measurement campaign in a private 5G industrial environment. We evaluate throughput predictions from a commercial ray tracing simulator as well as data-driven Gaussian process regression models against measurements collected using a mobile robot. The study uses off-the-shelf user equipment in an underground, radio-shielded facility with detailed 3D modeling, representing a best-case scenario for prediction accuracy. The ray tracing simulator captures the spatial structure of indoor propagation and predicts channel-level metrics with reasonable fidelity. However, it systematically over-predicts throughput, even in line-of-sight regions. The dominant error source is shown to be over-estimation of sustainable MIMO spatial layers: the simulator assumes near-uniform four-layer transmission while measurements reveal substantial adaptation between one and three layers. This mismatch inflates predicted throughput even when channel metrics appear accurate. In contrast, a Gaussian process model with a rational quadratic kernel achieves approximately two-thirds reduction in prediction error with near-zero bias by learning end-to-end throughput directly from measurements. These findings demonstrate that favorable channel conditions do not guarantee high throughput; communication-aware planners relying solely on channel-centric predictions risk overly optimistic trajectories that violate reliability requirements. While accurate throughput prediction for 5G systems may still be achieved through extensive calibration of the underlying models, it is shown that data-driven approaches that capture real system behavior are more effective.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/ojcoms.2026.3756807",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 20,
+  "doi": "10.1109/tnsm.2022.3179924",
+  "titulo": "ML-Based QoE Estimation in 5G Networks Using Different Regression Techniques",
+  "autores": [
+   "Susanna Schwarzmann",
+   "Clarissa Cassales Marquezan",
+   "Riccardo Trivisonno",
+   "Shinichi Nakajima",
+   "Vincent Barriac",
+   "Thomas Zinner"
+  ],
+  "anio": 2022,
+  "revista": "IEEE Transactions on Network and Service Management",
+  "citas": 46,
+  "abstract": "Monitoring and providing customers with a satisfying Quality of Experience (QoE) is a crucial business incentive for mobile network operators (MNOs). While the MNO is capable of monitoring a vast amount of network-related key performance indicators (KPIs), it typically does not have access to application-specific performance metrics. Among others, this is due to practical obstacles, such as missing standardized interfaces between the network and the application. Existing QoE models allow to map collected KPIs to the user-perceived quality. However, they are not dynamic, cumbersome to obtain, and often rely on application-level information, such as the stalling duration in the case of video streaming. The 5G networking architecture provides new features which can potentially overcome current limitations of in-network QoE monitoring. More specifically, the Application Function (AF) provides a standardized interface for communicating between 5G systems and third parties, such as application providers. The Network Data Analytics Function (NWDAF) is capable of collecting a vast number of network statistics from other 5G network functions and is dedicated to training and deploying Machine Learning (ML) models. This opens new possibilities, unimaginable for earlier mobile network generations, to dynamically learn the relationship between network KPIs and QoE by utilizing ML. Besides elaborating on how the new capabilities introduced with 5G can support an ML-based QoE estimation, we perform a simulation-based feasibility study which evaluates the estimation accuracy of different state-of-the-art regression techniques. In addition, we discuss them with respect to various qualitative aspects from an MNO’s point of view.",
+  "oa": {
+   "is_oa": true,
+   "status": "green",
+   "landing": "https://hdl.handle.net/11250/3016441",
+   "pdf": "",
+   "license": "other-oa"
+  }
+ },
+ {
+  "n": 21,
+  "doi": "10.1109/mwc.007.2200260",
+  "titulo": "QoE Sustainability on 5G and Beyond 5G Networks",
+  "autores": [
+   "Hsiao-Wen Kao",
+   "Eric Hsiao‐Kuang Wu"
+  ],
+  "anio": 2023,
+  "revista": "IEEE Wireless Communications",
+  "citas": 64,
+  "abstract": "The 5G network not only causes many internet real-time broadband services to become wireless, such as virtual reality and cloud gaming, but also promotes mobile-inherent brand-new emerging services, like in-vehicle real-time video communications. One of the main visions of 5G and beyond 5G is to provide human-centric communications, not only for diverse services, but also better quality of experience (QoE) for users. In the meantime, as with the time variance challenges faced by all wireless networks, the problem of controllability for QoE is still noticeable in 5G. This article presents an AI-enabled QoE predicting and sustainability architecture, cooperating with 5G network data analytic function, network slicing, and MEC technologies to collect cross-layer performance data in real time, as well as adjust network resources accordingly. Thereby, it can support QoE-demanding services, create business innovation, and improve energy efficiency. In addition to illustrating the operation of the proposed architecture with one video streaming scenario, a machine learning QoE predicting model, its performance of the field trial, and research directions are discussed.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1109/mwc.007.2200260",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 22,
+  "doi": "10.1109/access.2024.3404870",
+  "titulo": "An Empirical Study of 5G, Wi-Fi 6, and Multi-Connectivity Scalability in an Indoor Industrial Scenario",
+  "autores": [
+   "David Segura",
+   "Sebastian Bro Damsgaard",
+   "Akif Kabacı",
+   "Preben Mogensen",
+   "Emil Jatib Khatib",
+   "Raquel Barco"
+  ],
+  "anio": 2024,
+  "revista": "IEEE Access",
+  "citas": 43,
+  "abstract": "Industry 4.0 is being adopted by the manufacturing sector to improve the flexibility and reduce installation costs by the use of wireless connectivity. There is an open question of which wireless technology deployment should be used in the factory to fulfil the requirements for next-generation applications such as autonomous mobile robots. Wi-Fi technology is the most extended and easy to deploy, while the fifth generation of mobile networks (5G) network has been designed to support these industrial needs. Therefore, it is important to compare both technologies from a performance point of view, especially under different load conditions and number of devices. The use of multi-connectivity between 5G and Wi-Fi can also be an option to fulfil the requirements for the most critical real-time applications. In this paper, we empirically measure the scalability of 5G, Wi-Fi and multi-connectivity in the “Aalborg University 5G Smart Production Lab” and compare them in terms of latency and packet loss with different packet sizes. We found that in general Wi-Fi obtains lower latencies but large tails in the distribution, with a higher packet loss compared to 5G. On the other hand, 5G latency is very consistent with bounded tails, and low packet loss is obtained. In terms of scalability, 5G scales better than Wi-Fi, the latter being very affected by the number of devices transmitting data. Finally, multi-connectivity showed an improved reliability and lower latencies in all evaluated cases.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/access.2024.3404870",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10538029.pdf",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 23,
+  "doi": "10.1109/access.2023.3243732",
+  "titulo": "An Empirical Assessment of the Contribution of 5G in Vertical Industries: A Case for the Transportation Sector",
+  "autores": [
+   "Daniel Corujo",
+   "José Quevedo",
+   "Vítor A. Cunha",
+   "André Perdigão",
+   "Rui Silva",
+   "David Santos",
+   "Rui L. Aguiar",
+   "Paulo Paixão",
+   "Pedro Elisio Silva",
+   "Rui Antunes",
+   "Carlos Marques",
+   "Álvaro Gomes"
+  ],
+  "anio": 2023,
+  "revista": "IEEE Access",
+  "citas": 21,
+  "abstract": "5G has been heralded as a critical, decisive technology for verticals’ digital transformation. It targets innovative technical capabilities, allowing dedicated and improved communication mechanisms, going beyond the mere performance increase experienced by past generations’ evolution. Despite the literature already envisaging the application of 5G-enabled solutions in vertical-based deployments, there is still a lack of experimental insights shedding light on the actual feasibility of 5G capabilities in specific vertical deployments. This gap is particularly evident in verticals that did not traditionally rely on mobile network solutions for their communication needs, such as safety-related control signals in railway operations. This paper aims to fill this gap by delivering an extensive empirical analysis performed through a 5G-enabled railway deployment. We designed and implemented a joint testbed, which allows us to faithfully reproduce two important transportation railway use cases that leverage 5G communications involving the vertical, communication service solutions operator, and integration actors. There, we expose the necessary integration engineering behind the enablement of 5G capabilities in such scenarios, considering the highly safety-certified and standardized environment of railway vertical sector regulations (which never considered the utilization of mobile networks in their development). We empirically demonstrate the performance capability achieved by the 5G-enabled network using two different systems, a carrier-grade one and an open-development one, in light of the required key performance indicators. To the best of our knowledge, this is the very first field trial and empirical evaluation of the suitability of 5G with the implementation of a 5G-enabled railway cross-level scenario within the transportation context.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/access.2023.3243732",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10041138.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 24,
+  "doi": "10.1109/ojcoms.2022.3189013",
+  "titulo": "URLLC and eMBB in 5G Industrial IoT: A Survey",
+  "autores": [
+   "Benish Sharfeen Khan",
+   "Sobia Jangsher",
+   "Ashfaq Ahmed",
+   "Arafat Al‐Dweik"
+  ],
+  "anio": 2022,
+  "revista": "IEEE Open Journal of the Communications Society",
+  "citas": 279,
+  "abstract": "Fifth generation (5G)-industrial Internet of things (IIoT) is the integration of IIoT and a private 5G network. The IIoT is a concept that involves incorporating smart objects, gadgets, and solutions into cutting-edge industrial operations to increase reliability, efficiency, and over-production costs. Furthermore, the integration of IIoT and 5G/beyond 5G (B5G) provides the potential for ubiquitous and instantaneous connectivity. The 5G architecture can handle the IIoTs stringent ultra-low latency, real-time processing, high data rate, nearby storage, and reliability requirements. A new era of economic growth is predicted for IIoT-assisted 5G/B5G wireless networks. It should be noted that the majority of the work in IIoT is focused on the architecture, with reliability and throughput being largely ignored. This paper provides a comprehensive review of B5G assisted IIoT wireless networks, with a focus on enhanced mobile broadband (eMBB) and ultra-reliable low latency communication (URLLC) services. Furthermore, it provides insights into various applications and key enabling technologies from the perspective of URLLC, eMBB, and their tradeoff.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/ojcoms.2022.3189013",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/8782661/8901158/09826826.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 25,
+  "doi": "10.1016/j.vehcom.2022.100537",
+  "titulo": "Evaluation platform for 5G vehicular communications",
+  "autores": [
+   "José Santa",
+   "Konstantinos V. Katsaros",
+   "Luis Bernal-Escobedo",
+   "Sadeq Zougari",
+   "Marta Miranda",
+   "Oscar Castañeda",
+   "Benoit Dalet",
+   "Angelos Amditis"
+  ],
+  "anio": 2022,
+  "revista": "Vehicular Communications",
+  "citas": 13,
+  "abstract": "Cellular vehicle to everything (C-V2X) communications is presented as the cornerstone for next-generation connected vehicles. C-V2X can support efficient vehicle to vehicle and vehicle to infrastructure data transmission, and is said to be a key enabler of cooperative connected and automated mobility (CCAM). Performance of 5G New Radio (5G-NR) is expected to address bandwidth and delay requirements of services for autonomous vehicles. This is the theory and what particular research works have showed through simulation or limited prototypes. On the contrary, this work focuses on evaluating real 5G deployments (including 5G-NR) of network operators in CCAM scenarios, with particular emphasis on cross-border settings and service continuity under inter-operator handovers. The paper presents an evaluation platform to gather cross-layer measurements, homogenise results, perform comparative assessment of figures of merit, and calculate network and CCAM key performance indicators (KPIs). The platform is evaluated through implementing a use case for autonomous overtaking, involving two 5G-NR operator deployments at the Spanish-Portuguese border. Results reveal good network performances and correct operation of the service, thanks to 5G-NR and edge servers, although significant impact of handovers is detected on network and overtaking KPIs.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.vehcom.2022.100537",
+   "pdf": "",
+   "license": "cc-by-nc-nd"
+  }
+ }
+]

@@ -1,0 +1,556 @@
+[
+ {
+  "n": 1,
+  "doi": "10.1016/j.sciaf.2025.e02809",
+  "titulo": "Empowering IoT security: deploying TinyML ensemble techniques for cyberattack detection",
+  "autores": [
+   "Abderahmane Hamdouchi",
+   "Ali Idri"
+  ],
+  "anio": 2025,
+  "revista": "Scientific African",
+  "citas": 13,
+  "abstract": "As the Internet of Things (IoT) grows and devices connect, protecting IoT networks from vulnerabilities is crucial. Intrusion detection systems (IDS) that use machine learning (ML) techniques are vital for increasing security and preventing unauthorized access. Traditionally, ML models have been trained and deployed on forceful computers, such as cloud services. However, sending data to the cloud can slow the detection of attacks in real time. This research constructs and assesses the TinyML ensemble and singular techniques, focusing on bagging (Random Forest) and boosting (XGBoost) using decision trees as the base learner, employing three feature selection (FS) methods (analysis of variance (ANOVA), maximum relevance minimum redundancy (mRMR), and chi-square), and different feature thresholds over the NF-ToN-IoT-v2 and NF-BoT-IoT-v2 datasets for cyberattack detection. The evaluations were performed on the Arduino UNO, considering two prediction performance criteria (Matthew's correlation coefficient and Cohen's kappa), three performance aspects linked to the embedded device: inference time (i.e. latency), static RAM, and flash memory, and using the Borda Count voting system to rank the models. A total of 140 TinyML ensembles and 14 singular classifier variants were tested on the Arduino UNO. The results show that XGBoost with 5 estimators, ANOVA with mRMR as FS, and selecting 40% of the best features is the best configuration for a TinyML-based IDS. This underscores its usefulness in detecting cyberattacks in IoT settings.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1016/j.sciaf.2025.e02809",
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S2468227625002789/pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 2,
+  "doi": "10.1145/3695998",
+  "titulo": "Toward Enhancing Privacy Preservation of a Federated Learning CNN Intrusion Detection System in IoT: Method and Empirical Study",
+  "autores": [
+   "Damiano Torre",
+   "Anitha Chennamaneni",
+   "JaeYun Jo",
+   "Gitika Vyas",
+   "Brandon Sabrsula"
+  ],
+  "anio": 2025,
+  "revista": "ACM Transactions on Software Engineering and Methodology",
+  "citas": 154,
+  "abstract": "Enormous risks and hidden dangers of information security exist in the applications of Internet of Things (IoT) technologies. To secure IoT software systems, software engineers have to deploy advanced security software such as Intrusion Detection Systems (IDS) that are able to keep track of how the IoT devices behave within the network and detect any malicious activity that may be occurring. Considering that IoT devices generate large amounts of data, Artificial Intelligence (AI) is often regarded as the best method for implementing IDS, thanks to AI’s high capability in processing large amounts of IoT data. To tackle these security concerns, specifically the ones tied to the privacy of data used in IoT systems, the software implementation of a Federated Learning (FL) method is often used to improve both privacy preservation (PP) and scalability in IoT networks. In this article, we present an FL IDS that leverages a 1-Dimensional Convolutional Neural Network (CNN) for efficient and accurate intrusion detection in IoT networks. To address the critical issue of PP in FL, we incorporate three techniques: Differential Privacy, Diffie–Hellman Key Exchange, and Homomorphic Encryption. To evaluate the effectiveness of our solution, we conduct experiments on seven publicly available IoT datasets: TON-IoT, IoT-23, BoT-IoT, CIC IoT 2023, CIC IoMT 2024, RT-IoT 2022, and EdgeIIoT. Our CNN-based approach achieves outstanding performance with an average accuracy, precision, recall, and F1-score of 97.31%, 95.59%, 92.43%, and 92.69%, respectively, across these datasets. These results demonstrate the effectiveness of our approach in accurately identifying and detecting intrusions in IoT networks. Furthermore, our experiments reveal that implementing all three PP techniques only incurs a minimal increase in computation time, with a 10% overhead compared to our solution without any PP mechanisms. This finding highlights the feasibility and efficiency of our solution in maintaining privacy while achieving high performance. Finally, we show the effectiveness of our solution through a comparison study with other recent IDS trained and tested on the same datasets we use.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1145/3695998",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 3,
+  "doi": "10.1016/j.comnet.2021.108661",
+  "titulo": "Evaluating Federated Learning for intrusion detection in Internet of Things: Review and challenges",
+  "autores": [
+   "Enrique Mármol Campos",
+   "Pablo Fernández Saura",
+   "Aurora González-Vidal",
+   "José L. Hernández-Ramos",
+   "Jorge Bernal Bernabé",
+   "Gianmarco Baldini",
+   "Antonio Skármeta"
+  ],
+  "anio": 2021,
+  "revista": "Computer Networks",
+  "citas": 360,
+  "abstract": "The application of Machine Learning (ML) techniques to the well-known intrusion detection systems (IDS) is key to cope with increasingly sophisticated cybersecurity attacks through an effective and efficient detection process. In the context of the Internet of Things (IoT), most ML-enabled IDS approaches use centralized approaches where IoT devices share their data with data centers for further analysis. To mitigate privacy concerns associated with centralized approaches, in recent years the use of Federated Learning (FL) has attracted a significant interest in different sectors, including healthcare and transport systems. However, the development of FL-enabled IDS for IoT is in its infancy, and still requires research efforts from various areas, in order to identify the main challenges for the deployment in real-world scenarios. In this direction, our work evaluates a FL-enabled IDS approach based on a multiclass classifier considering different data distributions for the detection of different attacks in an IoT scenario. In particular, we use three different settings that are obtained by partitioning the recent ToN_IoT dataset according to IoT devices’ IP address and types of attack. Furthermore, we evaluate the impact of different aggregation functions according to such setting by using the recent IBMFL framework as FL implementation. Additionally, we identify a set of challenges and future directions based on the existing literature and the analysis of our evaluation results.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.comnet.2021.108661",
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S1389128621005405/pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 4,
+  "doi": "10.1016/j.comnet.2023.110072",
+  "titulo": "TNN-IDS: Transformer neural network-based intrusion detection system for MQTT-enabled IoT Networks",
+  "autores": [
+   "Safi Ullah",
+   "Jawad Elsayed Ahmad",
+   "Muazzam Ali Khan",
+   "Mohammed S. Alshehri",
+   "Wadii Boulila",
+   "Anis Koubâa",
+   "Sana Ullah Jan",
+   "Mehwish Iqbal"
+  ],
+  "anio": 2023,
+  "revista": "Computer Networks",
+  "citas": 161,
+  "abstract": "The Internet of Things (IoT) is a global network that connects a large number of smart devices. MQTT is a de facto standard, lightweight, and reliable protocol for machine-to-machine communication, widely adopted in IoT networks. Various smart devices within these networks are employed to handle sensitive information. However, the scale and openness of IoT networks make them highly vulnerable to security breaches and attacks, such as eavesdropping, weak authentication, and malicious payloads. Hence, there is a need for advanced machine learning (ML) and deep learning (DL)-based intrusion detection systems (IDS). Existing ML-based IoT-IDSs face several limitations in effectively detecting malicious activities, mainly due to imbalanced training data. To address this, this study introduces a transformer neural network-based intrusion detection system (TNN-IDS) specifically designed for MQTT-enabled IoT networks. The proposed approach aims to enhance the detection of malicious activities within these networks. The TNN-IDS leverages the parallel processing capability of the Transformer Neural Network, which accelerates the learning process and results in improved detection of malicious attacks. To evaluate the performance of the proposed system, it was compared with various IDSs based on ML and DL approaches. The experimental results demonstrate that the proposed TNN-IDS outperforms other systems in terms of detecting malicious activity. The TNN-IDS achieved optimum accuracies reaching 99.9% in detecting malicious activities.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.comnet.2023.110072",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 5,
+  "doi": "10.1016/j.comnet.2023.109809",
+  "titulo": "DoS/DDoS-MQTT-IoT: A dataset for evaluating intrusions in IoT networks using the MQTT protocol",
+  "autores": [
+   "Alaa Alatram",
+   "Leslie F. Sikos",
+   "Mike Johnstone",
+   "Patryk Szewczyk",
+   "James Jin Kang"
+  ],
+  "anio": 2023,
+  "revista": "Computer Networks",
+  "citas": 116,
+  "abstract": "Adversaries may exploit a range of vulnerabilities in Internet of Things (IoT) environments. These vulnerabilities are typically exploited to carry out attacks, such as denial-of-service (DoS) attacks, either against the IoT devices themselves, or using the devices to perform the attacks. These attacks are often successful due to the nature of the protocols used in the IoT. One popular protocol used for machine-to-machine IoT communications is the Message Queueing Telemetry Protocol (MQTT). Countermeasures for attacks against MQTT include testing defenses with existing datasets. However, there is a lack of real-world test datasets in this area. For this reason, this paper introduces a DoS/DDoS-MQTT-IoT dataset—that contains various DoS/DDoS attack scenarios using MQTT traffic—to help develop and test countermeasures against such attacks. To this end, a physical IoT testbed was constructed and a large volume of IoT data was generated that included standard MQTT traffic as well as 10 DoS scenarios. The usability of the dataset has been evaluated via machine learning.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.comnet.2023.109809",
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S1389128623002542",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 6,
+  "doi": "10.1109/ojcoms.2025.3610132",
+  "titulo": "Enhancing MQTT Intrusion Detection in IoT Using Machine Learning and Feature Engineering",
+  "autores": [
+   "Iwan Handoyo Putro",
+   "Tohari Ahmad",
+   "Royyana Muslim Ijtihadie"
+  ],
+  "anio": 2025,
+  "revista": "IEEE Open Journal of the Communications Society",
+  "citas": 13,
+  "abstract": "The Internet of Things (IoT) has accelerated and broadened adoption, creating an extensive range of security issues, particularly in resource-constrained IoT protocols such as Message Queuing Telemetry Transport (MQTT). Being designed as a lightweight and security-limited protocol makes MQTT vulnerable to various types of attacks. Although studies on securing the Internet of Things (IoT) have grown substantially and obtained a degree of maturity in several areas, studies based on machine learning (ML) and feature engineering (FE) to identify and classify threats on MQTT-based networks remain limited. This work suggests the use of ML and FE approaches to improve the performance of MQTT-based intrusion detection systems (IDS). We assessed seven machine learning models: Stochastic Gradient Descent (SGD), Logistic Regression (LR), Random Forests (RF), Decision Tree (DT), Naïve Bayes (NB), k-Nearest Neighbors (k-NN), and XGBoost to detect and classify network traffic anomalies. Our proposed framework was built based on the Euclidean distance method to generate new features and outperform existing models. After applying the proposed framework, the k-NN model achieves an accuracy of 98.90% and maintains a well-balanced and high performance of precision (99.11%), recall (99.66%), and F-1 score (99.39%) metrics. As far as FPR improvement is concerned, the DT model indicates the best improvement, from 63.98% to 11.79%. The DT model also demonstrates a significant improvement in specificity percentage, increasing from 39.02% to 97.03%. The results of this study emphasize the necessity of embedding ML-based security mechanisms into MQTT networks to mitigate emerging cyber threats and enhance the overall security framework.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/ojcoms.2025.3610132",
+   "pdf": "https://ieeexplore.ieee.org/ielx8/8782661/10829557/11164985.pdf?arnumber=11164985",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 7,
+  "doi": "10.1109/tii.2021.3126728",
+  "titulo": "Intrusion Detection Based on Privacy-Preserving Federated Learning for the Industrial IoT",
+  "autores": [
+   "Pedro Ruzafa Alcazar",
+   "Pablo Fernández Saura",
+   "Enrique Mármol Campos",
+   "Aurora González-Vidal",
+   "José L. Hernández-Ramos",
+   "Jorge Bernal Bernabé",
+   "Antonio Skármeta"
+  ],
+  "anio": 2021,
+  "revista": "IEEE Transactions on Industrial Informatics",
+  "citas": 247,
+  "abstract": "Federated learning (FL) has attracted significant interest given its prominent advantages and applicability in many scenarios. However, it has been demonstrated that sharing updated gradients/weights during the training process can lead to privacy concerns. In the context of the Internet of Things (IoT), this can be exacerbated due to intrusion detection systems (IDSs), which are intended to detect security attacks by analyzing the devices’ network traffic. Our work provides a comprehensive evaluation of differential privacy techniques, which are applied during the training of an FL-enabled IDS for industrial IoT. Unlike previous approaches, we deal with nonindependent and identically distributed data over the recent ToN_IoT dataset, and compare the accuracy obtained considering different privacy requirements and aggregation functions, namely FedAvg and the recently proposed Fed+. According to our evaluation, the use of Fed+ in our setting provides similar results even when noise is included in the federated training process.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1109/tii.2021.3126728",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/9424/9989328/09609643.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 8,
+  "doi": "10.1109/jiot.2021.3100755",
+  "titulo": "Federated Deep Learning for Zero-Day Botnet Attack Detection in IoT-Edge Devices",
+  "autores": [
+   "Segun Isaiah Popoola",
+   "Ruth Ande",
+   "Bamidele Adebisi",
+   "Guan Gui",
+   "Mohammad Ali A. Hammoudeh",
+   "Olamide Jogunola"
+  ],
+  "anio": 2021,
+  "revista": "IEEE Internet of Things Journal",
+  "citas": 435,
+  "abstract": "Deep learning (DL) has been widely proposed for botnet attack detection in Internet of Things (IoT) networks. However, the traditional centralized DL (CDL) method cannot be used to detect the previously unknown (zero-day) botnet attack without breaching the data privacy rights of the users. In this article, we propose the federated DL (FDL) method for zero-day botnet attack detection to avoid data privacy leakage in IoT-edge devices. In this method, an optimal deep neural network (DNN) architecture is employed for network traffic classification. A model parameter server remotely coordinates the independent training of the DNN models in multiple IoT-edge devices, while the federated averaging (FedAvg) algorithm is used to aggregate local model updates. A global DNN model is produced after a number of communication rounds between the model parameter server and the IoT-edge devices. The zero-day botnet attack scenarios in IoT-edge devices is simulated with the Bot-IoT and N-BaIoT data sets. Experiment results show that the FDL model: 1) detects zero-day botnet attacks with high classification performance; 2) guarantees data privacy and security; 3) has low communication overhead; 4) requires low-memory space for the storage of training data; and 5) has low network latency. Therefore, the FDL method outperformed CDL, localized DL, and distributed DL methods in this application scenario.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1109/jiot.2021.3100755",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 9,
+  "doi": "10.3390/s22155690",
+  "titulo": "Towards an Explainable Universal Feature Set for IoT Intrusion Detection",
+  "autores": [
+   "Mohammed M. Alani",
+   "Ali Miri"
+  ],
+  "anio": 2022,
+  "revista": "Sensors",
+  "citas": 70,
+  "abstract": "As IoT devices' adoption grows rapidly, security plays an important role in our daily lives. As part of the effort to counter these security threats in recent years, many IoT intrusion detection datasets were presented, such as TON_IoT, BoT-IoT, and Aposemat IoT-23. These datasets were used to build many machine learning-based IoT intrusion detection models. In this research, we present an explainable and efficient method for selecting the most effective universal features from IoT intrusion detection datasets that can help in producing highly-accurate and efficient machine learning-based intrusion detection systems. The proposed method was applied to TON_IoT, Aposemat IoT-23, and IoT-ID datasets and resulted in the selection of six universal network-flow features. The proposed method was tested and produced a high accuracy of 99.62% with a prediction time reduced by up to 70%. To provide better insight into the operation of the classifier, a Shapley additive explanation was used to explain the selected features and to prove the alignment of the explanation with current attack techniques.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.3390/s22155690",
+   "pdf": "https://www.mdpi.com/1424-8220/22/15/5690/pdf?version=1660026959",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 10,
+  "doi": "10.3390/iot6030053",
+  "titulo": "Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security",
+  "autores": [
+   "Mohammad Al Rawajbeh",
+   "M. Amala Jayanthi",
+   "Lakshmana Kumar Ramasamy",
+   "Firoz Khan"
+  ],
+  "anio": 2025,
+  "revista": "IoT",
+  "citas": 70,
+  "abstract": "Traditional security methods fail to match the speed of evolving threats because Industrial Internet of Things (IIoT) technologies have become more widely adopted. A lightweight adaptive AI-based intrusion detection system (IDS) for IIoT environments is presented in this paper. The proposed system detects cyber threats in real time through an ensemble of online learning models that also adapt to changing network behavior. The system implements SHAP (SHapley Additive exPlanations) for model prediction explanations to allow human operators to verify and understand alert causes while addressing the essential need for trust and transparency. The system validation was performed using the ToN_IoT and Bot-IoT benchmark datasets. The proposed system detects threats with 96.4% accuracy while producing 2.1% false positives and requiring 35 ms on average for detection on edge devices with limited resources. Security analysts can understand model decisions through SHAP analysis because packet size and protocol type and device activity patterns strongly affect model predictions. The system underwent testing on a Raspberry Pi 5-based IIoT testbed to evaluate its deployability in real-world scenarios through emulation of practical edge environments with constrained computational resources. The research unites real-time adaptability with explainability and low-latency performance in an IDS framework specifically designed for industrial IoT security. The solution provides a scalable method to boost cyber resilience in manufacturing, together with energy and critical infrastructure sectors. By enabling fast, interpretable, and low-latency intrusion detection directly on edge devices, this solution enhances cyber resilience in critical sectors such as manufacturing, energy, and infrastructure, where timely and trustworthy threat responses are essential to maintaining operational continuity and safety.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.3390/iot6030053",
+   "pdf": "https://www.mdpi.com/2624-831X/6/3/53/pdf?version=1757398920",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 11,
+  "doi": "10.1038/s41598-025-93501-8",
+  "titulo": "An optimal federated learning-based intrusion detection for IoT environment",
+  "autores": [
+   "A. Karunamurthy",
+   "K. Vijayan",
+   "Pravin R. Kshirsagar",
+   "Kuan Tak Tan"
+  ],
+  "anio": 2025,
+  "revista": "Scientific Reports",
+  "citas": 171,
+  "abstract": "Federated Learning (FL) allows the learning models in distributed systems to be trained by sharing the network data and model parameters. The attack patterns of attackers are frequently upgraded as well as the technology improves. Machine learning-based intrusion detection is familiar for cybersecurity in IoT networks. However, these traditional procedures mainly focus on training the machine learning model through specific data and parameters. This might reduce the detection performance of IDS as the system doesn't have insightful knowledge about the new attack patterns. Analyzing and detecting intrusions by analyzing diverse attack patterns is complex for machine learning algorithms. To overcome this, a federated learning-based intrusion detection approach is presented in this research work that trains deep learning classifiers in IoT networks through federated learning and detects different attacks. The Chimp optimization algorithm is used in the proposed work to select optimal features. Experimentations using the benchmark MQTT dataset validate that the FL-based IDS proposed in this research provides a maximum detection accuracy of 95.59% in detecting intrusions over traditional machine learning algorithms.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1038/s41598-025-93501-8",
+   "pdf": "",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 12,
+  "doi": "10.1038/s41598-025-25175-1",
+  "titulo": "Graph-based federated learning approach for intrusion detection in IoT networks",
+  "autores": [
+   "Fouad Al Tfaily",
+   "Zakariya Ghalmane",
+   "Mohamed‐el‐Amine Brahmia",
+   "Hussein Hazimeh",
+   "Ali H. Jaber",
+   "Mourad Zghal"
+  ],
+  "anio": 2025,
+  "revista": "Scientific Reports",
+  "citas": 64,
+  "abstract": "Internet of Things (IoT) networks face increasing cyber threats that require collaborative intrusion detection across distributed environments. Existing federated learning approaches for intrusion detection have critical architectural and methodological limitations: traditional federated approaches using deep learning methods like LSTM and CNN cannot capture structural patterns as these architectures are not designed to model network graph topology, while GNN-based federated approaches can preserve structural patterns but lose temporal patterns during parameter aggregation, making both ineffective against sophisticated coordinated attacks like DDoS campaigns. Yet, detecting coordinated attacks requires understanding both structural relationships and temporal sequences across networks. This paper proposes FedGATSage, a federated learning architecture that integrates client-side Graph Attention Networks with server-side GraphSAGE through community abstraction to address both architectural and temporal limitations. The approach uses specialized detector variants for different attack types and preserves both structural and temporal attack patterns while protecting device identities through community-based embeddings. The latter aims to aggregate the information of groups of nodes at the client level before the submission to the server which reduces communication overhead by 85%. Extensive experiments on NF-ToN-IoT and CIC-ToN-IoT datasets demonstrate that FedGATSage achieves performance comparable to centralized approaches while preserving privacy, significantly outperforming existing federated solutions and successfully detecting challenging coordinated attacks that current federated methods cannot handle.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1038/s41598-025-25175-1",
+   "pdf": "https://www.nature.com/articles/s41598-025-25175-1.pdf",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 13,
+  "doi": "10.3390/jcp6010010",
+  "titulo": "FedPrIDS: Privacy-Preserving Federated Learning for Collaborative Network Intrusion Detection in IoT",
+  "autores": [
+   "Sameer Mankotia",
+   "Daniel Conte de Leon",
+   "Bhaskar Prasad Rimal"
+  ],
+  "anio": 2026,
+  "revista": "Journal of Cybersecurity and Privacy",
+  "citas": 29,
+  "abstract": "One of the major challenges for effective intrusion detection systems (IDSs) is continuously and efficiently incorporating changes on cyber-attack tactics, techniques, and procedures in the Internet of Things (IoT). Semi-automated cross-organizational sharing of IDS data is a potential solution. However, a major barrier to IDS data sharing is privacy. In this article, we describe the design, implementation, and evaluation of FedPrIDS: a privacy-preserving federated learning system for collaborative network intrusion detection in IoT. We performed experimental evaluation of FedPrIDS using three public network-based intrusion datasets: CIC-IDS-2017, UNSW-NB15, and Bot-IoT. Based on the labels in these datasets for attack type, we created five fictitious organizations, Financial, Technology, Healthcare, Government, and University and evaluated IDS accuracy before and after intelligence sharing. In our evaluation, FedPrIDS showed (1) a detection accuracy net gain of 8.5% to 14.4% from a comparative non-federated approach, with ranges depending on the organization type, where the organization type determines its estimated most likely attack types, privacy thresholds, and data quality measures; (2) a federated detection accuracy across attack types of 90.3% on CIC-IDS-2017, 89.7% on UNSW-NB15, and 92.1% on Bot-IoT; (3) maintained privacy of shared NIDS data via federated machine learning; and (4) reduced inter-organizational communication overhead by an average 50% and showed convergence within 20 training rounds.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.3390/jcp6010010",
+   "pdf": "https://www.mdpi.com/2624-800X/6/1/10/pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 14,
+  "doi": "10.1371/journal.pone.0329227",
+  "titulo": "An optimized stacking-based TinyML model for attack detection in IoT networks",
+  "autores": [
+   "Anshika Sharma",
+   "Shalli Rani",
+   "Mohammad Shabaz"
+  ],
+  "anio": 2025,
+  "revista": "PLoS ONE",
+  "citas": 22,
+  "abstract": "With the expansion of Internet of Things (IoT) devices, security is an important issue as attacks are constantly gaining more complex. Traditional attack detection methods in IoT systems have difficulty being able to process real-time and access limitations. To address these challenges, a stacking-based Tiny Machine Learning (TinyML) models has been proposed for attack detection in IoT networks. This ensures detection efficiently and without additional computational overhead. The experiments have been conducted using the publicly available ToN-IoT dataset, comprising a total of 461,008 labeled instances with 10 types of attacks categories. Some amount of data preprocessing has been done applying methods such as label encoding, feature selection, and data standardization. A stacking ensemble learning technique uses multiple models combining lightweight Decision Tree (DT) and small Neural Network (NN) to aggregate power of the system and generalize. The performance of the model is evaluated by accuracy, precision, recall, F1-score, specificity, and false positive rate (FPR). Experimental results demonstrate that the stacked TinyML model is superior to traditional ML methods in terms of efficiency and detection performance, and its accuracy rate is 99.98%. It has an average inference latency of 0.12 ms and an estimated power consumption of 0.01 mW.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1371/journal.pone.0329227",
+   "pdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0329227&type=printable",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 15,
+  "doi": "10.5324/jrxdjb92",
+  "titulo": "Lightweight Machine Learning Models for Intrusion Detection on IoT Devices",
+  "autores": [
+   "Jonathan Lundqvist",
+   "Anel Hadzic",
+   "Torstein Mo Kirkeluten",
+   "Håkon Pedersen",
+   "Jacob Holth",
+   "Magnus H. Johansson",
+   "Moritz P. N. Halkjelsvik"
+  ],
+  "anio": 2025,
+  "revista": "Norsk IKT-konferanse for forskning og utdanning",
+  "citas": 14,
+  "abstract": "The Internet of Things (IoT) continues to expand rapidly, yet IoT devices often lack on-device Intrusion Detection Systems (IDS) due to strict CPU, RAM, and memory limitations. While prior research has explored machine learning-based IDS, relatively few studies have evaluated models under realistic resource constraints. In this paper, we assess the feasibility of lightweight and efficient machine learning models for multiclass intrusion detection using the ToN_IoT dataset. We compare a Decision Tree (DT), Light Gradient Boosting Machine (LightGBM), a Feedforward Neural Network (FNN), and a TinyML-optimized FNN. Our results show that the TinyML FNN provides the best balance between accuracy and deployability, achieving an F1-Score of 0.976, an inference throughput of ≈120,000 packets per second, and a model size of only 31 KB. These findings demonstrate that TinyML-optimized neural networks are strong candidates for practical on-device intrusion detection on highly resource-constrained IoT devices.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.5324/jrxdjb92",
+   "pdf": "https://www.ntnu.no/ojs/index.php/nikt/article/download/6513/5844",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 16,
+  "doi": "10.3390/app16031665",
+  "titulo": "Towards Privacy-Preserving Deep Learning for Intelligent IoT Botnet Detection",
+  "autores": [
+   "Ariwan M. Rasool",
+   "Nader Sohrabi Safa",
+   "Consolée Mbarushimana"
+  ],
+  "anio": 2026,
+  "revista": "Applied Sciences",
+  "citas": 6,
+  "abstract": "Internet of Things (IoT) botnets are networks of infected smart devices controlled by attackers and posing a serious cybersecurity challenge. Developing detection approaches that maintain high accuracy while protecting privacy presents considerable challenges, particularly in large and heterogeneous IoT networks. This paper empirically compares three modelling approaches on Bot-IoT and N-BaIoT in binary and multiclass settings: handcrafted machine learning with random forest (RF), centralised deep learning (CDL) with DNN/LSTM/BiLSTM, and federated deep learning (FDL) with the same architectures. Model hyperparameters are selected via randomised search on stratified subsets and then fixed for final training. Results show near-perfect performance for all approaches in binary detection: on Bot-IoT, CDL-DNN attains perfect accuracy, and RF is virtually perfect (only four benign-to-attack false positives), while FDL models are similarly strong with only small false-positive and false-negative counts. On N-BaIoT, RF and CDL (especially LSTM) are near-perfect, and FDL is very close to CDL. For multiclass detection, CDL-DNN leads on Bot-IoT, RF remains near perfect with minimal cross-class confusion, and FDL trails slightly; on N-BaIoT, FDL-BiLSTM and RF are essentially perfect, with CDL-LSTM close behind. Overall, the findings validate RF as a competitive classical approach, show where centralised representation learning adds value, and demonstrate that federated training preserves most of the centralised accuracy while avoiding raw data centralization (data locality) for scalable deployment.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.3390/app16031665",
+   "pdf": "https://www.mdpi.com/2076-3417/16/3/1665/pdf?version=1770856788",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 17,
+  "doi": "10.1109/access.2021.3094024",
+  "titulo": "Design and Development of a Deep Learning-Based Model for Anomaly Detection in IoT Networks",
+  "autores": [
+   "Imtiaz Ullah",
+   "Qusay H. Mahmoud"
+  ],
+  "anio": 2021,
+  "revista": "IEEE Access",
+  "citas": 522,
+  "abstract": "The growing development of IoT (Internet of Things) devices creates a large attack surface for cybercriminals to conduct potentially more destructive cyberattacks; as a result, the security industry has seen an exponential increase in cyber-attacks. Many of these attacks have effectively accomplished their malicious goals because intruders conduct cyber-attacks using novel and innovative techniques. An anomaly-based IDS (Intrusion Detection System) uses machine learning techniques to detect and classify attacks in IoT networks. In the presence of unpredictable network technologies and various intrusion methods, traditional machine learning techniques appear inefficient. In many research areas, deep learning methods have shown their ability to identify anomalies accurately. Convolutional neural networks are an excellent alternative for anomaly detection and classification due to their ability to automatically categorize main characteristics in input data and their effectiveness in performing faster computations. In this paper, we design and develop a novel anomaly-based intrusion detection model for IoT networks. First, a convolutional neural network model is used to create a multiclass classification model. The proposed model is then implemented using convolutional neural networks in 1D, 2D, and 3D. The proposed convolutional neural network model is validated using the BoT-IoT, IoT Network Intrusion, MQTT-IoT-IDS2020, and IoT-23 intrusion detection datasets. Transfer learning is used to implement binary and multiclass classification using a convolutional neural network multiclass pre-trained model. Our proposed binary and multiclass classification models have achieved high accuracy, precision, recall, and F1 score compared to existing deep learning implementations.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/access.2021.3094024",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09469914.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 18,
+  "doi": "10.1109/access.2022.3176317",
+  "titulo": "Design and Development of RNN Anomaly Detection Model for IoT Networks",
+  "autores": [
+   "Imtiaz Ullah",
+   "Qusay H. Mahmoud"
+  ],
+  "anio": 2022,
+  "revista": "IEEE Access",
+  "citas": 364,
+  "abstract": "Cybersecurity is important today because of the increasing growth of the Internet of Things (IoT), which has resulted in a variety of attacks on computer systems and networks. As the number of various IoT devices and services grows, cyber security will become an increasingly difficult issue to manage. Malicious traffic identification using deep learning techniques has emerged as a key component of network-based intrusion detection systems (IDS). Deep learning methods have been a research focus in network intrusion detection. A recurrent neural network is useful in a wide range of applications. This paper proposes a novel deep learning model for detecting anomalies in IoT networks using recurrent neural networks. The proposed model is implemented in IoT networks utilizing LSTM, BiLSTM, and GRU-based approaches for anomaly detection. A convolutional neural network can analyze input features without losing important information, making them particularly well suited for feature learning. In addition, we propose a hybrid deep learning model based on convolutional and recurrent neural networks. Finally, employing LSTM, BiLSTM, and GRU-based techniques, we propose a lightweight deep learning model for binary classification. The proposed deep learning models are validated using NSLKDD, BoT-IoT, IoT-NI, MQTT, MQTTset, IoT-23, and IoT-DS2 datasets. Our proposed binary and multiclass classification model achieved high accuracy, precision, recall, and F1 score compared to current deep learning implementations.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1109/access.2022.3176317",
+   "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09777970.pdf",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 19,
+  "doi": "10.1016/j.ins.2023.119000",
+  "titulo": "An explainable deep learning-enabled intrusion detection framework in IoT networks",
+  "autores": [
+   "Marwa Keshk",
+   "Nickolaos Koroniotis",
+   "Nam Pham",
+   "Nour Moustafa",
+   "Benjamin Turnbull",
+   "Albert Y. Zomaya"
+  ],
+  "anio": 2023,
+  "revista": "Information Sciences",
+  "citas": 369,
+  "abstract": "Although the field of eXplainable Artificial Intelligence (XAI) has a significant interest these days, its implementation within cyber security applications still needs further investigation to understand its effectiveness in discovering attack surfaces and vectors. In cyber defence, especially anomaly-based Intrusion Detection Systems (IDS), the emerging applications of machine/deep learning models require the interpretation of the models' architecture and the explanation of models' prediction to examine how cyberattacks would occur. This paper proposes a novel explainable intrusion detection framework in the Internet of Things (IoT) networks. We have developed an IDS using a Short-Term Long Memory (LSTM) model to identify cyberattacks and explain the model's decisions. This uses a novel set of input features extracted by a novel SPIP (S: Shapley Additive exPlanations, P: Permutation Feature Importance, I: Individual Conditional Expectation, P: Partial Dependence Plot) framework to train and evaluate the LSTM model. The framework was validated using the NSL-KDD, UNSW-NB15 and TON_IoT datasets. The SPIP framework achieved high detection accuracy, processing time, and high interpretability of data features and model outputs compared with other peer techniques. The proposed framework has the potential to assist administrators and decision-makers in understanding complex attack behaviour.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.ins.2023.119000",
+   "pdf": "",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 20,
+  "doi": "10.1016/j.knosys.2023.110941",
+  "titulo": "A stacking ensemble of deep learning models for IoT intrusion detection",
+  "autores": [
+   "Riccardo Lazzarini",
+   "Huaglory Tianfield",
+   "Vassilis Charissis"
+  ],
+  "anio": 2023,
+  "revista": "Knowledge-Based Systems",
+  "citas": 269,
+  "abstract": "The number of Internet of Things (IoT) devices has increased considerably in the past few years, which resulted in an exponential growth of cyber attacks on IoT infrastructure. As a consequence, the prompt detection of attacks in IoT environments through the use of Intrusion Detection Systems (IDS) has become essential. This article proposes a novel approach to intrusion detection in IoT based on a stacking ensemble of deep learning (DL) models. This approach is named Deep Integrated Stacking for the IoT (DIS-IoT) and it combines four different DL models into a fully connected DL layer, creating a standalone ensemble model. DIS-IoT is evaluated on three open-source datasets, namely ToN_IoT, CICIDS2017 and SWaT, in binary and multi-class classification and compared results with other standard DL methods. Experiments demonstrate that DIS-IoT is capable of a high-level accuracy with a very low False Positive rate (FPR) in all datasets. Results were also compared against other state-of-the-art works available in the literature, which used similar methods on the same ToN_IoT dataset. DIS-IoT achieves comparable performance with others in binary classification and outperforms them in multi-class classification.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.knosys.2023.110941",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 21,
+  "doi": "10.1186/s13638-019-1402-8",
+  "titulo": "Secure-MQTT: an efficient fuzzy logic-based approach to detect DoS attack in MQTT protocol for internet of things",
+  "autores": [
+   "A. Haripriya",
+   "Kulothungan Kanagasabai"
+  ],
+  "anio": 2019,
+  "revista": "EURASIP Journal on Wireless Communications and Networking",
+  "citas": 162,
+  "abstract": "The advancements in the domain of Internet of Things (IoT) accelerated the development of new communication technologies. Machine to machine communication in IoT is accomplished with application protocols such as the Constrained Application Protocol and Message Queuing Telemetry Transport (MQTT). The openness of these protocols leads to various types of attacks including DoS Attack. MQTT is widely used in secure IoT applications like health monitoring. One of the prominent attacks in IoT is the denial of service (DoS) attack. This enforces the need for an efficient intrusion detection system method in MQTT-based application. In this paper, we address the vulnerabilities in MQTT, through which intruders can control the low-configuration devices in the network. This paper proposes a lightweight fuzzy logic-based intrusion detection scheme called Secure-MQTT, for detecting malicious activity during the communication between IoT devices. The proposed method uses a fuzzy logic-based system to detect the malicious behavior of the node with the help of a fuzzy rule interpolation mechanism. Secure-MQTT avoids the use of a dense rule base by exploiting the fuzzy rule interpolation that generates rules dynamically. The proposed method provides an effective mechanism to protect the low configuration devices from the DoS attack. The simulation results show that the proposed method detects the attacks more accurately when compared to the existing methods.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1186/s13638-019-1402-8",
+   "pdf": "https://jwcn-eurasipjournals.springeropen.com/track/pdf/10.1186/s13638-019-1402-8",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 22,
+  "doi": "10.1080/24751839.2020.1767484",
+  "titulo": "Denial of service attack detection through machine learning for the IoT",
+  "autores": [
+   "Naeem Syed",
+   "Zubair Ahmed Baig",
+   "Ahmed Ibrahim",
+   "Craig Valli"
+  ],
+  "anio": 2020,
+  "revista": "Journal of Information and Telecommunication",
+  "citas": 204,
+  "abstract": "Sustained Internet of Things (IoT) deployment and functioning are heavily reliant on the use of effective data communication protocols. In the IoT landscape, the publish/subscribe-based Message Queuing Telemetry Transport (MQTT) protocol is popular. Cyber security threats against the MQTT protocol are anticipated to increase at par with its increasing use by IoT manufacturers. In particular, IoT is vulnerable to protocol-based Application layer Denial of Service (DoS) attacks, which have been known to cause widespread service disruption in legacy systems. In this paper, we propose an Application layer DoS attack detection framework for the MQTT protocol and test the scheme on legitimate and protocol compliant DoS attack scenarios. To protect the MQTT message brokers from such attacks, we propose a machine learning-based detection framework developed for the MQTT protocol. Through experiments, we demonstrate the impact of such attacks on various MQTT brokers and evaluate the effectiveness of the proposed framework to detect these malicious attacks. The results obtained indicate that the attackers can overwhelm the server resources even when legitimate access was denied to MQTT brokers and resources have been restricted. In addition, the MQTT features we have identified showed high attack detection accuracy. The field size and length-based features drastically reduced the false-positive rates and are suitable in detecting IoT based attacks.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1080/24751839.2020.1767484",
+   "pdf": "https://www.tandfonline.com/doi/pdf/10.1080/24751839.2020.1767484?needAccess=true",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 23,
+  "doi": "10.1016/j.iot.2024.101398",
+  "titulo": "Securing constrained IoT systems: A lightweight machine learning approach for anomaly detection and prevention",
+  "autores": [
+   "Zainab Alwaisi",
+   "Tanesh Kumar",
+   "Erkki Harjula",
+   "Simone Soderi"
+  ],
+  "anio": 2024,
+  "revista": "Internet of Things",
+  "citas": 121,
+  "abstract": "With the advent of advanced technological developments such as IoT, edge, and fog computing, cyber attacks have become increasingly sophisticated. IoT networks facilitate collaborative and intelligent tasks across various domains, including Industry 4.0, digital healthcare, and home automation. However, the proliferation of IoT devices has raised concerns about severe attacks, particularly those targeting resource constraints such as energy and memory. In response to these challenges, Tiny Machine Learning (TinyML) has emerged as a new research area, focusing on machine learning techniques tailored for embedded and IoT systems. This study proposes an ML detection mechanism designed to categorize and detect resource-constrained attacks in IoT devices. We consider IoT devices to be integral components within the continuum of edge and cloud computing, leveraging EdgeML and CloudML for detection purposes. Our paper conducts a comparative analysis of ML models, with a specific focus on energy consumption and memory usage in IoT applications. We compare various ML methodologies, including cloud-based, edge-based, and device-based strategies for both training and detection. The evaluation encompasses the application of these ML techniques to petite IoT devices, utilizing TinyML, as well as cloud and edge devices. Our findings reveal that the Decision Tree algorithm deployed on smart devices surpasses other approaches in terms of training efficiency, resource utilization, and the ability to detect resource-constrained attacks on IoT devices. We demonstrate a high level of accuracy, exceeding 96.9%, across all presented ML models in detecting resource constraint attacks within IoT systems. In summary, this research serves as a guide for implementing effective security measures in the dynamic landscape of IoT and associated technologies.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.iot.2024.101398",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 24,
+  "doi": "10.1016/j.future.2024.107625",
+  "titulo": "DLST-MQTT: Dynamic and lightweight security over topics MQTT",
+  "autores": [
+   "Floriano De Rango",
+   "Mattia Giovanni Spina",
+   "Antonio Iera"
+  ],
+  "anio": 2024,
+  "revista": "Future Generation Computer Systems",
+  "citas": 24,
+  "abstract": "Recent advances in hardware and software technologies have led to the design of many pervasively distributed IoT devices that can generate/consume data and manage multiple sensors and actuators, paving the way for new applications and services. However, these new features, at the same time, can easily become an enticing “grab point” for attackers, unlocking a newer and larger attack space and exposing things to greater vulnerability. In this perspective, the objective of this document is the improvement of the IoT publish/subscribe architecture and the MQTT protocol with more scalable and dynamic additional security mechanisms, which can provide end-to-end security while reducing overhead and traffic load on the broker. Building upon our prior published research, the proposal further extends and advances the concept of “security layers” between which devices with priority-aware topics can easily switch to reduce protocol overhead and increase flexibility. Each topic has associated security characteristics that clients negotiate with each other, thus saving the broker from managing any security primitives. The proposed security mechanism called Dynamic and Lightweight Security over Topics MQTT (DLST-MQTT), is compared with the standard MQTT and TLS-MQTT in terms of bandwidth consumed, CPU, and RAM usage. Additionally, security levels with relevant scores are defined, and two security update procedures taking advantage of topic priorities are designed and evaluated. • A lightweight ECC-based security reduces the overhead for constrained IoT devices. • End-to-end security management in MQTT can improve system scalability. • Security levels linked to topics allow a compromise between security and resources. • Dynamic security allows adapting to changing risks, preserving device resources. • Security hierarchy linked to topic/sub-topic allows different connections/clients establishment.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.future.2024.107625",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 25,
+  "doi": "10.1080/03772063.2026.2658696",
+  "titulo": "An Enhanced Hybrid Deep Learning Model for Anomaly Detection in IoT Healthcare Systems",
+  "autores": [
+   "Praveen Prakash",
+   "Priyanka Rathee",
+   "Lalit Kumar Awasthi"
+  ],
+  "anio": 2026,
+  "revista": "IETE Journal of Research",
+  "citas": 0,
+  "abstract": "The Healthcare IoT has increased vulnerability in connected environments. To ensure security, we need effective anomaly detection mechanisms to identify and mitigate security threats. In this paper, we propose a hybrid deep learning framework that combines BiLSTM and Transformer encoders with Channel Attention mechanisms for anomaly detection in a healthcare IoT. Attention mechanisms enhance temporal and contextual learning and help to detect minority attack classes. The model achieved 99.66% accuracy, 99.63 precision, 99.65% F1-score, and 99.66% recall when using the CIC IoMT 2024 WiFi MQTT dataset. For explainability, Integrated Gradients were used to identify factors like temporal and feature-level factors that influence the model. This framework offers robust and explainable anomaly detection for an IoT healthcare environment.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1080/03772063.2026.2658696",
+   "pdf": "",
+   "license": ""
+  }
+ }
+]

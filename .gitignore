@@ -1,0 +1,19 @@
+# Entornos virtuales y dependencias de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Estado local del harness (no forma parte del proyecto)
+.opencode/
+
+# Extraccion temporal de XML de los .docx (generada por extraer_docx.ps1)
+revision_literatura/word/_x/
+
+# Sistema y editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,567 @@
+[
+ {
+  "n": 1,
+  "doi": "10.48550/arxiv.2010.08895",
+  "titulo": "Fourier Neural Operator for Parametric Partial Differential Equations",
+  "autores": [
+   "Zongyi Li",
+   "Nikola Kovachki",
+   "Kamyar Azizzadenesheli",
+   "Burigede Liu",
+   "Kaushik Bhattacharya",
+   "Andrew M. Stuart",
+   "Animashree Anandkumar"
+  ],
+  "anio": 2021,
+  "revista": "International Conference on Learning Representations",
+  "citas": 7143,
+  "abstract": "The classical development of neural networks has primarily focused on learning mappings between finite-dimensional Euclidean spaces. Recently, this has been generalized to neural operators that learn mappings between function spaces. For partial differential equations (PDEs), neural operators directly learn the mapping from any functional parametric dependence to the solution. Thus, they learn an entire family of PDEs, in contrast to classical methods which solve one instance of the equation. In this work, we formulate a new neural operator by parameterizing the integral kernel directly in Fourier space, allowing for an expressive and efficient architecture. We perform experiments on Burgers' equation, Darcy flow, and Navier-Stokes equation. The Fourier neural operator is the first ML-based method to successfully model turbulent flows with zero-shot super-resolution. It is up to three orders of magnitude faster compared to traditional PDE solvers. Additionally, it achieves superior accuracy compared to previous learning-based solvers under fixed resolution.",
+  "oa": {
+   "is_oa": true,
+   "status": "diamond",
+   "landing": "https://openreview.net/forum?id=c8P9NQVtmnO",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 2,
+  "doi": "10.48550/arxiv.2207.05209",
+  "titulo": "Fourier Neural Operator with Learned Deformations for PDEs on General Geometries",
+  "autores": [
+   "Zongyi Li",
+   "Daniel Zhengyu Huang",
+   "Burigede Liu",
+   "Animashree Anandkumar"
+  ],
+  "anio": 2022,
+  "revista": "CaltechAUTHORS (California Institute of Technology)",
+  "citas": 1004,
+  "abstract": "Deep learning surrogate models have shown promise in solving partial differential equations (PDEs). Among them, the Fourier neural operator (FNO) achieves good accuracy, and is significantly faster compared to numerical solvers, on a variety of PDEs, such as fluid flows. However, the FNO uses the Fast Fourier transform (FFT), which is limited to rectangular domains with uniform grids. In this work, we propose a new framework, viz., geo-FNO, to solve PDEs on arbitrary geometries. Geo-FNO learns to deform the input (physical) domain, which may be irregular, into a latent space with a uniform grid. The FNO model with the FFT is applied in the latent space. The resulting geo-FNO model has both the computation efficiency of FFT and the flexibility of handling arbitrary geometries. Our geo-FNO is also flexible in terms of its input formats, viz., point clouds, meshes, and design parameters are all valid inputs. We consider a variety of PDEs such as the Elasticity, Plasticity, Euler's, and Navier-Stokes equations, and both forward modeling and inverse design problems. Geo-FNO is $10^5$ times faster than the standard numerical solvers and twice more accurate compared to direct interpolation on existing ML-based PDE solvers such as the standard FNO.",
+  "oa": {
+   "is_oa": true,
+   "status": "green",
+   "landing": "http://arxiv.org/abs/2207.05209",
+   "pdf": "https://arxiv.org/pdf/2207.05209",
+   "license": ""
+  }
+ },
+ {
+  "n": 3,
+  "doi": "10.1103/physrevresearch.4.023210",
+  "titulo": "Multifidelity deep neural operators for efficient learning of partial differential equations with application to fast inverse design of nanoscale heat transport",
+  "autores": [
+   "Lu Lu",
+   "Raphaël Pestourie",
+   "Steven G. Johnson",
+   "Giuseppe Romano"
+  ],
+  "anio": 2022,
+  "revista": "Physical Review Research",
+  "citas": 247,
+  "abstract": "Deep neural operators can learn operators mapping between infinite-dimensional function spaces via deep neural networks and have become an emerging paradigm of scientific machine learning. However, training neural operators usually requires a large amount of high-fidelity data, which is often difficult to obtain in real engineering problems. Here we address this challenge by using multifidelity learning, i.e., learning from multifidelity data sets. We develop a multifidelity neural operator based on a deep operator network (DeepONet). A multifidelity DeepONet includes two standard DeepONets coupled by residual learning and input augmentation. Multifidelity DeepONet significantly reduces the required amount of high-fidelity data and achieves one order of magnitude smaller error when using the same amount of high-fidelity data. We apply a multifidelity DeepONet to learn the phonon Boltzmann transport equation (BTE), a framework to compute nanoscale heat transport. By combining a trained multifidelity DeepONet with genetic algorithm or topology optimization, we demonstrate a fast solver for the inverse design of BTE problems.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1103/physrevresearch.4.023210",
+   "pdf": "https://link.aps.org/pdf/10.1103/PhysRevResearch.4.023210",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 4,
+  "doi": "10.1063/5.0161114",
+  "titulo": "Physics-informed graph convolutional neural network for modeling fluid flow and heat convection",
+  "autores": [
+   "Jiang-Zhou Peng",
+   "Yue Hua",
+   "Yu-Bai Li",
+   "Zhihua Chen",
+   "Wei‐Tao Wu",
+   "Nadine Aubry"
+  ],
+  "anio": 2023,
+  "revista": "Physics of Fluids",
+  "citas": 71,
+  "abstract": "This paper introduces a novel surrogate model for two-dimensional adaptive steady-state thermal convection fields based on deep learning technology. The proposed model aims to overcome limitations in traditional frameworks caused by network types, such as the requirement for extensive training data, accuracy loss due to pixelated preprocessing of original data, and inability to predict information near the boundaries with precision. We propose a new framework that consists primarily of a physical-informed neural network (PINN) and a graph convolutional neural network (GCN). The GCN serves as the prediction module and predicts thermal convection in the two-dimensional computational domain by considering the mutual influence between unstructured nodes and their neighbors. On the other hand, the PINN acts as the physical constraint module of the framework by embedding the control equation of thermal convection into the loss function of the neural network, ensuring that the inference and prediction results of the GCN comply with the constraints of the control equation. The advantages of this framework lie in two aspects. First, the computation mechanism of the GCN is more in line with the actual evolution of temperature fields. Second, the PINN enhances the cognitive ability of the surrogate model toward the convection field information. It accurately describes the changes of temperature gradient information at the boundary position and reduces the model's demand for training data. To validate the advantages of the proposed model, we gradually analyzed the model's geometric adaptability and predictive accuracy from the single cylinder case to the double cylinder case. We also investigated the impact of the number of sampling points on model training and compared the model's prediction results with those of a purely data-driven model. The results show that the proposed model exhibits good geometric adaptability and stability. With only 20 training data, the mean error of the proposed model in predicting the velocity and temperature field is less than 1% and 0.6% for the single cylinder, and less than 2% and 1% for the double cylinder case, while the mean error of the purely data-driven GCN model in predicting the velocity and temperature field is 9.4% and 6.4% for the double cylinder case. These findings demonstrate the effectiveness of the proposed physics-informed graph convolutional neural network, allowing for more accurate prediction of fluid flow and heat convection using surrogate model.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1063/5.0161114",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 5,
+  "doi": "10.1063/5.0250663",
+  "titulo": "Physics-informed graph neural network based on the finite volume method for steady incompressible laminar convective heat transfer",
+  "autores": [
+   "Haiming Zhang",
+   "Xin‐Lin Xia",
+   "Ze Wu",
+   "Xiaolei Li"
+  ],
+  "anio": 2025,
+  "revista": "Physics of Fluids",
+  "citas": 30,
+  "abstract": "The rapid development of deep learning has significantly influenced computational studies in convective heat transfer. To facilitate broader applications of deep learning models in convective heat transfer, this paper proposes a physics-informed graph neural network based on the finite volume method (FVGP-Net) for unsupervised training and prediction of steady incompressible laminar convective heat transfer problems. In this model, mesh data generated by the finite volume method (FVM) are converted into graph data, preserving the mesh's topological properties. This conversion allows FVGP-Net to utilize a graph convolutional network for information aggregation, capturing both local and global flow features and enhancing the model's geometric adaptability and predictive performance. The model incorporates physical laws directly into its loss function, ensuring compliance to these laws without reliance on training data. Unlike traditional physics-informed neural networks (PINNs), FVGP-Net replaces automatic differentiation with FVM-based numerical differentiation, balancing training efficiency with prediction accuracy. Boundary conditions are handled in accordance with the FVM, ensuring that the model strictly satisfies these constraints. We validated FVGP-Net using representative test cases, also examining the effects of different initialization methods on model training. The results demonstrate that FVGP-Net achieves high accuracy in predicting incompressible laminar steady convective heat transfer. Compared to traditional PINNs, this model inherits the conservation properties of the FVM, enhancing velocity prediction accuracy in convective heat transfer problems by 70.03%. Furthermore, the application of transfer learning markedly accelerates training, achieving approximately 70% faster results compared to Xavier initialization.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1063/5.0250663",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 6,
+  "doi": "10.1063/5.0234960",
+  "titulo": "Advancing graph neural network architecture for fluid flow and heat transfer surrogate modeling: Variable boundary conditions and geometry",
+  "autores": [
+   "Vladislav Travnikov",
+   "Ivan Plokhikh",
+   "Rustam I. Mullyadzhanov"
+  ],
+  "anio": 2024,
+  "revista": "Physics of Fluids",
+  "citas": 15,
+  "abstract": "Graph neural networks (GNNs) represent a promising instrument for surrogate modeling, capable of handling unstructured computational meshes naturally. We address a typical issue of the accuracy degradation for larger computational domains due to the limited receptive field of GNN models and long-range global interactions between nodes of the mesh. We propose a modification of the GNN architecture allowing to improve the accuracy by a factor of 3 without significant increase in computational costs. The validation tests of the model concentrate on the two-dimensional stationary fluid flow around a bluff body in a channel and corresponding heat transfer. The problem formulation includes bluff bodies of randomly generated shapes and various boundary conditions. The model shows a robust performance for the out-of-domain data, i.e., the flow over an airfoil for different angles of attack.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1063/5.0234960",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 7,
+  "doi": "10.1016/j.matdes.2023.111969",
+  "titulo": "Machine learning surrogate modeling toward the design of lattice-structured heat sinks fabricated by additive manufacturing",
+  "autores": [
+   "Asuka Suzuki",
+   "Hideto Nakatani",
+   "Makoto Kobashi"
+  ],
+  "anio": 2023,
+  "revista": "Materials & Design",
+  "citas": 46,
+  "abstract": "Metal additive manufacturing (AM) enables the fabrication of lattice-structured heat sinks with enhanced heat transfer properties. The lattice structural features for enhancing heat transfer and suppressing pressure loss need to be clarified. To describe the structural features dominating heat transfer and pressure loss, eleven structural parameters consisting of three groups, namely the area, hydraulic diameter, and effective flow path, are proposed and used as inputs for the neural network (NN) surrogate model. The surrogate model precisely and quickly predicts the heat transfer property and pressure loss simulated by computational fluid dynamics. The random forest feature importance is used to select necessary and sufficient structural features. Four parameters describing the bottleneck in the flow pathway, surface area, and intricate structures are selected. Even when only the selected four parameters are used, the NN model maintains a high prediction performance, suggesting that the four parameters are sufficient for describing the heat transfer and pressure loss. Four parameters are used to discuss the design concept for lattice-structured heat sinks. An appropriately intricate lattice structure exhibits improved heat transfer and reduced pressure loss compared to a simple lattice structure. This study provides new insights into the design of lattice-structured heat sinks fabricated by AM.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1016/j.matdes.2023.111969",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 8,
+  "doi": "10.1016/j.tsep.2024.102606",
+  "titulo": "Heat transfer optimisation using novel biomorphic pin-fin heat sinks: An integrated approach via design for manufacturing, numerical simulation, and machine learning",
+  "autores": [
+   "Mohammad Harris",
+   "Hongwei Wu",
+   "Anastassia Angelopoulou",
+   "Wenbin Zhang",
+   "Zhuohuan Hu",
+   "Yongqi Xie"
+  ],
+  "anio": 2024,
+  "revista": "Thermal Science and Engineering Progress",
+  "citas": 44,
+  "abstract": "With the availability of advanced manufacturing techniques, non-conventional shapes and bio-inspired/biomorphic designs have shown to provide more efficient heat transfer. Consequently, this research investigates the heat transfer performance and fluid flow characteristics of novel biomorphic scutoid pin fins with varying volumes and top geometries. Numerical simulations were conducted using four hybrid designs for Reynolds Number 5500–13500. The impact of pin fin 'top' geometrical features on the heat transfer coefficient (HTC) was evaluated by combining computational fluid dynamics (CFD), experimental data, and machine learning. The results highlighted that the new pin fins saved 6.3 % to 14.3 % volume/material usage but produced around 1.5 to 1.7 times more heat transfer than conventional square/rectangular fins. Also, manipulating pin fins via the top geometrical properties can lead to more uniform velocity and temperature distributions while demonstrating the potential for increased thermal efficiency with reduced thermal resistance. Furthermore, six machine learning models accurately predict HTC using volume and surface area as key variables, achieving less than 5 % mean absolute percentage error (MAPE). Overall, this research introduces innovative biomorphic designs with unconventional geometries, emphasising resource optimisation and efficient HTC prediction using machine learning. It simplifies design processes, supports agile product development, calls for re-evaluation of conventional heat sink geometries, and provides promising directions for future research.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.tsep.2024.102606",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 9,
+  "doi": "10.1016/j.csite.2024.105088",
+  "titulo": "A novel case of honeycomb shaped pin fin heat sink: CFD-data driven machine learning models for thermal performance prediction",
+  "autores": [
+   "Kazi Masuk Elahi",
+   "Nabil Mohammad Chowdhury",
+   "Mohammad Rejaul Haque",
+   "Md Mamunur Rashid",
+   "Md Meraj Hossain",
+   "Tahmid Sadi"
+  ],
+  "anio": 2024,
+  "revista": "Case Studies in Thermal Engineering",
+  "citas": 32,
+  "abstract": "This research explores a useful thermal engineering application utilizing novel honeycomb-shaped pin fins heat sink (PFHS). 3D incompressible flow and heat transfer are examined using standard k-ԑ turbulence model for Reynolds numbers ( Re ) ranging from 8547 to 21367. Using the PFHS with 1.5 mm side length and pitch arrangement of ( S = 25 × 25), the Nusselt Number ( Nu ) increased by 171 % at a Re of 21367. Furthermore, Cu-Diamond composite material raises Hydrothermal performance factor ( HTPF ) to 3.304. At a Re of 8547, honeycomb heat sink has 200 % greater HTPF than the baseline. Predictive modeling of HTPF , Nu , and pressure drop ( ΔP ) was done using Artificial Neural Network (ANN), Multiple Linear Regression (MLR), Extreme Gradient Boosting Regression (XGBR), and Light Gradient Boosting Machine Regression (LGBMR). The four models with the highest R 2 and lowest MRE on the test dataset performed best. Both models were implemented using Keras and Sklearn. XGBR and MLR have superior HTPF prediction accuracy (R 2 test = 0.977, MRE (%) = 1.1 and 0.924, MRE (%) = 2.1). XGBR and MLR predicted the Nu well with R 2 test values of 0.979 and MRE percentages of 1.9 and 3.9. R 2 test of 0.999 and MRE (%) of 0.3 indicate that XGBR predicts pressure reduction.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1016/j.csite.2024.105088",
+   "pdf": "",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 10,
+  "doi": "10.1016/j.csite.2024.104331",
+  "titulo": "Multimodal machine learning for predicting heat transfer characteristics in micro-pin fin heat sinks",
+  "autores": [
+   "Haeun Lee",
+   "Geonhee Lee",
+   "Kiwan Kim",
+   "Daeyoung Kong",
+   "Hyoungsoon Lee"
+  ],
+  "anio": 2024,
+  "revista": "Case Studies in Thermal Engineering",
+  "citas": 28,
+  "abstract": "As three-dimensional integrated circuit (3D-IC) chip technology advances, thermal management has become increasingly important because of increasing heat flux from thermal stacking. Micro-pin fin-embedded cooling has emerged as a promising solution for 3D-ICs, offering better thermal and hydraulic performance than conventional microchannel heat sinks. It is also easy to integrate into existing 3D-IC structures, such as through-silicon vias between stacks. The utilization of two-phase flow in micro-pin fins further enhances temperature uniformity and improves the heat transfer coefficient by leveraging latent heat. Nevertheless, predicting thermal performance in micro-pin fin heat sinks under boiling conditions remains challenging owing to intricate geometric shapes and diverse operating conditions. The present lack of correlation or theoretical models poses a significant obstacle. To address this problem, our study employed a Multimodal machine-learning (ML) approach, combining image data capturing boiling patterns of two-phase flow and information about geometric shape and operating conditions, to predict heat transfer characteristics in micro-pin fin heat sinks. We utilized experimental data comprising 155 types of boiling heat transfer data with the dielectric fluid FC-72 in two micro-fin shapes directly etched on Si. Four ML algorithms (XGBoost, LightGBM, Multilayer perceptron (MLP), and Multimodal ML) were employed to predict thermal performance. The correlation coefficient analysis before learning revealed the influence of each type of measurement data on the heater surface temperature during two-phase flow. Prediction accuracy was measured using mean absolute percent error (MAPE), and the results were compared in terms of maximum and average temperature depending on the characteristics of each ML algorithm. Overall, the Multimodal approach demonstrated superior capability in predicting temperature distributions with spatial details , surpassing conventional decision-tree algorithms and MLP in performance. When trained with boiling images, the Multimodal ML model achieved remarkable precision, evidenced by a MAPE of 1.81% for the maximum temperature and 0.84% for the average temperature, highlighting its exceptional accuracy in mapping the heated surface temperature profile. By contrast, the traditional MLP model, which lacked training on boiling images, showed diminished accuracy, with a MAPE of 2.54% for the maximum temperature and 1.77% for the average temperature, indicating a comparative shortfall against the Multimodal model results.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1016/j.csite.2024.104331",
+   "pdf": "",
+   "license": "cc-by-nc"
+  }
+ },
+ {
+  "n": 11,
+  "doi": "10.1016/j.ijheatmasstransfer.2024.126581",
+  "titulo": "Assessing thermohydraulic performance in novel micro pin-fin heat sinks: A synergistic experimental, agile manufacturing, and machine learning approach",
+  "autores": [
+   "Mohammad Harris",
+   "Hamza Babar",
+   "Hongwei Wu"
+  ],
+  "anio": 2024,
+  "revista": "International Journal of Heat and Mass Transfer",
+  "citas": 19,
+  "abstract": "As advancements in technology and rapid product development redefine engineering paradigms, this study examines the influence of innovative and bio-inspired designs on heat transfer efficiency. The research evaluates the thermohydraulic performance of new biomorphic pin fins employing various strategic approaches and agile manufacturing techniques to optimise the design process. Experimental assessments were conducted on four hybrid pin fin configurations within Reynolds Numbers ranging from 101 to 507 and power outputs of 150 W and 250W. The investigation focused on how different geometrical features impact critical performance metrics, including the Nusselt Number, thermal resistance, and pressure drop. Results indicate a significant enhancement in heat transfer performance, ranging from 25 % to 45 %, compared to traditional designs, even at lower Reynolds Numbers and energy consumption levels. Additionally, new empirical correlations were developed specifically for these hybrid designs. Machine learning models demonstrated high accuracy in predicting the Nusselt Number, using Reynolds and Prandtl Numbers as key variables, achieving a mean absolute percentage error (MAPE) of less than 3.5 % and an R² value exceeding 0.95. Among the models evaluated, XGBoost, Random Forest, and Polynomial Regression exhibited superior performance with both real and synthetic data. This study underscores the potential of unconventional biomorphic geometries, highlighting the benefits of agile manufacturing and cutting-edge technologies in optimising resource use and improving predictive accuracy. The findings advocate for a reassessment of traditional heat sink designs and propose promising directions for future research in advanced sustainable thermal management.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.ijheatmasstransfer.2024.126581",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 12,
+  "doi": "10.1080/10407790.2023.2266772",
+  "titulo": "Machine learning approach to predict heat transfer and fluid flow characteristics of integrated pin fin-metal foam heat sink",
+  "autores": [
+   "Amitav Tikadar",
+   "Satish Kumar"
+  ],
+  "anio": 2023,
+  "revista": "Numerical Heat Transfer Part B Fundamentals",
+  "citas": 16,
+  "abstract": "Integrated pin fin-metal foam (PF-MF) heat sink offers enhanced thermal performance owing to the higher surface area and flow mixing. By realizing the strong influence of geometrical parameters of PFs, morphological properties of MF, and coolant hydrodynamics on the thermal-hydraulic performance of the PF-MF heat sink, this article presents a machine learning (ML) surrogated multiparameter and multi-objective optimization framework to determine optimal PF-MF heat sink layouts within the laminar flow regime to enhance the thermal performance of the heat sink with a minimal pumping power penalty. Four supervised regression ML models, namely random forest, extreme gradient boosting, support vector regressor, and artificial neural networks (ANN), were considered while searching for the best surrogate. Four geometrical parameters of PFs, such as PFs diameter (D), height (h), longitudinal pitch, transverse pitch, two morphological properties of MF, i.e., pore density (ω), porosity (ε), and coolant flow condition, i.e., Reynolds number (Re) have been considered as design parameters. The heat transfer and fluid flow performance of the heat sink are evaluated using nondimensional Nusselt number (Nu) and friction factor (f). A high-fidelity 3-D computational fluid dynamics/heat transfer (CFD/HT) model has been developed to evaluate the thermal-hydraulic performance of all PF-MF heat sink layouts. Furthermore, utilizing the numerical data, ML models have been trained and fine-tuned to accurately predict the overall performance of the PF-MF heat sink. Upon testing the prediction and interpolation capability of all considered ML models, ANN outperforms other models, hence, ANN model has been coupled with genetic algorithm (GA) optimizer to identify three different optimized PF-MF heat sink layouts at three different Re. Finally, the result shows that the ANN surrogated GA-optimized PF-MF heat sink layout can improve the overall thermal-hydraulic performance by approximately 19–35% compared to the best PF-MF heat sink layout among the used input feature space for ML model.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1080/10407790.2023.2266772",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 13,
+  "doi": "10.1063/5.0278796",
+  "titulo": "Multi-objective optimization of porous microchannel heat sinks with a novel T-shaped configuration based on machine learning",
+  "autores": [
+   "Xin Li",
+   "Kun Yang",
+   "Kambiz Vafai"
+  ],
+  "anio": 2025,
+  "revista": "Journal of Applied Physics",
+  "citas": 13,
+  "abstract": "Porous microchannel heat sinks can address high-power chips’ increasing cooling demands, thereby significantly boosting the performance of chips. In this paper, a novel T-shaped configuration is proposed for the first time to enhance the overall performance of porous microchannel heat sinks. In limiting cases, the T-shaped configuration can be converted into special configurations, including the traditional fully filled configuration, the partially filled configuration, and the sandwich configuration, which proves the extensive representativeness of the T-shaped configuration. Parametric analysis is conducted to examine the impact of the design parameters. The results show that the novel T-shaped configuration can enhance heat transfer while reduce flow resistance, and the performance evaluation criterion can be increased by up to 43.66% compared with the traditional partially filled configuration and up to 18.22% compared with the sandwich configuration when the filling ratio is 0.5. Based on machine learning, Design of Experiment and Particle Swarm Optimization-Back Propagation neural network model are utilized to quickly and accurately predict the flow and heat transfer performance. A comprehensive multi-objective optimization is conducted by employing non-dominated sorting genetic algorithm II to obtain optimal configuration variables. The optimization results reveal trade-offs between thermal performance and hydraulic losses, and demonstrate that a better overall performance can be achieved using a lower filling ratio based on the T-shaped configuration. Notably, this study improves the understanding and optimization of heat transfer in porous microchannel heat sinks.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1063/5.0278796",
+   "pdf": "https://pubs.aip.org/aip/jap/article-pdf/doi/10.1063/5.0278796/20640313/064503_1_5.0278796.pdf",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 14,
+  "doi": "10.1016/j.ijheatmasstransfer.2025.127502",
+  "titulo": "Optimal design of aircraft thermal systems and their heat exchangers leveraging a data-driven surrogate model",
+  "autores": [
+   "Fabio Beltrame",
+   "Piero Colonna",
+   "Carlo De Servi"
+  ],
+  "anio": 2025,
+  "revista": "International Journal of Heat and Mass Transfer",
+  "citas": 17,
+  "abstract": "Thermal energy recovery is being investigated by leading aerospace companies as a means to improve the efficiency of next-generation propulsion systems. The organic Rankine cycle (ORC) system, due to the flexibility of the concept, is arguably the best technology for waste heat recovery and, thus, a promising solution to develop recuperated engines. In such systems, heat exchangers are arguably the most critical components, as their design must balance thermal performance with constraints on weight and volume. Consequently, integrating the optimization of heat exchangers into the overall system design may lead to substantial performance enhancement compared to more traditional iterative design methods. The objective of this study was the development of a systematic methodology for optimizing airborne thermal systems, with a focus on addressing the computational challenges of integrated design. Three design strategies are compared: (i) optimization of the sole cycle parameters while performing heat exchanger sizing for values of the geometrical characteristics defined a priori based on a preliminary investigation of the design space of these components, (ii) concurrent optimization of both the thermodynamic cycle and of the most critical heat exchanger, e.g., the condenser, and, (iii) use of a data-driven surrogate model of the condenser to predict the optimal heat exchanger geometry as a function of any feasible thermodynamic conditions to reduce the number of optimization variables of the integrated design problem. The surrogate model is constructed based on datasets of Pareto-optimal HX designs in the objective space defined by heat exchanger weight and pressure drops. The three design strategies are applied to two case studies featuring supercritical ORC systems utilizing cyclopentane as the working fluid: a combined cycle auxiliary power unit (CC-APU) and a combined cycle turboshaft (CC-TS) engine. Findings indicate that integrated optimization yields performance gains that vary depending on the heat exchanger topology, application, and thermodynamic cycle. For instance, CC-APU designs obtained with the integrated design optimization method are up to 15% lighter than designs obtained with the optimization of the thermodynamic cycle parameters alone, for the same net power output. Microchannel condenser designs with offset strip fins allow for obtaining a better performance than louvered fin-based designs if a low-pressure drop is targeted, whereas louvered fins are advantageous if a higher pressure drop is allowed. The design strategy employing the surrogate model considerably reduces the computational cost, without significantly affecting accuracy: the relative deviation between the Pareto front obtained with the surrogate model and that obtained with the integrated optimization strategy ranges between 1% and 2.9%. These values are comparable to the uncertainty of the predictions of the heat exchanger model. The reduction in computational time required to generate the Pareto fronts associated with the two case studies is up to 200%.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.ijheatmasstransfer.2025.127502",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 15,
+  "doi": "10.3384/ecp204599",
+  "titulo": "Heat Exchanger Surrogates for a Vapor Compression System",
+  "autores": [
+   "Nasrulloh Ratu Bagus Satrio Loka",
+   "Nicolás Ablanque Mejía",
+   "Santiago Torras",
+   "Sriram Karthik Gurumurthy",
+   "Antonello Monti",
+   "Joaquim Rigola",
+   "C. Oliet",
+   "Ivo Couckuyt",
+   "Tom Dhaene"
+  ],
+  "anio": 2023,
+  "revista": "Linköping electronic conference proceedings",
+  "citas": 3,
+  "abstract": "Given the computationally intensive nature of heat exchanger simulators, utilizing a data-driven surrogate model for efficiently computing the heat exchanger outputs is desirable. This study focuses on developing integrated surrogate models of heat exchangers for a vapor compression system in Modelica. The surrogate models are designed to serve as steady-state equivalents based on an efficient physics-based model which was calibrated using reference data obtained from a more advanced simulation model. Subsequently, the calibrated model was employed to generate the training and testing data for the development of Gaussian Process (GP) and Multi-Layer Perceptron (MLP) surrogates. The obtained findings indicate that GPs exhibit high accuracy when applied to the heat exchanger's outputs with smooth behavior. GPs also demonstrate excellent data efficiency compared to MLPs. In cases where the GP struggles to model specific outputs effectively, MLPs are able to capture the more complex behavior. Moreover, hyperparameter optimization is employed to identify optimal MLP topologies. Finally, the fast and compact surrogate model was integrated into the Modelica/Dymola environment. This adaptation allowed the surrogate models to be directly combined with the physical model of the heat exchanger.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.3384/ecp204599",
+   "pdf": "https://ecp.ep.liu.se/index.php/modelica/article/download/970/878",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 16,
+  "doi": "10.1515/phys-2020-0218",
+  "titulo": "Investigation on thermal-hydraulic performance prediction of a new parallel-flow shell and tube heat exchanger with different surrogate models",
+  "autores": [
+   "Xinghua Fu",
+   "Youqiang Wang",
+   "Chulin Yu",
+   "Haiqing Zhang",
+   "Jin Wang",
+   "Bingjun Gao"
+  ],
+  "anio": 2020,
+  "revista": "Open Physics",
+  "citas": 3,
+  "abstract": "The thermal-hydraulic performance of a new parallel-flow shell and tube heat exchanger (STHX) with equilateral cross-sectioned wire coil (HCBetwc-STHX) is investigated in turbulent regime. Four different surrogate models are established to predict the thermal-hydraulic performance. Their merits and drawbacks are illustrated. The results show that the Nuetwc/NuRRB and f etwc/f RRB are in the range of 1.1638–1.855 and 4.078–16.062, respectively. The precision of CFM is the lowest, whereas the precision of radial basis function + artificial neural network and Kriging model is the highest. A good balance can be achieved by response surface methodology between precision and cost. Finally, a general analysis procedure is presented for the predicting method of thermal-hydraulic performance of different STHX with relatively small cost and high precision.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1515/phys-2020-0218",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 17,
+  "doi": "10.1016/j.fmre.2026.04.002",
+  "titulo": "Inverse thermal design method for heat exchangers via digital twin model integrating deep learning surrogates with local thermal resistance evaluation",
+  "autores": [
+   "Shihong Ma",
+   "Weifeng Tang",
+   "Xiquan Zhang",
+   "Wenxiao Chu",
+   "Qiuwang Wang"
+  ],
+  "anio": 2026,
+  "revista": "Fundamental Research",
+  "citas": 1,
+  "abstract": "This paper introduces an inverse design method for plate-fin heat exchangers (PFHEs) integrating digital twin, deep learning and inversion algorithm, which significantly differs from the conventional design route. The local thermal resistance is calculated and regarded as the evaluation criterion for achieving longitudinal geometric parameters for PFHEs more meticulously and precisely. A complete inverse design methodology is proposed, including database construction and database expansion based on digital twin and mapping generation with a convolutional neural network (CNN). The fin pitch and staggered distance in cross-flow PFHEs are optimized. The result shows that, after 2000 training iterations, the coefficient of determination (R2) value reaches greater than 0.99 with a maximum error below 2%, indicating satisfactory convergence. Meanwhile, under the maximum flow resistance limitation, the PFHE structure obtained by the proposed algorithm displays the lowest thermal resistance value of 0.047 K·W −1 . As a result, compared to conventional structures optimized by mature empirical correlations, the total thermal resistance of optimized PFHE could be further reduced by 7.4% under the same flow resistance and heat transfer area. When comparing the flow resistance under the condition of the same thermal resistance, the optimized PFHE by the inverse design method exhibits a further reduction by 12.5%.",
+  "oa": {
+   "is_oa": true,
+   "status": "diamond",
+   "landing": "https://doi.org/10.1016/j.fmre.2026.04.002",
+   "pdf": "",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 18,
+  "doi": "10.1080/10407790.2023.2267173",
+  "titulo": "Neural net-based surrogate square pin fin correlations for thermal-fluid design optimization under developing flow conditions",
+  "autores": [
+   "Saeel S. Pai",
+   "Justin A. Weibel"
+  ],
+  "anio": 2023,
+  "revista": "Numerical Heat Transfer Part B Fundamentals",
+  "citas": 6,
+  "abstract": "Heat exchangers and cold plates are widely used for thermal management of electronic devices and in energy storage applications. Accurate prediction of the thermal-fluid transport performance of heat transfer surfaces is crucial for design optimization of these thermal management components. Microscale pin fin structures are commonly employed for enhancement of convection heat transfer. Previous studies have focused on fully developed flow through circular and square pin fins in staggered arrangements, leaving a gap in predictive correlations available for in-line arrangements of square pin fins with consideration of hydrodynamic and thermal developing effects. This study aims to investigate and develop robust friction factor (f) and Nusselt number (Nu) correlations for developing flow through in-line square microscale pin fin structures. Traditional empirical correlations are highly geometry dependent and assume functional forms that could introduce inaccuracies. On the other hand, accurate data may be available at specific points, but continuous evaluation of the function value and derivatives as needed for design optimization processes is difficult. To overcome these limitations, artificial neural network (ANN)-based surrogate models are developed to provide accurate and continuous-valued correlations. The proposed models, trained on numerically simulated data using water as the working fluid, provide accurate predictions of f and Nu, with a near exact match to the training data as well as on unseen testing data. Furthermore, the outputs of the ANNs are inspected to propose new analytical correlations to estimate the hydrodynamic and thermal entrance lengths for flow through square pin fin arrays. The ML models are also shown to be useable for fluids other than water, employing physics-based, Prandtl-number-dependent scaling relations. These generalized ML models have promise to significantly reduce computation cost in the design optimization of thermal management components having pin fin structures for enhanced convection, but without loss in prediction accuracy associated with alternative reduced-order correlations.",
+  "oa": {
+   "is_oa": false,
+   "status": "closed",
+   "landing": "https://doi.org/10.1080/10407790.2023.2267173",
+   "pdf": "",
+   "license": ""
+  }
+ },
+ {
+  "n": 19,
+  "doi": "10.1016/j.aitf.2026.100040",
+  "titulo": "Physically interpretable surrogate modeling of thermal fields in electronics cooling using combined proper orthogonal decomposition and neural networks",
+  "autores": [
+   "Daniel Curl",
+   "Han Hu"
+  ],
+  "anio": 2026,
+  "revista": "AI Thermal Fluids",
+  "citas": 5,
+  "abstract": "As advances in semiconductor technology drive higher power densities, thermal management is becoming increasingly crucial to maintaining the performance and reliability of devices. In recent decades, computational fluid dynamics (CFD) has been widely used for thermal management system design. However, the computational requirement of CFD makes it impractical for iterative design-optimization, which requires thousands of high-fidelity simulations. Data-driven surrogate models address the speed limitations of CFD but are often treated as black boxes whose predictions lack physical interpretability. Neural networks (NNs) combined with proper orthogonal decomposition (POD) constrain predictions to dominant modes that have the potential to align with physical features of the underlying system. The interpretability of POD-NN learned representations remains largely unexplored. This work demonstrates a POD-NN surrogate model framework for predicting 2D thermal fields for a liquid-cooled dual-chip cold plate with the goal of establishing it as a trusted model for future multi-objective cold plate design optimization. The resultant model achieves a per-sample speedup over CFD that depends on batch size, ranging from approximately 1 0 3 × for single-sample inference to over 1 0 6 × at large batch sizes. This range supports use across both iterative design optimization and real-time digital twin or control applications. An error decomposition analysis quantifies POD truncation and NN regression error contributions across dataset sizes, identifying a POD-truncation error floor that defines the surrogate’s accuracy ceiling. A Pearson correlation analysis is used to link all four POD coefficients to identifiable thermal features demonstrating that the surrogate’s predictions are physically grounded and that prediction errors can be attributed to interpretable physical modes rather than to opaque latent dimensions. Latent space mapping further demonstrates that thermal resistance varies along physically meaningful gradients. These results characterize POD-NN as a fast, interpretable, and trustworthy forward model suitable for use in subsequent optimization and digital twin studies.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1016/j.aitf.2026.100040",
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S3050585226000145/pdf",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 20,
+  "doi": "10.1109/iecon.2019.8927494",
+  "titulo": "Surrogate Thermal Model for Power Electronic Modules using Artificial Neural Network",
+  "autores": [
+   "Zhigen Xu",
+   "Yuan Gao",
+   "Xin Wang",
+   "Xiaoyu Tao",
+   "Qingui Xu"
+  ],
+  "anio": 2019,
+  "revista": "Annual Conference of the IEEE Industrial Electronics Society (IECON)",
+  "citas": 26,
+  "abstract": "Virtual prototyping of power electronic modules aims to allow rapid evaluation of potential designs without building and testing physical prototypes. Among the interests in thermal models of the virtual modules, process of compact thermal models needs effective methodology to fast generate small models describing the thermal performance of a potential design. This study chooses the Generalized Minimized Residual (GMRES) Algorithm to process thermal models due to its efficiency. Based on that, a machine learning aided surrogate model is proposed for the prediction of thermal performance since existing approaches take much time to determine the thermal response to a particular input power. This surrogate model is created by training a dedicated artificial neural network (ANN) on simulation data, after that this model can quickly map the module temperature and the power input in time domain. In the training process, cross-validation method is introduced to determine which neuron structure should be selected for the practical data generated by thermal equations. The test group is noted in cross-validation to give the prediction performance of structure candidates. To verify the proposed method, the resulting data of trained surrogate models are compared with the accurate simulation data after the ANN based cross-validation.",
+  "oa": {
+   "is_oa": true,
+   "status": "green",
+   "landing": "https://nottingham-repository.worktribe.com/output/3000912",
+   "pdf": "https://nottingham-repository.worktribe.com/file/3000912/1/3008-lf-001295",
+   "license": "other-oa"
+  }
+ },
+ {
+  "n": 21,
+  "doi": "10.48550/arxiv.2502.09692",
+  "titulo": "AB-UPT: Scaling Neural CFD Surrogates for High-Fidelity Automotive Aerodynamics Simulations via Anchored-Branched Universal Physics Transformers",
+  "autores": [
+   "Benedikt Alkin",
+   "Maurits Bleeker",
+   "Kurle, Richard",
+   "Tobias Kronlachner",
+   "Reinhard Sonnleitner",
+   "Matthias Dorfer",
+   "J. Brandstetter"
+  ],
+  "anio": 2025,
+  "revista": "Transactions on machine learning research",
+  "citas": 122,
+  "abstract": "Recent advances in neural surrogate modeling offer the potential for transformative innovations in applications such as automotive aerodynamics. Yet, industrial-scale problems often involve volumetric meshes with cell counts reaching 100 million, presenting major scalability challenges. Complex geometries further complicate modeling through intricate surface-volume interactions, while quantities such as vorticity are highly nonlinear and must satisfy strict divergence-free constraints. To address these requirements, we introduce AB-UPT as a novel modeling scheme for building neural surrogates for CFD simulations. AB-UPT is designed to: (i) decouple geometry encoding and prediction tasks via multi-branch operators; (ii) enable scalability to high-resolution outputs via neural simulation in a low-dimensional latent space, coupled with anchored neural field decoders to predict high-fidelity outputs; (iii) enforce physics consistency by a divergence-free formulation. We show that AB-UPT yields state-of-the-art predictive accuracy of surface and volume fields on automotive CFD simulations ranging from 33 thousand up to 150 million mesh cells. Furthermore, our anchored neural field architecture enables the enforcement of hard physical constraints on the physics predictions without degradation in performance, exemplified by modeling divergence-free vorticity fields. Notably, the proposed models can be trained on a single GPU in less than a day and predict industry-standard surface and volume fields within seconds. Additionally, we show that the flexible design of our method enables neural simulation from a CAD geometry alone, thereby eliminating the need for costly CFD meshing procedures for inference.",
+  "oa": {
+   "is_oa": true,
+   "status": "diamond",
+   "landing": "https://openreview.net/forum?id=nwQ8nitlTZ",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 22,
+  "doi": "10.3390/fluids10080193",
+  "titulo": "Rapid CFD Prediction Based on Machine Learning Surrogate Model in Built Environment: A Review",
+  "autores": [
+   "Rui Mao",
+   "Yuer Lan",
+   "Linfeng Liang",
+   "Tao Yu",
+   "Minhao Mu",
+   "Wenjun Leng",
+   "Zhengwei Long"
+  ],
+  "anio": 2025,
+  "revista": "Fluids",
+  "citas": 91,
+  "abstract": "Computational Fluid Dynamics (CFD) is regarded as an important tool for analyzing the flow field, thermal environment, and air quality around the built environment. However, for built environment applications, the high computational cost of CFD hinders large-scale scenario simulation and efficient design optimization. In the field of built environment research, surrogate modeling has become a key technology to connect the needs of high-fidelity CFD simulation and rapid prediction, whereas the low-dimensional nature of traditional surrogate models is unable to match the physical complexity and prediction needs of built flow fields. Therefore, combining machine learning (ML) with CFD to predict flow fields in built environments offers a promising way to increase simulation speed while maintaining reasonable accuracy. This review briefly reviews traditional surrogate models and focuses on ML-based surrogate models, especially the specific application of neural network architectures in rapidly predicting flow fields in the built environment. The review indicates that ML accelerates the three core aspects of CFD, namely mesh preprocessing, numerical solving, and post-processing visualization, in order to achieve efficient coupled CFD simulation. Although ML surrogate models still face challenges such as data availability, multi-physics field coupling, and generalization capability, the emergence of physical information-driven data enhancement techniques effectively alleviates the above problems. Meanwhile, the integration of traditional methods with ML can further enhance the comprehensive performance of surrogate models. Notably, the online ministry of trained ML models using transfer learning strategies deserves further research. These advances will provide an important basis for advancing efficient and accurate operational solutions in sustainable building design and operation.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.3390/fluids10080193",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 23,
+  "doi": "10.1016/j.jdd.2024.100002",
+  "titulo": "A deep learning–based surrogate model for spatial-temporal temperature field prediction in subway tunnel fires via CFD simulation",
+  "autores": [
+   "Zi-Cong Xie",
+   "Zhao‐Dong Xu",
+   "Pan-Pan Gai",
+   "Zhi-Heng Xia",
+   "Yeshou Xu"
+  ],
+  "anio": 2024,
+  "revista": "Journal of dynamic disasters.",
+  "citas": 34,
+  "abstract": "The smoke temperature and toxic gas generated by subway tunnel fires threaten trapped personnel and hinder rescue work. In this study, with a view to ensuring that smoke movement is acquired quickly and contributing to the future development of subway tunnel fires to guide emergency rescue, a deep learning surrogate model based on a transposed convolution neural network (TCNN) was proposed to predict the spatial-temporal temperature field. A numerical database of subway tunnel fires was constructed based on the computational fluid dynamics (CFD) method. Considering different fire locations, heat release rates (HRRs), and ventilation velocities, 135 scenarios were conducted to collect fire data. An adaptive up-projection unit (AUPU) and axial attention fusion block were proposed to improve the TCNN. The results showed that, with the inputs of fire location, HRR, and ventilation velocity, the surrogate model can quickly identify given features and reproduce the spatial-temporal temperature field with 94 % accuracy within 0.034 s. The proposed deep learning surrogate model can aid emergency control and rescue efforts in the context of subway tunnel fires.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.jdd.2024.100002",
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S2950576324000023/pdf",
+   "license": "cc-by-nc-nd"
+  }
+ },
+ {
+  "n": 24,
+  "doi": "10.1126/sciadv.abi8605",
+  "titulo": "Learning the solution operator of parametric partial differential equations with physics-informed DeepONets",
+  "autores": [
+   "Sifan Wang",
+   "Hanwen Wang",
+   "Paris G. Perdikaris"
+  ],
+  "anio": 2021,
+  "revista": "Science Advances",
+  "citas": 1555,
+  "abstract": "Partial differential equations (PDEs) play a central role in the mathematical analysis and modeling of complex dynamic processes across all corners of science and engineering. Their solution often requires laborious analytical or computational tools, associated with a cost that is markedly amplified when different scenarios need to be investigated, for example, corresponding to different initial or boundary conditions, different inputs, etc. In this work, we introduce physics-informed DeepONets, a deep learning framework for learning the solution operator of arbitrary PDEs, even in the absence of any paired input-output training data. We illustrate the effectiveness of the proposed framework in rapidly predicting the solution of various types of parametric PDEs up to three orders of magnitude faster compared to conventional PDE solvers, setting a previously unexplored paradigm for modeling and simulation of nonlinear and nonequilibrium processes in science and engineering.",
+  "oa": {
+   "is_oa": true,
+   "status": "gold",
+   "landing": "https://doi.org/10.1126/sciadv.abi8605",
+   "pdf": "https://www.science.org/doi/pdf/10.1126/sciadv.abi8605?download=true",
+   "license": "cc-by"
+  }
+ },
+ {
+  "n": 25,
+  "doi": "10.1016/j.cma.2024.117130",
+  "titulo": "Geom-DeepONet: A point-cloud-based deep operator network for field predictions on 3D parameterized geometries",
+  "autores": [
+   "Junyan He",
+   "Seid Korić",
+   "Diab Abueidda",
+   "Ali Najafi",
+   "Iwona Jasiuk"
+  ],
+  "anio": 2024,
+  "revista": "Computer Methods in Applied Mechanics and Engineering",
+  "citas": 186,
+  "abstract": "Modern digital engineering design process commonly involves expensive repeated simulations on varying three-dimensional (3D) geometries. The efficient prediction capability of neural networks (NNs) makes them a suitable surrogate to provide design insights. Nevertheless, few available NNs can handle solution prediction on varying 3D shapes. We present a novel deep operator network (DeepONet) variant called Geom-DeepONet, which encodes parameterized 3D geometries and predicts full-field solutions on an arbitrary number of nodes. To the best of the authors’ knowledge, this is the first attempt in the literature and is our primary novelty. In addition to expressing shapes using mesh coordinates, the signed distance function for each node is evaluated and used to augment the inputs to the trunk network of the Geom-DeepONet, thereby capturing both explicit and implicit representations of the 3D shapes. The powerful geometric encoding capability of a sinusoidal representation network (SIREN) is also exploited by replacing the classical feedforward neural networks in the trunk with SIREN. Additional data fusion between the branch and trunk networks is introduced by an element-wise product. A numerical benchmark was conducted to compare Geom-DeepONet to PointNet and vanilla DeepONet, where results show that our architecture trains fast with a small memory footprint and yields the most accurate results among the three. Results show a much lower generalization error of our architecture on unseen dissimilar designs than vanilla DeepONet. Training the model on 2500 cuboid designs is done within 2 h on a single A100 GPU while generating the training dataset through finite element simulations took about 27 h. Once trained, the model can predict vector fields and a single prediction can be over 1 0 5 times faster than its corresponding implicit finite element simulation if the mesh is large. The ability of the proposed model to perform efficient and accurate field predictions on variable 3D geometries, especially those discretized by different nodes and elements, makes it a valuable tool for preliminary performance evaluation and design optimizations and is the most significant contribution of the current work.",
+  "oa": {
+   "is_oa": true,
+   "status": "hybrid",
+   "landing": "https://doi.org/10.1016/j.cma.2024.117130",
+   "pdf": "",
+   "license": "cc-by"
+  }
+ }
+]

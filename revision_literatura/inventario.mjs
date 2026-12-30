@@ -1,0 +1,17 @@
+import fs from "node:fs";
+import path from "node:path";
+const dir = import.meta.dirname;
+const mdFull = fs.readFileSync(path.join(dir, "INFORME.md"), "utf8");
+const sec7 = mdFull.split(/^## 8\./m)[0];
+const md = sec7;
+const filas = [...md.matchAll(/^\| `([^`]+)` \|/gm)].map(m => m[1]);
+const declarado = parseInt(md.match(/Inventario de archivos \((\d+) archivos\)/)[1], 10);
+const enDisco = [];
+const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name === ".git" || e.name === ".venv" || e.name === "word") continue; const p = path.join(d, e.name); e.isDirectory() ? walk(p) : enDisco.push(path.relative(dir, p).replace(/\\/g, "/")); } };
+walk(dir);
+const faltanEnTabla = enDisco.filter(f => !filas.includes(f));
+const sobranEnTabla = filas.filter(f => !enDisco.includes(f));
+console.log(`declarado=${declarado} filas_tabla=${filas.length} archivos_disco=${enDisco.length}`);
+console.log(`faltan_en_tabla=${faltanEnTabla.length} ${faltanEnTabla.join(",") || "—"}`);
+console.log(`sobran_en_tabla=${sobranEnTabla.length} ${sobranEnTabla.join(",") || "—"}`);
+console.log(`igualdad=${declarado === filas.length && filas.length === enDisco.length && !faltanEnTabla.length && !sobranEnTabla.length ? "PASS" : "FAIL"}`);
