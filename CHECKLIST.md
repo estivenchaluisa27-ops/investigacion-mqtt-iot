@@ -2,7 +2,7 @@
 
 > **Regla:** este documento se actualiza en **cada avance**, antes de cerrar la tarea.
 > Cada ítem marcado debe llevar **evidencia verificable** (comando, log, commit o archivo).
-> Última actualización: **2026-12-30 13:52** · Último commit: ver `git log -1`.
+> Última actualización: **2026-12-30 14:16** · Último commit: ver `git log -1`.
 
 ---
 
@@ -10,7 +10,7 @@
 
 - **Rama:** `main`, árbol limpio.
 - **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
-- **Hito activo:** M1 y M2 cerrados y re‑verificados desde VS Code (build + flash + monitor). Siguiente = M3/M4 (features + inferencia TFLM en placa).
+- **Hito activo:** M1, M2 y **M3** cerrados y verificados en placa real (COM3). Siguiente = M4 (inferencia TFLM INT8) y bloque A (datasets + baseline en la PC).
 - **VS Code:** funciona con la carpeta `firmware/` como raíz del workspace; extensión ESP-IDF 2.3.0, `idf.currentSetup` en `firmware/.vscode/settings.json`, target `esp32s3`, puerto COM3.
 - **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
 
@@ -22,7 +22,7 @@
 |---|---|---|---|
 | M1 | Compila, flashea por COM3 y apaga LED RGB WS2812 | ✅ Hecho | Commit `455a988`; log real: chip ESP32‑S3 rev v0.2, 2 núcleos, 16 MB flash, 8 MB PSRAM, heap interno 380959 B, PSRAM 8386156 B; `WS2812 limpiado` en GPIOs 48/38/21/47 |
 | M2 | Wi‑Fi LAB + MQTT con `node_1` y ACL mínima | ✅ Hecho | Commit `0afdf4c`; log real: IP `192.168.100.94`, MQTT conectado como `node_1`, suscrito a `mirror/node_1/#`, `hello` en `alerts/node_1` con PUBACK; `gw` publica en `mirror/node_1/test` y la placa lo recibe. Re‑verificado 2026‑12‑30 desde VS Code (build+flash+monitor): `SUBACK msg_id=21873`, `PUBACK msg_id=14561`, `alive heap interno=262195 B RSSI=-62/-58 dBm` |
-| M3 | Ventana `W=50` + features `d=12` sobre tráfico MQTT recibido | ⬜ Pendiente | — |
+| M3 | Ventana `W=50` + features `d=12` sobre tráfico MQTT recibido | ✅ Hecho | `firmware/main/features.[ch]`, `firmware/main/main.c` (parseo cJSON + reensamblado), `src/features.py`, `src/sim_envelopes.py`; build IDF OK, flash COM3 OK; log real: escenario normal `pub=10.2041 ia_mean=100.0000 tlen=8.0000 tdepth=2.0000 ntop=1.0000 plen=24.0000` y escenario flood `pub=45.9184 sub=5.1020 ia_mean=20.0000 ia_std=0.0000 tlen=9.0000 tdepth=3.0000 ntop=7.0000 ent=2.8057 qos=1.5000 retain=0.2000 plen=60.7800 plen_std=27.4060`, igual a Python (±0.0001); 12 tests Python OK |
 | M4 | Inferencia TFLM INT8 + medición de recursos (flash/SRAM/latencia) | ⬜ Pendiente | — |
 
 ### 2.1 Métricas del build base (ESP-IDF Size, 2026-12-30)
@@ -41,6 +41,17 @@ Comando: tarea `espressif.esp-idf-extension: ESP-IDF Size` en VS Code (carpeta `
 | Heap interno en ejecución | 262 195 B |
 
 > Guardar estas cifras como línea base para comparar contra M4 (TFLM INT8).
+
+### 2.2 Métricas del build con M3 (2026-12-30, `idf.py size`)
+
+Comando: `. 'C:\Espressif\tools\Microsoft.v6.1.1.PowerShell_profile.ps1'; idf.py -C firmware size`
+
+| Métrica | Valor |
+|---|---|
+| Imagen total | 974 676 bytes (bin app 0xedfd0 = 974 800 B; partición app 1 MB, 7 % libre) |
+| DIRAM usada / total | 123 350 / 341 760 B (36.09 %), libres 218 410 B |
+| IRAM usada / total | 16 384 / 16 384 B (100 %) |
+| Dependencia nueva | `espressif/cjson ^1.7.19` en `firmware/main/idf_component.yml` |
 
 ---
 
@@ -62,7 +73,8 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 ## 4. Pipeline de datos y modelos (pendiente)
 
 - [ ] `data/` con datasets descargados y procesados — **no existe**
-- [ ] `src/features.py` y split anti‑fuga (purge + grupos) — **no existe `src/`**
+- [x] Contrato del sobre MQTT + ventana `W=50` + 12 features (`src/features.py`, `src/sim_envelopes.py`, `src/README.md`) — 12 tests OK; paridad firmware↔Python verificada en placa
+- [ ] Split anti‑fuga (purge + grupos por `source_client`) — pendiente
 - [ ] `src/baseline.py` y `out/baseline_metrics.csv` — pendiente
 - [ ] Cuantización INT8 → `models/detector_int8.tflite` — pendiente
 - [ ] `src/fl_sim.py` (FedAvg/FedProx) — pendiente
@@ -91,6 +103,7 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 
 | Fecha | Qué se hizo | Evidencia / commit |
 |---|---|---|
+| 2026-12-30 14:16 | Fase A1 + M3: contrato de sobre MQTT, features `d=12`, simulador `gw`, parser cJSON y ventana deslizante en firmware; paridad verificada en COM3 con escenarios normal y flood | `src/features.py`, `src/sim_envelopes.py`, `firmware/main/features.[ch]`; `idf.py -C firmware build` OK; 12 tests OK; log monitor `FEAT_A`/`FEAT_B`; este commit |
 | 2026-12-30 13:52 | VS Code configurado en `firmware/` (target `esp32s3`, v6.1.1, COM3); build OK, flash y monitor verificados; métricas de tamaño registradas | `firmware/.vscode/settings.json`; log monitor `SUBACK`/`PUBACK`/`alive`; este commit |
 | 2026-12-30 13:45 | Creado este checklist vivo | Commit `0456d91` (`CHECKLIST.md`) |
 | 2026-12-30 | Firmware M2: Wi‑Fi LAB + MQTT `node_1` con ACL mínima y broker en LAN | Commit `0afdf4c` |

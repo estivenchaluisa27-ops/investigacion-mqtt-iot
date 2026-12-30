@@ -3,16 +3,21 @@
  *
  * Hitos cubiertos:
  *   M1 (ok)  : compila y flashea por COM3; apaga el LED RGB WS2812.
- *   M2       : se conecta al Wi-Fi (SSID LAB) y al broker Mosquitto del PC;
+ *   M2 (ok)  : se conecta al Wi-Fi (SSID LAB) y al broker Mosquitto del PC;
  *              se suscribe a mirror/node_1/# y publica un mensaje "hello" en
  *              alerts/node_1.
+ *   M3 (ok)  : parsea el sobre JSON recibido, mantiene la ventana
+ *              deslizante W=50 y calcula las d=12 caracteristicas (misma
+ *              formula que src/features.py); las registra por el monitor.
  *
- * M3/M4 (pendiente): ventana W=50 + features d=12 + inferencia TFLM INT8.
+ * M4 (pendiente): inferencia TFLM INT8 sobre el vector de 12 caracteristicas.
  */
 
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
+#include <math.h>
+#include <stdbool.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -34,6 +39,8 @@
 #include "led_strip.h"
 #include "mqtt_client.h"
 #include "sdkconfig.h"
+#include "cJSON.h"
+#include "features.h"
 
 #if CONFIG_SPIRAM
 #include "esp_psram.h"
@@ -54,6 +61,12 @@ static EventGroupHandle_t s_wifi_events;
 static esp_mqtt_client_handle_t s_mqtt = NULL;
 static char s_sub_topic[96];
 static char s_alert_topic[64];
+
+/* M3: ventana de caracteristicas y buffer de reensamblado del sobre JSON */
+static feat_window_t s_window;
+static char s_rx_buf[512];
+static int s_rx_total = 0;
+static int s_rx_got = 0;
 
 /* ------------------------------------------------------------------ */
 /* LED RGB                                                             */
@@ -165,6 +178,120 @@ static void mqtt_publish_hello(void)
     ESP_LOGI(TAG, "MQTT hello -> %s (msg_id=%d): %s", s_alert_topic, msg_id, payload);
 }
 
+/* ------------------------------------------------------------------ */
+/* M3: sobre MQTT -> ventana W=50 -> 12 caracteristicas               */
+/* ------------------------------------------------------------------ */
+
+static bool parse_envelope(const char *json, feat_envelope_t *env)
+{
+    cJSON *root = cJSON_Parse(json);
+    if (root == NULL || !cJSON_IsObject(root)) {
+        cJSON_Delete(root);
+        return false;
+    }
+
+    bool ok = false;
+    cJSON *sc = cJSON_GetObjectItemCaseSensitive(root, "source_client");
+    cJSON *tp = cJSON_GetObjectItemCaseSensitive(root, "topic");
+    cJSON *qos = cJSON_GetObjectItemCaseSensitive(root, "qos");
+    cJSON *ret = cJSON_GetObjectItemCaseSensitive(root, "retain");
+    cJSON *pl = cJSON_GetObjectItemCaseSensitive(root, "payload_len");
+    cJSON *ts = cJSON_GetObjectItemCaseSensitive(root, "ts");
+    cJSON *ev = cJSON_GetObjectItemCaseSensitive(root, "session_event");
+
+    if (!cJSON_IsString(sc) || sc->valuestring == NULL || sc->valuestring[0] == '\0') {
+        goto done;
+    }
+    if (!cJSON_IsString(tp) || tp->valuestring == NULL || tp->valuestring[0] == '\0') {
+        goto done;
+    }
+    size_t tlen = strlen(tp->valuestring);
+    if (tlen == 0 || tlen >= FEAT_TOPIC_MAX) {
+        goto done;
+    }
+    if (!cJSON_IsNumber(qos) || !cJSON_IsNumber(ret) || !cJSON_IsNumber(pl) || !cJSON_IsNumber(ts)) {
+        goto done;
+    }
+
+    double q = qos->valuedouble;
+    double r = ret->valuedouble;
+    double p = pl->valuedouble;
+    double t = ts->valuedouble;
+
+    if (!isfinite(q) || q != (double)(int)q || q < 0.0 || q > 2.0) {
+        goto done;
+    }
+    if (!isfinite(r) || !(r == 0.0 || r == 1.0)) {
+        goto done;
+    }
+    if (!isfinite(p) || p != (double)(unsigned long long)p || p < 0.0 || p > 4294967295.0) {
+        goto done;
+    }
+    if (!isfinite(t) || t < 0.0) {
+        goto done;
+    }
+    if (!cJSON_IsString(ev) || ev->valuestring == NULL) {
+        goto done;
+    }
+
+    uint8_t evcode;
+    if (strcmp(ev->valuestring, "publish") == 0) {
+        evcode = FEAT_EV_PUBLISH;
+    } else if (strcmp(ev->valuestring, "subscribe") == 0) {
+        evcode = FEAT_EV_SUBSCRIBE;
+    } else if (strcmp(ev->valuestring, "connect") == 0) {
+        evcode = FEAT_EV_CONNECT;
+    } else if (strcmp(ev->valuestring, "disconnect") == 0) {
+        evcode = FEAT_EV_DISCONNECT;
+    } else if (strcmp(ev->valuestring, "auth_fail") == 0) {
+        evcode = FEAT_EV_AUTH_FAIL;
+    } else {
+        goto done;
+    }
+
+    memset(env, 0, sizeof(*env));
+    env->ts_ms = t;
+    strlcpy(env->topic, tp->valuestring, sizeof(env->topic));
+    env->qos = (uint8_t)q;
+    env->retain = (uint8_t)r;
+    env->payload_len = (uint32_t)p;
+    env->event = evcode;
+    ok = true;
+
+done:
+    cJSON_Delete(root);
+    return ok;
+}
+
+static void process_envelope(const char *json, int len)
+{
+    feat_envelope_t env;
+    if (!parse_envelope(json, &env)) {
+        ESP_LOGW(TAG, "sobre MQTT invalido (%d B); ignorado", len);
+        return;
+    }
+
+    float f[FEAT_DIM];
+    int r = feat_window_push(&s_window, &env, f);
+    if (r < 0) {
+        ESP_LOGW(TAG, "sobre ignorado: ts no monotona");
+        return;
+    }
+    if (r == 0) {
+        ESP_LOGI(TAG, "sobre OK (%u/%u) topic=%s qos=%u retain=%u payload_len=%u",
+                 (unsigned)s_window.count, (unsigned)FEAT_WINDOW,
+                 env.topic, (unsigned)env.qos, (unsigned)env.retain,
+                 (unsigned)env.payload_len);
+        return;
+    }
+
+    /* Mismos 12 valores y mismo orden que FEATURE_NAMES en src/features.py */
+    ESP_LOGI(TAG, "FEAT_A pub=%.4f sub=%.4f ia_mean=%.4f ia_std=%.4f tlen=%.4f tdepth=%.4f",
+             f[0], f[1], f[2], f[3], f[4], f[5]);
+    ESP_LOGI(TAG, "FEAT_B ntop=%.4f ent=%.4f qos=%.4f retain=%.4f plen=%.4f plen_std=%.4f",
+             f[6], f[7], f[8], f[9], f[10], f[11]);
+}
+
 static void mqtt_event_handler(void *args, esp_event_base_t base, int32_t event_id, void *event_data)
 {
     esp_mqtt_event_handle_t event = (esp_mqtt_event_handle_t)event_data;
@@ -186,13 +313,30 @@ static void mqtt_event_handler(void *args, esp_event_base_t base, int32_t event_
         ESP_LOGI(TAG, "MQTT PUBACK msg_id=%d", event->msg_id);
         break;
     case MQTT_EVENT_DATA: {
-        int tlen = event->topic_len > 0 ? event->topic_len : 0;
-        int dlen = event->data_len > 0 ? event->data_len : 0;
-        if (tlen > 600) tlen = 600;
-        if (dlen > 600) dlen = 600;
-        ESP_LOGI(TAG, "MQTT DATA topic=%.*s (%d B): %.*s",
-                 tlen, event->topic ? event->topic : "", event->data_len,
-                 dlen, event->data ? event->data : "");
+        /* Reensambla payloads fragmentados en s_rx_buf y procesa el sobre */
+        int offset = event->current_data_offset >= 0 ? event->current_data_offset : 0;
+        int total = event->total_data_len > 0 ? event->total_data_len : event->data_len;
+        if (offset == 0) {
+            s_rx_total = 0;
+            s_rx_got = 0;
+            if (total <= 0 || total >= (int)sizeof(s_rx_buf)) {
+                ESP_LOGW(TAG, "sobre demasiado grande (%d B); ignorado", total);
+                break;
+            }
+            s_rx_total = total;
+        }
+        if (event->data == NULL || event->data_len <= 0 || s_rx_total <= 0 ||
+            offset + event->data_len > (int)sizeof(s_rx_buf) - 1) {
+            s_rx_total = 0;
+            break;
+        }
+        memcpy(s_rx_buf + offset, event->data, (size_t)event->data_len);
+        s_rx_got = offset + event->data_len;
+        if (s_rx_got >= s_rx_total) {
+            s_rx_buf[s_rx_total] = '\0';
+            process_envelope(s_rx_buf, s_rx_total);
+            s_rx_total = 0;
+        }
         break;
     }
     case MQTT_EVENT_ERROR:
@@ -235,6 +379,8 @@ static void mqtt_start(void)
 void app_main(void)
 {
     ESP_LOGI(TAG, "ESP-IDF %s | firmware nodo '%s'", esp_get_idf_version(), CONFIG_APP_NODE_ID);
+    feat_window_init(&s_window);
+    ESP_LOGI(TAG, "M3: ventana W=%d, d=%d caracteristicas", FEAT_WINDOW, FEAT_DIM);
 
     esp_chip_info_t chip;
     esp_chip_info(&chip);
