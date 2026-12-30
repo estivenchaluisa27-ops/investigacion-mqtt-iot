@@ -41,9 +41,9 @@
     "per_capture": {
       "bruteforce": {
         "n": 29,
-        "mean_abs_lag1": 0.019591098038671248,
-        "max_abs_lag1": 0.198943017702134,
-        "effective_sample_ratio": 0.9615706765656202,
+        "mean_abs_lag1": 0.0007082539815923819,
+        "max_abs_lag1": 0.0067820183634177906,
+        "effective_sample_ratio": 0.9985844945741691,
         "per_feature_lag1": {
           "publish_rate": 0.0,
           "subscribe_rate": 0.0,
@@ -55,15 +55,15 @@
           "topic_entropy": 0.0,
           "qos_mean": 0.0,
           "retain_ratio": 0.0,
-          "payload_len_mean": -0.198943017702134,
-          "payload_len_std": -0.027651110982812394
+          "payload_len_mean": 0.0,
+          "payload_len_std": 0.0
         }
       },
       "flood": {
         "n": 5,
-        "mean_abs_lag1": 0.09597344528495726,
-        "max_abs_lag1": 0.4868201098548523,
-        "effective_sample_ratio": 0.8248617323752698,
+        "mean_abs_lag1": 0.06397668982429798,
+        "max_abs_lag1": 0.40062714390267123,
+        "effective_sample_ratio": 0.8797404295861728,
         "per_feature_lag1": {
           "publish_rate": -0.05727129229206298,
           "subscribe_rate": 0.0,
@@ -75,15 +75,15 @@
           "topic_entropy": 0.0,
           "qos_mean": 0.0,
           "retain_ratio": 0.0,
-          "payload_len_mean": 0.4868201098548523,
-          "payload_len_std": 0.47968839776355765
+          "payload_len_mean": 0.1819202981878275,
+          "payload_len_std": -0.40062714390267123
         }
       },
       "legitimate_1w": {
         "n": 61274,
-        "mean_abs_lag1": 0.16724054657087636,
+        "mean_abs_lag1": 0.14944519281638893,
         "max_abs_lag1": 0.4403363049474494,
-        "effective_sample_ratio": 0.7134428767708656,
+        "effective_sample_ratio": 0.7399698676363752,
         "per_feature_lag1": {
           "publish_rate": 0.439411872867114,
           "subscribe_rate": 0.0,
@@ -95,15 +95,15 @@
           "topic_entropy": -0.17029136560211666,
           "qos_mean": 0.0,
           "retain_ratio": 0.0,
-          "payload_len_mean": -0.09539306685688051,
-          "payload_len_std": -0.14533545180711122
+          "payload_len_mean": -0.024176070661832652,
+          "payload_len_std": -0.0030082029483101368
         }
       },
       "malaria": {
         "n": 1089,
-        "mean_abs_lag1": 0.04156143583987502,
+        "mean_abs_lag1": 0.03158720565712672,
         "max_abs_lag1": 0.2520092491114307,
-        "effective_sample_ratio": 0.9201939810562177,
+        "effective_sample_ratio": 0.9387599894921042,
         "per_feature_lag1": {
           "publish_rate": -0.2520092491114307,
           "subscribe_rate": 0.0,
@@ -115,15 +115,15 @@
           "topic_entropy": -0.0014707972674270057,
           "qos_mean": -0.005623081914144349,
           "retain_ratio": 0.0,
-          "payload_len_mean": 0.13282029566276296,
-          "payload_len_std": -0.008725160990688046
+          "payload_len_mean": 0.013580082049454517,
+          "payload_len_std": -0.00827461241101704
         }
       },
       "malformed": {
         "n": 34,
-        "mean_abs_lag1": 0.1338548590498849,
+        "mean_abs_lag1": 0.10331603988911892,
         "max_abs_lag1": 0.5808720853876636,
-        "effective_sample_ratio": 0.7638941916039435,
+        "effective_sample_ratio": 0.8127172339495727,
         "per_feature_lag1": {
           "publish_rate": 0.23787200632797928,
           "subscribe_rate": 0.5808720853876636,
@@ -135,8 +135,8 @@
           "topic_entropy": -0.03421553545879239,
           "qos_mean": 0.0,
           "retain_ratio": 0.0,
-          "payload_len_mean": -0.1685114072000439,
-          "payload_len_std": -0.2679084387207514
+          "payload_len_mean": -0.03606001135085634,
+          "payload_len_std": -0.03389400464074721
         }
       },
       "slowite": {
@@ -160,6 +160,6 @@
         }
       }
     },
-    "overall_mean_abs_lag1": 0.07904606914264431
+    "overall_mean_abs_lag1": 0.06084806870668767
   }
 }

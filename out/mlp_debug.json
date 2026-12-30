@@ -5,11 +5,11 @@
     "monitor": "val_loss",
     "best_epoch": 120,
     "class_weight_1": 38.241472172351884,
-    "val_monitor_best": 4.350322768686965e-09,
+    "val_monitor_best": 2.618756544947587e-09,
     "epochs_run": 120,
-    "n_test_predicted_positive": 55,
-    "recall_attack": 0.873015873015873,
-    "pr_auc": 0.9055704124863045
+    "n_test_predicted_positive": 31,
+    "recall_attack": 0.49206349206349204,
+    "pr_auc": 0.9375941107918555
   },
   {
     "split": "temporal",
@@ -17,11 +17,11 @@
     "monitor": "val_loss",
     "best_epoch": 120,
     "class_weight_1": 38.241472172351884,
-    "val_monitor_best": 4.078672954932472e-09,
+    "val_monitor_best": 5.979801542821406e-09,
     "epochs_run": 120,
-    "n_test_predicted_positive": 27,
-    "recall_attack": 0.42857142857142855,
-    "pr_auc": 0.905383701015189
+    "n_test_predicted_positive": 5,
+    "recall_attack": 0.07936507936507936,
+    "pr_auc": 0.9845552496516092
   },
   {
     "split": "temporal",
@@ -29,46 +29,46 @@
     "monitor": "val_loss",
     "best_epoch": 120,
     "class_weight_1": 38.241472172351884,
-    "val_monitor_best": 1.2516763181480428e-09,
+    "val_monitor_best": 5.971301786367178e-10,
     "epochs_run": 120,
-    "n_test_predicted_positive": 37,
-    "recall_attack": 0.5873015873015873,
-    "pr_auc": 0.8313239102087677
+    "n_test_predicted_positive": 29,
+    "recall_attack": 0.4603174603174603,
+    "pr_auc": 0.46303932990609914
   },
   {
     "split": "grouped",
     "seed": 42,
     "monitor": "val_auc",
-    "best_epoch": 10,
+    "best_epoch": 18,
     "class_weight_1": 100.0,
     "val_monitor_best": 0.5,
-    "epochs_run": 20,
+    "epochs_run": 28,
     "n_test_predicted_positive": 0,
     "recall_attack": 0.0,
-    "pr_auc": 0.2398976205934184
+    "pr_auc": 0.24410551105662182
   },
   {
     "split": "grouped",
     "seed": 43,
     "monitor": "val_auc",
-    "best_epoch": 2,
+    "best_epoch": 4,
     "class_weight_1": 100.0,
-    "val_monitor_best": 0.9823065400123596,
-    "epochs_run": 12,
-    "n_test_predicted_positive": 0,
-    "recall_attack": 0.0,
-    "pr_auc": 0.23840968981778968
+    "val_monitor_best": 0.9998857378959656,
+    "epochs_run": 14,
+    "n_test_predicted_positive": 1,
+    "recall_attack": 0.0008904719501335708,
+    "pr_auc": 0.23408528786152952
   },
   {
     "split": "grouped",
     "seed": 44,
     "monitor": "val_auc",
-    "best_epoch": 13,
+    "best_epoch": 17,
     "class_weight_1": 100.0,
     "val_monitor_best": 0.5,
-    "epochs_run": 23,
-    "n_test_predicted_positive": 10,
-    "recall_attack": 0.008904719501335707,
-    "pr_auc": 0.24052389253343912
+    "epochs_run": 27,
+    "n_test_predicted_positive": 1,
+    "recall_attack": 0.0008904719501335708,
+    "pr_auc": 0.2344967691215983
   }
 ]

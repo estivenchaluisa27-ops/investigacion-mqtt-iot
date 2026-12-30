@@ -22,20 +22,20 @@ static const float kMean[AE_DIM] = {
     5.177673556464944f, 2.342037114304054e-05f, 197.57719379966375f,
     397.9447969877157f, 7.21271528047777f, 1.0f,
     4.631026525903086f, 1.9862937795205258f, 0.0f,
-    0.0f, 10.567295338055908f, 1.4234885783842848f
+    0.0f, 1.3544693798367065f, 0.7323385922285357f
 };
 static const float kStd[AE_DIM] = {
     0.2667708684865579f, 0.005182732872314629f, 9.715595697093486f,
     7.558961847090302f, 0.04568654955886176f, 1.0f,
     1.4036625276348835f, 0.1432624168359507f, 1.0f,
-    1.0f, 0.06389693059603097f, 0.1503159133779952f
+    1.0f, 0.03270058894871798f, 0.04381717193994916f
 };
 
 /* Cuantizacion del modelo INT8 (out/int8_compare.json). */
-static const float kInputScale = 0.030798284336924553f;
-static const int32_t kInputZeroPoint = -6;
-static const float kOutputScale = 0.03140150383114815f;
-static const int32_t kOutputZeroPoint = -8;
+static const float kInputScale = 0.0315958634018898f;
+static const int32_t kInputZeroPoint = -3;
+static const float kOutputScale = 0.031735360622406006f;
+static const int32_t kOutputZeroPoint = -6;
 
 static uint8_t s_arena[TENSOR_ARENA_SIZE] __attribute__((aligned(16)));
 static tflite::MicroMutableOpResolver<1> s_resolver;

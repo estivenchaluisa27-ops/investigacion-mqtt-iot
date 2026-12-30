@@ -89,9 +89,24 @@ validacion benigna).
   solo `tcp.dstport == 1883`; `msgtype` 3/8/1/2/14 -> `publish`/`subscribe`/
   `connect`/`connect`/`disconnect`; otros msgtypes no caben en el contrato de
   5 eventos y se omiten; topic vacio de control -> `_session`;
-  `payload_len = mqtt.len`; `source_client = mqtt.clientid` o `ip.src`.
+  `payload_len` = bytes del payload de aplicacion: en PUBLISH,
+  `max(mqtt.len - 2 - len(topic_crudo_utf8) - (2 si QoS > 0), 0)`;
+  en eventos de control = 0. `source_client = mqtt.clientid` o `ip.src`.
   `retain_ratio` queda en 0 en este subconjunto (el campo retain no aparece
   en los mensajes cliente->broker usados); se documenta como limitacion.
+
+### Correccion de `payload_len` (2026-12-30)
+
+La version anterior usaba `payload_len = mqtt.len`, que en MQTTset/tshark es la
+longitud restante MQTT (variable header + payload), no los bytes de payload de
+aplicacion del contrato de `features.py`. `src/prepare_mqttset.py` ahora calcula
+`max(mqtt.len - 2 - len(topic_crudo_utf8) - (2 si QoS > 0), 0)` para PUBLISH y
+0 para eventos de control. Cambiaron las 62 451 ventanas en
+`payload_len_mean` (max |delta| 70.02 bytes); medianas nuevas benigno/malaria/
+malformed/flood = 1.36/99.52/1.84/2.44, bruteforce/slowite = 0.00. Evidencia:
+`out/payloadlen_fix_audit.json`, `tests/test_prepare_mqttset.py`; baseline y
+auditorias se regeneraron. Estado previo preservado en el tag
+`pre-payloadlen-fix` (commit `95bac05`).
 
 ### Splits anti-fuga y auditoría del purge (`out/split_summary.csv`, `out/split_audit.json`)
 
@@ -114,30 +129,33 @@ pone capturas de ataque completas en un solo lado para probar generalizacion.
 
 | Split | Modelo | Umbral | Bal. acc | Macro-F1 | PR-AUC | FPR | Recall ataque |
 |---|---|---|---:|---:|---:|---:|---:|
-| temporal | **AE-MQTT** | p95 | 0.9752 | 0.5955 | 1.0000 | 0.0496 | 1.0000 |
-| temporal | **AE-MQTT** | p99 | 0.9948 | 0.7822 | 1.0000 | 0.0104 | 1.0000 |
-| temporal | MLP | 0.5 | 0.8148 | 0.8781 | 0.8808 | 0.0000 | 0.6296 |
-| temporal | RandomForest | 0.5 | 0.8571 | 0.9161 | 1.0000 | 0.0000 | 0.7143 |
-| temporal | Mahalanobis | p95 | 0.9753 | 0.5960 | 1.0000 | 0.0493 | 1.0000 |
-| temporal | Mahalanobis | p99 | 0.9959 | 0.8098 | 1.0000 | 0.0083 | 1.0000 |
-| temporal | PCA | p95 | 0.9754 | 0.5962 | 1.0000 | 0.0492 | 1.0000 |
-| temporal | PCA | p99 | 0.9951 | 0.7878 | 1.0000 | 0.0099 | 1.0000 |
-| temporal | IsolationForest | p95 | 0.9744 | 0.5924 | 0.3659 | 0.0512 | 1.0000 |
-| temporal | IsolationForest | p99 | 0.8206 | 0.7098 | 0.3659 | 0.0096 | 0.6508 |
-| grouped | **AE-MQTT** | p95 | 0.9753 | 0.9512 | 1.0000 | 0.0493 | 1.0000 |
-| grouped | **AE-MQTT** | p99 | 0.9953 | 0.9903 | 1.0000 | 0.0094 | 1.0000 |
-| grouped | MLP | 0.5 | 0.5015 | 0.4349 | 0.2396 | 0.0000 | 0.0030 |
-| grouped | RandomForest | 0.5 | 0.9898 | 0.9932 | 1.0000 | 0.0000 | 0.9795 |
-| grouped | Mahalanobis | p95 | 0.9751 | 0.9507 | 1.0000 | 0.0498 | 1.0000 |
-| grouped | Mahalanobis | p99 | 0.9951 | 0.9899 | 1.0000 | 0.0098 | 1.0000 |
+| temporal | **AE-MQTT** | p95 | 0.9745 | 0.5930 | 1.0000 | 0.0509 | 1.0000 |
+| temporal | **AE-MQTT** | p99 | 0.9951 | 0.7909 | 1.0000 | 0.0097 | 1.0000 |
+| temporal | MLP | 0.5 | 0.6720 | 0.7384 | 0.7951 | 0.0000 | 0.3439 |
+| temporal | RandomForest | 0.5 | 0.7857 | 0.8629 | 0.9527 | 0.0000 | 0.5714 |
+| temporal | Mahalanobis | p95 | 0.9744 | 0.5924 | 1.0000 | 0.0512 | 1.0000 |
+| temporal | Mahalanobis | p99 | 0.9952 | 0.7906 | 1.0000 | 0.0097 | 1.0000 |
+| temporal | PCA | p95 | 0.9753 | 0.5958 | 1.0000 | 0.0494 | 1.0000 |
+| temporal | PCA | p99 | 0.9949 | 0.7851 | 1.0000 | 0.0101 | 1.0000 |
+| temporal | IsolationForest | p95 | 0.9754 | 0.5962 | 0.4200 | 0.0492 | 1.0000 |
+| temporal | IsolationForest | p99 | 0.9601 | 0.7600 | 0.4200 | 0.0110 | 0.9312 |
+| grouped | **AE-MQTT** | p95 | 0.9754 | 0.9512 | 1.0000 | 0.0492 | 1.0000 |
+| grouped | **AE-MQTT** | p99 | 0.9952 | 0.9901 | 1.0000 | 0.0096 | 1.0000 |
+| grouped | MLP | 0.5 | 0.5003 | 0.4324 | 0.2376 | 0.0000 | 0.0006 |
+| grouped | RandomForest | 0.5 | 0.9853 | 0.9902 | 1.0000 | 0.0000 | 0.9706 |
+| grouped | Mahalanobis | p95 | 0.9730 | 0.9467 | 1.0000 | 0.0540 | 1.0000 |
+| grouped | Mahalanobis | p99 | 0.9955 | 0.9907 | 1.0000 | 0.0090 | 1.0000 |
 | grouped | PCA | p95 | 0.9744 | 0.9494 | 1.0000 | 0.0512 | 1.0000 |
 | grouped | PCA | p99 | 0.9954 | 0.9904 | 1.0000 | 0.0093 | 1.0000 |
-| grouped | IsolationForest | p95 | 0.9746 | 0.9498 | 0.9996 | 0.0507 | 1.0000 |
-| grouped | IsolationForest | p99 | 0.9945 | 0.9887 | 0.9996 | 0.0110 | 1.0000 |
+| grouped | IsolationForest | p95 | 0.9739 | 0.9484 | 0.9994 | 0.0522 | 1.0000 |
+| grouped | IsolationForest | p99 | 0.9930 | 0.9883 | 0.9994 | 0.0101 | 1.0000 |
 
-Precisión de ataque: temporal p95 AE 0.121 (p99 0.398); grouped p95 AE 0.865
-(p99 0.971). El macro-F1 bajo temporal se explica por la prevalencia (63
-ataques frente a 9 206 benignos), no por el ranking (PR-AUC 1.0).
+Estas cifras se recalcularon tras corregir `payload_len` (ver «Correccion de
+`payload_len`»). Precisión de ataque: temporal p95 AE 0.119 (p99 0.416);
+grouped p95 AE 0.865 (p99 0.971). El macro-F1 bajo temporal se explica por la
+prevalencia (63 ataques frente a 9 206 benignos), no por el ranking (PR-AUC 1.0).
+Los resultados anteriores al arreglo quedan archivados en el tag
+`pre-payloadlen-fix` (commit `95bac05`) y no deben usarse.
 
 ### MLP: diagnóstico
 
@@ -150,19 +168,21 @@ del test; Random Forest sí lo logra con las mismas features.
 
 ### Ablación de características (`out/feature_ablation.csv`)
 
-- **Una característica sola** con Mahalanobis 1D: `topic_len_mean` (temporal
-  0.9745, grouped 0.9745) y `payload_len_std` (grouped 0.9747) alcanzan casi
-  el rendimiento del modelo completo; `payload_len_mean` (0.973), `publish_rate`
-  (0.973), `inter_arrival_std_ms` (0.974) y `topic_entropy` (0.963) también.
-  **Hay riesgo de atajo**: el largo del tópico y el payload separan ataques en
-  MQTTset; debe discutirse como amenaza a la validez.
+- **Una característica sola** con Mahalanobis 1D (p95): `topic_len_mean`
+  alcanza 0.9745 en ambos splits; `payload_len_std` 0.9738 temporal / 0.9734
+  agrupado; `payload_len_mean` 0.9727 / 0.9721; `inter_arrival_std_ms` 0.9668
+  / 0.9739. A p99, `payload_len_mean` llega a 0.9946 / 0.9956. **Hay riesgo de
+  atajo**: el largo del tópico y del payload separan ataques en MQTTset; debe
+  discutirse como amenaza a la validez.
 - **Drop-one con AE-MQTT** (3 semillas): quitar cualquier característica deja
-  balanced accuracy ≈ 0.974–0.976 y PR-AUC 1.0; quitar `retain_ratio` no cambia
-  nada (constante 0). El modelo no depende de una sola feature, pero tampoco
-  aporta una señal que las features individuales no tengan.
+  balanced accuracy 0.9719–0.9770 (temporal) y 0.9734–0.9775 (agrupado), con
+  PR-AUC 1.0; quitar `retain_ratio` no cambia nada (constante 0). El modelo no
+  depende de una sola feature, pero tampoco aporta una señal que las features
+  individuales no tengan.
 - **Activación de salida** (`out/ae_activation_comparison.csv`): `linear`
-  (temporal 0.9752/0.5955) vs `tanh` (0.9749/0.5941); grouped casi idéntico.
-  Se mantiene `linear` por ser coherente con entradas estandarizadas.
+  (temporal bal. acc/macro-F1 0.9745/0.5930; agrupado 0.9754/0.9512) vs `tanh`
+  (0.9751/0.5952; 0.9759/0.9523). La diferencia es ~0.0005–0.0006; se mantiene
+  `linear` para no cambiar la especificación preregistrada.
 
 ### Comandos Bloque A
 
@@ -179,27 +199,33 @@ Artefactos: `data/processed/mqttset_windows.csv` (ignorado), manifiestos
 `out/ae_activation_comparison.csv`, `models/AE_MQTT_fp32.keras` y
 `models/AE_MQTT_scaler.json`.
 
-## M4: cuantizacion INT8 y TFLM (2026-12-30)
+## M4: cuantizacion INT8 y TFLM (2026-12-30, regenerado tras corregir `payload_len`)
 
 - `src/quantize.py` convierte `models/AE_MQTT_fp32.keras` a `models/AE_MQTT_int8.tflite`
   con cuantizacion post-entrenamiento INT8 (dataset representativo: 1000 ventanas
   benignas del split agrupado). Resultado: **9 056 B** (FP32 Keras 66 694 B),
   **2 164 parametros**, 6 ops `FULLY_CONNECTED`.
-- Cuantizacion: input int8 `scale=0.0307982843`, `zero_point=-6`;
-  output int8 `scale=0.0314015038`, `zero_point=-8`.
+- Cuantizacion: input int8 `scale=0.0315958634`, `zero_point=-3`;
+  output int8 `scale=0.0317353606`, `zero_point=-6`.
 - Metricas host (`out/int8_metrics.csv`, `out/int8_compare.json`):
-  - p95: FP32 bal_acc 0.9740, FPR 0.0521, precision ataque 0.8586;
-    INT8 bal_acc 0.9755, FPR 0.0490, precision ataque 0.8658.
-  - p99: FP32 e INT8 bal_acc 0.9962, FPR 0.0076, precision ataque 0.9765.
-  - La diferencia maxima de score se debe a valores atipicos del test;
-    la mediana de diferencia absoluta es pequena (ver JSON).
+  - p95: FP32 bal_acc 0.9745, FPR 0.0509, precision ataque 0.8612;
+    INT8 bal_acc 0.9743, FPR 0.0515, precision ataque 0.8599.
+  - p99: FP32 bal_acc 0.9947, FPR 0.0107, precision ataque 0.9673;
+    INT8 bal_acc 0.9955, FPR 0.0090, precision ataque 0.9723.
+  - Umbrales: FP32 p95/p99 0.000920/0.002777; INT8 0.004543/0.006941.
+    Mediana de diferencia absoluta de score 0.00233; la diferencia maxima se
+    debe a valores atipicos del test (ver JSON).
 - Firmware: `firmware/main/inference.cc` usa `esp-tflite-micro` con
   `MicroMutableOpResolver<1>` (`AddFullyConnected`), arena de 8 192 B
   (2 108 B usados), entrada/salida int8 con `scale`/`zero_point` y umbral
-  p95 `0.0125801152`. `src/export_tflm.py` genera `model_data.c/.h`.
-- Evidencia en placa COM3: `TFLM listo: arena_usada=2108 B de 8192 B`;
-  vector dorado `score=0.00026063` vs host `0.00026329`; inferencia
-  `infer_us=394` (~0.39 ms) en una muestra.
+  p95 `0.0045425161`. `src/export_tflm.py` genera `model_data.c/.h`.
+- Evidencia en placa COM3 (build final, 2026-12-30): `TFLM listo: arena_usada=2108 B
+  de 8192 B`; vector dorado **TFLM score 0.00346292** vs TFLite ~0.00453693;
+  la diferencia se explica por 1 LSB en dos salidas INT8 (TFLM vs TFLite con
+  XNNPACK; la salida TFLM queda por debajo del umbral benigno). Inferencia
+  en vivo (60 sobres `normal` simulados): `infer_us` 391-405 us, mediana ~394 us
+  (~0.39 ms). El umbral firmware se calibró sobre scores TFLite INT8; falta
+  recalibrar el p95 directamente con scores TFLM en placa (limitacion abierta).
 
 ## Simulacion federada no-IID (`src/fl_sim.py`, 2026-12-30)
 
@@ -218,14 +244,15 @@ Artefactos: `data/processed/mqttset_windows.csv` (ignorado), manifiestos
   por federacion. La simulacion se ejecuto con procesos Python locales
   (no contenedores Docker), desviacion documentada.
 
-## Fase 0: auditoria de validez y atajos (2026-12-30)
+## Fase 0: auditoria de validez y atajos (2026-12-30, datos con `payload_len` corregido)
 
 Scripts nuevos: `src/validity_audit.py` y `src/shortcut_audit.py` (con tests
-`tests/test_validity_audit.py` y `tests/test_shortcut_audit.py`; suite total
-**31 tests OK**). Criterio de reutilizacion: no se reentrena nada en
-`shortcut_audit.py`; `validity_audit.py` entrena los 6 modelos con la misma
-particion y semillas de `baseline.py` y guarda los scores para reanalizar con
-`--reuse-scores`.
+`tests/test_validity_audit.py`, `tests/test_shortcut_audit.py` y
+`tests/test_prepare_mqttset.py`; suite total **40 tests OK**). Criterio de
+reutilizacion: no se reentrena nada en `shortcut_audit.py`; `validity_audit.py`
+entrena los 6 modelos con la misma particion y semillas de `baseline.py` y
+guarda los scores para reanalizar con `--reuse-scores`. Las cifras de esta
+seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.validity_audit
@@ -237,75 +264,80 @@ particion y semillas de `baseline.py` y guarda los scores para reanalizar con
 
 - **Threshold-free (test, media 3 semillas)**: AE-MQTT ROC-AUC 1.0000,
   PR-AUC 1.0000, mejor balanced accuracy 1.0000, recall a FPR 1 % = 1.0 y a
-  FPR 5 % = 1.0, tanto temporal como agrupado. RandomForest, Mahalanobis y
-  PCA empatan en ranking perfecto (ROC-AUC 1.0; recall 1.0 a FPR 1/5 %).
-  Isolation Forest: ROC-AUC 0.9999/0.9903 agrupado/temporal, pero recall a
-  FPR 1 % temporal solo 0.6508. MLP temporal ROC-AUC 0.8870 (recall 0.878 a
-  FPR 1 %); agrupado ROC-AUC 0.0033 (invertido).
+  FPR 5 % = 1.0, tanto temporal como agrupado. RandomForest: temporal
+  ROC-AUC 0.9762 / PR-AUC 0.9527 / bal. acc 0.9762 (recall @FPR 1 % 0.9524);
+  agrupado 1.0000/1.0000/1.0000. Mahalanobis y PCA empatan con AE en ranking
+  perfecto (ROC-AUC 1.0; recall 1.0 a FPR 1/5 %). Isolation Forest:
+  ROC-AUC temporal 0.9945 / PR-AUC 0.4200; agrupado 0.9998/0.9994;
+  recall @FPR 1 % temporal 0.9312. MLP temporal ROC-AUC 0.8022 / PR-AUC
+  0.7951; agrupado 0.0076/0.2376 (ranking invertido).
 - **A igual FPR** (umbral sobre benignos de test, consciente de empates):
   AE-MQTT, Mahalanobis y PCA son indistinguibles: temporal bal. acc 0.9950
-  (FPR 1 %) y 0.9750 (FPR 5 %); agrupado 0.9951 y 0.9751. RandomForest
-  alcanza recall 1.0 con FPR realizado 0.0000 (sus probabilidades benignas
-  son 0.0 y se separa con umbral minimo > 0).
-- **Saturacion del umbral AE-MQTT**: el umbral p95/p99 de validacion benigna
-  transfiere casi exacto al test (FPR nominal 5.0/1.0 % -> 4.96/1.04 %
-  temporal y 4.93/0.94 % agrupado; KS val-test 0.0141/0.0110). El score de
-  ataque minimo es **9.7e5x** (temporal p99) a **1.7e7x** (agrupado p95) el
-  umbral; la mediana es 3.6e6x a 7.4e8x; **100 %** de las ventanas de ataque
-  superan el maximo benigno de test; fraccion de meseta de separacion
-  0.0278 (temporal) / ~1e-5 (agrupado); benignos de validacion unicos
-  0.9998 (sin empates masivos).
+  (FPR 1 %) y 0.9750 (FPR 5 %); agrupado 0.9951 y 0.9751; recall 1.0.
+  RandomForest agrupado recall 1.0 con FPR realizado 0.0000; temporal recall
+  0.9524 con FPR realizado 0.0002 (bal. acc 0.9761). Isolation Forest
+  temporal recall 0.9312/1.0 a FPR 1/5 %; agrupado 0.9961/1.0.
+- **Saturacion del umbral AE-MQTT**: FPR nominal 5.0/1.0 % de validacion ->
+  real en test 5.09/0.97 % (temporal) y 4.92/0.96 % (agrupado); KS val-test
+  0.0085/0.0130; benignos de validacion unicos 0.9997/0.9998 (sin empates
+  masivos). **100 %** de ventanas de ataque superan el maximo benigno de test.
+  Score minimo de ataque / umbral: temporal p95 1.74e4x, p99 4.82e3x;
+  agrupado p95 2.53e4x, p99 7.50e3x. Mediana ataque/umbral: temporal p95
+  1.30e6x, p99 3.30e5x; agrupado p95 1.10e9x, p99 3.20e8x. Fraccion de meseta
+  temporal 2.4e-4; agrupado ~1e-8.
 - **Por familia** (`out/validity_per_family.csv`): recall AE 1.0 en todas
   (temporal: malformed 34, bruteforce 29; agrupado: malaria 1089,
-  malformed 34); mediana de score/umbral 3.6e3x (bruteforce) a 9.0e8x
-  (malaria).
+  malformed 34).
 
-### 2. Ablacion por grupos y regla simple (`out/shortcut_group_ablation.csv`, `out/shortcut_simple_rule.csv`)
+### 2. Ablacion por grupos y regla simple (`out/shortcut_group_ablation.csv`, `out/shortcut_simple_rule.csv`, `out/shortcut_two_sided_rule.csv`)
 
 - **Solo un grupo de features** (Mahalanobis benigno, p95): `topic` da
   bal. acc 0.9707 temporal / 0.9682 agrupado; `timing` 0.9748 / 0.9740;
-  `payload` 0.9745 / 0.9731; AE completo 0.9752 / 0.9753. `drop_group` no
-  baja el resultado de 0.9724–0.9753 en ningun caso. `protocol` solo
-  degenera (FPR 100 %) porque `qos_mean` benigno es constante 0.
-- **Regla simple de una feature** (direccion aprendida en train, umbral
-  p95 benigno de validacion): `payload_len_mean > umbral` da temporal
-  bal. acc **0.9739**, macro-F1 0.5906, FPR 0.0521, recall 1.0, ROC-AUC 1.0;
-  agrupado **0.9747**, macro-F1 0.9499, FPR 0.0506, recall 1.0. Iguala al
-  AE-MQTT a 4 decimales en balanced accuracy. `topic_len_mean` tambien
-  funciona en agrupado (0.9570) pero no en temporal (0.7094) porque la
-  direccion aprendida de malaria/slowite no transfiere a
-  malformed/bruteforce. **Puerta 1 disparada: no se afirma superioridad del
+  `payload` 0.9753 / 0.9741; AE completo 0.9745 / 0.9754. `drop_group` queda
+  0.9720–0.9747; ningun grupo baja de ~0.972. `protocol` solo degenera
+  (FPR 100 %) porque `qos_mean` benigno es constante 0.
+- **Regla simple de una cara** (direccion aprendida en train, umbral p95
+  benigno de validacion): `payload_len_mean > umbral` ahora da temporal
+  bal. acc **0.7193** (FPR 0.117, recall 0.556) y agrupado **0.9570**
+  (`topic_len_mean`, FPR 0.057, recall 0.971). Ninguna regla de una cara
+  iguala ya al AE con el dato corregido.
+- **Regla simple de dos caras** (`|z|` respecto a train benigno con umbral
+  p99): `payload_len_mean` da temporal bal. acc **0.9946** (FPR 0.0109,
+  recall 1.0, ROC/PR-AUC 1.0) y agrupado **0.9956** (FPR 0.0087, recall 1.0);
+  `payload_len_std` da 0.9953/0.9949; ambos igualan o superan al AE p99
+  (0.9951/0.9952). **Puerta 1 sigue disparada: no se afirma superioridad del
   AE.**
 
 ### 3. Fuga clase-captura (`out/shortcut_capture_leakage.json`)
 
-- Cada una de las 5 familias de ataque es **una sola captura**
-  (malaria 1089 ventanas, malformed 34, bruteforce 29, slowite 20, flood 5);
-  los benignos son una captura estacionaria de 8 dias.
+- Cada una de las 5 familias de ataque es **una sola captura** (malaria 1089,
+  malformed 34, bruteforce 29, slowite 20, flood 5 ventanas); los benignos son
+  una captura estacionaria de 8 dias.
 - **Cero** ventanas de ataque caen dentro del rango temporal benigno; la
-  separacion minima es 73.39 s (flood) y el resto 1.5e5–2.8e7 s. Ningun
+  separacion minima es 73.39 s (flood) y el resto 1.55e5–2.80e7 s. Ningun
   cliente de ataque coincide con los 5 clientes benignos.
-- El **100 %** de las ventanas de ataque tiene al menos una feature fuera
-  del rango benigno train p0.5–p99.5 (media 7.86–10.0 de 12 features fuera).
+- **100 %** de ventanas de ataque tiene al menos una feature fuera del rango
+  benigno train p0.5–p99.5 (media 7.4–10.0 de 12 features fuera: bruteforce
+  8.07, flood 7.40, malaria 10.00, malformed 8.94, slowite 8.00).
 - Un RF con validacion cruzada identifica la **captura** con exactitud
-  0.99997 y macro-F1 **0.9893** desde las 12 features; en cambio identifica
-  el **dia benigno** con exactitud 0.131 y macro-F1 0.1247 (azar = 0.125).
-  Deriva benigna maxima entre dias: 0.047 desviaciones y KS 0.0224.
+  0.99995 y macro-F1 **0.9895**; el **dia benigno** con exactitud 0.131 y
+  macro-F1 0.125 (azar 0.125). Deriva benigna maxima entre dias: 0.0474
+  desviaciones y KS 0.0224.
 - Distancia de centroides al centroide benigno (unidades estandar): dias
-  benignos 0.01–0.05; capturas de ataque 147.6–27 764.7.
+  benignos 0.022–0.053; capturas de ataque 77.6–27 812.7.
 
 ### 4. Solapamiento/stride y split aleatorio (`out/shortcut_overlap_stride.json`, `out/shortcut_leaky_split_demo.csv`)
 
 - `stride=50`, `overlap=false` en `mqttset_windows_meta.json`; verificacion
   directa: 100 % de pares consecutivos por captura sin solape temporal
-  (`time_disjoint_fraction=1.0`). Autocorrelacion lag-1 media absoluta 0.079
-  (benigno 0.167; razon de muestras efectivas ~0.71 -> n efectivo menor que
+  (`time_disjoint_fraction=1.0`). Autocorrelacion lag-1 media absoluta en
+  benigno 0.149 (razon de muestras efectivas ~0.74 -> n efectivo menor que
   61 274).
 - Demo de fuga: RF con split aleatorio estratificado 70/30 por
   label+familia da bal. acc 1.0000, macro-F1 1.0000, recall 1.0, FPR 0;
-  el split agrupado da 0.9898 / 0.9932 / 0.9795 / 0. En este dataset el
-  techo ya esta saturado, pero el split aleatorio elimina toda duda de
-  memorizacion de captura.
+  el split agrupado da 0.9853 / 0.9902 / recall 0.9706 / FPR 0. En este
+  dataset el techo ya esta saturado, pero el split aleatorio elimina toda
+  duda de memorizacion de captura.
 
 ### Artefactos Fase 0
 

@@ -1,0 +1,65 @@
+{
+  "bug": "payload_len = mqtt.len (MQTT remaining length) instead of application payload bytes",
+  "fix": "PUBLISH: max(mqtt.len - 2 - len(raw_topic_utf8) - (2 if QoS>0 else 0), 0); control events: 0",
+  "legacy_ref": "git tag pre-payloadlen-fix (commit 95bac05)",
+  "windows": 62451,
+  "labels": {
+    "0": 61274,
+    "1": 1177
+  },
+  "attack_type_counts": {
+    "benign": 61274,
+    "malaria": 1089,
+    "malformed": 34,
+    "bruteforce": 29,
+    "slowite": 20,
+    "flood": 5
+  },
+  "windows_changed_payload_len_mean": 62451,
+  "max_abs_change_payload_len_mean": 70.02,
+  "windows_changed_payload_len_std": 61748,
+  "medians_by_attack_type": {
+    "benign": {
+      "windows": 61274,
+      "old_median_payload_len_mean": 10.56,
+      "new_median_payload_len_mean": 1.36,
+      "old_median_payload_len_std": 1.3596,
+      "new_median_payload_len_std": 0.7419
+    },
+    "malaria": {
+      "windows": 1089,
+      "old_median_payload_len_mean": 168.74,
+      "new_median_payload_len_mean": 99.52,
+      "old_median_payload_len_std": 4.9284,
+      "new_median_payload_len_std": 4.9243
+    },
+    "malformed": {
+      "windows": 34,
+      "old_median_payload_len_mean": 25.58,
+      "new_median_payload_len_mean": 1.84,
+      "old_median_payload_len_std": 95.2149,
+      "new_median_payload_len_std": 1.9936
+    },
+    "bruteforce": {
+      "windows": 29,
+      "old_median_payload_len_mean": 26.76,
+      "new_median_payload_len_mean": 0.0,
+      "old_median_payload_len_std": 1.1634,
+      "new_median_payload_len_std": 0.0
+    },
+    "slowite": {
+      "windows": 20,
+      "old_median_payload_len_mean": 30.0,
+      "new_median_payload_len_mean": 0.0,
+      "old_median_payload_len_std": 0.0,
+      "new_median_payload_len_std": 0.0
+    },
+    "flood": {
+      "windows": 5,
+      "old_median_payload_len_mean": 15.44,
+      "new_median_payload_len_mean": 2.44,
+      "old_median_payload_len_std": 0.6391,
+      "new_median_payload_len_std": 0.6391
+    }
+  }
+}

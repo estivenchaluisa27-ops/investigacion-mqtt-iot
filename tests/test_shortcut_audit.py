@@ -7,7 +7,7 @@ from src.features import FEATURE_NAMES
 from src.shortcut_audit import (FEATURE_GROUPS, _maha_scores, lag1_autocorrelation,
                                 make_random_stratified_split, rule_direction,
                                 simple_rule_score, simple_rule_threshold,
-                                time_disjoint_fraction)
+                                time_disjoint_fraction, two_sided_rule_score)
 
 
 def _toy_windows(n=300, seed=0):
@@ -43,6 +43,10 @@ class TestShortcutAudit(unittest.TestCase):
         np.testing.assert_allclose(simple_rule_score(x, "upper"), x)
         np.testing.assert_allclose(simple_rule_score(x, "lower"), -x)
         self.assertAlmostEqual(simple_rule_threshold(x, 95.0), 2.9)
+
+    def test_two_sided_rule_detects_both_tails(self):
+        z = two_sided_rule_score(np.array([8.0, 10.0, 12.0, 20.0]), 10.0, 2.0)
+        np.testing.assert_allclose(z, [1.0, 0.0, 1.0, 5.0])
 
     def test_time_disjoint_fraction_detects_overlap(self):
         df = pd.DataFrame({
@@ -80,7 +84,8 @@ class TestShortcutAudit(unittest.TestCase):
             self.assertGreater((sub["label"] == 0).sum(), 0)
 
     def test_group_and_rule_rows_have_policy(self):
-        from src.shortcut_audit import group_ablation_rows, simple_rule_rows
+        from src.shortcut_audit import (group_ablation_rows, simple_rule_rows,
+                                       two_sided_rule_rows)
         df = _toy_windows(300)
         rng = np.random.default_rng(1)
         split = np.array(["train"] * 210 + ["val"] * 45 + ["test"] * 45)
@@ -97,8 +102,11 @@ class TestShortcutAudit(unittest.TestCase):
                 df.loc[att, f] = df.loc[att, f] + 100.0
         ga = group_ablation_rows(df, "toy")
         sr = simple_rule_rows(df, "toy")
+        ts = two_sided_rule_rows(df, "toy")
         self.assertTrue(all("threshold_policy" in r for r in ga))
         self.assertTrue(all("threshold_policy" in r for r in sr))
+        self.assertTrue(any(r["rule"] == "two_sided_abs_z_train_benign" for r in ts))
+        self.assertTrue(all("roc_auc" in r for r in ts))
         self.assertTrue(any(r["experiment"] == "group_only" for r in ga))
         self.assertTrue(all("roc_auc" in r for r in sr))
 

@@ -161,6 +161,48 @@ def simple_rule_rows(df: pd.DataFrame, scheme: str) -> list[dict]:
     return rows
 
 
+def two_sided_rule_score(x, mu: float, sd: float) -> np.ndarray:
+    """Distancia estandarizada de dos colas respecto a train benigno.
+
+    No usa la direccion de los ataques de train: una anomalia puede estar por
+    encima o por debajo del centro benigno.
+    """
+    x = np.asarray(x, dtype=float)
+    return np.abs((x - float(mu)) / float(sd))
+
+
+def two_sided_rule_rows(df: pd.DataFrame, scheme: str) -> list[dict]:
+    tr = df[df["split"] == "train"]
+    va = df[df["split"] == "val"]
+    te = df[df["split"] == "test"]
+    ytr = tr["label"].to_numpy(dtype=int)
+    yva = va["label"].to_numpy(dtype=int)
+    yte = te["label"].to_numpy(dtype=int)
+    at_te = te["attack_type"].to_numpy()
+    bva = yva == 0
+    rows = []
+    for f in FEATURE_NAMES:
+        xb_tr = tr.loc[ytr == 0, f].to_numpy(dtype=float)
+        mu = float(xb_tr.mean())
+        sd = float(xb_tr.std(ddof=0))
+        if not np.isfinite(sd) or sd <= 1e-12:
+            continue  # feature constante en train benigno
+        s_va = two_sided_rule_score(va[f].to_numpy(dtype=float), mu, sd)
+        s_te = two_sided_rule_score(te[f].to_numpy(dtype=float), mu, sd)
+        for policy, pct in [("p95_benign_val", 95.0), ("p99_benign_val", 99.0)]:
+            thr = simple_rule_threshold(s_va[bva], pct)
+            m = _metrics(yte, s_te, thr, at_te, policy)
+            row = {
+                "split": scheme, "feature": f, "rule": "two_sided_abs_z_train_benign",
+                "threshold_policy": policy, "threshold": thr,
+                "val_benign_exceedance": float((s_va[bva] > thr).mean()),
+            }
+            row.update({k: m[k] for k in SUMMARY_METRIC_KEYS})
+            row["roc_auc"] = float(roc_auc_score(yte, s_te))
+            rows.append(row)
+    return rows
+
+
 # ---------------------------------------------------------------------------
 # 3) Fuga clase-captura
 # ---------------------------------------------------------------------------
@@ -450,13 +492,17 @@ def run(df: pd.DataFrame, out_dir: Path = OUT) -> dict:
 
     ga_rows = []
     sr_rows = []
+    ts_rows = []
     for scheme, data in [("temporal", temporal), ("grouped", grouped)]:
         ga_rows.extend(group_ablation_rows(data, scheme))
         sr_rows.extend(simple_rule_rows(data, scheme))
+        ts_rows.extend(two_sided_rule_rows(data, scheme))
     group_ab = pd.DataFrame(ga_rows)
     simple_rule = pd.DataFrame(sr_rows)
+    two_sided = pd.DataFrame(ts_rows)
     group_ab.to_csv(out_dir / "shortcut_group_ablation.csv", index=False)
     simple_rule.to_csv(out_dir / "shortcut_simple_rule.csv", index=False)
+    two_sided.to_csv(out_dir / "shortcut_two_sided_rule.csv", index=False)
 
     leakage = capture_leakage_analysis(df)
     (out_dir / "shortcut_capture_leakage.json").write_text(
@@ -496,6 +542,15 @@ def run(df: pd.DataFrame, out_dir: Path = OUT) -> dict:
             .sort_values(["balanced_accuracy", "recall_attack"], ascending=False)
             .head(4)[["feature", "direction", "balanced_accuracy", "macro_f1",
                       "pr_auc", "fpr", "recall_attack"]]
+            .round(4).to_dict(orient="records")
+            for split in ("temporal", "grouped")
+        },
+        "best_two_sided_rules_p99": {
+            split: two_sided[(two_sided["split"] == split) &
+                             (two_sided["threshold_policy"] == "p99_benign_val")]
+            .sort_values(["balanced_accuracy", "recall_attack"], ascending=False)
+            .head(4)[["feature", "rule", "balanced_accuracy", "macro_f1",
+                      "pr_auc", "fpr", "recall_attack", "roc_auc"]]
             .round(4).to_dict(orient="records")
             for split in ("temporal", "grouped")
         },

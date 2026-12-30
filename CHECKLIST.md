@@ -2,7 +2,7 @@
 
 > **Regla:** este documento se actualiza en **cada avance**, antes de cerrar la tarea.
 > Cada ítem marcado debe llevar **evidencia verificable** (comando, log, commit o archivo).
-> Última actualización: **2026-12-30 17:11** · Último commit: ver `git log -1`.
+> Última actualización: **2026-12-30 18:45** · Último commit: ver `git log -1`.
 
 ---
 
@@ -11,7 +11,7 @@
 - **Rama:** `main`, árbol limpio.
 - **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
 - **Meta vigente (2026-12-30):** ya no es entregar el 5 de enero; el 5 de enero pasa a hito interno. El objetivo es un aporte sólido en 3 capas: metodológica (detección real vs. artefacto), algorítmica (detector calibrado o demostrar que lo simple basta) y sistémica (latencia, energía, FL, tráfico propio).
-- **Hito activo:** M1, M2, M3 y **M4 cerrados**; **Bloque A ejecutado y revisado (puntos 1–5)**; **simulación federada `src/fl_sim.py` ejecutada** (K_FL=5 y K_FL=3, 3 semillas); **Fase 0 (auditoría de validez y atajos) completada** (`validity_audit.py`, `shortcut_audit.py`, 31 tests OK). **Puerta 1 disparada** (§4.3). **Siguiente: Fase 1 — benchmark difícil**; después Fase 2 — testbed propio.
+- **Hito activo:** M1, M2, M3 y **M4 cerrados** (M4 regenerado tras corregir `payload_len`); **Bloque A ejecutado y revisado (puntos 1–5)**; **simulación federada `src/fl_sim.py` ejecutada** (K_FL=5 y K_FL=3, 3 semillas); **Fase 0 (auditoría de validez y atajos) completada y regenerada con `payload_len` corregido** (`validity_audit.py`, `shortcut_audit.py`, 40 tests OK). **Puerta 1 sigue disparada** (§4.3). **Siguiente: Fase 1 — benchmark difícil** (datos propios o escenario difícil con el testbed); después Fase 2 — testbed propio.
 - **Skills activas para siguientes pasos:** `tflite-micro-integration`, `mqtt-security`, `research-paper-writing` (instaladas en `~\.agents\skills`); `session-guard` cargada; `scientific-thinking-scholar-evaluation`, `ml-pipeline-workflow`, `python-testing-patterns`, `documentation-and-adrs` revisadas desde disco. El catálogo actual no expone algunas como invocables; se usan sus `SKILL.md` como guía.
 - **VS Code:** funciona con la carpeta `firmware/` como raíz del workspace; extensión ESP-IDF 2.3.0, `idf.currentSetup` en `firmware/.vscode/settings.json`, target `esp32s3`, puerto COM3.
 - **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
@@ -25,7 +25,7 @@
 | M1 | Compila, flashea por COM3 y apaga LED RGB WS2812 | ✅ Hecho | Commit `455a988`; log real: chip ESP32‑S3 rev v0.2, 2 núcleos, 16 MB flash, 8 MB PSRAM, heap interno 380959 B, PSRAM 8386156 B; `WS2812 limpiado` en GPIOs 48/38/21/47 |
 | M2 | Wi‑Fi LAB + MQTT con `node_1` y ACL mínima | ✅ Hecho | Commit `0afdf4c`; log real: IP `192.168.100.94`, MQTT conectado como `node_1`, suscrito a `mirror/node_1/#`, `hello` en `alerts/node_1` con PUBACK; `gw` publica en `mirror/node_1/test` y la placa lo recibe. Re‑verificado 2026‑12‑30 desde VS Code (build+flash+monitor): `SUBACK msg_id=21873`, `PUBACK msg_id=14561`, `alive heap interno=262195 B RSSI=-62/-58 dBm` |
 | M3 | Ventana `W=50` + features `d=12` sobre tráfico MQTT recibido | ✅ Hecho | `firmware/main/features.[ch]`, `firmware/main/main.c` (parseo cJSON + reensamblado), `src/features.py`, `src/sim_envelopes.py`; build IDF OK, flash COM3 OK; log real: escenario normal `pub=10.2041 ia_mean=100.0000 tlen=8.0000 tdepth=2.0000 ntop=1.0000 plen=24.0000` y escenario flood `pub=45.9184 sub=5.1020 ia_mean=20.0000 ia_std=0.0000 tlen=9.0000 tdepth=3.0000 ntop=7.0000 ent=2.8057 qos=1.5000 retain=0.2000 plen=60.7800 plen_std=27.4060`, igual a Python (±0.0001); 12 tests Python OK |
-| M4 | Inferencia TFLM INT8 + medición de recursos (flash/SRAM/latencia) | ✅ Hecho | `models/AE_MQTT_int8.tflite` (9 056 B; 2 164 params; solo ops `FULLY_CONNECTED`); `firmware/main/inference.cc`, `model_data.c`; build IDF OK (imagen 1 028 684 B; DIRAM 132 022/341 760 = 38.63 %); flash COM3 OK; log real: `TFLM listo: arena_usada=2108 B de 8192 B`, `M4 golden rc=0 score=0.00026063 (esperado ~0.00026329)`, `M4 score=... infer_us=394`; `out/int8_metrics.csv` y `out/int8_compare.json` |
+| M4 | Inferencia TFLM INT8 + medición de recursos (flash/SRAM/latencia) | ✅ Hecho (regenerado con datos corregidos) | `models/AE_MQTT_int8.tflite` (9 056 B; 2 164 params; 6 ops `FULLY_CONNECTED`); `firmware/main/inference.cc`, `model_data.c`; build IDF OK (imagen 1 028 684 B; DIRAM 132 022/341 760 = 38.63 %); flash COM3 OK; log real: `TFLM listo: arena_usada=2108 B de 8192 B`, `M4 golden rc=0 score=0.00346292 (TFLite ~0.00453693; deriva TFLM 1 LSB)`, `M4 score=42308.843750 thr=0.004543 anomaly=1 infer_us=391–405` (mediana ~394 µs); `out/int8_metrics.csv`, `out/int8_compare.json` |
 
 ### 2.1 Métricas del build base (ESP-IDF Size, 2026-12-30)
 
@@ -61,14 +61,15 @@ Comando: `. 'C:\Espressif\tools\Microsoft.v6.1.1.PowerShell_profile.ps1'; idf.py
 |---|---|
 | Modelo INT8 | `models/AE_MQTT_int8.tflite` — 9 056 B (FP32 Keras 66 694 B; 2 164 params) |
 | Ops TFLM | 6 × `FULLY_CONNECTED` (resolver con 1 op registrada) |
-| Cuantización | input int8 scale `0.03079828`, zp `-6`; output int8 scale `0.03140150`, zp `-8` |
+| Cuantización | input int8 scale `0.0315958634`, zp `-3`; output int8 scale `0.0317353606`, zp `-6` |
+| Umbrales | FP32 p95/p99 `0.000920`/`0.002777`; INT8 `0.004543`/`0.006941`; firmware p95 `0.0045425161` |
 | Imagen total | 1 028 684 B (Flash Code 745 622 B; Flash Data 166 700 B) |
 | DIRAM usada / total | 132 022 / 341 760 B (38.63 %), libres 209 738 B |
 | IRAM | 16 384 / 16 384 B (100 %) |
 | Arena TFLM | 2 108 B usados de 8 192 B reservados |
 | Heap interno en arranque | 308 127 B |
-| Vector dorado en placa | score `0.00026063` vs host `0.00026329` (rc=0) |
-| Latencia de inferencia | `infer_us=394` (≈0.39 ms; medición de una muestra, sin p50/p95 aún) |
+| Vector dorado en placa | TFLM `score=0.00346292` vs TFLite host `0.00453693` (rc=0); diferencia por 1 LSB en dos salidas INT8 TFLM vs TFLite, benigno sigue bajo umbral |
+| Latencia de inferencia | `infer_us=391–405` en 60 ventanas `normal` simuladas (mediana ~394 µs; ~0.39 ms) |
 | Dependencia nueva | `espressif/esp-tflite-micro ^1.4.0` en `firmware/main/idf_component.yml` |
 
 ---
@@ -147,15 +148,16 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 ## 4. Pipeline de datos y modelos
 
 - [x] `data/` con MQTTset descargado y procesado — zip 879 MB en `data/raw/mqttset.zip` (ignorado); CSV crudos 3.4 GB; `src/prepare_mqttset.py` generó **62 451 ventanas** (61 274 benignas, 1 177 de ataque) en `data/processed/mqttset_windows.csv` (ignorado)
+- [x] **Bug `payload_len` corregido (2026-12-30)**: antes `payload_len = mqtt.len` (longitud restante MQTT, incluía topic/variable header); ahora PUBLISH = `max(mqtt.len - 2 - len(topic_crudo_utf8) - (2 si QoS>0), 0)` y control = 0, según contrato de `features.py`. Cambiaron 62 451 ventanas (`payload_len_mean`, máx. delta 70.02 B); medianas nuevas benigno/malaria/malformed/flood = 1.36/99.52/1.84/2.44, bruteforce/slowite = 0.00. Evidencia: `out/payloadlen_fix_audit.json`, `tests/test_prepare_mqttset.py`; estado previo en tag `pre-payloadlen-fix` (`95bac05`)
 - [x] Contrato del sobre MQTT + ventana `W=50` + 12 features (`src/features.py`, `src/sim_envelopes.py`, `src/README.md`) — 12 tests OK; paridad firmware↔Python verificada en placa
 - [x] Split anti‑fuga (`src/baseline.py`) — temporal con purge 50 (70/15/15) y agrupado por día/captura; manifiestos `data/processed/splits_*.json`, `out/split_summary.csv` y auditoría `out/split_audit.json`
 - [x] Auditoría del purge: **100 ventanas** faltantes = 50 en `train-val` (`legitimate_1w:42601..42650`) + 50 en `val-test` (`legitimate_1w:52018..52067`), **0 ataques**; agrupado sin descartes ni solapamiento
 - [x] Modelo principal **AE‑MQTT** (autoencoder denso `12→32→16→8→16→32→12`, solo benigno, salida **linear**) y comparaciones MLP, Random Forest, Mahalanobis, PCA e **Isolation Forest** — `out/baseline_metrics.csv`, `out/baseline_metrics_summary.csv`, `models/AE_MQTT_fp32.keras`, `models/AE_MQTT_scaler.json`; 3 semillas 42/43/44
 - [x] Métricas completas: balanced accuracy, macro‑F1, PR‑AUC, FPR, precisión/recall/F1 por clase, TN/FP/FN/TP y recall por familia (`malaria`, `malformed`, `bruteforce`, `slowite`, `flood`)
-- [x] Umbrales **p95 y p99** calibrados solo con validación benigna — AE p95→p99: temporal bal_acc 0.9752→0.9948, FPR 0.0496→0.0104, precisión ataque 0.121→0.398; grouped bal_acc 0.9753→0.9953, FPR 0.0493→0.0094, precisión 0.865→0.971
-- [x] MLP diagnosticado (`out/mlp_debug.json`): train AUC 1.0, val AUC 0.5 en 2/3 semillas; probados `class_weight` 1/10/50/100, 120 épocas y monitores `val_loss`/`val_auc`; no es bug, es falta de representatividad de ataques (49 en train vs malaria/malformed en test)
-- [x] Ablación (`out/feature_ablation.csv`): una característica sola (`topic_len_mean`, `payload_len_std`) ya da bal_acc ≈ 0.975 y PR‑AUC 1.0 → **riesgo de atajo**; drop‑one con AE no cambia el resultado; `retain_ratio` constante 0
-- [x] Activación de salida (`out/ae_activation_comparison.csv`): `linear` vs `tanh` casi idénticos (temporal 0.9752/0.5955 vs 0.9749/0.5941); se mantiene `linear`
+- [x] Umbrales **p95 y p99** calibrados solo con validación benigna — AE p95→p99: temporal bal_acc 0.9745→0.9951, FPR 0.0509→0.0097, precisión ataque 0.1186→0.4156; grouped bal_acc 0.9754→0.9952, FPR 0.0492→0.0096, precisión 0.8652→0.9706 (cifras regeneradas tras corregir `payload_len`)
+- [x] MLP diagnosticado (`out/mlp_debug.json`): train AUC 1.0, val AUC 0.5 en 2/3 semillas; probados `class_weight` 1/10/50/100, 120 épocas y monitores `val_loss`/`val_auc`; no es bug, es falta de representatividad de ataques (49 en train vs malaria/malformed en test). En dato corregido temporal bal_acc 0.6720 / grouped 0.5003
+- [x] Ablación (`out/feature_ablation.csv`): una característica sola (p95: `topic_len_mean` 0.9745/0.9745; `payload_len_std` 0.9738/0.9734; `payload_len_mean` 0.9727/0.9721) ya roza al AE y da PR‑AUC 1.0 → **riesgo de atajo**; drop‑one con AE queda 0.9719–0.9775; `retain_ratio` constante 0
+- [x] Activación de salida (`out/ae_activation_comparison.csv`): `linear` (temporal bal_acc/macro-F1 0.9745/0.5930; agrupado 0.9754/0.9512) vs `tanh` (0.9751/0.5952; 0.9759/0.9523), diferencia ~0.0006; se mantiene `linear`
 - [x] `src/fl_sim.py` (local-only, FedAvg/FedProx con `τ_k` local) — ejecutado: `out/fl_metrics.csv`, `out/fl_convergence.csv`, `out/fl_partition.json`
 - [x] Cuantización INT8 → `models/AE_MQTT_int8.tflite` — 9 056 B; métricas FP32 vs INT8 en `out/int8_metrics.csv` y `out/int8_compare.json`
 - [ ] Ataques propios + captura etiquetada (compuerta 2 ene 12:00) — pendiente
@@ -164,20 +166,22 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 
 | Split | Modelo | Umbral | Bal. acc | Macro‑F1 | PR‑AUC | FPR | Recall ataque |
 |---|---|---|---:|---:|---:|---:|---:|
-| temporal | **AE‑MQTT** | p95 | 0.9752 | 0.5955 | 1.0000 | 0.0496 | 1.0000 |
-| temporal | **AE‑MQTT** | p99 | 0.9948 | 0.7822 | 1.0000 | 0.0104 | 1.0000 |
-| temporal | MLP | 0.5 | 0.8148 | 0.8781 | 0.8808 | 0.0000 | 0.6296 |
-| temporal | RandomForest | 0.5 | 0.8571 | 0.9161 | 1.0000 | 0.0000 | 0.7143 |
-| temporal | Mahalanobis | p95 | 0.9753 | 0.5960 | 1.0000 | 0.0493 | 1.0000 |
-| temporal | PCA | p95 | 0.9754 | 0.5962 | 1.0000 | 0.0492 | 1.0000 |
-| temporal | IsolationForest | p95 | 0.9744 | 0.5924 | 0.3659 | 0.0512 | 1.0000 |
-| grouped | **AE‑MQTT** | p95 | 0.9753 | 0.9512 | 1.0000 | 0.0493 | 1.0000 |
-| grouped | **AE‑MQTT** | p99 | 0.9953 | 0.9903 | 1.0000 | 0.0094 | 1.0000 |
-| grouped | MLP | 0.5 | 0.5015 | 0.4349 | 0.2396 | 0.0000 | 0.0030 |
-| grouped | RandomForest | 0.5 | 0.9898 | 0.9932 | 1.0000 | 0.0000 | 0.9795 |
-| grouped | Mahalanobis | p95 | 0.9751 | 0.9507 | 1.0000 | 0.0498 | 1.0000 |
+| temporal | **AE‑MQTT** | p95 | 0.9745 | 0.5930 | 1.0000 | 0.0509 | 1.0000 |
+| temporal | **AE‑MQTT** | p99 | 0.9951 | 0.7909 | 1.0000 | 0.0097 | 1.0000 |
+| temporal | MLP | 0.5 | 0.6720 | 0.7384 | 0.7951 | 0.0000 | 0.3439 |
+| temporal | RandomForest | 0.5 | 0.7857 | 0.8629 | 0.9527 | 0.0000 | 0.5714 |
+| temporal | Mahalanobis | p95 | 0.9744 | 0.5924 | 1.0000 | 0.0512 | 1.0000 |
+| temporal | PCA | p95 | 0.9753 | 0.5958 | 1.0000 | 0.0494 | 1.0000 |
+| temporal | IsolationForest | p95 | 0.9754 | 0.5962 | 0.4200 | 0.0492 | 1.0000 |
+| grouped | **AE‑MQTT** | p95 | 0.9754 | 0.9512 | 1.0000 | 0.0492 | 1.0000 |
+| grouped | **AE‑MQTT** | p99 | 0.9952 | 0.9901 | 1.0000 | 0.0096 | 1.0000 |
+| grouped | MLP | 0.5 | 0.5003 | 0.4324 | 0.2376 | 0.0000 | 0.0006 |
+| grouped | RandomForest | 0.5 | 0.9853 | 0.9902 | 1.0000 | 0.0000 | 0.9706 |
+| grouped | Mahalanobis | p95 | 0.9730 | 0.9467 | 1.0000 | 0.0540 | 1.0000 |
 | grouped | PCA | p95 | 0.9744 | 0.9494 | 1.0000 | 0.0512 | 1.0000 |
-| grouped | IsolationForest | p95 | 0.9746 | 0.9498 | 0.9996 | 0.0507 | 1.0000 |
+| grouped | IsolationForest | p95 | 0.9739 | 0.9484 | 0.9994 | 0.0522 | 1.0000 |
+
+> Cifras regeneradas tras corregir `payload_len` (2026-12-30 ~17:50–18:14). Resultados anteriores preservados en tag `pre-payloadlen-fix` (`95bac05`). Precisión ataque AE: temporal p95 0.1186 / p99 0.4156; agrupado p95 0.8652 / p99 0.9706.
 
 ### 4.2 Simulación federada no-IID (`out/fl_metrics.csv`, media de 3 semillas)
 
@@ -195,47 +199,48 @@ Conclusión preliminar: con MQTTset y 3 semillas, **local-only, FedAvg y FedProx
 
 Limitaciones registradas: en MQTTset cliente→broker `retain_ratio` es 0; el split temporal deja `malaria` en train y prueba solo `malformed`/`bruteforce`; la validación temporal no tiene ataques; el MLP agrupado memoriza las 2 familias del train y no generaliza a malaria/malformed; el umbral p95 produce FPR ≈ 5 %; **una sola característica (`topic_len_mean`/`payload_len_std`) ya separa casi todo → riesgo de atajo de captura**.
 
-### 4.3 Fase 0 — Auditoría de validez y atajos (2026-12-30)
+### 4.3 Fase 0 — Auditoría de validez y atajos (2026-12-30, datos con `payload_len` corregido)
 
-Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`; tests: `tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`; **31 tests OK**. Evidencia: `out/validity_*` y `out/shortcut_*` (detalle en `src/README.md`, sección «Fase 0»). La auditoría reentrena los 6 modelos con la misma partición/semillas que `src/baseline.py`; `--reuse-scores` permite reanalizar sin reentrenar.
+Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`; tests: `tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`, `tests/test_prepare_mqttset.py`; **40 tests OK**. Evidencia: `out/validity_*` y `out/shortcut_*` (detalle en `src/README.md`, sección «Fase 0»). La auditoría reentrena los 6 modelos con la misma partición/semillas que `src/baseline.py`; `--reuse-scores` permite reanalizar sin reentrenar. Las cifras de esta sección sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
 
 **Métricas threshold-free e igualdad a igual FPR (test, media 3 semillas):**
 
 | Modelo | ROC-AUC temp/group | PR-AUC temp/group | Mejor bal. acc temp/group | Recall @FPR 1 % temp/group | Recall @FPR 5 % temp/group |
 |---|---:|---:|---:|---:|---:|
 | AE-MQTT | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
-| RandomForest | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
+| RandomForest | 0.9762 / 1.0000 | 0.9527 / 1.0000 | 0.9762 / 1.0000 | 0.9524 / 1.0000 | 0.9524 / 1.0000 |
 | Mahalanobis | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
 | PCA | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 | 1.0000 / 1.0000 |
-| IsolationForest | 0.9903 / 0.9999 | 0.3659 / 0.9996 | 0.9901 / 0.9967 | 0.6508 / 1.0000 | 1.0000 / 1.0000 |
-| MLP | 0.8870 / 0.0033 | 0.8808 / 0.2396 | 0.9397 / 0.5015 | 0.8783 / 0.0033 | 0.8836 / 0.0033 |
+| IsolationForest | 0.9945 / 0.9998 | 0.4200 / 0.9994 | 0.9946 / 0.9954 | 0.9312 / 0.9961 | 1.0000 / 1.0000 |
+| MLP | 0.8022 / 0.0076 | 0.7951 / 0.2376 | 0.8968 / 0.5015 | 0.7937 / 0.0050 | 0.7937 / 0.0071 |
 
-- **A igual FPR** (umbral sobre benignos de test, tie-aware): AE-MQTT, Mahalanobis y PCA son idénticos: temporal bal. acc 0.9950 (FPR 1 %) / 0.9750 (FPR 5 %); agrupado 0.9951 / 0.9751; recall ataque 1.0. RandomForest logra recall 1.0 con FPR realizado 0.0000 (sus benignos valen 0.0). Isolation Forest: temporal recall 0.6508 a FPR 1 % (1.0 a FPR 5 %); agrupado 1.0.
-- **Saturación del umbral AE-MQTT**: FPR nominal 5.0/1.0 % de validación → real en test 4.96/1.04 % (temporal) y 4.93/0.94 % (agrupado); KS val-test 0.0141 / 0.0110; benignos de validación únicos 0.9998 (sin empates masivos).
+- **A igual FPR** (umbral sobre benignos de test, tie-aware): AE-MQTT, Mahalanobis y PCA son idénticos: temporal bal. acc 0.9950 (FPR 1 %) / 0.9750 (FPR 5 %); agrupado 0.9951 / 0.9751; recall ataque 1.0. RandomForest agrupado recall 1.0 con FPR realizado 0.0000; temporal recall 0.9524 con FPR 0.0002 (bal. acc 0.9761). Isolation Forest temporal recall 0.9312/1.0 a FPR 1/5 %; agrupado 0.9961/1.0.
+- **Saturación del umbral AE-MQTT**: FPR nominal 5.0/1.0 % de validación → real en test 5.09/0.97 % (temporal) y 4.92/0.96 % (agrupado); KS val-test 0.0085 / 0.0130; benignos de validación únicos 0.9997/0.9998 (sin empates masivos).
 
 | Split | Política | FPR real | Recall | Mín. ataque / umbral | Mediana ataque / umbral | Ataques > máx. benigno test | Fracción meseta |
 |---|---|---:|---:|---:|---:|---:|---:|
-| temporal | p95 | 0.0496 | 1.0 | 3.43e6 | 1.24e7 | 100 % | 0.0278 |
-| temporal | p99 | 0.0104 | 1.0 | 9.66e5 | 3.59e6 | 100 % | 0.0278 |
-| grouped | p95 | 0.0493 | 1.0 | 1.71e7 | 7.36e8 | 100 % | ~1e-5 |
-| grouped | p99 | 0.0094 | 1.0 | 4.32e6 | 1.98e8 | 100 % | ~1e-5 |
+| temporal | p95 | 0.0509 | 1.0 | 1.74e4 | 1.30e6 | 100 % | 2.4e-4 |
+| temporal | p99 | 0.0097 | 1.0 | 4.82e3 | 3.30e5 | 100 % | 2.4e-4 |
+| grouped | p95 | 0.0492 | 1.0 | 2.53e4 | 1.10e9 | 100 % | ~1e-8 |
+| grouped | p99 | 0.0096 | 1.0 | 7.50e3 | 3.20e8 | 100 % | ~1e-8 |
 
 - **Recall por familia (AE)**: 1.0 en todas las familias del split (temporal: malformed 34, bruteforce 29; agrupado: malaria 1089, malformed 34). No hay familia difícil en MQTTset una vez separadas las capturas.
 
-**Ablación por grupos / regla simple (`out/shortcut_group_ablation.csv`, `out/shortcut_simple_rule.csv`):**
-- Mahalanobis solo-grupo p95 (temp/group): `topic` 0.9707/0.9682; `timing` 0.9748/0.9740; `payload` 0.9745/0.9731; `protocol` degenera (FPR 100 %; `qos_mean` benigno constante 0). AE completo 0.9752/0.9753; `drop_group` no cambia (0.9724–0.9753).
-- Regla simple `payload_len_mean > umbral p95 benigno val` (dirección aprendida en train): temporal bal. acc **0.9739**, macro-F1 0.5906, FPR 0.0521, recall 1.0, ROC-AUC 1.0; agrupado **0.9747**, macro-F1 0.9499, FPR 0.0506, recall 1.0. Iguala al AE-MQTT a 4 decimales → **Puerta 1 disparada**.
+**Ablación por grupos / regla simple (`out/shortcut_group_ablation.csv`, `out/shortcut_simple_rule.csv`, `out/shortcut_two_sided_rule.csv`):**
+- Mahalanobis solo-grupo p95 (temp/group): `topic` 0.9707/0.9682; `timing` 0.9748/0.9740; `payload` 0.9753/0.9741; `protocol` degenera (FPR 100 %; `qos_mean` benigno constante 0). AE completo 0.9745/0.9754; `drop_group` queda en 0.9720–0.9747.
+- Regla de una cara `payload_len_mean > umbral p95 benigno val` (dirección aprendida en train): temporal bal. acc **0.7193**, FPR 0.117, recall 0.556; agrupado mejor `topic_len_mean` **0.9570**, FPR 0.057, recall 0.971. Ninguna regla de una cara iguala ahora al AE.
+- Regla de dos caras `|z|` respecto a train benigno con umbral p99: `payload_len_mean` temporal bal. acc **0.9946**, FPR 0.0109, recall 1.0, ROC/PR-AUC 1.0; agrupado **0.9956**, FPR 0.0087, recall 1.0. `payload_len_std` da 0.9953/0.9949. Iguala o supera al AE p99 (0.9951/0.9952) → **Puerta 1 sigue disparada**.
 
 **Fuga clase-captura (`out/shortcut_capture_leakage.json`):**
 - 5 familias de ataque = **5 capturas** (malaria 1089, malformed 34, bruteforce 29, slowite 20, flood 5 ventanas); benigno = 1 captura estacionaria de 8 días.
-- **0** ventanas de ataque dentro del rango temporal benigno; separación mínima 73.39 s (flood), resto 1.5e5–2.8e7 s. Ningún cliente de ataque coincide con los 5 clientes benignos.
-- **100 %** de las ventanas de ataque tiene ≥1 feature fuera del rango benigno train p0.5–p99.5 (media 7.86–10.0 de 12 features fuera).
-- RF con CV identifica la **captura** con exactitud 0.99997 y macro-F1 **0.9893** desde las 12 features; identifica el **día benigno** con exactitud 0.131 y macro-F1 0.1247 (azar 0.125). Deriva benigna máxima entre días: 0.047 desviaciones; KS 0.0224.
-- Distancia de centroides al centroide benigno (unidades estandarizadas): días benignos 0.01–0.05; capturas de ataque 147.6–27 764.7.
+- **0** ventanas de ataque dentro del rango temporal benigno; separación mínima 73.39 s (flood), resto 1.55e5–2.80e7 s. Ningún cliente de ataque coincide con los 5 clientes benignos.
+- **100 %** de las ventanas de ataque tiene ≥1 feature fuera del rango benigno train p0.5–p99.5 (media 7.4–10.0 de 12 features fuera: bruteforce 8.07, flood 7.40, malaria 10.00, malformed 8.94, slowite 8.00).
+- RF con CV identifica la **captura** con exactitud 0.99995 y macro-F1 **0.9895** desde las 12 features; identifica el **día benigno** con exactitud 0.131 y macro-F1 0.125 (azar 0.125). Deriva benigna máxima entre días: 0.0474 desviaciones; KS 0.0224.
+- Distancia de centroides al centroide benigno (unidades estandarizadas): días benignos 0.022–0.053; capturas de ataque 77.6–27 812.7.
 
 **Solapamiento/stride y fuga por split aleatorio (`out/shortcut_overlap_stride.json`, `out/shortcut_leaky_split_demo.csv`):**
-- `stride=50`, `overlap=false`; `time_disjoint_fraction=1.0` (0 % de pares consecutivos con solape temporal). Autocorrelación lag-1 media absoluta 0.079 (benigno 0.167; razón de muestras efectivas ~0.71).
-- RF con split aleatorio estratificado 70/30 (label+familia): bal. acc 1.0000, macro-F1 1.0000, recall 1.0, FPR 0; con split agrupado: 0.9898 / 0.9932 / 0.9795 / 0. El techo ya estaba saturado, pero el split aleatorio elimina la duda de memorización de captura.
+- `stride=50`, `overlap=false`; `time_disjoint_fraction=1.0` (0 % de pares consecutivos con solape temporal). Autocorrelación lag-1 media absoluta en benigno 0.149 (razón de muestras efectivas ~0.74).
+- RF con split aleatorio estratificado 70/30 (label+familia): bal. acc 1.0000, macro-F1 1.0000, recall 1.0, FPR 0; con split agrupado: 0.9853 / 0.9902 / 0.9706 / 0. El techo ya estaba saturado, pero el split aleatorio elimina la duda de memorización de captura.
 
 ---
 
@@ -260,8 +265,9 @@ Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`; tests: `tests/
 
 | Fecha | Qué se hizo | Evidencia / commit |
 |---|---|---|
-| 2026-12-30 17:11 | Fase 0 completada: auditoría de validez (threshold-free, igual FPR, saturación, por familia) y de atajos (ablación por grupos, regla simple, fuga clase-captura, stride, split aleatorio). **Puerta 1 disparada**: `payload_len_mean` con umbral simple iguala al AE (bal. acc 0.9739/0.9747 vs 0.9752/0.9753); captura identificable macro-F1 0.9893 vs día benigno 0.1247. Siguiente: Fase 1 benchmark difícil | `src/validity_audit.py`, `src/shortcut_audit.py`, `tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`, `out/validity_*`, `out/shortcut_*`, `src/README.md`; 31 tests OK; este commit |
-| 2026-12-30 16:29 | M4 completado: AE-MQTT INT8 (9 056 B), TFLM en ESP32-S3, golden en placa `0.00026063`, arena 2 108/8 192 B, inferencia 394 µs; simulación FL no-IID K_FL=5/3 con FedAvg/FedProx/local-only (3 semillas) | `src/quantize.py`, `src/export_tflm.py`, `firmware/main/inference.cc`, `firmware/main/model_data.c`, `out/int8_*.csv/json`, `out/fl_*.csv/json`; build+flash+monitor OK; este commit |
+| 2026-12-30 18:45 | Corregido bug `payload_len` (antes `mqtt.len` incluía topic/header; ahora payload de aplicación), regenerados 62 451 ventanas, baseline, Fase 0, INT8, TFLM en placa y `out/validity_*`/`out/shortcut_*`. **Puerta 1 se mantiene**: regla de dos caras `|z|` con `payload_len_mean` p99 iguala/supera al AE (0.9946/0.9956 vs 0.9951/0.9952) y captura identificable (macro-F1 0.9895 vs día benigno 0.125); ninguna regla de una cara iguala tras el arreglo. M4 regenerado: golden TFLM 0.00346292 vs TFLite 0.00453693 (1 LSB), `infer_us` 391–405 (mediana ~394 µs) | `src/prepare_mqttset.py`, `tests/test_prepare_mqttset.py`, `src/validity_audit.py`, `src/shortcut_audit.py`, `out/payloadlen_fix_audit.json`, `out/baseline_metrics.csv`, `out/validity_*`, `out/shortcut_*`, `out/int8_metrics.csv`, `out/int8_compare.json`, `firmware/main/inference.cc`, `firmware/main/main.c`; 40 tests OK; este commit |
+| 2026-12-30 17:11 | Fase 0 completada: auditoría de validez (threshold-free, igual FPR, saturación, por familia) y de atajos (ablación por grupos, regla simple, fuga clase-captura, stride, split aleatorio). **Puerta 1 disparada** (cifras sustituidas por la fila 18:45 tras corregir `payload_len`): `payload_len_mean` con umbral simple iguala al AE (bal. acc 0.9739/0.9747 vs 0.9752/0.9753); captura identificable macro-F1 0.9893 vs día benigno 0.1247. Siguiente: Fase 1 benchmark difícil | `src/validity_audit.py`, `src/shortcut_audit.py`, `tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`, `out/validity_*`, `out/shortcut_*`, `src/README.md`; 31 tests OK; commit `95bac05` |
+| 2026-12-30 16:29 | M4 completado: AE-MQTT INT8 (9 056 B), TFLM en ESP32-S3, golden en placa `0.00026063`, arena 2 108/8 192 B, inferencia 394 µs; simulación FL no-IID K_FL=5/3 con FedAvg/FedProx/local-only (3 semillas) (golden previo, sustituido en fila 18:45) | `src/quantize.py`, `src/export_tflm.py`, `firmware/main/inference.cc`, `firmware/main/model_data.c`, `out/int8_*.csv/json`, `out/fl_*.csv/json`; build+flash+monitor OK; commit `c853f8e` |
 | 2026-12-30 16:05 | Instaladas 3 skills externas (`tflite-micro-integration`, `mqtt-security`, `research-paper-writing`); cargada `session-guard`; plan de siguientes pasos contrastado con `Plan ISIS/00_plan_5_enero.md` y memoria; desviaciones por hardware/Docker registradas | `~\.agents\skills\*`; `CHECKLIST.md`; este commit |
 | 2026-12-30 15:46 | Revisión puntos 1–5: auditoría del purge (100 ventanas), métricas por clase/familia, umbrales p95/p99, MLP diagnosticado, Isolation Forest, ablación de características y comparación linear/tanh | `src/baseline.py`, `out/split_audit.json`, `out/baseline_metrics*.csv`, `out/mlp_debug.json`, `out/feature_ablation.csv`, `out/ae_activation_comparison.csv`; 16 tests OK; commit `3b2690e` |
 | 2026-12-30 14:48 | Bloque A: descargado MQTTset (Kaggle/DOI), convertido a 62 451 ventanas, splits anti-fuga, entrenados AE-MQTT + MLP/RF/Mahalanobis/PCA (3 semillas) y guardadas métricas/modelo FP32 | `src/prepare_mqttset.py`, `src/baseline.py`, `out/*.csv`, `models/AE_MQTT_fp32.keras`; 15 tests OK; commit `5fb6287` |
@@ -285,7 +291,7 @@ Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`; tests: `tests/
 
 ## 8. Bloqueos / riesgos (2026-12-30)
 
-- **Artefacto de captura en MQTTset (riesgo confirmado, Puerta 1):** las métricas del Bloque A no se sostienen como evidencia de superioridad del AE. `payload_len_mean` con un solo umbral iguala al AE; cada familia atacante es una captura con distinta hora, cliente y huella de 12 features; el RF identifica la captura con macro-F1 0.9893 y el AE/Mahalanobis/PCA/RF logran ROC-AUC 1.0000. El AE satura: ataque mínimo ≥ 9.7e5× el umbral p99 y 100 % de ataques por encima del máximo benigno de test.
+- **Artefacto de captura en MQTTset (riesgo confirmado, Puerta 1):** las métricas del Bloque A no se sostienen como evidencia de superioridad del AE. Con `payload_len` corregido, la regla de dos caras `|z|` con `payload_len_mean` p99 iguala/supera al AE (bal. acc 0.9946 temporal / 0.9956 agrupado vs 0.9951/0.9952); cada familia atacante es una captura con distinta hora, cliente y huella de 12 features; el RF identifica la captura con macro-F1 0.9895. El AE satura: ataque mínimo ≥ 4.8e3× el umbral p99 (mediana ≥ 3.2e8×) y 100 % de ataques por encima del máximo benigno de test.
 - **Sesgo de prevalencia y familias:** el split temporal deja solo malformed/bruteforce en test; el agrupado solo malaria/malformed. Cualquier afirmación por familia está limitada a 2 familias por split.
 - **Autocorrelación benigna:** razón de muestras efectivas ~0.71 (lag-1 0.167); los 61 274 ventanas benignas no son independientes.
 - **Hardware:** solo 1 ESP32-S3 (COM3); sin segunda placa ni INA219/Arduino UNO → Fases 4/5 (FL real, energía) quedan como simulación/estimación (Puerta 4 activa).

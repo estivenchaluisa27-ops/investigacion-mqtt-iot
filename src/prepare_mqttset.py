@@ -14,7 +14,12 @@ Decisiones de mapeo (documentadas en src/README.md):
   tratado como evento de conexion), 14 -> disconnect. Otros msgtypes MQTT
   (PUBACK/PING/SUBACK/...) no caben en el contrato de 5 eventos y se omiten.
 - topic vacio en eventos de control -> "_session" (no vacio, <=63 bytes).
-- payload_len = mqtt.len (longitud MQTT; no se guarda el payload).
+- payload_len = bytes del payload de aplicacion (contrato de src/features.py):
+  solo PUBLISH (msgtype 3) tiene payload; se calcula
+  max(mqtt.len - 2 - len(topic_wire_utf8) - (2 si QoS > 0), 0), donde
+  mqtt.len es la longitud restante MQTT (variable header + payload).
+  Para el resto de eventos (CONNECT/SUBSCRIBE/DISCONNECT) payload_len = 0.
+  El calculo usa la longitud del topico crudo ANTES del recorte a 63 bytes.
 - source_client = mqtt.clientid si existe; si no, ip.src.
 - Ventanas NO solapadas de 50 mensajes (stride 50) por archivo/captura;
   es una muestra reproducible del flujo deslizante W=50.
@@ -71,6 +76,31 @@ def _clean_topic(raw) -> str:
     return s or "_session"
 
 
+def _raw_topic_bytes_len(raw) -> int:
+    """Longitud en bytes UTF-8 del topico crudo (antes de recortar a 63)."""
+    if raw is None or (isinstance(raw, float) and pd.isna(raw)):
+        return 0
+    s = str(raw)
+    if not s:
+        return 0
+    return len(s.encode("utf-8"))
+
+
+def _application_payload_len(msgtype: int, raw_topic, qos, mqtt_len) -> int:
+    """Bytes del payload de aplicacion segun el contrato de features.
+
+    En PUBLISH el campo mqtt.len de MQTTset/tshark es la longitud restante:
+    topic length (2) + topic + packet identifier (2 solo si QoS > 0) + payload.
+    """
+    if msgtype != 3:
+        return 0
+    if mqtt_len is None or (isinstance(mqtt_len, float) and pd.isna(mqtt_len)):
+        return 0
+    q = 0 if qos is None or (isinstance(qos, float) and pd.isna(qos)) else int(qos)
+    overhead = 2 + _raw_topic_bytes_len(raw_topic) + (2 if q > 0 else 0)
+    return max(int(mqtt_len) - overhead, 0)
+
+
 def _envelope_from_row(row) -> dict:
     msgtype = int(row["mqtt.msgtype"])
     topic = _clean_topic(row["mqtt.topic"])
@@ -88,7 +118,7 @@ def _envelope_from_row(row) -> dict:
         "topic": topic,
         "qos": 0 if pd.isna(qos) else int(qos),
         "retain": 0 if pd.isna(retain) else int(retain),
-        "payload_len": 0 if pd.isna(mlen) else int(mlen),
+        "payload_len": _application_payload_len(msgtype, row["mqtt.topic"], qos, mlen),
         "ts": float(row["frame.time_epoch"]) * 1000.0,
         "session_event": MSG_EVENT[msgtype],
     }
