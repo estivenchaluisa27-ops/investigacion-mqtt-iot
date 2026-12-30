@@ -1,0 +1,87 @@
+# CHECKLIST VIVO — Proyecto INVESTIGACION (MQTT/TinyML/FL)
+
+> **Regla:** este documento se actualiza en **cada avance**, antes de cerrar la tarea.
+> Cada ítem marcado debe llevar **evidencia verificable** (comando, log, commit o archivo).
+> Última actualización: **2026-12-30 13:45** · Último commit: `0afdf4c`.
+
+---
+
+## 1. Estado actual (2026-12-30)
+
+- **Rama:** `main`, árbol limpio.
+- **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
+- **Hito activo:** M2 cerrado; siguiente = M3/M4 (features + inferencia TFLM en placa).
+- **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
+
+---
+
+## 2. Hitos de firmware (ESP32‑S3 N16R8, ESP-IDF v6.1.1)
+
+| Hito | Descripción | Estado | Evidencia |
+|---|---|---|---|
+| M1 | Compila, flashea por COM3 y apaga LED RGB WS2812 | ✅ Hecho | Commit `455a988`; log real: chip ESP32‑S3 rev v0.2, 2 núcleos, 16 MB flash, 8 MB PSRAM, heap interno 380959 B, PSRAM 8386156 B; `WS2812 limpiado` en GPIOs 48/38/21/47 |
+| M2 | Wi‑Fi LAB + MQTT con `node_1` y ACL mínima | ✅ Hecho | Commit `0afdf4c`; log real: IP `192.168.100.94`, MQTT conectado como `node_1`, suscrito a `mirror/node_1/#`, `hello` en `alerts/node_1` con PUBACK; `gw` publica en `mirror/node_1/test` y la placa lo recibe |
+| M3 | Ventana `W=50` + features `d=12` sobre tráfico MQTT recibido | ⬜ Pendiente | — |
+| M4 | Inferencia TFLM INT8 + medición de recursos (flash/SRAM/latencia) | ⬜ Pendiente | — |
+
+---
+
+## 3. Checklist del plan (checkpoint 5 de enero 2027)
+
+Fuente: `Plan ISIS/00_plan_5_enero.md`.
+
+- [ ] Título y pregunta de investigación cerrados (`01_introduccion.md`). — *borrador existe*
+- [ ] Matriz comparativa de 20 trabajos 2024–2026 con arXiv/DOI verificados (`02_estado_del_arte.md`). — *borrador ajustado, verificación pendiente*
+- [ ] Arquitectura y metodología completas (`03_diseno_metodologia.md`). — *borrador adaptado*
+- [ ] Figura 1: arquitectura (`N_placas = 2` + `K_FL` contenedores ↔ broker ↔ gateways).
+- [ ] Tabla 1: dataset y partición.
+- [ ] Tabla 2: centralizado vs. local-only vs. FedAvg/FedProx con `τ_k` local.
+- [ ] Tabla 3: recursos en ESP32‑S3 (flash, SRAM pico, latencia p95, mJ/inferencia, bytes/ronda).
+- [ ] Figura 2: convergencia de federación (`K_FL = 5` y `K_FL = 3`, 3 semillas).
+- [ ] Párrafo de amenazas a la validez y carácter preliminar.
+- [ ] Parámetros fijos registrados (`K_FL=5`, `W=50`, `d=12`, `μ=0.01`, `τ_k` p95, macro‑F1 ≥ 0.80, 3 semillas).
+
+## 4. Pipeline de datos y modelos (pendiente)
+
+- [ ] `data/` con datasets descargados y procesados — **no existe**
+- [ ] `src/features.py` y split anti‑fuga (purge + grupos) — **no existe `src/`**
+- [ ] `src/baseline.py` y `out/baseline_metrics.csv` — pendiente
+- [ ] Cuantización INT8 → `models/detector_int8.tflite` — pendiente
+- [ ] `src/fl_sim.py` (FedAvg/FedProx) — pendiente
+- [ ] Ataques propios + captura etiquetada (compuerta 2 ene 12:00) — pendiente
+
+---
+
+## 5. Infraestructura verificada
+
+| Componente | Estado | Evidencia |
+|---|---|---|
+| Broker Mosquitto 2.1.4 (servicio Windows) | ✅ Activo | Escucha en `0.0.0.0:1883`; config en `C:\Program Files\Mosquitto\mosquitto.conf`, ACL/passwd en `C:\ProgramData\mosquitto`; IP LAN del PC `192.168.100.5`; regla firewall TCP 1883 LocalSubnet |
+| Usuarios ACL | ✅ | `node_1` (lee `mirror/node_1/#`, escribe `alerts/node_1`) y `gw` (readwrite `mirror/#`, `alerts/#`, `nodes/#`); claves fuera de git en `firmware/secrets.local.json` |
+| Firmware fuente | ✅ | `firmware/main/main.c`, `broker/setup.ps1`, `broker/mosquitto.conf`, `broker/acl` versionados |
+| Puente USB‑UART | ✅ | Único COM3 (CH343, VID_1A86 PID_55D3) |
+| Entorno Python `.venv` | ✅ | tensorflow 2.22.1, keras 3.16.0, scikit-learn 1.9.1, numpy 2.4.6, pandas 3.1.2, scipy 1.17.1, matplotlib 3.11.2, paho-mqtt 2.2.0, shap 0.51.0, esptool 5.7.0, pyserial 3.5 |
+| ESP-IDF v6.1.1 | ✅ | Instalado en `C:\Espressif\v6.1.1` (target esp32s3, flash 16MB, PSRAM octal 8MB) |
+| Docker Desktop | ⚠️ CLI 29.10.2, daemon detenido | Servicio `com.docker.service` Stopped |
+| INA219 + Arduino UNO | ❌ No disponibles | Bloquea medición energética obligatoria del 2 ene (Plan, decisión 4) |
+| Segunda ESP32‑S3 | ❌ No disponible | Restricción del usuario: solo 1 placa en esta fase |
+
+---
+
+## 6. Bitácora (más reciente arriba)
+
+| Fecha | Qué se hizo | Evidencia / commit |
+|---|---|---|
+| 2026-12-30 13:45 | Creado este checklist vivo | `CHECKLIST.md` |
+| 2026-12-30 | Firmware M2: Wi‑Fi LAB + MQTT `node_1` con ACL mínima y broker en LAN | Commit `0afdf4c` |
+| 2026-12-30 | Firmware M1: bring-up ESP-IDF + apagado LED RGB | Commit `455a988` |
+| 2026-12-30 | Estado inicial del proyecto + revisión de literatura | Commit `ebe639e` |
+
+---
+
+## 7. Cómo se actualiza
+
+1. Al terminar cada tarea: marcar el ítem (⬜→✅) y añadir la **evidencia** en la misma línea.
+2. Añadir una fila en la **Bitácora** con fecha, hecho y commit/comando.
+3. Actualizar **Estado actual** (fecha, último commit, hito activo).
+4. Si algo se desvía del plan: anotarlo en **Bloqueos / riesgos** y avisar al usuario.
