@@ -2,7 +2,7 @@
 
 > **Regla:** este documento se actualiza en **cada avance**, antes de cerrar la tarea.
 > Cada ítem marcado debe llevar **evidencia verificable** (comando, log, commit o archivo).
-> Última actualización: **2026-12-30 18:45** · Último commit: ver `git log -1`.
+> Última actualización: **2026-12-30 18:55** · Último commit: ver `git log -1`.
 
 ---
 
@@ -11,7 +11,7 @@
 - **Rama:** `main`, árbol limpio.
 - **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
 - **Meta vigente (2026-12-30):** ya no es entregar el 5 de enero; el 5 de enero pasa a hito interno. El objetivo es un aporte sólido en 3 capas: metodológica (detección real vs. artefacto), algorítmica (detector calibrado o demostrar que lo simple basta) y sistémica (latencia, energía, FL, tráfico propio).
-- **Hito activo:** M1, M2, M3 y **M4 cerrados** (M4 regenerado tras corregir `payload_len`); **Bloque A ejecutado y revisado (puntos 1–5)**; **simulación federada `src/fl_sim.py` ejecutada** (K_FL=5 y K_FL=3, 3 semillas); **Fase 0 (auditoría de validez y atajos) completada y regenerada con `payload_len` corregido** (`validity_audit.py`, `shortcut_audit.py`, 40 tests OK). **Puerta 1 sigue disparada** (§4.3). **Siguiente: Fase 1 — benchmark difícil** (datos propios o escenario difícil con el testbed); después Fase 2 — testbed propio.
+- **Hito activo:** M1, M2, M3 y **M4 cerrados** (M4 regenerado tras corregir `payload_len` y **umbral p95 recalibrado con scores TFLM reales en placa**: `0.00382812615`); **Bloque A ejecutado y revisado (puntos 1–5)**; **simulación federada `src/fl_sim.py` ejecutada** (K_FL=5 y K_FL=3, 3 semillas); **Fase 0 (auditoría de validez y atajos) completada y regenerada con `payload_len` corregido** (`validity_audit.py`, `shortcut_audit.py`, 43 tests OK). **Puerta 1 sigue disparada** (§4.3). **Siguiente: Fase 1 — benchmark difícil** (datos propios o escenario difícil con el testbed); después Fase 2 — testbed propio.
 - **Skills activas para siguientes pasos:** `tflite-micro-integration`, `mqtt-security`, `research-paper-writing` (instaladas en `~\.agents\skills`); `session-guard` cargada; `scientific-thinking-scholar-evaluation`, `ml-pipeline-workflow`, `python-testing-patterns`, `documentation-and-adrs` revisadas desde disco. El catálogo actual no expone algunas como invocables; se usan sus `SKILL.md` como guía.
 - **VS Code:** funciona con la carpeta `firmware/` como raíz del workspace; extensión ESP-IDF 2.3.0, `idf.currentSetup` en `firmware/.vscode/settings.json`, target `esp32s3`, puerto COM3.
 - **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
@@ -25,7 +25,7 @@
 | M1 | Compila, flashea por COM3 y apaga LED RGB WS2812 | ✅ Hecho | Commit `455a988`; log real: chip ESP32‑S3 rev v0.2, 2 núcleos, 16 MB flash, 8 MB PSRAM, heap interno 380959 B, PSRAM 8386156 B; `WS2812 limpiado` en GPIOs 48/38/21/47 |
 | M2 | Wi‑Fi LAB + MQTT con `node_1` y ACL mínima | ✅ Hecho | Commit `0afdf4c`; log real: IP `192.168.100.94`, MQTT conectado como `node_1`, suscrito a `mirror/node_1/#`, `hello` en `alerts/node_1` con PUBACK; `gw` publica en `mirror/node_1/test` y la placa lo recibe. Re‑verificado 2026‑12‑30 desde VS Code (build+flash+monitor): `SUBACK msg_id=21873`, `PUBACK msg_id=14561`, `alive heap interno=262195 B RSSI=-62/-58 dBm` |
 | M3 | Ventana `W=50` + features `d=12` sobre tráfico MQTT recibido | ✅ Hecho | `firmware/main/features.[ch]`, `firmware/main/main.c` (parseo cJSON + reensamblado), `src/features.py`, `src/sim_envelopes.py`; build IDF OK, flash COM3 OK; log real: escenario normal `pub=10.2041 ia_mean=100.0000 tlen=8.0000 tdepth=2.0000 ntop=1.0000 plen=24.0000` y escenario flood `pub=45.9184 sub=5.1020 ia_mean=20.0000 ia_std=0.0000 tlen=9.0000 tdepth=3.0000 ntop=7.0000 ent=2.8057 qos=1.5000 retain=0.2000 plen=60.7800 plen_std=27.4060`, igual a Python (±0.0001); 12 tests Python OK |
-| M4 | Inferencia TFLM INT8 + medición de recursos (flash/SRAM/latencia) | ✅ Hecho (regenerado con datos corregidos) | `models/AE_MQTT_int8.tflite` (9 056 B; 2 164 params; 6 ops `FULLY_CONNECTED`); `firmware/main/inference.cc`, `model_data.c`; build IDF OK (imagen 1 028 684 B; DIRAM 132 022/341 760 = 38.63 %); flash COM3 OK; log real: `TFLM listo: arena_usada=2108 B de 8192 B`, `M4 golden rc=0 score=0.00346292 (TFLite ~0.00453693; deriva TFLM 1 LSB)`, `M4 score=42308.843750 thr=0.004543 anomaly=1 infer_us=391–405` (mediana ~394 µs); `out/int8_metrics.csv`, `out/int8_compare.json` |
+| M4 | Inferencia TFLM INT8 + medición de recursos (flash/SRAM/latencia) | ✅ Hecho (regenerado con datos corregidos; umbral p95 recalibrado con TFLM en placa) | `models/AE_MQTT_int8.tflite` (9 056 B; 2 164 params; 6 ops `FULLY_CONNECTED`); `firmware/main/inference.cc`, `model_data.c`; build IDF OK (imagen 1 028 704 B; DIRAM 132 022/341 760 = 38.63 %); flash COM3 OK; log real: `TFLM listo: arena_usada=2108 B de 8192 B`, `M4 golden rc=0 score=0.00346292 (TFLite ~0.00453693; deriva TFLM 1 LSB)`, `M4 score=42308.843750 thr=0.003828 anomaly=1 infer_us=387–401` (mediana ~394 µs; un pico aislado 950 µs); calibración TFLM: `out/tflm_calibration.json`, `out/tflm_metrics.csv` (8749 val + 4677 test) |
 
 ### 2.1 Métricas del build base (ESP-IDF Size, 2026-12-30)
 
@@ -62,14 +62,15 @@ Comando: `. 'C:\Espressif\tools\Microsoft.v6.1.1.PowerShell_profile.ps1'; idf.py
 | Modelo INT8 | `models/AE_MQTT_int8.tflite` — 9 056 B (FP32 Keras 66 694 B; 2 164 params) |
 | Ops TFLM | 6 × `FULLY_CONNECTED` (resolver con 1 op registrada) |
 | Cuantización | input int8 scale `0.0315958634`, zp `-3`; output int8 scale `0.0317353606`, zp `-6` |
-| Umbrales | FP32 p95/p99 `0.000920`/`0.002777`; INT8 `0.004543`/`0.006941`; firmware p95 `0.0045425161` |
-| Imagen total | 1 028 684 B (Flash Code 745 622 B; Flash Data 166 700 B) |
+| Umbrales | FP32 p95/p99 `0.000920`/`0.002777`; INT8 TFLite `0.004543`/`0.006941`; **firmware TFLM placa p95 `0.00382812615`**, p99 `0.0069435211` |
+| Imagen total | 1 028 704 B (Flash Code 745 626 B; Flash Data 166 716 B) |
 | DIRAM usada / total | 132 022 / 341 760 B (38.63 %), libres 209 738 B |
 | IRAM | 16 384 / 16 384 B (100 %) |
 | Arena TFLM | 2 108 B usados de 8 192 B reservados |
 | Heap interno en arranque | 308 127 B |
 | Vector dorado en placa | TFLM `score=0.00346292` vs TFLite host `0.00453693` (rc=0); diferencia por 1 LSB en dos salidas INT8 TFLM vs TFLite, benigno sigue bajo umbral |
-| Latencia de inferencia | `infer_us=391–405` en 60 ventanas `normal` simuladas (mediana ~394 µs; ~0.39 ms) |
+| Latencia de inferencia | `infer_us=387–401` en 60 ventanas `normal` simuladas (mediana ~394 µs; un pico 950 µs); ~0.39 ms |
+| Calibración TFLM en placa | 8 749 ventanas benignas de validación + 4 677 de test enviadas por UART0 (`MQTTSTF_CALIB=1`, `src/calibrate_tflm.py`); p95 test: bal_acc 0.9734, FPR 0.05318, recall 1.0; p99: bal_acc 0.9956, FPR 0.00872, recall 1.0 |
 | Dependencia nueva | `espressif/esp-tflite-micro ^1.4.0` en `firmware/main/idf_component.yml` |
 
 ---
@@ -201,7 +202,7 @@ Limitaciones registradas: en MQTTset cliente→broker `retain_ratio` es 0; el sp
 
 ### 4.3 Fase 0 — Auditoría de validez y atajos (2026-12-30, datos con `payload_len` corregido)
 
-Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`; tests: `tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`, `tests/test_prepare_mqttset.py`; **40 tests OK**. Evidencia: `out/validity_*` y `out/shortcut_*` (detalle en `src/README.md`, sección «Fase 0»). La auditoría reentrena los 6 modelos con la misma partición/semillas que `src/baseline.py`; `--reuse-scores` permite reanalizar sin reentrenar. Las cifras de esta sección sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
+Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`, `src/calibrate_tflm.py`; tests: `tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`, `tests/test_prepare_mqttset.py`, `tests/test_calibrate_tflm.py`; **43 tests OK**. Evidencia: `out/validity_*` y `out/shortcut_*` (detalle en `src/README.md`, sección «Fase 0»). La auditoría reentrena los 6 modelos con la misma partición/semillas que `src/baseline.py`; `--reuse-scores` permite reanalizar sin reentrenar. Las cifras de esta sección sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
 
 **Métricas threshold-free e igualdad a igual FPR (test, media 3 semillas):**
 
@@ -265,6 +266,7 @@ Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`; tests: `tests/
 
 | Fecha | Qué se hizo | Evidencia / commit |
 |---|---|---|
+| 2026-12-30 18:55 | Calibrado el umbral p95 del firmware con scores TFLM reales en placa: modo `APP_TFLM_CALIB` por UART0 en build separado, 8 749 ventanas benignas de validación + 4 677 de test enviadas; p95 TFLM placa `0.00382812615` (antes TFLite `0.0045425161`); test p95 bal_acc 0.9734 / FPR 0.05318 / recall 1.0, p99 bal_acc 0.9956 / FPR 0.00872 / recall 1.0; build normal recompilado sin modo calibración y verificado en COM3 (`thr=0.003828`) | `src/calibrate_tflm.py`, `tests/test_calibrate_tflm.py`, `firmware/main/main.c`, `firmware/main/CMakeLists.txt`, `out/tflm_calibration.json`, `out/tflm_calibration_scores_val.csv`, `out/tflm_calibration_scores_test.csv`, `out/tflm_metrics.csv`; 43 tests OK; este commit |
 | 2026-12-30 18:45 | Corregido bug `payload_len` (antes `mqtt.len` incluía topic/header; ahora payload de aplicación), regenerados 62 451 ventanas, baseline, Fase 0, INT8, TFLM en placa y `out/validity_*`/`out/shortcut_*`. **Puerta 1 se mantiene**: regla de dos caras `|z|` con `payload_len_mean` p99 iguala/supera al AE (0.9946/0.9956 vs 0.9951/0.9952) y captura identificable (macro-F1 0.9895 vs día benigno 0.125); ninguna regla de una cara iguala tras el arreglo. M4 regenerado: golden TFLM 0.00346292 vs TFLite 0.00453693 (1 LSB), `infer_us` 391–405 (mediana ~394 µs) | `src/prepare_mqttset.py`, `tests/test_prepare_mqttset.py`, `src/validity_audit.py`, `src/shortcut_audit.py`, `out/payloadlen_fix_audit.json`, `out/baseline_metrics.csv`, `out/validity_*`, `out/shortcut_*`, `out/int8_metrics.csv`, `out/int8_compare.json`, `firmware/main/inference.cc`, `firmware/main/main.c`; 40 tests OK; este commit |
 | 2026-12-30 17:11 | Fase 0 completada: auditoría de validez (threshold-free, igual FPR, saturación, por familia) y de atajos (ablación por grupos, regla simple, fuga clase-captura, stride, split aleatorio). **Puerta 1 disparada** (cifras sustituidas por la fila 18:45 tras corregir `payload_len`): `payload_len_mean` con umbral simple iguala al AE (bal. acc 0.9739/0.9747 vs 0.9752/0.9753); captura identificable macro-F1 0.9893 vs día benigno 0.1247. Siguiente: Fase 1 benchmark difícil | `src/validity_audit.py`, `src/shortcut_audit.py`, `tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`, `out/validity_*`, `out/shortcut_*`, `src/README.md`; 31 tests OK; commit `95bac05` |
 | 2026-12-30 16:29 | M4 completado: AE-MQTT INT8 (9 056 B), TFLM en ESP32-S3, golden en placa `0.00026063`, arena 2 108/8 192 B, inferencia 394 µs; simulación FL no-IID K_FL=5/3 con FedAvg/FedProx/local-only (3 semillas) (golden previo, sustituido en fila 18:45) | `src/quantize.py`, `src/export_tflm.py`, `firmware/main/inference.cc`, `firmware/main/model_data.c`, `out/int8_*.csv/json`, `out/fl_*.csv/json`; build+flash+monitor OK; commit `c853f8e` |

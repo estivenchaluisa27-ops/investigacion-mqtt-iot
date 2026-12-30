@@ -14,6 +14,7 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
@@ -36,6 +37,7 @@
 #include "esp_system.h"
 #include "nvs_flash.h"
 #include "driver/gpio.h"
+#include "driver/uart.h"
 #include "led_strip.h"
 #include "mqtt_client.h"
 #include "sdkconfig.h"
@@ -292,12 +294,12 @@ static void process_envelope(const char *json, int len)
     ESP_LOGI(TAG, "FEAT_B ntop=%.4f ent=%.4f qos=%.4f retain=%.4f plen=%.4f plen_std=%.4f",
              f[6], f[7], f[8], f[9], f[10], f[11]);
 
-    /* M4: inferencia TFLM INT8 y umbral p95 benigno (out/int8_compare.json) */
+    /* M4: inferencia TFLM INT8 y umbral p95 benigno medido en placa (out/tflm_calibration.json) */
     float score = 0.0f;
     int64_t t0 = esp_timer_get_time();
     int irc = infer_score_raw(f, &score);
     int64_t dt_us = esp_timer_get_time() - t0;
-    const float thr = 0.004542516078799963f;
+    const float thr = 0.00382812615f;
     if (irc == 0) {
         ESP_LOGI(TAG, "M4 score=%.6f thr=%.6f anomaly=%d infer_us=%lld",
                  score, thr, score >= thr ? 1 : 0, (long long)dt_us);
@@ -387,6 +389,64 @@ static void mqtt_start(void)
 }
 
 /* ------------------------------------------------------------------ */
+/* Modo calibracion TFLM por consola (solo build MQTTSTF_CALIB=1)      */
+/* ------------------------------------------------------------------ */
+#ifdef APP_TFLM_CALIB
+static int calib_read_line(char *line, int cap)
+{
+    int n = 0;
+    while (n < cap - 1) {
+        int c = 0;
+        int r = uart_read_bytes(UART_NUM_0, &c, 1, pdMS_TO_TICKS(100));
+        if (r == 1) {
+            if (c == '\n') break;
+            if (c != '\r') line[n++] = (char)c;
+        }
+    }
+    line[n] = '\0';
+    return n;
+}
+
+static void calib_loop(void)
+{
+    char line[512];
+    esp_err_t uerr = uart_driver_install(UART_NUM_0, 4096, 0, 0, NULL, 0);
+    ESP_LOGI(TAG, "CALIB uart_driver_install=%d", (int)uerr);
+    printf("CALIB_READY TFLM\n");
+    fflush(stdout);
+    while (true) {
+        calib_read_line(line, sizeof(line));
+        if (strncmp(line, "END", 3) == 0) {
+            printf("CALIB_DONE\n");
+            fflush(stdout);
+            break;
+        }
+        if (line[0] == '\0') continue;
+        float x[FEAT_DIM];
+        char *p = line;
+        bool ok = true;
+        for (int i = 0; i < FEAT_DIM; i++) {
+            while (*p == ' ' || *p == ',' || *p == '\t') p++;
+            if (*p == '\0') { ok = false; break; }
+            char *endp = NULL;
+            x[i] = strtof(p, &endp);
+            if (endp == p) { ok = false; break; }
+            p = endp;
+        }
+        if (!ok) {
+            printf("ERR\n");
+            fflush(stdout);
+            continue;
+        }
+        float score = 0.0f;
+        int rc = infer_score_scaled(x, &score);
+        printf("SCORE %.9g %d\n", (double)score, rc);
+        fflush(stdout);
+    }
+}
+#endif
+
+/* ------------------------------------------------------------------ */
 /* app_main                                                            */
 /* ------------------------------------------------------------------ */
 
@@ -408,6 +468,13 @@ void app_main(void)
         int grc = infer_score_scaled(golden_scaled, &gscore);
         ESP_LOGI(TAG, "M4 golden rc=%d score=%.8f (TFLite ~0.00453693; deriva TFLM 1 LSB)", grc, gscore);
     }
+
+#ifdef APP_TFLM_CALIB
+    if (irc == 0) {
+        calib_loop();
+        vTaskDelay(portMAX_DELAY);
+    }
+#endif
 
     esp_chip_info_t chip;
     esp_chip_info(&chip);

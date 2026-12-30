@@ -218,14 +218,41 @@ Artefactos: `data/processed/mqttset_windows.csv` (ignorado), manifiestos
 - Firmware: `firmware/main/inference.cc` usa `esp-tflite-micro` con
   `MicroMutableOpResolver<1>` (`AddFullyConnected`), arena de 8 192 B
   (2 108 B usados), entrada/salida int8 con `scale`/`zero_point` y umbral
-  p95 `0.0045425161`. `src/export_tflm.py` genera `model_data.c/.h`.
+  p95 **`0.00382812615`** (recalibrado con scores TFLM en placa).
+  `src/export_tflm.py` genera `model_data.c/.h`.
 - Evidencia en placa COM3 (build final, 2026-12-30): `TFLM listo: arena_usada=2108 B
   de 8192 B`; vector dorado **TFLM score 0.00346292** vs TFLite ~0.00453693;
   la diferencia se explica por 1 LSB en dos salidas INT8 (TFLM vs TFLite con
   XNNPACK; la salida TFLM queda por debajo del umbral benigno). Inferencia
-  en vivo (60 sobres `normal` simulados): `infer_us` 391-405 us, mediana ~394 us
-  (~0.39 ms). El umbral firmware se calibró sobre scores TFLite INT8; falta
-  recalibrar el p95 directamente con scores TFLM en placa (limitacion abierta).
+  en vivo (60 sobres `normal` simulados): `infer_us` 387-401 us, mediana ~394 us
+  (~0.39 ms; un pico aislado de 950 us por planificacion).
+
+### Recalibracion del umbral p95 con TFLM en placa (2026-12-30)
+
+- Modo reproducible: `firmware/main/CMakeLists.txt` compila `APP_TFLM_CALIB=1`
+  solo si `$env:MQTTSTF_CALIB='1'`; ESE build lee por UART0 lineas de 12
+  features escaladas, llama a `infer_score_scaled` y responde
+  `SCORE <valor> <rc>`. El build normal no incluye el modo.
+- `src/calibrate_tflm.py` reinicia la placa en ese modo, envia las **8 749**
+  ventanas benignas de validacion del split agrupado (todas) y las **4 677**
+  ventanas de test (3 554 benignas + 1 123 de ataque), guarda los scores
+  reales y recalcula percentiles. Evidencia: `out/tflm_calibration.json`,
+  `out/tflm_calibration_scores_val.csv`, `out/tflm_calibration_scores_test.csv`,
+  `out/tflm_metrics.csv` (0 NaN; 8749 y 4677 filas unicas).
+- Umbral TFLM placa: **p95 `0.00382812615`**, p99 `0.0069435211` (TFLite INT8
+  previo: p95 `0.0045425161`, p99 `0.0069405618`; delta p95 -0.00071439).
+  Distribucion val TFLM: min 0.0003254, mediana 0.0020400, max 0.4144337.
+- Metricas test con scores TFLM de la misma placa:
+  - p95: bal_acc 0.9734, macro-F1 0.9475, FPR 0.05318 (189 FP), recall 1.0,
+    precision ataque 0.8559, TP 1123 / FN 0 / TN 3365.
+  - p99: bal_acc 0.9956, macro-F1 0.9910, FPR 0.00872 (31 FP), recall 1.0,
+    precision ataque 0.9731, TP 1123 / FN 0 / TN 3523.
+- El umbral firmware de `firmware/main/main.c` se actualizo a
+  `0.00382812615f`; el build normal se recompilo sin `APP_TFLM_CALIB` y se
+  verifico en placa `M4 score=42308.843750 thr=0.003828 anomaly=1` con el
+  sobre sintetico `normal` (score alto por sus features; el score minimo de
+  ataque en test TFLM es 131.91655, muy por encima del umbral). Queda cerrado
+  el caveat de calibracion.
 
 ## Simulacion federada no-IID (`src/fl_sim.py`, 2026-12-30)
 
@@ -247,8 +274,9 @@ Artefactos: `data/processed/mqttset_windows.csv` (ignorado), manifiestos
 ## Fase 0: auditoria de validez y atajos (2026-12-30, datos con `payload_len` corregido)
 
 Scripts nuevos: `src/validity_audit.py` y `src/shortcut_audit.py` (con tests
-`tests/test_validity_audit.py`, `tests/test_shortcut_audit.py` y
-`tests/test_prepare_mqttset.py`; suite total **40 tests OK**). Criterio de
+`tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`,
+`tests/test_prepare_mqttset.py` y `tests/test_calibrate_tflm.py`; suite total
+**43 tests OK**). Criterio de
 reutilizacion: no se reentrena nada en `shortcut_audit.py`; `validity_audit.py`
 entrena los 6 modelos con la misma particion y semillas de `baseline.py` y
 guarda los scores para reanalizar con `--reuse-scores`. Las cifras de esta
