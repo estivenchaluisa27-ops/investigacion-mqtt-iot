@@ -217,3 +217,102 @@ Artefactos: `data/processed/mqttset_windows.csv` (ignorado), manifiestos
   practicamente empatados con el centralizado; no hay evidencia de mejora
   por federacion. La simulacion se ejecuto con procesos Python locales
   (no contenedores Docker), desviacion documentada.
+
+## Fase 0: auditoria de validez y atajos (2026-12-30)
+
+Scripts nuevos: `src/validity_audit.py` y `src/shortcut_audit.py` (con tests
+`tests/test_validity_audit.py` y `tests/test_shortcut_audit.py`; suite total
+**31 tests OK**). Criterio de reutilizacion: no se reentrena nada en
+`shortcut_audit.py`; `validity_audit.py` entrena los 6 modelos con la misma
+particion y semillas de `baseline.py` y guarda los scores para reanalizar con
+`--reuse-scores`.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.validity_audit
+.\.venv\Scripts\python.exe -m src.validity_audit --reuse-scores
+.\.venv\Scripts\python.exe -m src.shortcut_audit
+```
+
+### 1. Validez, saturacion e igualdad a igual FPR (`out/validity_*`)
+
+- **Threshold-free (test, media 3 semillas)**: AE-MQTT ROC-AUC 1.0000,
+  PR-AUC 1.0000, mejor balanced accuracy 1.0000, recall a FPR 1 % = 1.0 y a
+  FPR 5 % = 1.0, tanto temporal como agrupado. RandomForest, Mahalanobis y
+  PCA empatan en ranking perfecto (ROC-AUC 1.0; recall 1.0 a FPR 1/5 %).
+  Isolation Forest: ROC-AUC 0.9999/0.9903 agrupado/temporal, pero recall a
+  FPR 1 % temporal solo 0.6508. MLP temporal ROC-AUC 0.8870 (recall 0.878 a
+  FPR 1 %); agrupado ROC-AUC 0.0033 (invertido).
+- **A igual FPR** (umbral sobre benignos de test, consciente de empates):
+  AE-MQTT, Mahalanobis y PCA son indistinguibles: temporal bal. acc 0.9950
+  (FPR 1 %) y 0.9750 (FPR 5 %); agrupado 0.9951 y 0.9751. RandomForest
+  alcanza recall 1.0 con FPR realizado 0.0000 (sus probabilidades benignas
+  son 0.0 y se separa con umbral minimo > 0).
+- **Saturacion del umbral AE-MQTT**: el umbral p95/p99 de validacion benigna
+  transfiere casi exacto al test (FPR nominal 5.0/1.0 % -> 4.96/1.04 %
+  temporal y 4.93/0.94 % agrupado; KS val-test 0.0141/0.0110). El score de
+  ataque minimo es **9.7e5x** (temporal p99) a **1.7e7x** (agrupado p95) el
+  umbral; la mediana es 3.6e6x a 7.4e8x; **100 %** de las ventanas de ataque
+  superan el maximo benigno de test; fraccion de meseta de separacion
+  0.0278 (temporal) / ~1e-5 (agrupado); benignos de validacion unicos
+  0.9998 (sin empates masivos).
+- **Por familia** (`out/validity_per_family.csv`): recall AE 1.0 en todas
+  (temporal: malformed 34, bruteforce 29; agrupado: malaria 1089,
+  malformed 34); mediana de score/umbral 3.6e3x (bruteforce) a 9.0e8x
+  (malaria).
+
+### 2. Ablacion por grupos y regla simple (`out/shortcut_group_ablation.csv`, `out/shortcut_simple_rule.csv`)
+
+- **Solo un grupo de features** (Mahalanobis benigno, p95): `topic` da
+  bal. acc 0.9707 temporal / 0.9682 agrupado; `timing` 0.9748 / 0.9740;
+  `payload` 0.9745 / 0.9731; AE completo 0.9752 / 0.9753. `drop_group` no
+  baja el resultado de 0.9724–0.9753 en ningun caso. `protocol` solo
+  degenera (FPR 100 %) porque `qos_mean` benigno es constante 0.
+- **Regla simple de una feature** (direccion aprendida en train, umbral
+  p95 benigno de validacion): `payload_len_mean > umbral` da temporal
+  bal. acc **0.9739**, macro-F1 0.5906, FPR 0.0521, recall 1.0, ROC-AUC 1.0;
+  agrupado **0.9747**, macro-F1 0.9499, FPR 0.0506, recall 1.0. Iguala al
+  AE-MQTT a 4 decimales en balanced accuracy. `topic_len_mean` tambien
+  funciona en agrupado (0.9570) pero no en temporal (0.7094) porque la
+  direccion aprendida de malaria/slowite no transfiere a
+  malformed/bruteforce. **Puerta 1 disparada: no se afirma superioridad del
+  AE.**
+
+### 3. Fuga clase-captura (`out/shortcut_capture_leakage.json`)
+
+- Cada una de las 5 familias de ataque es **una sola captura**
+  (malaria 1089 ventanas, malformed 34, bruteforce 29, slowite 20, flood 5);
+  los benignos son una captura estacionaria de 8 dias.
+- **Cero** ventanas de ataque caen dentro del rango temporal benigno; la
+  separacion minima es 73.39 s (flood) y el resto 1.5e5–2.8e7 s. Ningun
+  cliente de ataque coincide con los 5 clientes benignos.
+- El **100 %** de las ventanas de ataque tiene al menos una feature fuera
+  del rango benigno train p0.5–p99.5 (media 7.86–10.0 de 12 features fuera).
+- Un RF con validacion cruzada identifica la **captura** con exactitud
+  0.99997 y macro-F1 **0.9893** desde las 12 features; en cambio identifica
+  el **dia benigno** con exactitud 0.131 y macro-F1 0.1247 (azar = 0.125).
+  Deriva benigna maxima entre dias: 0.047 desviaciones y KS 0.0224.
+- Distancia de centroides al centroide benigno (unidades estandar): dias
+  benignos 0.01–0.05; capturas de ataque 147.6–27 764.7.
+
+### 4. Solapamiento/stride y split aleatorio (`out/shortcut_overlap_stride.json`, `out/shortcut_leaky_split_demo.csv`)
+
+- `stride=50`, `overlap=false` en `mqttset_windows_meta.json`; verificacion
+  directa: 100 % de pares consecutivos por captura sin solape temporal
+  (`time_disjoint_fraction=1.0`). Autocorrelacion lag-1 media absoluta 0.079
+  (benigno 0.167; razon de muestras efectivas ~0.71 -> n efectivo menor que
+  61 274).
+- Demo de fuga: RF con split aleatorio estratificado 70/30 por
+  label+familia da bal. acc 1.0000, macro-F1 1.0000, recall 1.0, FPR 0;
+  el split agrupado da 0.9898 / 0.9932 / 0.9795 / 0. En este dataset el
+  techo ya esta saturado, pero el split aleatorio elimina toda duda de
+  memorizacion de captura.
+
+### Artefactos Fase 0
+
+`out/validity_threshold_free(.csv/_summary.csv)`,
+`out/validity_saturation(.csv/_summary.csv)`,
+`out/validity_per_family.csv`, `out/validity_equal_fpr(.csv/_summary.csv)`,
+`out/validity_summary.json`, `out/validity_scores_{temporal,grouped}.csv.gz`,
+`out/shortcut_group_ablation.csv`, `out/shortcut_simple_rule.csv`,
+`out/shortcut_capture_leakage.json`, `out/shortcut_overlap_stride.json`,
+`out/shortcut_leaky_split_demo.csv`, `out/shortcut_summary.json`.

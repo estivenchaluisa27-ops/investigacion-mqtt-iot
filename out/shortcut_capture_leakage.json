@@ -1,0 +1,387 @@
+{
+  "captures": [
+    {
+      "capture_id": "bruteforce",
+      "n_windows": 29,
+      "label": 1,
+      "attack_type": "bruteforce",
+      "n_days": 1,
+      "days": [
+        "2020-06-22"
+      ],
+      "ts_start": "2020-06-22T07:49:37.397522949+00:00",
+      "ts_end": "2020-06-22T08:26:51.376566895+00:00",
+      "n_unique_clients": 1,
+      "clients": [
+        "192.168.1.90"
+      ]
+    },
+    {
+      "capture_id": "flood",
+      "n_windows": 5,
+      "label": 1,
+      "attack_type": "flood",
+      "n_days": 1,
+      "days": [
+        "2020-06-12"
+      ],
+      "ts_start": "2020-06-12T09:35:52.216531006+00:00",
+      "ts_end": "2020-06-12T09:38:47.982640137+00:00",
+      "n_unique_clients": 1,
+      "clients": [
+        "192.168.1.100"
+      ]
+    },
+    {
+      "capture_id": "legitimate_1w",
+      "n_windows": 61274,
+      "label": 0,
+      "attack_type": "benign",
+      "n_days": 8,
+      "days": [
+        "2020-06-12",
+        "2020-06-13",
+        "2020-06-14",
+        "2020-06-15",
+        "2020-06-16",
+        "2020-06-17",
+        "2020-06-18",
+        "2020-06-19"
+      ],
+      "ts_start": "2020-06-12T09:40:01.370847900+00:00",
+      "ts_end": "2020-06-19T09:45:02.472675049+00:00",
+      "n_unique_clients": 5,
+      "clients": [
+        "192.168.0.154",
+        "192.168.0.155",
+        "192.168.0.174",
+        "192.168.0.176",
+        "192.168.0.180"
+      ]
+    },
+    {
+      "capture_id": "malaria",
+      "n_windows": 1089,
+      "label": 1,
+      "attack_type": "malaria",
+      "n_days": 1,
+      "days": [
+        "2020-06-10"
+      ],
+      "ts_start": "2020-06-10T14:36:59.022211182+00:00",
+      "ts_end": "2020-06-10T14:39:03.460016846+00:00",
+      "n_unique_clients": 1,
+      "clients": [
+        "192.168.1.90"
+      ]
+    },
+    {
+      "capture_id": "malformed",
+      "n_windows": 34,
+      "label": 1,
+      "attack_type": "malformed",
+      "n_days": 1,
+      "days": [
+        "2020-07-01"
+      ],
+      "ts_start": "2020-07-01T16:11:16.361073975+00:00",
+      "ts_end": "2020-07-01T16:17:30.869296143+00:00",
+      "n_unique_clients": 1,
+      "clients": [
+        "192.168.1.90"
+      ]
+    },
+    {
+      "capture_id": "slowite",
+      "n_windows": 20,
+      "label": 1,
+      "attack_type": "slowite",
+      "n_days": 1,
+      "days": [
+        "2019-07-24"
+      ],
+      "ts_start": "2019-07-24T14:36:33.233879150+00:00",
+      "ts_end": "2019-07-24T14:36:33.915766846+00:00",
+      "n_unique_clients": 20,
+      "clients": [
+        "slowiteslowites108",
+        "slowiteslowites164",
+        "slowiteslowites194",
+        "slowiteslowites273",
+        "slowiteslowites296",
+        "slowiteslowites333",
+        "slowiteslowites404",
+        "slowiteslowites449",
+        "slowiteslowites502",
+        "slowiteslowites524",
+        "slowiteslowites534",
+        "slowiteslowites679",
+        "slowiteslowites724",
+        "slowiteslowites728",
+        "slowiteslowites789",
+        "slowiteslowites811",
+        "slowiteslowites897",
+        "slowiteslowites977",
+        "slowiteslowitesl50",
+        "slowiteslowiteslo2"
+      ]
+    }
+  ],
+  "attack_captures_per_family": {
+    "bruteforce": [
+      "bruteforce"
+    ],
+    "flood": [
+      "flood"
+    ],
+    "malaria": [
+      "malaria"
+    ],
+    "malformed": [
+      "malformed"
+    ],
+    "slowite": [
+      "slowite"
+    ]
+  },
+  "attack_captures_per_family_counts": {
+    "bruteforce": 1,
+    "flood": 1,
+    "malaria": 1,
+    "malformed": 1,
+    "slowite": 1
+  },
+  "benign_time_span": {
+    "ts_start": "2020-06-12T09:40:01.370847900+00:00",
+    "ts_end": "2020-06-19T09:45:02.472675049+00:00"
+  },
+  "attack_vs_benign_time": {
+    "per_capture": {
+      "bruteforce": {
+        "windows_inside_benign_time_range": 0,
+        "gap_to_benign_span_seconds": 252274.9248479004
+      },
+      "flood": {
+        "windows_inside_benign_time_range": 0,
+        "gap_to_benign_span_seconds": 73.38820776367187
+      },
+      "malaria": {
+        "windows_inside_benign_time_range": 0,
+        "gap_to_benign_span_seconds": 154857.9108310547
+      },
+      "malformed": {
+        "windows_inside_benign_time_range": 0,
+        "gap_to_benign_span_seconds": 1059973.8883989258
+      },
+      "slowite": {
+        "windows_inside_benign_time_range": 0,
+        "gap_to_benign_span_seconds": 27975807.455081053
+      }
+    },
+    "total_attack_windows_inside_benign_time_range": 0,
+    "min_gap_seconds": 73.38820776367187
+  },
+  "benign_day_drift": {
+    "days": [
+      "2020-06-12",
+      "2020-06-13",
+      "2020-06-14",
+      "2020-06-15",
+      "2020-06-16",
+      "2020-06-17",
+      "2020-06-18",
+      "2020-06-19"
+    ],
+    "per_feature_day_mean_range_over_std": {
+      "publish_rate": 0.036886664065142696,
+      "subscribe_rate": 0.04736660465417082,
+      "inter_arrival_mean_ms": 0.0363947568633582,
+      "inter_arrival_std_ms": 0.036516364713720356,
+      "topic_len_mean": 0.0016825967098820437,
+      "topic_depth_mean": NaN,
+      "distinct_topics": 0.0009238501282313134,
+      "topic_entropy": 0.0013826887631255556,
+      "qos_mean": NaN,
+      "retain_ratio": NaN,
+      "payload_len_mean": 0.02199393279882852,
+      "payload_len_std": 0.012929987098972771
+    },
+    "max_abs_day_mean_range_over_std": 0.04736660465417082,
+    "max_pairwise_ks_statistic": 0.02242921655458969
+  },
+  "clients": {
+    "n_clients_by_label": {
+      "benign": {
+        "count": 61274.0,
+        "mean": 5.631132291020661,
+        "std": 1.4045958127925846,
+        "min": 5.0,
+        "25%": 5.0,
+        "50%": 5.0,
+        "75%": 5.0,
+        "max": 20.0
+      },
+      "attack": {
+        "count": 1177.0,
+        "mean": 1.961767204757859,
+        "std": 6.368187271055215,
+        "min": 1.0,
+        "25%": 1.0,
+        "50%": 1.0,
+        "75%": 1.0,
+        "max": 50.0
+      }
+    },
+    "benign_unique_clients": [
+      "192.168.0.154",
+      "192.168.0.155",
+      "192.168.0.174",
+      "192.168.0.176",
+      "192.168.0.180"
+    ],
+    "attack_capture_clients_overlapping_benign": {
+      "bruteforce": [],
+      "flood": [],
+      "malaria": [],
+      "malformed": [],
+      "slowite": []
+    }
+  },
+  "attack_support_escape_vs_benign_train": {
+    "bruteforce": {
+      "n": 29,
+      "frac_windows_with_any_feature_outside_benign_p0.5_p99.5": 1.0,
+      "mean_features_outside_of_12": 7.862068965517241,
+      "per_feature_outside_frac": {
+        "publish_rate": 1.0,
+        "subscribe_rate": 0.034482758620689655,
+        "inter_arrival_mean_ms": 1.0,
+        "inter_arrival_std_ms": 1.0,
+        "topic_len_mean": 1.0,
+        "topic_depth_mean": 0.034482758620689655,
+        "distinct_topics": 1.0,
+        "topic_entropy": 1.0,
+        "qos_mean": 0.0,
+        "retain_ratio": 0.0,
+        "payload_len_mean": 1.0,
+        "payload_len_std": 0.7931034482758621
+      }
+    },
+    "flood": {
+      "n": 5,
+      "frac_windows_with_any_feature_outside_benign_p0.5_p99.5": 1.0,
+      "mean_features_outside_of_12": 8.0,
+      "per_feature_outside_frac": {
+        "publish_rate": 1.0,
+        "subscribe_rate": 0.0,
+        "inter_arrival_mean_ms": 1.0,
+        "inter_arrival_std_ms": 1.0,
+        "topic_len_mean": 1.0,
+        "topic_depth_mean": 0.0,
+        "distinct_topics": 1.0,
+        "topic_entropy": 1.0,
+        "qos_mean": 0.0,
+        "retain_ratio": 0.0,
+        "payload_len_mean": 1.0,
+        "payload_len_std": 1.0
+      }
+    },
+    "malaria": {
+      "n": 1089,
+      "frac_windows_with_any_feature_outside_benign_p0.5_p99.5": 1.0,
+      "mean_features_outside_of_12": 10.0,
+      "per_feature_outside_frac": {
+        "publish_rate": 1.0,
+        "subscribe_rate": 0.0,
+        "inter_arrival_mean_ms": 1.0,
+        "inter_arrival_std_ms": 1.0,
+        "topic_len_mean": 1.0,
+        "topic_depth_mean": 1.0,
+        "distinct_topics": 1.0,
+        "topic_entropy": 1.0,
+        "qos_mean": 1.0,
+        "retain_ratio": 0.0,
+        "payload_len_mean": 1.0,
+        "payload_len_std": 1.0
+      }
+    },
+    "malformed": {
+      "n": 34,
+      "frac_windows_with_any_feature_outside_benign_p0.5_p99.5": 1.0,
+      "mean_features_outside_of_12": 8.941176470588236,
+      "per_feature_outside_frac": {
+        "publish_rate": 0.9705882352941176,
+        "subscribe_rate": 0.9705882352941176,
+        "inter_arrival_mean_ms": 0.9705882352941176,
+        "inter_arrival_std_ms": 1.0,
+        "topic_len_mean": 1.0,
+        "topic_depth_mean": 0.9705882352941176,
+        "distinct_topics": 0.058823529411764705,
+        "topic_entropy": 1.0,
+        "qos_mean": 0.0,
+        "retain_ratio": 0.0,
+        "payload_len_mean": 1.0,
+        "payload_len_std": 1.0
+      }
+    },
+    "slowite": {
+      "n": 20,
+      "frac_windows_with_any_feature_outside_benign_p0.5_p99.5": 1.0,
+      "mean_features_outside_of_12": 8.0,
+      "per_feature_outside_frac": {
+        "publish_rate": 1.0,
+        "subscribe_rate": 0.0,
+        "inter_arrival_mean_ms": 1.0,
+        "inter_arrival_std_ms": 1.0,
+        "topic_len_mean": 1.0,
+        "topic_depth_mean": 0.0,
+        "distinct_topics": 1.0,
+        "topic_entropy": 1.0,
+        "qos_mean": 0.0,
+        "retain_ratio": 0.0,
+        "payload_len_mean": 1.0,
+        "payload_len_std": 1.0
+      }
+    }
+  },
+  "capture_identifiability": {
+    "n_classes": 6,
+    "accuracy": 0.9999679748923156,
+    "balanced_accuracy": 0.9893509127789047,
+    "macro_f1": 0.9893509127789047,
+    "per_class_recall": {
+      "bruteforce": 0.9655172413793104,
+      "flood": 1.0,
+      "legitimate_1w": 1.0,
+      "malaria": 1.0,
+      "malformed": 0.9705882352941176,
+      "slowite": 1.0
+    }
+  },
+  "benign_day_identifiability": {
+    "n_classes": 8,
+    "accuracy": 0.13077324803342363,
+    "balanced_accuracy": 0.1248216807893642,
+    "macro_f1": 0.12466038524160035,
+    "chance_accuracy": 0.125
+  },
+  "centroid_distance_to_benign_centroid": {
+    "attack_captures": {
+      "bruteforce": 299.7347487268447,
+      "flood": 147.55996936726788,
+      "malaria": 27764.713739490016,
+      "malformed": 745.5946043818097,
+      "slowite": 316.1691019514987
+    },
+    "benign_days": {
+      "2020-06-12": 0.054170605291591,
+      "2020-06-13": 0.01841505083526076,
+      "2020-06-14": 0.03091745373170158,
+      "2020-06-15": 0.016774122757337886,
+      "2020-06-16": 0.012186736107915694,
+      "2020-06-17": 0.03359007598459486,
+      "2020-06-18": 0.02132068932801344,
+      "2020-06-19": 0.03209603649871703
+    }
+  }
+}

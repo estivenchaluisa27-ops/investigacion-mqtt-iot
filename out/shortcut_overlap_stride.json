@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "window_size": 50,
+    "stride": 50,
+    "overlap": false
+  },
+  "n_windows": 62451,
+  "unique_window_ids": 62451,
+  "time_disjoint": {
+    "total_pairs": 62445,
+    "disjoint_pairs": 62445,
+    "disjoint_fraction": 1.0,
+    "per_capture": {
+      "bruteforce": {
+        "pairs": 28,
+        "disjoint_fraction": 1.0
+      },
+      "flood": {
+        "pairs": 4,
+        "disjoint_fraction": 1.0
+      },
+      "legitimate_1w": {
+        "pairs": 61273,
+        "disjoint_fraction": 1.0
+      },
+      "malaria": {
+        "pairs": 1088,
+        "disjoint_fraction": 1.0
+      },
+      "malformed": {
+        "pairs": 33,
+        "disjoint_fraction": 1.0
+      },
+      "slowite": {
+        "pairs": 19,
+        "disjoint_fraction": 1.0
+      }
+    }
+  },
+  "lag1_autocorrelation": {
+    "per_capture": {
+      "bruteforce": {
+        "n": 29,
+        "mean_abs_lag1": 0.019591098038671248,
+        "max_abs_lag1": 0.198943017702134,
+        "effective_sample_ratio": 0.9615706765656202,
+        "per_feature_lag1": {
+          "publish_rate": 0.0,
+          "subscribe_rate": 0.0,
+          "inter_arrival_mean_ms": -0.0067820183634177906,
+          "inter_arrival_std_ms": 0.0017170294156907918,
+          "topic_len_mean": 0.0,
+          "topic_depth_mean": 0.0,
+          "distinct_topics": 0.0,
+          "topic_entropy": 0.0,
+          "qos_mean": 0.0,
+          "retain_ratio": 0.0,
+          "payload_len_mean": -0.198943017702134,
+          "payload_len_std": -0.027651110982812394
+        }
+      },
+      "flood": {
+        "n": 5,
+        "mean_abs_lag1": 0.09597344528495726,
+        "max_abs_lag1": 0.4868201098548523,
+        "effective_sample_ratio": 0.8248617323752698,
+        "per_feature_lag1": {
+          "publish_rate": -0.05727129229206298,
+          "subscribe_rate": 0.0,
+          "inter_arrival_mean_ms": -0.0981492067195104,
+          "inter_arrival_std_ms": 0.02975233678950357,
+          "topic_len_mean": 0.0,
+          "topic_depth_mean": 0.0,
+          "distinct_topics": 0.0,
+          "topic_entropy": 0.0,
+          "qos_mean": 0.0,
+          "retain_ratio": 0.0,
+          "payload_len_mean": 0.4868201098548523,
+          "payload_len_std": 0.47968839776355765
+        }
+      },
+      "legitimate_1w": {
+        "n": 61274,
+        "mean_abs_lag1": 0.16724054657087636,
+        "max_abs_lag1": 0.4403363049474494,
+        "effective_sample_ratio": 0.7134428767708656,
+        "per_feature_lag1": {
+          "publish_rate": 0.439411872867114,
+          "subscribe_rate": 0.0,
+          "inter_arrival_mean_ms": 0.4403363049474494,
+          "inter_arrival_std_ms": 0.4398909827085758,
+          "topic_len_mean": -0.10675345586348454,
+          "topic_depth_mean": 0.0,
+          "distinct_topics": -0.16947405819778405,
+          "topic_entropy": -0.17029136560211666,
+          "qos_mean": 0.0,
+          "retain_ratio": 0.0,
+          "payload_len_mean": -0.09539306685688051,
+          "payload_len_std": -0.14533545180711122
+        }
+      },
+      "malaria": {
+        "n": 1089,
+        "mean_abs_lag1": 0.04156143583987502,
+        "max_abs_lag1": 0.2520092491114307,
+        "effective_sample_ratio": 0.9201939810562177,
+        "per_feature_lag1": {
+          "publish_rate": -0.2520092491114307,
+          "subscribe_rate": 0.0,
+          "inter_arrival_mean_ms": -0.04547809164996459,
+          "inter_arrival_std_ms": -0.03941807623441415,
+          "topic_len_mean": -0.005888502829781439,
+          "topic_depth_mean": -0.005623081914144349,
+          "distinct_topics": -0.0016808925037425744,
+          "topic_entropy": -0.0014707972674270057,
+          "qos_mean": -0.005623081914144349,
+          "retain_ratio": 0.0,
+          "payload_len_mean": 0.13282029566276296,
+          "payload_len_std": -0.008725160990688046
+        }
+      },
+      "malformed": {
+        "n": 34,
+        "mean_abs_lag1": 0.1338548590498849,
+        "max_abs_lag1": 0.5808720853876636,
+        "effective_sample_ratio": 0.7638941916039435,
+        "per_feature_lag1": {
+          "publish_rate": 0.23787200632797928,
+          "subscribe_rate": 0.5808720853876636,
+          "inter_arrival_mean_ms": 0.13105020347912064,
+          "inter_arrival_std_ms": 0.09408143522511658,
+          "topic_len_mean": -0.03024744234471642,
+          "topic_depth_mean": -0.03330294069438959,
+          "distinct_topics": -0.02819681376004512,
+          "topic_entropy": -0.03421553545879239,
+          "qos_mean": 0.0,
+          "retain_ratio": 0.0,
+          "payload_len_mean": -0.1685114072000439,
+          "payload_len_std": -0.2679084387207514
+        }
+      },
+      "slowite": {
+        "n": 20,
+        "mean_abs_lag1": 0.01605503007160108,
+        "max_abs_lag1": 0.18561693170596713,
+        "effective_sample_ratio": 0.9683973218055528,
+        "per_feature_lag1": {
+          "publish_rate": 0.0,
+          "subscribe_rate": 0.0,
+          "inter_arrival_mean_ms": -0.007043429153245854,
+          "inter_arrival_std_ms": -0.18561693170596713,
+          "topic_len_mean": 0.0,
+          "topic_depth_mean": 0.0,
+          "distinct_topics": 0.0,
+          "topic_entropy": 0.0,
+          "qos_mean": 0.0,
+          "retain_ratio": 0.0,
+          "payload_len_mean": 0.0,
+          "payload_len_std": 0.0
+        }
+      }
+    },
+    "overall_mean_abs_lag1": 0.07904606914264431
+  }
+}

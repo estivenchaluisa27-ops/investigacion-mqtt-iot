@@ -1,0 +1,7 @@
+scheme,seed,n_train,n_train_attack,n_test,n_test_attack,balanced_accuracy,macro_f1,pr_auc,fpr,recall_attack,precision_attack,recall_flood,recall_malaria,recall_malformed,recall_bruteforce,recall_slowite
+grouped_capture_day,42,49020,49,4677,1123,0.9897595725734639,0.9932141335723914,1.0,0.0,0.9795191451469278,1.0,,1.0,0.3235294117647059,,
+random_window_stratified,42,43715,824,18736,353,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+grouped_capture_day,43,49020,49,4677,1123,0.9897595725734639,0.9932141335723914,1.0,0.0,0.9795191451469278,1.0,,1.0,0.3235294117647059,,
+random_window_stratified,43,43715,824,18736,353,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+grouped_capture_day,44,49020,49,4677,1123,0.9897595725734639,0.9932141335723914,1.0,0.0,0.9795191451469278,1.0,,1.0,0.3235294117647059,,
+random_window_stratified,44,43715,824,18736,353,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
