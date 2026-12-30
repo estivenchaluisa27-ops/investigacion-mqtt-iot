@@ -41,6 +41,7 @@
 #include "sdkconfig.h"
 #include "cJSON.h"
 #include "features.h"
+#include "inference.h"
 
 #if CONFIG_SPIRAM
 #include "esp_psram.h"
@@ -290,6 +291,19 @@ static void process_envelope(const char *json, int len)
              f[0], f[1], f[2], f[3], f[4], f[5]);
     ESP_LOGI(TAG, "FEAT_B ntop=%.4f ent=%.4f qos=%.4f retain=%.4f plen=%.4f plen_std=%.4f",
              f[6], f[7], f[8], f[9], f[10], f[11]);
+
+    /* M4: inferencia TFLM INT8 y umbral p95 benigno (out/int8_compare.json) */
+    float score = 0.0f;
+    int64_t t0 = esp_timer_get_time();
+    int irc = infer_score_raw(f, &score);
+    int64_t dt_us = esp_timer_get_time() - t0;
+    const float thr = 0.012580115161836148f;
+    if (irc == 0) {
+        ESP_LOGI(TAG, "M4 score=%.6f thr=%.6f anomaly=%d infer_us=%lld",
+                 score, thr, score >= thr ? 1 : 0, (long long)dt_us);
+    } else {
+        ESP_LOGW(TAG, "M4 inferencia fallo rc=%d", irc);
+    }
 }
 
 static void mqtt_event_handler(void *args, esp_event_base_t base, int32_t event_id, void *event_data)
@@ -381,6 +395,19 @@ void app_main(void)
     ESP_LOGI(TAG, "ESP-IDF %s | firmware nodo '%s'", esp_get_idf_version(), CONFIG_APP_NODE_ID);
     feat_window_init(&s_window);
     ESP_LOGI(TAG, "M3: ventana W=%d, d=%d caracteristicas", FEAT_WINDOW, FEAT_DIM);
+    int irc = infer_init();
+    ESP_LOGI(TAG, "M4: infer_init rc=%d arena_usada=%d B", irc, infer_arena_used_bytes());
+    if (irc == 0) {
+        static const float golden_scaled[FEAT_DIM] = {
+            -0.6652097702026367f, -0.004518922884017229f, 0.6685811877250671f,
+            0.6653774380683899f, -0.27831563353538513f, 0.0f,
+            -0.4495571553707123f, -0.44928520917892456f, 0.0f,
+            0.0f, -0.7401816844940186f, -0.4223676323890686f
+        };
+        float gscore = 0.0f;
+        int grc = infer_score_scaled(golden_scaled, &gscore);
+        ESP_LOGI(TAG, "M4 golden rc=%d score=%.8f (esperado ~0.00026329)", grc, gscore);
+    }
 
     esp_chip_info_t chip;
     esp_chip_info(&chip);

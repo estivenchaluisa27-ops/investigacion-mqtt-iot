@@ -1,0 +1,320 @@
+{
+  "K_values": [
+    5,
+    3
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "rounds": 20,
+  "partitions": [
+    {
+      "K_FL": 5,
+      "clients": [
+        {
+          "client": 0,
+          "days": [
+            "2020-06-12",
+            "2020-06-17"
+          ],
+          "n_train": 12579,
+          "n_val": 1397,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 1,
+          "days": [
+            "2020-06-13"
+          ],
+          "n_train": 7874,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 2,
+          "days": [
+            "2020-06-14"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 3,
+          "days": [
+            "2020-06-15"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 4,
+          "days": [
+            "2020-06-16"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        }
+      ]
+    },
+    {
+      "K_FL": 5,
+      "clients": [
+        {
+          "client": 0,
+          "days": [
+            "2020-06-12",
+            "2020-06-17"
+          ],
+          "n_train": 12579,
+          "n_val": 1397,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 1,
+          "days": [
+            "2020-06-13"
+          ],
+          "n_train": 7874,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 2,
+          "days": [
+            "2020-06-14"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 3,
+          "days": [
+            "2020-06-15"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 4,
+          "days": [
+            "2020-06-16"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        }
+      ]
+    },
+    {
+      "K_FL": 5,
+      "clients": [
+        {
+          "client": 0,
+          "days": [
+            "2020-06-12",
+            "2020-06-17"
+          ],
+          "n_train": 12579,
+          "n_val": 1397,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 1,
+          "days": [
+            "2020-06-13"
+          ],
+          "n_train": 7874,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 2,
+          "days": [
+            "2020-06-14"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 3,
+          "days": [
+            "2020-06-15"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 4,
+          "days": [
+            "2020-06-16"
+          ],
+          "n_train": 7875,
+          "n_val": 874,
+          "captures": [
+            "legitimate_1w"
+          ]
+        }
+      ]
+    },
+    {
+      "K_FL": 3,
+      "clients": [
+        {
+          "client": 0,
+          "days": [
+            "2020-06-12",
+            "2020-06-15"
+          ],
+          "n_train": 12578,
+          "n_val": 1397,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 1,
+          "days": [
+            "2020-06-13",
+            "2020-06-16"
+          ],
+          "n_train": 15748,
+          "n_val": 1749,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 2,
+          "days": [
+            "2020-06-14",
+            "2020-06-17"
+          ],
+          "n_train": 15750,
+          "n_val": 1749,
+          "captures": [
+            "legitimate_1w"
+          ]
+        }
+      ]
+    },
+    {
+      "K_FL": 3,
+      "clients": [
+        {
+          "client": 0,
+          "days": [
+            "2020-06-12",
+            "2020-06-15"
+          ],
+          "n_train": 12578,
+          "n_val": 1397,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 1,
+          "days": [
+            "2020-06-13",
+            "2020-06-16"
+          ],
+          "n_train": 15748,
+          "n_val": 1749,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 2,
+          "days": [
+            "2020-06-14",
+            "2020-06-17"
+          ],
+          "n_train": 15750,
+          "n_val": 1749,
+          "captures": [
+            "legitimate_1w"
+          ]
+        }
+      ]
+    },
+    {
+      "K_FL": 3,
+      "clients": [
+        {
+          "client": 0,
+          "days": [
+            "2020-06-12",
+            "2020-06-15"
+          ],
+          "n_train": 12578,
+          "n_val": 1397,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 1,
+          "days": [
+            "2020-06-13",
+            "2020-06-16"
+          ],
+          "n_train": 15748,
+          "n_val": 1749,
+          "captures": [
+            "legitimate_1w"
+          ]
+        },
+        {
+          "client": 2,
+          "days": [
+            "2020-06-14",
+            "2020-06-17"
+          ],
+          "n_train": 15750,
+          "n_val": 1749,
+          "captures": [
+            "legitimate_1w"
+          ]
+        }
+      ]
+    }
+  ]
+}

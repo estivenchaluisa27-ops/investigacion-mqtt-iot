@@ -178,3 +178,42 @@ Artefactos: `data/processed/mqttset_windows.csv` (ignorado), manifiestos
 `out/mlp_debug.json`, `out/feature_ablation.csv`,
 `out/ae_activation_comparison.csv`, `models/AE_MQTT_fp32.keras` y
 `models/AE_MQTT_scaler.json`.
+
+## M4: cuantizacion INT8 y TFLM (2026-12-30)
+
+- `src/quantize.py` convierte `models/AE_MQTT_fp32.keras` a `models/AE_MQTT_int8.tflite`
+  con cuantizacion post-entrenamiento INT8 (dataset representativo: 1000 ventanas
+  benignas del split agrupado). Resultado: **9 056 B** (FP32 Keras 66 694 B),
+  **2 164 parametros**, 6 ops `FULLY_CONNECTED`.
+- Cuantizacion: input int8 `scale=0.0307982843`, `zero_point=-6`;
+  output int8 `scale=0.0314015038`, `zero_point=-8`.
+- Metricas host (`out/int8_metrics.csv`, `out/int8_compare.json`):
+  - p95: FP32 bal_acc 0.9740, FPR 0.0521, precision ataque 0.8586;
+    INT8 bal_acc 0.9755, FPR 0.0490, precision ataque 0.8658.
+  - p99: FP32 e INT8 bal_acc 0.9962, FPR 0.0076, precision ataque 0.9765.
+  - La diferencia maxima de score se debe a valores atipicos del test;
+    la mediana de diferencia absoluta es pequena (ver JSON).
+- Firmware: `firmware/main/inference.cc` usa `esp-tflite-micro` con
+  `MicroMutableOpResolver<1>` (`AddFullyConnected`), arena de 8 192 B
+  (2 108 B usados), entrada/salida int8 con `scale`/`zero_point` y umbral
+  p95 `0.0125801152`. `src/export_tflm.py` genera `model_data.c/.h`.
+- Evidencia en placa COM3: `TFLM listo: arena_usada=2108 B de 8192 B`;
+  vector dorado `score=0.00026063` vs host `0.00026329`; inferencia
+  `infer_us=394` (~0.39 ms) en una muestra.
+
+## Simulacion federada no-IID (`src/fl_sim.py`, 2026-12-30)
+
+- Particion no-IID por dia/captura (`out/fl_partition.json`), `K_FL=5`
+  principal y `K_FL=3` ablacion; 3 semillas (42, 43, 44); 20 rondas.
+- Metodos: centralizado, local-only, FedAvg + `tau_k` local p95 y
+  FedProx (`mu=0.01`) + `tau_k` local p95.
+- Resultados (`out/fl_metrics.csv`, medias):
+  - Centralizado: bal_acc 0.9764, macro-F1 0.9532, FPR 0.0472.
+  - K_FL=5: local-only 0.9761/0.9527/0.0477; FedAvg 0.9752/0.9510/0.0495;
+    FedProx 0.9758/0.9519/0.0485.
+  - K_FL=3: local-only 0.9757/0.9518/0.0487; FedAvg 0.9755/0.9515/0.0490;
+    FedProx 0.9761/0.9526/0.0478.
+- Conclusion preliminar: con MQTTset, local-only/FedAvg/FedProx quedan
+  practicamente empatados con el centralizado; no hay evidencia de mejora
+  por federacion. La simulacion se ejecuto con procesos Python locales
+  (no contenedores Docker), desviacion documentada.
