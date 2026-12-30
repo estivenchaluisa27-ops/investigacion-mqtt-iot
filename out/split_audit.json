@@ -1,0 +1,56 @@
+{
+  "temporal": {
+    "scheme": "temporal_purge",
+    "total_windows": 62451,
+    "purge_windows_per_boundary": 50,
+    "purge_unit": "ventanas completas (no mensajes)",
+    "partition_sizes": {
+      "train": 43715,
+      "val": 9367,
+      "test": 9269
+    },
+    "sum_partitions": 62351,
+    "missing_windows": 100,
+    "missing_equals_purge": true,
+    "dropped": [
+      {
+        "between": "train-val",
+        "count": 50,
+        "start_index": 43715,
+        "end_index": 43764,
+        "window_id_first": "legitimate_1w:42601",
+        "window_id_last": "legitimate_1w:42650",
+        "ts_start": 1592375505473.705,
+        "ts_end": 1592375989474.224,
+        "attack_windows_dropped": 0
+      },
+      {
+        "between": "val-test",
+        "count": 50,
+        "start_index": 53132,
+        "end_index": 53181,
+        "window_id_first": "legitimate_1w:52018",
+        "window_id_last": "legitimate_1w:52067",
+        "ts_start": 1592468497473.673,
+        "ts_end": 1592468981474.499,
+        "attack_windows_dropped": 0
+      }
+    ],
+    "total_dropped": 100,
+    "temporal_order_check": true,
+    "note": "Las 100 ventanas faltantes son exactamente las 50 de purge en cada frontera train-val y val-test; no se pierde ninguna otra."
+  },
+  "grouped": {
+    "scheme": "grouped_capture_day",
+    "total_windows": 62451,
+    "partition_sizes": {
+      "train": 49020,
+      "val": 8754,
+      "test": 4677
+    },
+    "sum_partitions": 62451,
+    "missing_windows": 0,
+    "group_overlap": false,
+    "note": "El split agrupado no descarta ventanas; cada grupo cae en una sola particion."
+  }
+}

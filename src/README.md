@@ -68,12 +68,13 @@ El simulador lee las credenciales `gw` de `firmware/secrets.local.json`
   / `ntop=7.0000 ent=2.8057 qos=1.5000 retain=0.2000 plen=60.7800 plen_std=27.4060`;
   Python `... plen_std=27.4061` (diferencia 0.0001 por `float` vs `double`).
 
-## Bloque A: MQTTset, AE-MQTT y comparaciones (2026-12-30)
+## Bloque A: MQTTset, AE-MQTT y comparaciones (2026-12-30, revisión 1-5)
 
 Sistema: **MQTT-STF** (`Semantic TinyML Federated`).
 Modelo principal: **AE-MQTT** (autoencoder denso `12->32->16->8->16->32->12`,
-ReLU en codificador, `tanh` en salida, entrenado solo con trafico benigno;
-score = error cuadratico de reconstruccion; umbral `tau_k` = percentil 95 de
+ReLU en codificador, salida **linear** por defecto; comparación `tanh` en
+`out/ae_activation_comparison.csv`; entrenado solo con trafico benigno;
+score = error cuadratico de reconstruccion; umbrales `tau_k` p95 y p99 de
 validacion benigna).
 
 ### Datos
@@ -92,39 +93,76 @@ validacion benigna).
   `retain_ratio` queda en 0 en este subconjunto (el campo retain no aparece
   en los mensajes cliente->broker usados); se documenta como limitacion.
 
-### Splits anti-fuga (`out/split_summary.csv`)
+### Splits anti-fuga y auditoría del purge (`out/split_summary.csv`, `out/split_audit.json`)
 
 | Esquema | train | val | test |
 |---|---:|---:|---:|
 | Temporal con purge (70/15/15; 50 ventanas por frontera) | 43 715 (1 114 ataques) | 9 367 (0 ataques) | 9 269 (63 ataques: malformed, bruteforce) |
 | Agrupado por dia/captura | 49 020 (49 ataques: bruteforce, slowite) | 8 754 (5 flood) | 4 677 (1 123 ataques: malaria, malformed) |
 
+Auditoría del purge temporal: `43 715 + 9 367 + 9 269 = 62 351`, frente a
+62 451 totales; las **100 ventanas faltantes** son exactamente 50 descartadas
+en `train-val` (`legitimate_1w:42601..42650`) y 50 en `val-test`
+(`legitimate_1w:52018..52067`), con **0 ventanas de ataque** entre ellas. El
+split agrupado no descarta ventanas y no tiene solapamiento de grupos.
+
 No se uso split aleatorio a nivel de fila. El split temporal deja el ataque
 `malaria` en train y solo `malformed`/`bruteforce` en test; el split agrupado
 pone capturas de ataque completas en un solo lado para probar generalizacion.
 
-### Metricas reales (3 semillas 42/43/44; media; detalle en `out/baseline_metrics.csv`)
+### Metricas reales (3 semillas 42/43/44; media; `out/baseline_metrics.csv`)
 
-| Split | Modelo | Balanced acc | Macro-F1 | PR-AUC | FPR | Recall ataque |
-|---|---|---:|---:|---:|---:|---:|
-| temporal | **AE-MQTT** | 0.9749 | 0.5941 | 1.0000 | 0.0503 | 1.0000 |
-| temporal | MLP | 0.8492 | 0.9032 | 0.8633 | 0.0000 | 0.6984 |
-| temporal | RandomForest | 0.8571 | 0.9161 | 1.0000 | 0.0000 | 0.7143 |
-| temporal | Mahalanobis | 0.9753 | 0.5960 | 1.0000 | 0.0493 | 1.0000 |
-| temporal | PCA | 0.9754 | 0.5962 | 1.0000 | 0.0492 | 1.0000 |
-| grouped | **AE-MQTT** | 0.9755 | 0.9515 | 1.0000 | 0.0490 | 1.0000 |
-| grouped | MLP | 0.5030 | 0.4380 | 0.2385 | 0.0000 | 0.0059 |
-| grouped | RandomForest | 0.9898 | 0.9932 | 1.0000 | 0.0000 | 0.9795 |
-| grouped | Mahalanobis | 0.9751 | 0.9507 | 1.0000 | 0.0498 | 1.0000 |
-| grouped | PCA | 0.9744 | 0.9494 | 1.0000 | 0.0512 | 1.0000 |
+| Split | Modelo | Umbral | Bal. acc | Macro-F1 | PR-AUC | FPR | Recall ataque |
+|---|---|---|---:|---:|---:|---:|---:|
+| temporal | **AE-MQTT** | p95 | 0.9752 | 0.5955 | 1.0000 | 0.0496 | 1.0000 |
+| temporal | **AE-MQTT** | p99 | 0.9948 | 0.7822 | 1.0000 | 0.0104 | 1.0000 |
+| temporal | MLP | 0.5 | 0.8148 | 0.8781 | 0.8808 | 0.0000 | 0.6296 |
+| temporal | RandomForest | 0.5 | 0.8571 | 0.9161 | 1.0000 | 0.0000 | 0.7143 |
+| temporal | Mahalanobis | p95 | 0.9753 | 0.5960 | 1.0000 | 0.0493 | 1.0000 |
+| temporal | Mahalanobis | p99 | 0.9959 | 0.8098 | 1.0000 | 0.0083 | 1.0000 |
+| temporal | PCA | p95 | 0.9754 | 0.5962 | 1.0000 | 0.0492 | 1.0000 |
+| temporal | PCA | p99 | 0.9951 | 0.7878 | 1.0000 | 0.0099 | 1.0000 |
+| temporal | IsolationForest | p95 | 0.9744 | 0.5924 | 0.3659 | 0.0512 | 1.0000 |
+| temporal | IsolationForest | p99 | 0.8206 | 0.7098 | 0.3659 | 0.0096 | 0.6508 |
+| grouped | **AE-MQTT** | p95 | 0.9753 | 0.9512 | 1.0000 | 0.0493 | 1.0000 |
+| grouped | **AE-MQTT** | p99 | 0.9953 | 0.9903 | 1.0000 | 0.0094 | 1.0000 |
+| grouped | MLP | 0.5 | 0.5015 | 0.4349 | 0.2396 | 0.0000 | 0.0030 |
+| grouped | RandomForest | 0.5 | 0.9898 | 0.9932 | 1.0000 | 0.0000 | 0.9795 |
+| grouped | Mahalanobis | p95 | 0.9751 | 0.9507 | 1.0000 | 0.0498 | 1.0000 |
+| grouped | Mahalanobis | p99 | 0.9951 | 0.9899 | 1.0000 | 0.0098 | 1.0000 |
+| grouped | PCA | p95 | 0.9744 | 0.9494 | 1.0000 | 0.0512 | 1.0000 |
+| grouped | PCA | p99 | 0.9954 | 0.9904 | 1.0000 | 0.0093 | 1.0000 |
+| grouped | IsolationForest | p95 | 0.9746 | 0.9498 | 0.9996 | 0.0507 | 1.0000 |
+| grouped | IsolationForest | p99 | 0.9945 | 0.9887 | 0.9996 | 0.0110 | 1.0000 |
 
-Observaciones honestas: el autoencoder y los baselines estadisticos usan
-umbral p95 de benignos (FPR ~5 %); el MLP agrupado falla porque en train solo
-vio 49 ventanas de bruteforce/slowite y test tiene malaria/malformed no
-vistas; RF aprovecha las features directas; el macro-F1 bajo en temporal se
-debe a la enorme proporcion de benignos (9 206 vs 63 ataques). No se
-inventaron valores: todo sale de ejecutar `src/prepare_mqttset.py` y
-`src/baseline.py` sobre los CSV reales.
+Precisión de ataque: temporal p95 AE 0.121 (p99 0.398); grouped p95 AE 0.865
+(p99 0.971). El macro-F1 bajo temporal se explica por la prevalencia (63
+ataques frente a 9 206 benignos), no por el ranking (PR-AUC 1.0).
+
+### MLP: diagnóstico
+
+`out/mlp_debug.json`: en grouped, el MLP alcanza AUC de entrenamiento 1.0
+pero AUC de validación 0.5 en 2 de 3 semillas; se probaron `class_weight`
+(1/10/50/100), 120 épocas y monitores `val_loss`/`val_auc` sin mejorar. No es
+un error de implementación: con solo 49 ataques de `bruteforce`/`slowite` en
+train, el MLP memoriza esas dos familias y no generaliza a `malaria`/`malformed`
+del test; Random Forest sí lo logra con las mismas features.
+
+### Ablación de características (`out/feature_ablation.csv`)
+
+- **Una característica sola** con Mahalanobis 1D: `topic_len_mean` (temporal
+  0.9745, grouped 0.9745) y `payload_len_std` (grouped 0.9747) alcanzan casi
+  el rendimiento del modelo completo; `payload_len_mean` (0.973), `publish_rate`
+  (0.973), `inter_arrival_std_ms` (0.974) y `topic_entropy` (0.963) también.
+  **Hay riesgo de atajo**: el largo del tópico y el payload separan ataques en
+  MQTTset; debe discutirse como amenaza a la validez.
+- **Drop-one con AE-MQTT** (3 semillas): quitar cualquier característica deja
+  balanced accuracy ≈ 0.974–0.976 y PR-AUC 1.0; quitar `retain_ratio` no cambia
+  nada (constante 0). El modelo no depende de una sola feature, pero tampoco
+  aporta una señal que las features individuales no tengan.
+- **Activación de salida** (`out/ae_activation_comparison.csv`): `linear`
+  (temporal 0.9752/0.5955) vs `tanh` (0.9749/0.5941); grouped casi idéntico.
+  Se mantiene `linear` por ser coherente con entradas estandarizadas.
 
 ### Comandos Bloque A
 
@@ -135,6 +173,8 @@ inventaron valores: todo sale de ejecutar `src/prepare_mqttset.py` y
 ```
 
 Artefactos: `data/processed/mqttset_windows.csv` (ignorado), manifiestos
-`splits_*.json`, `out/split_summary.csv`, `out/baseline_metrics.csv`,
-`out/baseline_metrics_summary.csv`, `models/AE_MQTT_fp32.keras` y
+`splits_*.json`, `out/split_summary.csv`, `out/split_audit.json`,
+`out/baseline_metrics.csv`, `out/baseline_metrics_summary.csv`,
+`out/mlp_debug.json`, `out/feature_ablation.csv`,
+`out/ae_activation_comparison.csv`, `models/AE_MQTT_fp32.keras` y
 `models/AE_MQTT_scaler.json`.

@@ -3,7 +3,8 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from src.baseline import _metrics, make_grouped_split, make_temporal_split
+from src.baseline import (_metrics, audit_temporal_purge, make_grouped_split,
+                          make_temporal_split)
 from src.features import FEATURE_NAMES
 
 
@@ -51,6 +52,20 @@ class TestBaselineSplits(unittest.TestCase):
         self.assertAlmostEqual(m["recall_benign"], 1.0)
         self.assertAlmostEqual(m["recall_attack"], 1.0)
         self.assertAlmostEqual(m["fpr"], 0.0)
+        self.assertEqual(m["tn"], 2)
+        self.assertEqual(m["tp"], 2)
+        self.assertAlmostEqual(m["precision_attack"], 1.0)
+        self.assertAlmostEqual(m["f1_attack"], 1.0)
+
+    def test_audit_temporal_reports_100_purged(self):
+        df = _toy_df(1000)
+        audit = audit_temporal_purge(df)
+        self.assertTrue(audit["missing_equals_purge"])
+        self.assertEqual(audit["missing_windows"], 100)
+        self.assertEqual(audit["total_dropped"], 100)
+        self.assertEqual(len(audit["dropped"]), 2)
+        self.assertEqual(audit["dropped"][0]["count"], 50)
+        self.assertEqual(audit["dropped"][1]["count"], 50)
 
 
 if __name__ == "__main__":

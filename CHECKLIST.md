@@ -2,7 +2,7 @@
 
 > **Regla:** este documento se actualiza en **cada avance**, antes de cerrar la tarea.
 > Cada ítem marcado debe llevar **evidencia verificable** (comando, log, commit o archivo).
-> Última actualización: **2026-12-30 14:48** · Último commit: ver `git log -1`.
+> Última actualización: **2026-12-30 15:46** · Último commit: ver `git log -1`.
 
 ---
 
@@ -10,7 +10,7 @@
 
 - **Rama:** `main`, árbol limpio.
 - **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
-- **Hito activo:** M1, M2 y M3 cerrados; **Bloque A ejecutado** (MQTTset → ventanas → AE-MQTT + comparaciones). Siguiente = M4 (inferencia TFLM INT8) y simulación federada `src/fl_sim.py`.
+- **Hito activo:** M1, M2 y M3 cerrados; **Bloque A ejecutado y revisado (puntos 1–5)**: auditoría del purge, métricas por clase/familia, umbrales p95/p99, MLP diagnosticado, Isolation Forest, ablación de características y activación linear/tanh. Siguiente = simulación federada `src/fl_sim.py` y M4 (INT8/TFLM).
 - **VS Code:** funciona con la carpeta `firmware/` como raíz del workspace; extensión ESP-IDF 2.3.0, `idf.currentSetup` en `firmware/.vscode/settings.json`, target `esp32s3`, puerto COM3.
 - **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
 
@@ -63,8 +63,8 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 - [ ] Matriz comparativa de 20 trabajos 2024–2026 con arXiv/DOI verificados (`02_estado_del_arte.md`). — *borrador ajustado, verificación pendiente*
 - [ ] Arquitectura y metodología completas (`03_diseno_metodologia.md`). — *borrador adaptado*
 - [ ] Figura 1: arquitectura (`N_placas = 2` + `K_FL` contenedores ↔ broker ↔ gateways).
-- [ ] Tabla 1: dataset y partición. — *datos reales listos en `out/split_summary.csv`; falta transcribir al documento*
-- [ ] Tabla 2: centralizado vs. local-only vs. FedAvg/FedProx con `τ_k` local. — *parcial: AE-MQTT/MLP/RF/Mahalanobis/PCA en `out/baseline_metrics_summary.csv`; falta local-only y FL*
+- [ ] Tabla 1: dataset y partición. — *datos reales listos en `out/split_summary.csv` + auditoría `out/split_audit.json`; falta transcribir al documento*
+- [ ] Tabla 2: centralizado vs. local-only vs. FedAvg/FedProx con `τ_k` local. — *parcial: AE-MQTT/MLP/RF/Mahalanobis/PCA/IsolationForest, umbrales p95/p99 y métricas por clase en `out/baseline_metrics_summary.csv`; falta local-only y FL*
 - [ ] Tabla 3: recursos en ESP32‑S3 (flash, SRAM pico, latencia p95, mJ/inferencia, bytes/ronda).
 - [ ] Figura 2: convergencia de federación (`K_FL = 5` y `K_FL = 3`, 3 semillas).
 - [ ] Párrafo de amenazas a la validez y carácter preliminar.
@@ -74,28 +74,38 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 
 - [x] `data/` con MQTTset descargado y procesado — zip 879 MB en `data/raw/mqttset.zip` (ignorado); CSV crudos 3.4 GB; `src/prepare_mqttset.py` generó **62 451 ventanas** (61 274 benignas, 1 177 de ataque) en `data/processed/mqttset_windows.csv` (ignorado)
 - [x] Contrato del sobre MQTT + ventana `W=50` + 12 features (`src/features.py`, `src/sim_envelopes.py`, `src/README.md`) — 12 tests OK; paridad firmware↔Python verificada en placa
-- [x] Split anti‑fuga (`src/baseline.py`) — temporal con purge 50 (70/15/15) y agrupado por día/captura; manifiestos `data/processed/splits_*.json` y `out/split_summary.csv`
-- [x] Modelo principal **AE‑MQTT** (autoencoder denso `12→32→16→8→16→32→12`, solo benigno) y comparaciones MLP, Random Forest, Mahalanobis y PCA — `out/baseline_metrics.csv`, `out/baseline_metrics_summary.csv`, `models/AE_MQTT_fp32.keras`, `models/AE_MQTT_scaler.json`; 3 semillas 42/43/44
+- [x] Split anti‑fuga (`src/baseline.py`) — temporal con purge 50 (70/15/15) y agrupado por día/captura; manifiestos `data/processed/splits_*.json`, `out/split_summary.csv` y auditoría `out/split_audit.json`
+- [x] Auditoría del purge: **100 ventanas** faltantes = 50 en `train-val` (`legitimate_1w:42601..42650`) + 50 en `val-test` (`legitimate_1w:52018..52067`), **0 ataques**; agrupado sin descartes ni solapamiento
+- [x] Modelo principal **AE‑MQTT** (autoencoder denso `12→32→16→8→16→32→12`, solo benigno, salida **linear**) y comparaciones MLP, Random Forest, Mahalanobis, PCA e **Isolation Forest** — `out/baseline_metrics.csv`, `out/baseline_metrics_summary.csv`, `models/AE_MQTT_fp32.keras`, `models/AE_MQTT_scaler.json`; 3 semillas 42/43/44
+- [x] Métricas completas: balanced accuracy, macro‑F1, PR‑AUC, FPR, precisión/recall/F1 por clase, TN/FP/FN/TP y recall por familia (`malaria`, `malformed`, `bruteforce`, `slowite`, `flood`)
+- [x] Umbrales **p95 y p99** calibrados solo con validación benigna — AE p95→p99: temporal bal_acc 0.9752→0.9948, FPR 0.0496→0.0104, precisión ataque 0.121→0.398; grouped bal_acc 0.9753→0.9953, FPR 0.0493→0.0094, precisión 0.865→0.971
+- [x] MLP diagnosticado (`out/mlp_debug.json`): train AUC 1.0, val AUC 0.5 en 2/3 semillas; probados `class_weight` 1/10/50/100, 120 épocas y monitores `val_loss`/`val_auc`; no es bug, es falta de representatividad de ataques (49 en train vs malaria/malformed en test)
+- [x] Ablación (`out/feature_ablation.csv`): una característica sola (`topic_len_mean`, `payload_len_std`) ya da bal_acc ≈ 0.975 y PR‑AUC 1.0 → **riesgo de atajo**; drop‑one con AE no cambia el resultado; `retain_ratio` constante 0
+- [x] Activación de salida (`out/ae_activation_comparison.csv`): `linear` vs `tanh` casi idénticos (temporal 0.9752/0.5955 vs 0.9749/0.5941); se mantiene `linear`
 - [ ] `src/fl_sim.py` (local-only, FedAvg/FedProx con `τ_k` local) — pendiente
 - [ ] Cuantización INT8 → `models/detector_int8.tflite` — pendiente
 - [ ] Ataques propios + captura etiquetada (compuerta 2 ene 12:00) — pendiente
 
-### 4.1 Resumen real del Bloque A (media de 3 semillas)
+### 4.1 Resumen real del Bloque A revisado (media de 3 semillas)
 
-| Split | Modelo | Balanced acc | Macro‑F1 | PR‑AUC | FPR | Recall ataque |
-|---|---|---:|---:|---:|---:|---:|
-| temporal | **AE‑MQTT** | 0.9749 | 0.5941 | 1.0000 | 0.0503 | 1.0000 |
-| temporal | MLP | 0.8492 | 0.9032 | 0.8633 | 0.0000 | 0.6984 |
-| temporal | RandomForest | 0.8571 | 0.9161 | 1.0000 | 0.0000 | 0.7143 |
-| temporal | Mahalanobis | 0.9753 | 0.5960 | 1.0000 | 0.0493 | 1.0000 |
-| temporal | PCA | 0.9754 | 0.5962 | 1.0000 | 0.0492 | 1.0000 |
-| grouped | **AE‑MQTT** | 0.9755 | 0.9515 | 1.0000 | 0.0490 | 1.0000 |
-| grouped | MLP | 0.5030 | 0.4380 | 0.2385 | 0.0000 | 0.0059 |
-| grouped | RandomForest | 0.9898 | 0.9932 | 1.0000 | 0.0000 | 0.9795 |
-| grouped | Mahalanobis | 0.9751 | 0.9507 | 1.0000 | 0.0498 | 1.0000 |
-| grouped | PCA | 0.9744 | 0.9494 | 1.0000 | 0.0512 | 1.0000 |
+| Split | Modelo | Umbral | Bal. acc | Macro‑F1 | PR‑AUC | FPR | Recall ataque |
+|---|---|---|---:|---:|---:|---:|---:|
+| temporal | **AE‑MQTT** | p95 | 0.9752 | 0.5955 | 1.0000 | 0.0496 | 1.0000 |
+| temporal | **AE‑MQTT** | p99 | 0.9948 | 0.7822 | 1.0000 | 0.0104 | 1.0000 |
+| temporal | MLP | 0.5 | 0.8148 | 0.8781 | 0.8808 | 0.0000 | 0.6296 |
+| temporal | RandomForest | 0.5 | 0.8571 | 0.9161 | 1.0000 | 0.0000 | 0.7143 |
+| temporal | Mahalanobis | p95 | 0.9753 | 0.5960 | 1.0000 | 0.0493 | 1.0000 |
+| temporal | PCA | p95 | 0.9754 | 0.5962 | 1.0000 | 0.0492 | 1.0000 |
+| temporal | IsolationForest | p95 | 0.9744 | 0.5924 | 0.3659 | 0.0512 | 1.0000 |
+| grouped | **AE‑MQTT** | p95 | 0.9753 | 0.9512 | 1.0000 | 0.0493 | 1.0000 |
+| grouped | **AE‑MQTT** | p99 | 0.9953 | 0.9903 | 1.0000 | 0.0094 | 1.0000 |
+| grouped | MLP | 0.5 | 0.5015 | 0.4349 | 0.2396 | 0.0000 | 0.0030 |
+| grouped | RandomForest | 0.5 | 0.9898 | 0.9932 | 1.0000 | 0.0000 | 0.9795 |
+| grouped | Mahalanobis | p95 | 0.9751 | 0.9507 | 1.0000 | 0.0498 | 1.0000 |
+| grouped | PCA | p95 | 0.9744 | 0.9494 | 1.0000 | 0.0512 | 1.0000 |
+| grouped | IsolationForest | p95 | 0.9746 | 0.9498 | 0.9996 | 0.0507 | 1.0000 |
 
-Limitaciones registradas: en MQTTset cliente→broker `retain_ratio` es 0; el split temporal deja `malaria` en train y prueba solo `malformed`/`bruteforce`; el MLP agrupado falla por train con solo 49 ataques (bruteforce/slowite) frente a test con malaria/malformed no vistas; el umbral p95 produce FPR ≈ 5 %.
+Limitaciones registradas: en MQTTset cliente→broker `retain_ratio` es 0; el split temporal deja `malaria` en train y prueba solo `malformed`/`bruteforce`; la validación temporal no tiene ataques; el MLP agrupado memoriza las 2 familias del train y no generaliza a malaria/malformed; el umbral p95 produce FPR ≈ 5 %; **una sola característica (`topic_len_mean`/`payload_len_std`) ya separa casi todo → riesgo de atajo de captura**.
 
 ---
 
@@ -120,7 +130,8 @@ Limitaciones registradas: en MQTTset cliente→broker `retain_ratio` es 0; el sp
 
 | Fecha | Qué se hizo | Evidencia / commit |
 |---|---|---|
-| 2026-12-30 14:48 | Bloque A: descargado MQTTset (Kaggle/DOI), convertido a 62 451 ventanas, splits anti-fuga, entrenados AE-MQTT + MLP/RF/Mahalanobis/PCA (3 semillas) y guardadas métricas/modelo FP32 | `src/prepare_mqttset.py`, `src/baseline.py`, `out/*.csv`, `models/AE_MQTT_fp32.keras`; 15 tests OK; este commit |
+| 2026-12-30 15:46 | Revisión puntos 1–5: auditoría del purge (100 ventanas), métricas por clase/familia, umbrales p95/p99, MLP diagnosticado, Isolation Forest, ablación de características y comparación linear/tanh | `src/baseline.py`, `out/split_audit.json`, `out/baseline_metrics*.csv`, `out/mlp_debug.json`, `out/feature_ablation.csv`, `out/ae_activation_comparison.csv`; 16 tests OK; este commit |
+| 2026-12-30 14:48 | Bloque A: descargado MQTTset (Kaggle/DOI), convertido a 62 451 ventanas, splits anti-fuga, entrenados AE-MQTT + MLP/RF/Mahalanobis/PCA (3 semillas) y guardadas métricas/modelo FP32 | `src/prepare_mqttset.py`, `src/baseline.py`, `out/*.csv`, `models/AE_MQTT_fp32.keras`; 15 tests OK; commit `5fb6287` |
 | 2026-12-30 14:16 | Fase A1 + M3: contrato de sobre MQTT, features `d=12`, simulador `gw`, parser cJSON y ventana deslizante en firmware; paridad verificada en COM3 con escenarios normal y flood | `src/features.py`, `src/sim_envelopes.py`, `firmware/main/features.[ch]`; `idf.py -C firmware build` OK; 12 tests OK; log monitor `FEAT_A`/`FEAT_B`; este commit |
 | 2026-12-30 13:52 | VS Code configurado en `firmware/` (target `esp32s3`, v6.1.1, COM3); build OK, flash y monitor verificados; métricas de tamaño registradas | `firmware/.vscode/settings.json`; log monitor `SUBACK`/`PUBACK`/`alive`; este commit |
 | 2026-12-30 13:45 | Creado este checklist vivo | Commit `0456d91` (`CHECKLIST.md`) |

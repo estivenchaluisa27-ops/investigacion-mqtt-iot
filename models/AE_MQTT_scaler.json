@@ -41,6 +41,8 @@
     0.06389693059603097,
     0.1503159133779952
   ],
-  "threshold_p95_benign_val": 1.0601570526245554,
-  "architecture": "12-32-16-8-16-32-12 relu/tanh"
+  "threshold_p95_benign_val": 0.01170950482849495,
+  "threshold_p99_benign_val": 0.03340115214801236,
+  "architecture": "12-32-16-8-16-32-12 relu/linear",
+  "output_activation": "linear"
 }
