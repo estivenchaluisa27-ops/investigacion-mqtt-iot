@@ -1,0 +1,11 @@
+# ACL minima del banco de pruebas
+# node_1 (firmware ESP32): solo lee su mirror y solo escribe sus alertas
+user node_1
+topic read mirror/node_1/#
+topic write alerts/node_1
+
+# gw (gateway de captura/ataques en el PC): escribe mirror y lee alertas
+user gw
+topic readwrite mirror/#
+topic readwrite alerts/#
+topic readwrite nodes/#

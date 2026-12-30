@@ -1,0 +1,29 @@
+menu "Node configuration (ESP32-S3)"
+
+    config APP_NODE_ID
+        string "Node ID"
+        default "node_1"
+        help
+            Identificador del nodo. Se usa en los topicos mirror/<node>/# y alerts/<node>.
+
+    config APP_WIFI_SSID
+        string "Wi-Fi SSID (2.4 GHz)"
+        default "LAB"
+
+    config APP_WIFI_PASSWORD
+        string "Wi-Fi password"
+
+    config APP_BROKER_URI
+        string "MQTT broker URI"
+        default "mqtt://192.168.100.5:1883"
+        help
+            URI del broker Mosquitto del banco de pruebas.
+
+    config APP_MQTT_USERNAME
+        string "MQTT username"
+        default "node_1"
+
+    config APP_MQTT_PASSWORD
+        string "MQTT password"
+
+endmenu
