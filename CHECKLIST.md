@@ -2,7 +2,7 @@
 
 > **Regla:** este documento se actualiza en **cada avance**, antes de cerrar la tarea.
 > Cada ítem marcado debe llevar **evidencia verificable** (comando, log, commit o archivo).
-> Última actualización: **2026-12-30 13:45** · Último commit: `0afdf4c`.
+> Última actualización: **2026-12-30 13:52** · Último commit: ver `git log -1`.
 
 ---
 
@@ -10,7 +10,8 @@
 
 - **Rama:** `main`, árbol limpio.
 - **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
-- **Hito activo:** M2 cerrado; siguiente = M3/M4 (features + inferencia TFLM en placa).
+- **Hito activo:** M1 y M2 cerrados y re‑verificados desde VS Code (build + flash + monitor). Siguiente = M3/M4 (features + inferencia TFLM en placa).
+- **VS Code:** funciona con la carpeta `firmware/` como raíz del workspace; extensión ESP-IDF 2.3.0, `idf.currentSetup` en `firmware/.vscode/settings.json`, target `esp32s3`, puerto COM3.
 - **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
 
 ---
@@ -20,9 +21,26 @@
 | Hito | Descripción | Estado | Evidencia |
 |---|---|---|---|
 | M1 | Compila, flashea por COM3 y apaga LED RGB WS2812 | ✅ Hecho | Commit `455a988`; log real: chip ESP32‑S3 rev v0.2, 2 núcleos, 16 MB flash, 8 MB PSRAM, heap interno 380959 B, PSRAM 8386156 B; `WS2812 limpiado` en GPIOs 48/38/21/47 |
-| M2 | Wi‑Fi LAB + MQTT con `node_1` y ACL mínima | ✅ Hecho | Commit `0afdf4c`; log real: IP `192.168.100.94`, MQTT conectado como `node_1`, suscrito a `mirror/node_1/#`, `hello` en `alerts/node_1` con PUBACK; `gw` publica en `mirror/node_1/test` y la placa lo recibe |
+| M2 | Wi‑Fi LAB + MQTT con `node_1` y ACL mínima | ✅ Hecho | Commit `0afdf4c`; log real: IP `192.168.100.94`, MQTT conectado como `node_1`, suscrito a `mirror/node_1/#`, `hello` en `alerts/node_1` con PUBACK; `gw` publica en `mirror/node_1/test` y la placa lo recibe. Re‑verificado 2026‑12‑30 desde VS Code (build+flash+monitor): `SUBACK msg_id=21873`, `PUBACK msg_id=14561`, `alive heap interno=262195 B RSSI=-62/-58 dBm` |
 | M3 | Ventana `W=50` + features `d=12` sobre tráfico MQTT recibido | ⬜ Pendiente | — |
 | M4 | Inferencia TFLM INT8 + medición de recursos (flash/SRAM/latencia) | ⬜ Pendiente | — |
+
+### 2.1 Métricas del build base (ESP-IDF Size, 2026-12-30)
+
+Comando: tarea `espressif.esp-idf-extension: ESP-IDF Size` en VS Code (carpeta `firmware/`, target `esp32s3`).
+
+| Métrica | Valor |
+|---|---|
+| Imagen total | 964 844 bytes (~942 KB) |
+| Flash Code | 702 738 B |
+| Flash Data | 145 760 B |
+| DIRAM usada / total | 118 790 / 341 760 B (34.76 %), libres 222 970 B |
+| IRAM usada / total | 16 384 / 16 384 B (100 %) — valor del linker, el firmware compila |
+| RTC SLOW | 36 / 8 192 B (0.44 %) |
+| RTC FAST | 24 / 8 192 B (0.29 %) |
+| Heap interno en ejecución | 262 195 B |
+
+> Guardar estas cifras como línea base para comparar contra M4 (TFLM INT8).
 
 ---
 
@@ -62,6 +80,7 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 | Puente USB‑UART | ✅ | Único COM3 (CH343, VID_1A86 PID_55D3) |
 | Entorno Python `.venv` | ✅ | tensorflow 2.22.1, keras 3.16.0, scikit-learn 1.9.1, numpy 2.4.6, pandas 3.1.2, scipy 1.17.1, matplotlib 3.11.2, paho-mqtt 2.2.0, shap 0.51.0, esptool 5.7.0, pyserial 3.5 |
 | ESP-IDF v6.1.1 | ✅ | Instalado en `C:\Espressif\v6.1.1` (target esp32s3, flash 16MB, PSRAM octal 8MB) |
+| VS Code + extensión ESP-IDF 2.3.0 | ✅ | Workspace = carpeta `firmware/`; `firmware/.vscode/settings.json` con `idf.currentSetup`; barra inferior `ESP-IDF v6.1.1`, `esp32s3`; build/flash/monitor operativos por COM3 |
 | Docker Desktop | ⚠️ CLI 29.10.2, daemon detenido | Servicio `com.docker.service` Stopped |
 | INA219 + Arduino UNO | ❌ No disponibles | Bloquea medición energética obligatoria del 2 ene (Plan, decisión 4) |
 | Segunda ESP32‑S3 | ❌ No disponible | Restricción del usuario: solo 1 placa en esta fase |
@@ -72,7 +91,8 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 
 | Fecha | Qué se hizo | Evidencia / commit |
 |---|---|---|
-| 2026-12-30 13:45 | Creado este checklist vivo | `CHECKLIST.md` |
+| 2026-12-30 13:52 | VS Code configurado en `firmware/` (target `esp32s3`, v6.1.1, COM3); build OK, flash y monitor verificados; métricas de tamaño registradas | `firmware/.vscode/settings.json`; log monitor `SUBACK`/`PUBACK`/`alive`; este commit |
+| 2026-12-30 13:45 | Creado este checklist vivo | Commit `0456d91` (`CHECKLIST.md`) |
 | 2026-12-30 | Firmware M2: Wi‑Fi LAB + MQTT `node_1` con ACL mínima y broker en LAN | Commit `0afdf4c` |
 | 2026-12-30 | Firmware M1: bring-up ESP-IDF + apagado LED RGB | Commit `455a988` |
 | 2026-12-30 | Estado inicial del proyecto + revisión de literatura | Commit `ebe639e` |
