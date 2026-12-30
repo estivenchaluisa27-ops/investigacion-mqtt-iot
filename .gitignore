@@ -17,3 +17,11 @@ Desktop.ini
 *.swp
 .vscode/
 .idea/
+
+# Firmware ESP-IDF (artefactos generados localmente)
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+
