@@ -1,0 +1,33 @@
+{
+  "scheme": "temporal_purge",
+  "purge_windows": 50,
+  "split_rule": "70/15/15 sobre timestamp ascendente; se descartan 50 ventanas en cada frontera",
+  "n_windows_sorted": 62451,
+  "counts": {
+    "train": {
+      "total": 43715,
+      "benign": 42601,
+      "attack": 1114,
+      "attack_types": {
+        "malaria": 1089,
+        "slowite": 20,
+        "flood": 5
+      }
+    },
+    "val": {
+      "total": 9367,
+      "benign": 9367,
+      "attack": 0,
+      "attack_types": {}
+    },
+    "test": {
+      "total": 9269,
+      "benign": 9206,
+      "attack": 63,
+      "attack_types": {
+        "malformed": 34,
+        "bruteforce": 29
+      }
+    }
+  }
+}

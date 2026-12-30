@@ -2,7 +2,7 @@
 
 > **Regla:** este documento se actualiza en **cada avance**, antes de cerrar la tarea.
 > Cada ítem marcado debe llevar **evidencia verificable** (comando, log, commit o archivo).
-> Última actualización: **2026-12-30 14:16** · Último commit: ver `git log -1`.
+> Última actualización: **2026-12-30 14:48** · Último commit: ver `git log -1`.
 
 ---
 
@@ -10,7 +10,7 @@
 
 - **Rama:** `main`, árbol limpio.
 - **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
-- **Hito activo:** M1, M2 y **M3** cerrados y verificados en placa real (COM3). Siguiente = M4 (inferencia TFLM INT8) y bloque A (datasets + baseline en la PC).
+- **Hito activo:** M1, M2 y M3 cerrados; **Bloque A ejecutado** (MQTTset → ventanas → AE-MQTT + comparaciones). Siguiente = M4 (inferencia TFLM INT8) y simulación federada `src/fl_sim.py`.
 - **VS Code:** funciona con la carpeta `firmware/` como raíz del workspace; extensión ESP-IDF 2.3.0, `idf.currentSetup` en `firmware/.vscode/settings.json`, target `esp32s3`, puerto COM3.
 - **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
 
@@ -63,22 +63,39 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 - [ ] Matriz comparativa de 20 trabajos 2024–2026 con arXiv/DOI verificados (`02_estado_del_arte.md`). — *borrador ajustado, verificación pendiente*
 - [ ] Arquitectura y metodología completas (`03_diseno_metodologia.md`). — *borrador adaptado*
 - [ ] Figura 1: arquitectura (`N_placas = 2` + `K_FL` contenedores ↔ broker ↔ gateways).
-- [ ] Tabla 1: dataset y partición.
-- [ ] Tabla 2: centralizado vs. local-only vs. FedAvg/FedProx con `τ_k` local.
+- [ ] Tabla 1: dataset y partición. — *datos reales listos en `out/split_summary.csv`; falta transcribir al documento*
+- [ ] Tabla 2: centralizado vs. local-only vs. FedAvg/FedProx con `τ_k` local. — *parcial: AE-MQTT/MLP/RF/Mahalanobis/PCA en `out/baseline_metrics_summary.csv`; falta local-only y FL*
 - [ ] Tabla 3: recursos en ESP32‑S3 (flash, SRAM pico, latencia p95, mJ/inferencia, bytes/ronda).
 - [ ] Figura 2: convergencia de federación (`K_FL = 5` y `K_FL = 3`, 3 semillas).
 - [ ] Párrafo de amenazas a la validez y carácter preliminar.
 - [ ] Parámetros fijos registrados (`K_FL=5`, `W=50`, `d=12`, `μ=0.01`, `τ_k` p95, macro‑F1 ≥ 0.80, 3 semillas).
 
-## 4. Pipeline de datos y modelos (pendiente)
+## 4. Pipeline de datos y modelos
 
-- [ ] `data/` con datasets descargados y procesados — **no existe**
+- [x] `data/` con MQTTset descargado y procesado — zip 879 MB en `data/raw/mqttset.zip` (ignorado); CSV crudos 3.4 GB; `src/prepare_mqttset.py` generó **62 451 ventanas** (61 274 benignas, 1 177 de ataque) en `data/processed/mqttset_windows.csv` (ignorado)
 - [x] Contrato del sobre MQTT + ventana `W=50` + 12 features (`src/features.py`, `src/sim_envelopes.py`, `src/README.md`) — 12 tests OK; paridad firmware↔Python verificada en placa
-- [ ] Split anti‑fuga (purge + grupos por `source_client`) — pendiente
-- [ ] `src/baseline.py` y `out/baseline_metrics.csv` — pendiente
+- [x] Split anti‑fuga (`src/baseline.py`) — temporal con purge 50 (70/15/15) y agrupado por día/captura; manifiestos `data/processed/splits_*.json` y `out/split_summary.csv`
+- [x] Modelo principal **AE‑MQTT** (autoencoder denso `12→32→16→8→16→32→12`, solo benigno) y comparaciones MLP, Random Forest, Mahalanobis y PCA — `out/baseline_metrics.csv`, `out/baseline_metrics_summary.csv`, `models/AE_MQTT_fp32.keras`, `models/AE_MQTT_scaler.json`; 3 semillas 42/43/44
+- [ ] `src/fl_sim.py` (local-only, FedAvg/FedProx con `τ_k` local) — pendiente
 - [ ] Cuantización INT8 → `models/detector_int8.tflite` — pendiente
-- [ ] `src/fl_sim.py` (FedAvg/FedProx) — pendiente
 - [ ] Ataques propios + captura etiquetada (compuerta 2 ene 12:00) — pendiente
+
+### 4.1 Resumen real del Bloque A (media de 3 semillas)
+
+| Split | Modelo | Balanced acc | Macro‑F1 | PR‑AUC | FPR | Recall ataque |
+|---|---|---:|---:|---:|---:|---:|
+| temporal | **AE‑MQTT** | 0.9749 | 0.5941 | 1.0000 | 0.0503 | 1.0000 |
+| temporal | MLP | 0.8492 | 0.9032 | 0.8633 | 0.0000 | 0.6984 |
+| temporal | RandomForest | 0.8571 | 0.9161 | 1.0000 | 0.0000 | 0.7143 |
+| temporal | Mahalanobis | 0.9753 | 0.5960 | 1.0000 | 0.0493 | 1.0000 |
+| temporal | PCA | 0.9754 | 0.5962 | 1.0000 | 0.0492 | 1.0000 |
+| grouped | **AE‑MQTT** | 0.9755 | 0.9515 | 1.0000 | 0.0490 | 1.0000 |
+| grouped | MLP | 0.5030 | 0.4380 | 0.2385 | 0.0000 | 0.0059 |
+| grouped | RandomForest | 0.9898 | 0.9932 | 1.0000 | 0.0000 | 0.9795 |
+| grouped | Mahalanobis | 0.9751 | 0.9507 | 1.0000 | 0.0498 | 1.0000 |
+| grouped | PCA | 0.9744 | 0.9494 | 1.0000 | 0.0512 | 1.0000 |
+
+Limitaciones registradas: en MQTTset cliente→broker `retain_ratio` es 0; el split temporal deja `malaria` en train y prueba solo `malformed`/`bruteforce`; el MLP agrupado falla por train con solo 49 ataques (bruteforce/slowite) frente a test con malaria/malformed no vistas; el umbral p95 produce FPR ≈ 5 %.
 
 ---
 
@@ -103,6 +120,7 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 
 | Fecha | Qué se hizo | Evidencia / commit |
 |---|---|---|
+| 2026-12-30 14:48 | Bloque A: descargado MQTTset (Kaggle/DOI), convertido a 62 451 ventanas, splits anti-fuga, entrenados AE-MQTT + MLP/RF/Mahalanobis/PCA (3 semillas) y guardadas métricas/modelo FP32 | `src/prepare_mqttset.py`, `src/baseline.py`, `out/*.csv`, `models/AE_MQTT_fp32.keras`; 15 tests OK; este commit |
 | 2026-12-30 14:16 | Fase A1 + M3: contrato de sobre MQTT, features `d=12`, simulador `gw`, parser cJSON y ventana deslizante en firmware; paridad verificada en COM3 con escenarios normal y flood | `src/features.py`, `src/sim_envelopes.py`, `firmware/main/features.[ch]`; `idf.py -C firmware build` OK; 12 tests OK; log monitor `FEAT_A`/`FEAT_B`; este commit |
 | 2026-12-30 13:52 | VS Code configurado en `firmware/` (target `esp32s3`, v6.1.1, COM3); build OK, flash y monitor verificados; métricas de tamaño registradas | `firmware/.vscode/settings.json`; log monitor `SUBACK`/`PUBACK`/`alive`; este commit |
 | 2026-12-30 13:45 | Creado este checklist vivo | Commit `0456d91` (`CHECKLIST.md`) |

@@ -1,0 +1,7 @@
+scheme,partition,total,benign,attack,attack_flood,attack_malaria,attack_malformed,attack_bruteforce,attack_slowite
+temporal,train,43715,42601,1114,5,1089,0,0,20
+temporal,val,9367,9367,0,0,0,0,0,0
+temporal,test,9269,9206,63,0,0,34,29,0
+grouped,train,49020,48971,49,0,0,0,29,20
+grouped,val,8754,8749,5,5,0,0,0,0
+grouped,test,4677,3554,1123,0,1089,34,0,0

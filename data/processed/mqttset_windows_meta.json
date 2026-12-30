@@ -1,0 +1,67 @@
+{
+  "source": "MQTTset (Kaggle cnrieiit/mqttset; DOI 10.3390/s20226578)",
+  "window_size": 50,
+  "stride": 50,
+  "overlap": false,
+  "files": [
+    {
+      "file": "legitimate_1w.csv",
+      "total_rows": 11915716,
+      "mqtt_rows": 3063702,
+      "windows": 61274,
+      "label": 0,
+      "attack_type": "benign"
+    },
+    {
+      "file": "flood.csv",
+      "total_rows": 613,
+      "mqtt_rows": 296,
+      "windows": 5,
+      "label": 1,
+      "attack_type": "flood"
+    },
+    {
+      "file": "malaria.csv",
+      "total_rows": 130223,
+      "mqtt_rows": 54461,
+      "windows": 1089,
+      "label": 1,
+      "attack_type": "malaria"
+    },
+    {
+      "file": "malformed.csv",
+      "total_rows": 10924,
+      "mqtt_rows": 1724,
+      "windows": 34,
+      "label": 1,
+      "attack_type": "malformed"
+    },
+    {
+      "file": "bruteforce.csv",
+      "total_rows": 14501,
+      "mqtt_rows": 1474,
+      "windows": 29,
+      "label": 1,
+      "attack_type": "bruteforce"
+    },
+    {
+      "file": "slowite.csv",
+      "total_rows": 9202,
+      "mqtt_rows": 1016,
+      "windows": 20,
+      "label": 1,
+      "attack_type": "slowite"
+    }
+  ],
+  "total_windows": 62451,
+  "benign_windows": 61274,
+  "attack_windows": 1177,
+  "attack_type_counts": {
+    "benign": 61274,
+    "malaria": 1089,
+    "malformed": 34,
+    "bruteforce": 29,
+    "slowite": 20,
+    "flood": 5
+  }
+}

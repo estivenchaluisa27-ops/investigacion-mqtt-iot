@@ -18,6 +18,10 @@ Desktop.ini
 .vscode/
 .idea/
 
+# Datos crudos y procesados localmente (reproducibles con src/prepare_mqttset.py)
+data/raw/
+data/processed/mqttset_windows.csv
+
 # Firmware ESP-IDF (artefactos generados localmente)
 firmware/build/
 firmware/sdkconfig

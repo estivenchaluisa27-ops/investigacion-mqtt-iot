@@ -1,0 +1,53 @@
+{
+  "scheme": "grouped_capture_day",
+  "split_rule": "grupos = dias benignos + captura de ataque; ningun grupo cruza particiones",
+  "groups": {
+    "train": [
+      "attack_bruteforce",
+      "attack_slowite",
+      "legit_day_2020-06-12",
+      "legit_day_2020-06-13",
+      "legit_day_2020-06-14",
+      "legit_day_2020-06-15",
+      "legit_day_2020-06-16",
+      "legit_day_2020-06-17"
+    ],
+    "val": [
+      "attack_flood",
+      "legit_day_2020-06-18"
+    ],
+    "test": [
+      "attack_malaria",
+      "attack_malformed",
+      "legit_day_2020-06-19"
+    ]
+  },
+  "counts": {
+    "train": {
+      "total": 49020,
+      "benign": 48971,
+      "attack": 49,
+      "attack_types": {
+        "bruteforce": 29,
+        "slowite": 20
+      }
+    },
+    "val": {
+      "total": 8754,
+      "benign": 8749,
+      "attack": 5,
+      "attack_types": {
+        "flood": 5
+      }
+    },
+    "test": {
+      "total": 4677,
+      "benign": 3554,
+      "attack": 1123,
+      "attack_types": {
+        "malaria": 1089,
+        "malformed": 34
+      }
+    }
+  }
+}
