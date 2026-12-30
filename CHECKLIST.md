@@ -2,7 +2,7 @@
 
 > **Regla:** este documento se actualiza en **cada avance**, antes de cerrar la tarea.
 > Cada ítem marcado debe llevar **evidencia verificable** (comando, log, commit o archivo).
-> Última actualización: **2026-12-30 15:46** · Último commit: ver `git log -1`.
+> Última actualización: **2026-12-30 16:05** · Último commit: ver `git log -1`.
 
 ---
 
@@ -10,7 +10,8 @@
 
 - **Rama:** `main`, árbol limpio.
 - **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
-- **Hito activo:** M1, M2 y M3 cerrados; **Bloque A ejecutado y revisado (puntos 1–5)**: auditoría del purge, métricas por clase/familia, umbrales p95/p99, MLP diagnosticado, Isolation Forest, ablación de características y activación linear/tanh. Siguiente = simulación federada `src/fl_sim.py` y M4 (INT8/TFLM).
+- **Hito activo:** M1, M2 y M3 cerrados; **Bloque A ejecutado y revisado (puntos 1–5)**: auditoría del purge, métricas por clase/familia, umbrales p95/p99, MLP diagnosticado, Isolation Forest, ablación de características y activación linear/tanh. **Siguiente = M4 (INT8/TFLM en 1 ESP32‑S3) y simulación federada `src/fl_sim.py`**.
+- **Skills activas para siguientes pasos:** `tflite-micro-integration`, `mqtt-security`, `research-paper-writing` (instaladas en `~\.agents\skills`); `session-guard` cargada; `scientific-thinking-scholar-evaluation`, `ml-pipeline-workflow`, `python-testing-patterns`, `documentation-and-adrs` revisadas desde disco. El catálogo actual no expone algunas como invocables; se usan sus `SKILL.md` como guía.
 - **VS Code:** funciona con la carpeta `firmware/` como raíz del workspace; extensión ESP-IDF 2.3.0, `idf.currentSetup` en `firmware/.vscode/settings.json`, target `esp32s3`, puerto COM3.
 - **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
 
@@ -69,6 +70,44 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 - [ ] Figura 2: convergencia de federación (`K_FL = 5` y `K_FL = 3`, 3 semillas).
 - [ ] Párrafo de amenazas a la validez y carácter preliminar.
 - [ ] Parámetros fijos registrados (`K_FL=5`, `W=50`, `d=12`, `μ=0.01`, `τ_k` p95, macro‑F1 ≥ 0.80, 3 semillas).
+
+## 3.1 Plan inmediato (30 dic 2026 – 5 ene 2027) — contraste plan vs. estado real
+
+| Fecha plan | Objetivo del plan | Estado real / ajuste |
+|---|---|---|
+| 30 dic | Bloque A y revisión 1–5 | ✅ Hecho (commits `5fb6287` y `3b2690e`); 16 tests OK |
+| 31 dic | INT8 + TFLM en ESP32‑S3 + INA219 | ⏳ **Siguiente**: exportar AE‑MQTT a `.tflite` INT8, validar en host y montar TFLM en **1 placa**; INA219/Arduino y 2ª placa **no disponibles** → energía queda `[[POR MEDIR]]` |
+| 1 ene | Simulación FL no‑IID `K_FL=5` (principal), `K_FL=3` (ablación), FedAvg/FedProx | ⏳ **Siguiente**: `src/fl_sim.py` en Python; Docker daemon detenido → simular con procesos locales y documentar la desviación |
+| 2 ene | Ataques propios + medición energética; compuerta 12:00 | ⏳ Ataques propios pendientes; energía **bloqueada** por falta de INA219 + Arduino UNO |
+| 3–4 ene | Ensamblar secciones 1–3 + resultados; revisión de consistencia | ⏳ Llenar `04_resultados_preliminares_plantilla.md` con cifras reales (Tablas 1–3) y figuras |
+| 5 ene | Entrega | ⏳ Pendiente |
+
+**Orden de ejecución acordado para los siguientes pasos:**
+
+1. **M4 — INT8/TFLM (31 dic)**
+   - Exportar `models/AE_MQTT_fp32.keras` a `.tflite` INT8 y comparar FP32 vs INT8 en el test (score, métricas, tamaño).
+   - Integrar TFLM en `firmware/` con `esp-tflite-micro`; registrar solo las ops necesarias, dimensionar `tensor_arena`, usar `scale/zero_point` INT8 y validar con un vector dorado.
+   - Medir flash, SRAM pico y latencia p50/p95 en la ESP32‑S3 (COM3).
+   - Dejar explícito que solo hay **1 placa** y que la energía no se mide.
+
+2. **Simulación FL (1 ene)**
+   - Crear `src/fl_sim.py`: partición no‑IID por día/captura/prefijo de tópico; `K_FL=5` principal y `K_FL=3` ablación; `local-only`, `FedAvg`, `FedProx` (`μ=0.01`); umbral local `τ_k` p95; 3 semillas (42, 43, 44).
+   - Guardar `out/fl_metrics.csv`, `out/fl_convergence.csv` y partición por cliente; reportar bytes/ronda y rondas hasta macro‑F1 ≥ 0.80.
+   - Si Docker sigue detenido, ejecutar clientes como procesos Python y documentar la diferencia frente al plan de contenedores.
+
+3. **Ataques propios y cierre (2 ene)**
+   - Generar 3 familias contra Mosquitto (PUBLISH flooding, topic‑hijack/suscripción no autorizada, anomalía de sesión), capturar y etiquetar por ventana.
+   - Compuerta 12:00: si no hay al menos flooding y anomalía de sesión etiquetadas, declararlo como trabajo futuro.
+   - Energía: `[[POR MEDIR]]` por falta de INA219 + Arduino UNO; no inventar valores.
+
+4. **Redacción (3–4 ene)**
+   - Sustituir `[[POR MEDIR]]` por resultados reales en `04_resultados_preliminares_plantilla.md`; completar Tablas 1–3, Figuras 1–2 y amenazas a la validez.
+   - Aplicar `research-paper-writing` y `scientific-thinking-scholar-evaluation` para revisar afirmaciones contra evidencia.
+
+5. **Entrega (5 ene)**
+   - Revisar cifras, citas, tablas y figuras; entregar PDF/DOCX/LaTeX y artefactos.
+
+---
 
 ## 4. Pipeline de datos y modelos
 
@@ -130,7 +169,8 @@ Limitaciones registradas: en MQTTset cliente→broker `retain_ratio` es 0; el sp
 
 | Fecha | Qué se hizo | Evidencia / commit |
 |---|---|---|
-| 2026-12-30 15:46 | Revisión puntos 1–5: auditoría del purge (100 ventanas), métricas por clase/familia, umbrales p95/p99, MLP diagnosticado, Isolation Forest, ablación de características y comparación linear/tanh | `src/baseline.py`, `out/split_audit.json`, `out/baseline_metrics*.csv`, `out/mlp_debug.json`, `out/feature_ablation.csv`, `out/ae_activation_comparison.csv`; 16 tests OK; este commit |
+| 2026-12-30 16:05 | Instaladas 3 skills externas (`tflite-micro-integration`, `mqtt-security`, `research-paper-writing`); cargada `session-guard`; plan de siguientes pasos contrastado con `Plan ISIS/00_plan_5_enero.md` y memoria; desviaciones por hardware/Docker registradas | `~\.agents\skills\*`; `CHECKLIST.md`; este commit |
+| 2026-12-30 15:46 | Revisión puntos 1–5: auditoría del purge (100 ventanas), métricas por clase/familia, umbrales p95/p99, MLP diagnosticado, Isolation Forest, ablación de características y comparación linear/tanh | `src/baseline.py`, `out/split_audit.json`, `out/baseline_metrics*.csv`, `out/mlp_debug.json`, `out/feature_ablation.csv`, `out/ae_activation_comparison.csv`; 16 tests OK; commit `3b2690e` |
 | 2026-12-30 14:48 | Bloque A: descargado MQTTset (Kaggle/DOI), convertido a 62 451 ventanas, splits anti-fuga, entrenados AE-MQTT + MLP/RF/Mahalanobis/PCA (3 semillas) y guardadas métricas/modelo FP32 | `src/prepare_mqttset.py`, `src/baseline.py`, `out/*.csv`, `models/AE_MQTT_fp32.keras`; 15 tests OK; commit `5fb6287` |
 | 2026-12-30 14:16 | Fase A1 + M3: contrato de sobre MQTT, features `d=12`, simulador `gw`, parser cJSON y ventana deslizante en firmware; paridad verificada en COM3 con escenarios normal y flood | `src/features.py`, `src/sim_envelopes.py`, `firmware/main/features.[ch]`; `idf.py -C firmware build` OK; 12 tests OK; log monitor `FEAT_A`/`FEAT_B`; este commit |
 | 2026-12-30 13:52 | VS Code configurado en `firmware/` (target `esp32s3`, v6.1.1, COM3); build OK, flash y monitor verificados; métricas de tamaño registradas | `firmware/.vscode/settings.json`; log monitor `SUBACK`/`PUBACK`/`alive`; este commit |
