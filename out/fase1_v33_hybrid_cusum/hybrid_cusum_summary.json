@@ -1,0 +1,104 @@
+{
+  "plan": "fase1_v33_hybrid_cusum",
+  "enmienda": 33,
+  "scope": "Enmienda 33 (Fase 2): preregistro del hibrido CUSUM Mahalanobis por cliente + regla ACL. Umbral calibrado solo con pools benignos fijos; attack_val5/val5 quemados, evaluacion exploratoria; sin captura nueva hasta congelar umbral.",
+  "cusum_k": 1.0,
+  "primary_target_fa_per_hour": 1.0,
+  "bootstrap_alpha": 0.95,
+  "bootstrap_resamples": 400,
+  "bootstrap_seeds": [
+    42,
+    43,
+    44
+  ],
+  "targets": [
+    0.1,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "calibration_pools": {
+    "near": [
+      "cal_near",
+      "holdout_near",
+      "val2_near",
+      "val3_near"
+    ],
+    "shift": [
+      "cal_shift",
+      "holdout_shift",
+      "val2_shift",
+      "val3_shift"
+    ]
+  },
+  "attack_benign_hours": 3.773022222222222,
+  "attack_csv": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v3_attack_val5\\final_test\\windows_stride50.csv",
+  "attack_tap": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v3_attack_val5\\final_test\\tap_events.jsonl",
+  "thresholds_primary_seed42": {
+    "near": 206.874296220244,
+    "shift": 190111.7814777854
+  },
+  "exploratory_attack_val5": {
+    "near": {
+      "cusum": {
+        "false_alarms": 0,
+        "benign_windows": 2368,
+        "recall_global": 0.3269230769230769,
+        "recall_L2": 0.0,
+        "recall_L1_sub": 0.6538461538461539,
+        "n_L2": 416,
+        "n_L1_sub": 416
+      },
+      "rule": {
+        "false_alarms": 0,
+        "benign_windows": 2368,
+        "recall_global": 0.5,
+        "recall_L2": 0.0,
+        "recall_L1_sub": 1.0,
+        "n_L2": 416,
+        "n_L1_sub": 416
+      },
+      "hybrid": {
+        "false_alarms": 0,
+        "benign_windows": 2368,
+        "recall_global": 0.5,
+        "recall_L2": 0.0,
+        "recall_L1_sub": 1.0,
+        "n_L2": 416,
+        "n_L1_sub": 416
+      },
+      "threshold": 206.874296220244
+    },
+    "shift": {
+      "cusum": {
+        "false_alarms": 0,
+        "benign_windows": 2368,
+        "recall_global": 0.0,
+        "recall_L2": 0.0,
+        "recall_L1_sub": 0.0,
+        "n_L2": 416,
+        "n_L1_sub": 416
+      },
+      "rule": {
+        "false_alarms": 0,
+        "benign_windows": 2368,
+        "recall_global": 0.5,
+        "recall_L2": 0.0,
+        "recall_L1_sub": 1.0,
+        "n_L2": 416,
+        "n_L1_sub": 416
+      },
+      "hybrid": {
+        "false_alarms": 0,
+        "benign_windows": 2368,
+        "recall_global": 0.5,
+        "recall_L2": 0.0,
+        "recall_L1_sub": 1.0,
+        "n_L2": 416,
+        "n_L1_sub": 416
+      },
+      "threshold": 190111.7814777854
+    }
+  },
+  "note": "attack_val5 esta quemado; resultados exploratorios. La captura nueva no se lanza hasta congelar el umbral."
+}
