@@ -212,3 +212,36 @@ Se ejecutó `src/fase1_real_eval.py`: entrena AE12 y AE11 (sin `payload_len_mean
 - **Hallazgo 2 (calibración OOD):** `cal_mix_p99` (2048 ventanas near+shift) sí cumple la parte benigna del gate (FPR ≤2 % en test, ood_near y ood_shift) para AE12, AE11, `max|z|` y oráculo, pero el umbral resultante es muy alto (AE12 66.7–78.4; AE11 18.7–175.1, fuerte variabilidad por semilla) y puede costar recall. Sin ataques reales no se sabe si conserva detección.
 - **Hallazgo 3 (simetría AE/regla):** en benigno real, AE12, AE11 y `max|z|` se comportan de forma casi idéntica (mismo orden de FPR con cada política); no hay evidencia de superioridad del AE (Puerta 1 activa).
 - **Estado del gate E2:** la parte de FPR benigno OOD se cumple con `cal_mix_p99`; placebo y recall de ataque siguen pendientes, así que **E2 no se declara superado**. Siguiente: diseñar/capturar ataques reales por familia y variantes en el testbed y medir recall@FPR 1 %/5 % y placebo sin ajustar ataques contra el detector.
+
+### Enmienda 10 — 2026-12-30: captura real mixta de ataques `attack_test` (1884)
+
+Se implementó `src/fase1_real_attacks.py` con diseño congelado a priori y se capturó una partición mixta concurrente **`attack_test`** (no usada en entrenamiento ni calibración):
+
+- **Clientes:** 122 IDs nuevos de 5 caracteres; 32 benignos `near` (`abNNN`) + 90 atacantes (`atNNN`), 30 por familia y 10 por variante de mimetismo (L0/L1/L2). Todos concurrentes, 400 publishes base por cliente; flooding L2 añade 5 publishes rápidos cada 50 base. Total planificado: 49150 publishes y 800 SUBSCRIBE.
+- **Familias:** flooding (L0/L1 todo ataque; L2 mimetiza topic/payload/QoS/ritmo benigno y añade ráfagas); dispositivo comprometido (L0/L1 todo ataque con distinto perfil; L2 copia perfil benigno pero rota 4 topics); suscripción no autorizada (L0 cada 8 publishes, L1 cada 16 a topic de longitud/depth benignos, L2 cada 50 con perfil benigno).
+- **Recuperación verificada:** **49150/49150 publishes (recovery 1.0)** y **800/800 subscribes (recovery 1.0)**, 0 errores worker/tap, 0 desalineaciones, paridad features 0.0; duración 64.4 s.
+- **Ventanas W=50 stride 50:** **976 totales** (276 label 0, 700 label 1). Ataque por familia: flood 230, compromised 240, subscribe 230. Por variante: L0 240, L1 240, L2 220. Por estrato: 1→70, 2-5→190, 6-10→40, 11-25→0, 26-49→0, 50→400. Los estratos 11-25 y 26-49 quedan vacíos en esta captura y se reportan como tales.
+- **Evidencia:** `out/fase1_real_attacks/attack_test/{summary.json,windows_stride50.csv}`, crudos grandes ignorados en git.
+
+### Enmienda 11 — 2026-12-30: evaluación real con ataques (AE12, AE11, reglas |z|)
+
+`src/fase1_real_attack_eval.py` entrena AE12 y AE11 solo con `train` benigno real (semillas 42/43/44) y evalúa en `attack_test` (700 ventanas de ataque, 276 benignas mixtas) más los bloques benignos reales. IC95 de recall por bootstrap de clientes/episodios (1000 remuestreos).
+
+| Modelo | Política | FPR test | FPR ood_shift | Recall ataque (IC95) | Recall flood / compromised / subscribe |
+|---|---|---:|---:|---:|---:|
+| AE12 | recall@FPR1 | 0.99 % | 98.14 % | 71.62 % (62.81–79.72) | 88.70 / 45.69 / 81.59 % |
+| AE11 sin payload | recall@FPR1 | 0.99 % | 85.69 % | **77.90 % (69.70–85.19)** | 88.12 / 52.78 / 93.91 % |
+| `max\|z\|` 12 | recall@FPR1 | 0.99 % | 100.00 % | 73.57 % (64.54–81.22) | 94.35 / 56.67 / 70.43 % |
+| oráculo `\|z\|` payload | recall@FPR1 | 0.96 % | 100.00 % | 14.00 % (7.94–21.20) | 0.00 / 35.00 / 6.09 % |
+| AE12 | recall@FPR5 | 4.97 % | 99.66 % | 89.95 % | 99.57 / 71.81 / 99.28 % |
+| AE11 sin payload | recall@FPR5 | 4.97 % | 94.90 % | 93.05 % | 98.41 / 81.25 / 100.00 % |
+| `max\|z\|` 12 | recall@FPR5 | 4.97 % | 100.00 % | 93.29 % | 99.57 / 95.83 / 84.35 % |
+| AE12 | val_p99 (despliegue) | 3.23 % | 99.54 % | 84.76 % | 97.83 / 62.92 / 94.49 % |
+| AE11 sin payload | val_p99 (despliegue) | 3.17 % | 90.26 % | 86.19 % | 98.26 / 64.72 / 96.52 % |
+| AE12 | cal_mix_p99 (despliegue) | 0.00 % | 0.02 % | **0.00 %** | 0 / 0 / 0 % |
+| AE11 sin payload | cal_mix_p99 (despliegue) | 0.00 % | 0.06 % | **0.76 %** | 2.32 / 0 / 0 % |
+
+- **Lectura E4 (Puerta 2):** a igual FPR 1 % en test benigno, AE11 (77.90 %) supera a `max|z|` (73.57 %) solo en **+4.33 puntos**, por debajo del umbral preregistrado de +5 puntos; AE12 (71.62 %) queda por debajo de `max|z|`. **No se afirma superioridad del AE; se aplica Puerta 2: AE funcional sin superioridad demostrada.** El oráculo `payload_len_mean` es débil en ataques reales (14 %), a diferencia de MQTTset.
+- **Lectura de despliegue:** `val_p99` conserva recall (~85–86 %) pero dispara FPR OOD shift (~90–99 %); `cal_mix_p99` controla el FPR (<0.1 %) pero colapsa el recall (0–0.76 %). Ningún umbral único calibrado sin test resuelve simultáneamente robustez OOD y detección en este dataset real. El bootstrap incluye incertidumbre por episodio; la variabilidad entre 3 semillas se reporta en CSV.
+- **Mimetismo/estratos:** en recall@FPR1 AE11 logra L0 100 %, L1 79.7 %, L2 51.8 %; AE12 L0 100 %, L1 76.3 %, L2 35.6 %; `max|z|` L0 100 %, L1 89.2 %, L2 27.7 %. Estrato 1: AE12 40.0 %, AE11 80.0 %, `max|z|` 5.7 %; estrato 2-5: 86.1 / 85.6 / 92.1 %; estrato 6-10: 100 / 100 / 100 %; estrato 50: 67.4 / 71.7 / 74.0 %. Estratos 11-25 y 26-49: sin ventanas (NaN, vacío visible).
+- **Estado del gate E2:** la parte de FPR benigno OOD se cumple con calibración OOD, pero con coste de recall; **placebo sigue sin medirse** y **E2 no se declara superado**. Puerta 1/2 activas; no se hace afirmación de superioridad del AE.

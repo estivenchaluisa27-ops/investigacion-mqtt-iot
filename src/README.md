@@ -470,3 +470,16 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   FPR test/ood_near 0 % y ood_shift 0.02 % (AE12) / 0.06 % (AE11); con val_p99
   FPR ood_shift 99.54 % (AE12) / 90.26 % (AE11). No hay ataques reales aún:
   no se calcula recall/AUC de ataque. Evidencia `out/fase1_real_eval/*`.
+
+### Ataques reales mixtos y evaluación (testbed 1884)
+
+- `src/fase1_real_attacks.py`: captura mixta concurrente `attack_test` con 32
+  benignos + 90 atacantes (30 por familia flood/compromised/subscribe; 10 por
+  variante L0/L1/L2); 49150/49150 publishes, 800/800 subscribes, recovery 1.0,
+  paridad 0.0; 976 ventanas (700 ataque, 276 benignas). Estratos 11-25 y 26-49
+  vacíos (0 ventanas).
+- `src/fase1_real_attack_eval.py`: AE11 recall@FPR1 77.90 % (IC95
+  69.70–85.19) vs `max|z|` 73.57 % (+4.33 pp, <5 → Puerta 2: funcional sin
+  superioridad); AE12 71.62 %. `val_p99` recall 85–86 % pero FPR ood_shift
+  90–99 %; `cal_mix_p99` FPR ≤0.06 % pero recall 0–0.76 %. Evidencia
+  `out/fase1_real_attack_eval/*`.

@@ -1,0 +1,69 @@
+{
+  "plan": "fase1_real_attacks_mixed_test",
+  "partition": "attack_test",
+  "seed": 42,
+  "clients": 122,
+  "benign_clients": 32,
+  "attack_clients": 90,
+  "duration_s": 64.365,
+  "expected_publishes": 49150,
+  "captured_publishes": 49150,
+  "matched_publishes": 49150,
+  "publish_recovery_frac": 1.0,
+  "expected_subscribes": 800,
+  "captured_subscribes": 800,
+  "matched_subscribes": 800,
+  "subscribe_recovery_frac": 1.0,
+  "worker_errors": [],
+  "tap_errors": [],
+  "alignment_mismatches": 0,
+  "feature_parity_max_abs_diff": 0.0,
+  "windows_stride50_total": 976,
+  "windows_stride50_benign_label0": 276,
+  "windows_stride50_attack_label1": 700,
+  "attack_windows_by_family": {
+    "flood": 230,
+    "compromised": 240,
+    "subscribe": 230
+  },
+  "attack_windows_by_stratum": {
+    "1": 70,
+    "2-5": 190,
+    "6-10": 40,
+    "11-25": 0,
+    "26-49": 0,
+    "50": 400
+  },
+  "attack_windows_by_family_stratum": {
+    "flood": {
+      "1": 0,
+      "2-5": 70,
+      "6-10": 0,
+      "11-25": 0,
+      "26-49": 0,
+      "50": 160
+    },
+    "compromised": {
+      "1": 0,
+      "2-5": 0,
+      "6-10": 0,
+      "11-25": 0,
+      "26-49": 0,
+      "50": 240
+    },
+    "subscribe": {
+      "1": 70,
+      "2-5": 120,
+      "6-10": 40,
+      "11-25": 0,
+      "26-49": 0,
+      "50": 0
+    }
+  },
+  "attack_windows_by_variant": {
+    "L0": 240,
+    "L1": 240,
+    "L2": 220
+  },
+  "capture_ok": true
+}
