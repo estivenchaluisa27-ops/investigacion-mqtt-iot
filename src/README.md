@@ -424,3 +424,13 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
 - Lección: una primera corrida con `client_id` de distinta longitud entre
   splits dio FPR OOD ~99 % por fuga artificial en `topic_len_mean`; se igualó
   la longitud antes de fijar los resultados.
+
+### E2 calibración (desarrollo)
+
+- `src/fase1_e2_cal.py`: compara umbral `val_p99` con umbrales calibrados en
+  bloques benignos OOD separados de test (`cal_near`, `cal_shift`, `cal_mix`).
+- Comando: `.venv\\Scripts\\python.exe -m src.fase1_e2_cal`.
+- Resultado p99: `cal_mix` baja FPR OOD deriva a 7.68 % (AE12) / 3.02 %
+  (AE11), aún >2 %; `cal_shift` da 6.05 % (AE12) y 1.72 % medio en AE11
+  (semillas 2.78/1.12/1.25 %), con recall compromised 1.0 en AE11 y 0.0 en
+  mimic_l1. Evidencia: `out/fase1_e2_cal/*`.

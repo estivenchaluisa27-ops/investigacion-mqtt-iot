@@ -138,3 +138,13 @@ Antes de capturar bloques largos reales se ejecutó una prueba de **desarrollo**
 - **FPR a umbral p99 de validación benigna:** test ID ~0; OOD cercano 1.32 % (AE12) y 1.17 % (AE sin `payload_len_mean`), ≤2 %; **OOD con deriva 99.05 % (AE12) y 72.66 % (AE sin `payload_len_mean`)**, >2 %.
 - **Conclusión del desarrollo:** el harness de placebo no muestra sesgo de etiqueta, pero el AE es muy sensible a deriva benigna fuerte en las features (el OOD con deriva falla el gate E2). Antes de capturas largas hay que definir el bloque OOD realista, calibrar/adaptar el umbral o declarar la limitación y cubrirla con capas híbridas. **El gate E2 real sigue pendiente.**
 - **Lección de simulador:** una primera corrida dio FPR OOD cercano ~99 % porque los `client_id` tenían distinta longitud entre splits y eso cambiaba `topic_len_mean` (fuga artificial). Se igualó la longitud de todos los `client_id` antes de fijar estos resultados; el artefacto quedó documentado, no oculto.
+
+### Enmienda 3 — 2026-12-30: calibración con bloque benigno OOD separado (desarrollo)
+
+Se probó si un umbral calibrado con un bloque benigno **separado** de test (8 clientes cercanos + 8 con deriva; `cn_*`/`cs_*`, 3200 ventanas) controla el FPR OOD no visto. Datos simulados de desarrollo; el testbed real sigue pendiente.
+
+- **Umbral val_p99 (sin calibración OOD):** FPR OOD deriva 99.05 % (AE12) / 72.66 % (AE sin `payload_len_mean`).
+- **Umbral cal_mix_p99 (bloque mixto):** FPR OOD deriva 7.68 % / 3.02 %; recall compromised 0.29 (AE12) / 1.0 (AE11). Sigue >2 %.
+- **Umbral cal_shift_p99 (solo bloque con deriva):** FPR OOD deriva 6.05 % (AE12; 4.6–8.9 % por semilla) / 1.72 % (AE11; semillas 2.78/1.12/1.25 %, una semilla >2 %); recall flood 1.0, compromised 1.0 (AE11), mimic_l1 0.0.
+- **Lectura:** quitar `payload_len_mean` mejora la robustez frente a deriva ligada al payload; la calibración específica de deriva casi alcanza el gate para AE11 pero no es consistente entre semillas, y AE12 falla. La deriva benigna fuerte sigue siendo una limitación real del AE sobre estas 12 features. **No se declara superado el gate E2.**
+- **Siguiente:** medir el bloque OOD real (cercano y con deriva) en el testbed y repetir esta comparación; si la deriva real es grande, reportar la limitación y evaluar capa híbrida o rediseño de features.
