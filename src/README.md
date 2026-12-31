@@ -505,3 +505,15 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   25.40 %, max|z| 38.58 %; L2 5.61/5.29/5.21/1.92 %; L1_sub
   35.42/43.75/45.59/75.24 %; CUSUM ~0. Fusion no mejora; puertas 1 y 2
   siguen activas. Evidencia `out/fase1_v2_final_eval/*`, Enmienda 13.
+
+### Placebo de etiquetas v2
+
+- `src/fase1_v2_placebo.py`: sobre los 32 clientes realmente benignos del
+  `final_test` (1600 ventanas; excluye ventanas benignas de clientes que luego
+  se comprometen), etiqueta al azar un cliente benigno como pseudo-atacante y
+  calcula AUC; 200 sorteos por modelo y semilla (42/43/44). No reentrena ni
+  ajusta el modelo.
+- Resultado: AUC placebo medio AE12 0.5064, AE11 0.4943, `max|z|` 0.5015;
+  los tres dentro de 0.45-0.55. No hay evidencia de fuga de etiqueta. El AUC
+  por sorteo es ancho por heterogeneidad de clientes benignos, no por fuga.
+  Evidencia `out/fase1_v2_placebo/*`, Enmienda 14.

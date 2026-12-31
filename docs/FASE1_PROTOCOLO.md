@@ -282,3 +282,17 @@ Con CUSUM (k=1, umbral sobre benignos del test): recall global AE12 0.16 %, AE11
 **Bootstrap pareado por cliente/episodio (2000, semillas promediadas):** global AE11-max|z| -14.06 pp (IC95 -23.44 a -5.29); AE12-max|z| -18.07 pp (-29.29 a -6.49); fusion-max|z| -13.18 pp (-21.76 a -4.89); fusion-AE11 +0.88 pp (-0.52 a +2.20). En L2: AE11-max|z| +3.37 pp (+1.36 a +6.17); AE12-max|z| +3.69 pp (+0.48 a +8.81); fusion-AE11 -0.08 pp (-0.24 a 0.00). En L1_sub: AE11-max|z| -31.49 pp (-42.71 a -20.03); fusion-max|z| -29.65 pp (-39.59 a -19.71).
 
 **Lectura:** en datos nuevos el AE no supera a la regla simple en global; max|z| es mejor en global y L1_sub, AE11 solo es ligeramente mejor en L2 (5.29 % vs 1.92 %) y el IC pareado es estrecho pero el recall absoluto es muy bajo en ambos. La fusion no mejora a AE11 ni a max|z|. **Puertas 1 y 2 siguen activas; no se afirma superioridad del AE.** El test revela que la deteccion de compromiso escalonado L2 y de suscripcion no autorizada es debil para todos los metodos a 1 FA/h; siguiente linea es mejorar representacion/decision sin tocar este test final (p. ej. perfil por cliente con datos de desarrollo y validacion separados), no reajustar sobre `final_test`.
+
+### Enmienda 14 - 2026-12-30: placebo de etiquetas sobre el test final v2
+
+Se ejecuto `src/fase1_v2_placebo.py` sobre los **32 clientes realmente benignos** del `final_test` v2 (`final_kind == "benign"`, 1600 ventanas), excluyendo las ventanas benignas previas de los clientes que luego se comprometen. En cada sorteo se etiqueta al azar un cliente benigno como pseudo-atacante y se calcula el AUC del score; 200 sorteos por modelo y semilla, semillas 42/43/44. No se reentrena con etiquetas ni se usa el placebo para ajustar el modelo.
+
+| Modelo | AUC placebo medio (media de 3 semillas) | Rango de medias por semilla | Gate 0.45-0.55 |
+|---|---:|---:|---|
+| AE12 | 0.5064 | 0.4936-0.5288 | OK |
+| AE11 sin `payload_len_mean` | 0.4943 | 0.4844-0.5054 | OK |
+| `max|z|` 12 features | 0.5015 | 0.4942-0.5054 | OK |
+
+- **Lectura:** el AUC placebo medio queda en ~0.5 para los tres metodos; no hay evidencia de fuga de etiqueta en el harness de evaluacion. El AUC por sorteo individual es ancho (un cliente de 50 ventanas contra el resto), porque los clientes benignos reales no tienen el mismo nivel de score; eso es heterogeneidad de cliente, no fuga de etiqueta. El gate se evalua sobre la media de sorteos, como en E2.
+- **Estado de E2:** con el placebo medido y el FPR OOD <=2 % obtenido con `cal_mix_p99` (0.00-0.06 % en test/ood_near/ood_shift), la parte de validez de E2 queda cubierta. **No implica superioridad del AE ni resuelve el coste de recall de `cal_mix_p99`;** E4/Puertas 1 y 2 siguen activas y el despliegue con τ debe reportar FA/h y recall juntos.
+- **Evidencia:** `out/fase1_v2_placebo/{placebo_per_seed.csv,placebo_draws.csv,placebo_summary.csv,placebo_summary.json}`, `src/fase1_v2_placebo.py`, `tests/test_fase1_v2_placebo.py`; suite completa 103 tests OK.
