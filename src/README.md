@@ -457,4 +457,6 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   ventanas no solapadas (≥3000); val 16×800 = 12800, 256 ventanas; test
   64×2450 = 156800 recuperados (recovery 1.0) con 3136 ventanas no solapadas.
   Crudos grandes locales ignorados; se versionan `summary.json` y
-  `windows_stride50.csv`. Faltan ood_near/ood_shift/cal reales.
+  `windows_stride50.csv`. OOD: `ood_near` y `ood_shift` 64×2450 cada uno,
+  recovery 1.0, 3136 ventanas no solapadas por bloque; shift con payload
+  66.33 B, qos 0.44, entropy 1.95, retain 0.0248. Faltan bloques cal reales.

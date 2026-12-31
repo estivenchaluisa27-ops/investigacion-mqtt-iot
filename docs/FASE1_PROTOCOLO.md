@@ -172,3 +172,11 @@ Se ejecutó `src/fase1_real_capture.py` por primera vez con clientes de ID únic
 - **test:** 64 clientes `near` (IDs `teNNN`) × 2450 publishes = 156800 publishes; 391.0 s; **156800/156800 recuperados (recovery 1.0)**, 0 errores, paridad 0.0; **3136 ventanas no solapadas (≥3000)** y 153664 stride 1 locales.
 - **Medias:** publish_rate 9.09, inter_arrival_mean 118.6 ms, topic_len 12.0, depth 3.0, distinct_topics 2.16, entropy 0.97, qos 0.19, retain 0, payload_len_mean 24.63 B, payload_len_std 3.35. Consistente con train (9.02 / 25.17 B) y val (8.85 / 24.08 B).
 - **Estado:** train, val y test reales capturados; faltan ood_near, ood_shift y cal reales antes de entrenar/evaluar. El test queda separado por clientes (`teNNN`) y tiempo; no se usa para calibrar.
+
+### Enmienda 7 — 2026-12-30: captura real de ood_near y ood_shift (1884)
+
+Se capturaron dos bloques benignos OOD reales independientes, con clientes nuevos (IDs `onNNN` y `osNNN`), 64 clientes × 2450 publishes cada uno:
+
+- **ood_near:** 156800/156800 recuperados (recovery 1.0), 390.0 s, 0 errores, paridad 0.0; **3136 ventanas no solapadas**. Medias: publish_rate 9.18, payload 24.94 B, distinct_topics 2.02, entropy 0.88, qos 0.17, retain 0, inter_arrival_std 12.9 ms.
+- **ood_shift:** 156800/156800 recuperados (recovery 1.0), 630.4 s, 0 errores, paridad 0.0; **3136 ventanas no solapadas**. Medias: publish_rate 7.55, payload 66.33 B, distinct_topics 4.05, entropy 1.95, qos 0.44, retain 0.0248, inter_arrival_std 184.9 ms.
+- **Lectura:** `ood_near` es consistente con train/test; `ood_shift` reproduce deriva benigna fuerte real (payload ×2.6, QoS ×2.6, entropía ×2.2, retain no nulo, pausas). Ambos bloques cumplen ≥3000 ventanas no solapadas. Faltan bloques `cal_near`/`cal_shift` reales; después entrenamiento/evaluación con AE12, AE11 y regla `|z|`.
