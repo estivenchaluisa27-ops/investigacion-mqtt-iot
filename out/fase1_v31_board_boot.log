@@ -1,0 +1,219 @@
+: 16MB
+
+I (36) boot: Partition Table:
+
+I (39) boot: ## Label            Usage          Type ST Offset   Length
+
+I (45) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+
+I (52) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+
+I (58) boot:  2 factory          factory app      00 00 00010000 00100000
+
+I (65) esp_image: segment 0: paddr=00010020 vaddr=3c0c0020 size=28f24h (167716) map
+
+I (103) esp_image: segment 1: paddr=00038f4c vaddr=3fc9ae00 size=0588ch ( 22668) load
+
+I (108) esp_image: segment 2: paddr=0003e7e0 vaddr=40374000 size=01838h (  6200) load
+
+I (110) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=b65b0h (746928) map
+
+I (250) esp_image: segment 4: paddr=000f65d8 vaddr=40375838 size=155b4h ( 87476) load
+
+I (271) esp_image: segment 5: paddr=0010bb94 vaddr=50000000 size=00024h (    36) load
+
+I (281) boot: Loaded app from partition at offset 0x10000
+
+I (286) octal_psram: vendor id    : 0x0d (AP)
+
+I (287) octal_psram: dev id       : 0x02 (generation 3)
+
+I (287) octal_psram: density      : 0x03 (64 Mbit)
+
+I (289) octal_psram: good-die     : 0x01 (Pass)
+
+I (293) octal_psram: Latency      : 0x01 (Fixed)
+
+I (297) octal_psram: VCC          : 0x01 (3V)
+
+I (301) octal_psram: SRF          : 0x01 (Fast Refresh)
+
+I (306) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+
+I (311) octal_psram: BurstLen     : 0x01 (32 Byte)
+
+I (316) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+
+I (321) octal_psram: DriveStrength: 0x00 (1/1)
+
+I (325) MSPI Timing: Enter psram timing tuning
+
+I (330) esp_psram: Found 8MB PSRAM device
+
+I (333) esp_psram: Speed: 80MHz
+
+I (336) cpu_start: Multicore app
+
+I (772) esp_psram: SPI SRAM memory test OK
+
+I (780) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+
+I (781) cpu_start: Pro cpu start user code
+
+I (781) cpu_start: cpu freq: 160000000 Hz
+
+I (782) app_init: Application information:
+
+I (786) app_init: Project name:     esp32s3_node
+
+I (790) app_init: App version:      fase1-preregistro-v1-20-g34073f
+
+I (796) app_init: Compile time:     Dec 31 2026 14:28:18
+
+I (801) app_init: ELF file SHA256:  66ef9cfab...
+
+I (806) app_init: ESP-IDF:          v6.1.1
+
+I (809) efuse_init: Min chip rev:     v0.0
+
+I (813) efuse_init: Max chip rev:     v0.99 
+
+I (817) efuse_init: Chip rev:         v0.2
+
+I (821) heap_init: Initializing. RAM available for dynamic allocation:
+
+I (827) heap_init: At 3FCA83E0 len 00041330 (260 KiB): RAM
+
+I (833) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+
+I (838) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+
+I (843) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+
+I (848) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+
+I (856) spi_flash: detected chip: boya
+
+I (858) spi_flash: flash io: dio
+
+I (862) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+
+I (868) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+
+I (875) main_task: Started on CPU0
+
+I (895) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+
+I (895) main_task: Calling app_main()
+
+I (895) node: ESP-IDF v6.1.1 | firmware nodo 'node_1'
+
+I (905) node: M3: ventana W=50, d=12 caracteristicas
+
+I (915) tflm: TFLM VAE listo: arena_usada=2484 B de 8192 B (salidas mu=0 recon=1 logvar=2)
+
+I (915) node: M4: infer_init rc=0 arena_usada=2484 B
+
+I (925) node: M4 golden rc=0 score=1.16913939 (TFLite host~1.16913938)
+
+I (925) node: Chip: model=9 cores=2 rev=v0.2
+
+I (935) node: Flash fisica: 16 MB
+
+I (935) node: PSRAM: 8 MB
+
+I (935) node: Heap libre: interno=308111 B, PSRAM=8386156 B
+
+I (945) node: GPIO48: WS2812 limpiado (LED apagado)
+
+I (945) node: GPIO38: WS2812 limpiado (LED apagado)
+
+I (955) node: GPIO21: WS2812 limpiado (LED apagado)
+
+I (955) node: GPIO47: WS2812 limpiado (LED apagado)
+
+I (985) pp: pp rom version: e7ae62f
+
+I (985) net80211: net80211 rom version: e7ae62f
+
+I (995) wifi:wifi driver task: 3fceea7c, prio:23, stack:6656, core=0
+
+I (1005) wifi:wifi firmware version: 5bb751d
+
+I (1005) wifi:wifi certification version: v7.0
+
+I (1005) wifi:config NVS flash: enabled
+
+I (1005) wifi:config nano formatting: disabled
+
+I (1005) wifi:Init data frame dynamic rx buffer num: 32
+
+I (1015) wifi:Init static rx mgmt buffer num: 5
+
+I (1015) wifi:Init management short buffer num: 32
+
+I (1025) wifi:Init dynamic tx buffer num: 32
+
+I (1025) wifi:Init static tx FG buffer num: 2
+
+I (1025) wifi:Init static rx buffer size: 1600
+
+I (1035) wifi:Init static rx buffer num: 10
+
+I (1035) wifi:Init dynamic rx buffer num: 32
+
+I (1045) wifi_init: rx ba win: 6
+
+I (1045) wifi_init: accept mbox: 6
+
+I (1045) wifi_init: tcpip mbox: 32
+
+I (1045) wifi_init: udp mbox: 6
+
+I (1055) wifi_init: tcp mbox: 6
+
+I (1055) wifi_init: tcp tx win: 5760
+
+I (1055) wifi_init: tcp rx win: 5760
+
+I (1065) wifi_init: tcp mss: 1440
+
+I (1065) wifi_init: WiFi IRAM OP enabled
+
+I (1065) wifi_init: WiFi RX IRAM OP enabled
+
+I (1075) node: Wi-Fi: conectando a SSID 'LAB'...
+
+I (1075) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+
+I (1115) wifi:mode : sta (f8:5b:1b:8d:83:dc)
+
+I (1115) wifi:enable tsf
+
+I (1125) wifi:state: init -> auth (0xb0)
+
+I (2135) wifi:state: auth -> init (0x200)
+
+W (2145) node: Wi-Fi desconectado (reason=2); reintentando en 3 s
+
+I (7435) wifi:state: init -> auth (0xb0)
+
+I (7445) wifi:state: auth -> assoc (0x0)
+
+I (7445) wifi:state: assoc -> run (0x10)
+
+I (7465) wifi:connected with LAB, aid = 4, channel 1, BW20, bssid = 0a:02:05:4d:45:01
+
+I (7465) wifi:security: WPA2-PSK, phy: bgn, rssi: -55, cipher(pairwise:CCMP, group:CCMP), pmf:0
+
+I (7475) wifi:pm start, type: 1
+
+
+
+I (7475) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+
+I (7485) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+
+I (7495) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+
+

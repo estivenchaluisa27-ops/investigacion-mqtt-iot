@@ -1,4 +1,5 @@
-/* Inferencia TFLM INT8 para AE-MQTT (12 -> 32 -> 16 -> 8 -> 16 -> 32 -> 12). */
+/* Inferencia TFLM INT8 para VAE v3.1 (12 -> 32 -> 16 -> mu/logvar 8 -> 16 -> 32 -> 12).
+ * Score = MSE(recon) + 0.3 * KL(mu, logvar), z = mu. */
 #include "inference.h"
 
 #include <math.h>
@@ -16,30 +17,38 @@ static const char *TAG = "tflm";
 
 #define TENSOR_ARENA_SIZE 8192
 #define AE_DIM 12
+#define LATENT_DIM 8
 
-/* Mismos valores que models/AE_MQTT_scaler.json (split agrupado, semilla 42). */
+/* Scaler raw12 de out/fase1_v3_train/scalers.json (train benigno v2). */
 static const float kMean[AE_DIM] = {
-    5.177673556464944f, 2.342037114304054e-05f, 197.57719379966375f,
-    397.9447969877157f, 7.21271528047777f, 1.0f,
-    4.631026525903086f, 1.9862937795205258f, 0.0f,
-    0.0f, 1.3544693798367065f, 0.7323385922285357f
+    9.025837483462626f, 0.3607335172481882f, 115.23536989795917f,
+    26.815835199421443f, 12.0f, 3.0f,
+    2.078125f, 0.9064331429150553f, 0.15530625000000003f,
+    0.0f, 24.23191875f, 5.832185837690642f
 };
 static const float kStd[AE_DIM] = {
-    0.2667708684865579f, 0.005182732872314629f, 9.715595697093486f,
-    7.558961847090302f, 0.04568654955886176f, 1.0f,
-    1.4036625276348835f, 0.1432624168359507f, 1.0f,
-    1.0f, 0.03270058894871798f, 0.04381717193994916f
+    2.3288833393290784f, 0.1075136654938825f, 25.900678949496104f,
+    6.78065640471748f, 1.0f, 1.0f,
+    0.8159482118216818f, 0.6356429169449906f, 0.10926043982584685f,
+    1.0f, 4.072473120647752f, 1.1939916162355155f
 };
 
-/* Cuantizacion del modelo INT8 (out/int8_compare.json). */
-static const float kInputScale = 0.0315958634018898f;
-static const int32_t kInputZeroPoint = -3;
-static const float kOutputScale = 0.031735360622406006f;
-static const int32_t kOutputZeroPoint = -6;
+/* Cuantizacion del modelo INT8 (out/fase1_v31_int8/v31_int8_parity.json). */
+static const float kInputScale = 0.01963970996439457f;
+static const int32_t kInputZeroPoint = -15;
+static const float kMuScale = 0.01576545089483261f;
+static const int32_t kMuZeroPoint = -9;
+static const float kReconScale = 0.015002242289483547f;
+static const int32_t kReconZeroPoint = -10;
+static const float kLogvarScale = 0.011036436073482037f;
+static const int32_t kLogvarZeroPoint = 102;
 
 static uint8_t s_arena[TENSOR_ARENA_SIZE] __attribute__((aligned(16)));
 static tflite::MicroMutableOpResolver<1> s_resolver;
 static tflite::MicroInterpreter *s_interp = nullptr;
+static int s_mu_idx = -1;
+static int s_recon_idx = -1;
+static int s_logvar_idx = -1;
 
 int infer_init(void)
 {
@@ -64,8 +73,25 @@ int infer_init(void)
         ESP_LOGE(TAG, "AllocateTensors fallo (arena=%d B)", TENSOR_ARENA_SIZE);
         return -4;
     }
-    ESP_LOGI(TAG, "TFLM listo: arena_usada=%u B de %u B",
-             (unsigned)s_interp->arena_used_bytes(), (unsigned)TENSOR_ARENA_SIZE);
+    s_mu_idx = s_recon_idx = s_logvar_idx = -1;
+    for (int i = 0; i < s_interp->outputs_size(); i++) {
+        TfLiteTensor *t = s_interp->output(i);
+        int last = t->dims->data[t->dims->size - 1];
+        if (last == AE_DIM) {
+            s_recon_idx = i;
+        } else if (last == LATENT_DIM) {
+            if (t->params.zero_point == kMuZeroPoint) s_mu_idx = i;
+            else if (t->params.zero_point == kLogvarZeroPoint) s_logvar_idx = i;
+        }
+    }
+    if (s_mu_idx < 0 || s_recon_idx < 0 || s_logvar_idx < 0) {
+        ESP_LOGE(TAG, "salidas VAE no reconocidas: mu=%d recon=%d logvar=%d",
+                 s_mu_idx, s_recon_idx, s_logvar_idx);
+        return -5;
+    }
+    ESP_LOGI(TAG, "TFLM VAE listo: arena_usada=%u B de %u B (salidas mu=%d recon=%d logvar=%d)",
+             (unsigned)s_interp->arena_used_bytes(), (unsigned)TENSOR_ARENA_SIZE,
+             s_mu_idx, s_recon_idx, s_logvar_idx);
     return 0;
 }
 
@@ -80,8 +106,7 @@ int infer_score_scaled(const float *x_scaled, float *score)
         return -1;
     }
     TfLiteTensor *input = s_interp->input(0);
-    TfLiteTensor *output = s_interp->output(0);
-    if (input == nullptr || output == nullptr) {
+    if (input == nullptr) {
         return -2;
     }
     for (int i = 0; i < AE_DIM; i++) {
@@ -93,13 +118,26 @@ int infer_score_scaled(const float *x_scaled, float *score)
     if (s_interp->Invoke() != kTfLiteOk) {
         return -3;
     }
+    TfLiteTensor *t_mu = s_interp->output(s_mu_idx);
+    TfLiteTensor *t_recon = s_interp->output(s_recon_idx);
+    TfLiteTensor *t_logvar = s_interp->output(s_logvar_idx);
     float err = 0.0f;
     for (int i = 0; i < AE_DIM; i++) {
-        float recon = ((float)output->data.int8[i] - (float)kOutputZeroPoint) * kOutputScale;
+        float recon = ((float)t_recon->data.int8[i] - (float)kReconZeroPoint) * kReconScale;
         float d = x_scaled[i] - recon;
         err += d * d;
     }
-    *score = err / (float)AE_DIM;
+    float mse = err / (float)AE_DIM;
+    float kl = 0.0f;
+    for (int i = 0; i < LATENT_DIM; i++) {
+        float mu = ((float)t_mu->data.int8[i] - (float)kMuZeroPoint) * kMuScale;
+        float logvar = ((float)t_logvar->data.int8[i] - (float)kLogvarZeroPoint) * kLogvarScale;
+        if (logvar > 15.0f) logvar = 15.0f;
+        if (logvar < -15.0f) logvar = -15.0f;
+        kl += 1.0f + logvar - mu * mu - expf(logvar);
+    }
+    kl *= -0.5f;
+    *score = mse + 0.3f * kl;
     return 0;
 }
 

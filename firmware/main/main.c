@@ -299,7 +299,7 @@ static void process_envelope(const char *json, int len)
     int64_t t0 = esp_timer_get_time();
     int irc = infer_score_raw(f, &score);
     int64_t dt_us = esp_timer_get_time() - t0;
-    const float thr = 0.00382812615f;
+    const float thr = 1.85836988f;
     if (irc == 0) {
         ESP_LOGI(TAG, "M4 score=%.6f thr=%.6f anomaly=%d infer_us=%lld",
                  score, thr, score >= thr ? 1 : 0, (long long)dt_us);
@@ -459,14 +459,14 @@ void app_main(void)
     ESP_LOGI(TAG, "M4: infer_init rc=%d arena_usada=%d B", irc, infer_arena_used_bytes());
     if (irc == 0) {
         static const float golden_scaled[FEAT_DIM] = {
-            -0.6652097702026367f, -0.004518922884017229f, 0.6685811877250671f,
-            0.6653774380683899f, -0.27831563353538513f, 0.0f,
-            -0.4495571553707123f, -0.44928520917892456f, 0.0f,
-            0.0f, -1.0540904998779297f, -1.2752354145050049f
+            0.26045048236846924f, -1.5268198251724243f, -0.44087815284729004f,
+            -1.1428349018096924f, 0.0f, 0.0f,
+            -1.3213155269622803f, -1.426010012626648f, 0.04295928031206131f,
+            0.0f, -0.7985120415687561f, -2.2388224601745605f
         };
         float gscore = 0.0f;
         int grc = infer_score_scaled(golden_scaled, &gscore);
-        ESP_LOGI(TAG, "M4 golden rc=%d score=%.8f (TFLite ~0.00453693; deriva TFLM 1 LSB)", grc, gscore);
+        ESP_LOGI(TAG, "M4 golden rc=%d score=%.8f (TFLite host~1.16913938)", grc, gscore);
     }
 
 #ifdef APP_TFLM_CALIB
