@@ -166,3 +166,9 @@ Se ejecutó `src/fase1_real_capture.py` por primera vez con clientes de ID únic
 - **val:** 16 clientes `near` × 800 publishes = 12800 publishes; 128.6 s; 12800/12800 recuperados, 0 errores, paridad 0.0; 256 ventanas no solapadas.
 - **Medias de train (features reales):** publish_rate 9.02, inter_arrival_mean 119.8 ms, topic_len_mean 12.0, topic_depth 3.0, distinct_topics 2.08, entropy 0.91, qos 0.16, retain 0, payload_len_mean 25.17 B, payload_len_std 3.13. Val: publish_rate 8.85, payload 24.08 B, entropy 0.86, qos 0.19. Distribución consistente entre train y val.
 - **Estado:** train y val reales capturados; faltan test/ood_near/ood_shift/cal reales antes de entrenar y evaluar. Los crudos grandes quedan locales e ignorados en git; se versionan ventanas stride 50 y resúmenes.
+
+### Enmienda 6 — 2026-12-30: captura real de test (1884)
+
+- **test:** 64 clientes `near` (IDs `teNNN`) × 2450 publishes = 156800 publishes; 391.0 s; **156800/156800 recuperados (recovery 1.0)**, 0 errores, paridad 0.0; **3136 ventanas no solapadas (≥3000)** y 153664 stride 1 locales.
+- **Medias:** publish_rate 9.09, inter_arrival_mean 118.6 ms, topic_len 12.0, depth 3.0, distinct_topics 2.16, entropy 0.97, qos 0.19, retain 0, payload_len_mean 24.63 B, payload_len_std 3.35. Consistente con train (9.02 / 25.17 B) y val (8.85 / 24.08 B).
+- **Estado:** train, val y test reales capturados; faltan ood_near, ood_shift y cal reales antes de entrenar/evaluar. El test queda separado por clientes (`teNNN`) y tiempo; no se usa para calibrar.

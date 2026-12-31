@@ -454,6 +454,7 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
 - Comandos: `.venv\\Scripts\\python.exe -m src.fase1_real_capture --partition train`
   y `--partition val`.
 - Resultado train: 64×2450 publishes = 156800, recovery 1.0, paridad 0.0, 3136
-  ventanas no solapadas (≥3000); val 16×800 = 12800, 256 ventanas. Crudos
-  grandes locales ignorados; se versionan `summary.json` y `windows_stride50.csv`.
-  Faltan test/ood/cal reales.
+  ventanas no solapadas (≥3000); val 16×800 = 12800, 256 ventanas; test
+  64×2450 = 156800 recuperados (recovery 1.0) con 3136 ventanas no solapadas.
+  Crudos grandes locales ignorados; se versionan `summary.json` y
+  `windows_stride50.csv`. Faltan ood_near/ood_shift/cal reales.
