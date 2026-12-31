@@ -1,0 +1,38 @@
+{
+  "plan": "e1_pilot",
+  "seed": 42,
+  "broker_backend": "127.0.0.1:11884",
+  "tap_endpoint": "127.0.0.1:1884",
+  "benign_seconds": 12.0,
+  "expected_publishes": 557,
+  "captured_publishes": 557,
+  "publish_events_matched": 557,
+  "event_recovery_frac": 1.0,
+  "missing_publish_events": [],
+  "extra_publish_events": [],
+  "expected_subscribe_attempts": 1,
+  "captured_subscribe_packets": 1,
+  "captured_connect_packets": 5,
+  "auth_attempt_rc": 135,
+  "subscribe_attempt_suback": [
+    1
+  ],
+  "broker_log_auth_fail": true,
+  "broker_log_acl_deny": false,
+  "tap_errors": [],
+  "envelopes_total": 558,
+  "windows_total": 509,
+  "windows_benign": 54,
+  "windows_attack": 455,
+  "attack_fraction_strata": {
+    "0": 54,
+    "1": 1,
+    "11-25": 23,
+    "2-5": 7,
+    "26-49": 417,
+    "6-10": 7
+  },
+  "feature_parity_max_abs_diff": 0.0,
+  "e1_event_recovery_ok": true,
+  "e1_pilot_capture_ok": true
+}

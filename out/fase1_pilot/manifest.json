@@ -1,0 +1,4484 @@
+{
+  "plan": "e1_pilot",
+  "seed": 42,
+  "auth_attempts": [
+    {
+      "kind": "auth_attempt",
+      "client_id": "intruder",
+      "result_rc": 135
+    }
+  ],
+  "subscribe_attempts": [
+    {
+      "kind": "subscribe",
+      "client_id": "dev_a_probe",
+      "topics": [
+        [
+          "lab/dev_c/#",
+          1
+        ]
+      ],
+      "suback": [
+        1
+      ]
+    }
+  ],
+  "events": [
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 20
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 28
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/status",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 16
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_b",
+      "topic": "lab/dev_b/temp",
+      "qos": 1,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_a",
+      "topic": "lab/dev_a/temp",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    },
+    {
+      "kind": "publish",
+      "client_id": "dev_c",
+      "topic": "lab/dev_c/cmd",
+      "qos": 0,
+      "retain": 0,
+      "payload_len": 24
+    }
+  ]
+}

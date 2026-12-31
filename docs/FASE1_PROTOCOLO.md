@@ -114,3 +114,17 @@ Energía con INA219 (no disponible), FL real en dos placas (solo 1 ESP32-S3), TL
 ## 11. Preregistro
 
 Este archivo se versiona y se etiqueta con `fase1-preregistro-v1` antes de generar datos del testbed. Los cambios se registran en una sección de enmiendas al final.
+
+## 12. Enmiendas
+
+### Enmienda 1 — 2026-12-30: captura por tap TCP pasivo (sin tshark/Npcap)
+
+El host no tiene `tshark`/`dumpcap`/Npcap instalado ni permisos de administrador para `pktmon`. Para no bloquear el piloto, la captura de metadatos se hace con un proxy TCP transparente en `127.0.0.1:1884` hacia el broker dedicado en `127.0.0.1:11884` (`src/fase1_tap.py`). Los clientes y el atacante no se instrumentan; el tap lee los bytes del socket, reenvía los paquetes intactos y registra solo metadatos (`client_id`, tipo de paquete, topic, qos, retain, `payload_len`, timestamp en ns). No guarda payload de aplicación. Si más adelante se instala Npcap/tshark, se comparará contra el tap como validación cruzada.
+
+El log del broker (instancia dedicada, `log_type all`) se usa para decisiones de ACL/autenticación. El manifiesto del generador se usa solo para cuantificar recuperación de eventos, nunca para features.
+
+### Hallazgo del piloto E1 (no cambia el preregistro; se reporta)
+
+- `auth_fail` (CONNACK 5) sí aparece en el log del broker como `disconnected: not authorised`.
+- Un `SUBSCRIBE` a un tópico denegado por ACL devolvió `SUBACK` concedido (`[1]`) y **no** generó línea de denegación en el log con `log_type all`: Mosquitto filtra los mensajes en silencio. El tap solo observa el intento de suscripción en el cable (`subscribe_rate`), no la decisión ACL.
+- En consecuencia, las denegaciones silenciosas de suscripción quedan fuera del AE y se documentan como limitación de la capa de captura/ACL; para E2 se usará log/auditoría del broker y una regla explícita sobre suscripciones a tópicos ajenos si se decide incluirla.

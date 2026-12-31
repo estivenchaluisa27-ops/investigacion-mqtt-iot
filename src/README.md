@@ -391,3 +391,21 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   slowite 8/12). Cobertura planificada: flooding y dispositivo comprometido → AE;
   suscripción no autorizada → parcial (`subscribe_rate`); anomalía de sesión/auth →
   no observable por el AE, se cubre con ACL/reglas y log del broker.
+
+### Piloto E1 (2026-12-30)
+
+- `src/fase1_tap.py`: tap TCP pasivo MQTT 3.1.1 (proxy transparente) para
+  capturar metadatos sin tshark/Npcap ni privilegios de administrador.
+- `src/fase1_pilot.py`: broker Mosquitto dedicado en `127.0.0.1:11884` +
+  tap en `127.0.0.1:1884`, ACL/passwd efímeros, tráfico mixto benigno +
+  flooding desde `dev_c` (cliente comprometido dentro de su ACL), suscripción
+  no autorizada y autenticación fallida.
+- Comando: `.venv\\Scripts\\python.exe -m src.fase1_pilot --benign-seconds 12`.
+- Resultado: **557/557** publishes recuperados (`event_recovery_frac=1.0`),
+  `feature_parity_max_abs_diff=0.0`, 509 ventanas W=50 stride 1; errores del
+  tap: 0. Evidencia: `out/fase1_pilot/pilot_summary.json`,
+  `tap_events.jsonl`, `manifest.json`, `pilot_windows.csv`, `broker_pilot.log`.
+- Hallazgo: `auth_fail` aparece en el log (`not authorised`), pero un
+  `SUBSCRIBE` denegado por ACL devuelve `SUBACK` concedido y Mosquitto no
+  registra la denegación (filtra en silencio). El AE no puede ver la decisión
+  ACL; se documenta como limitación y se cubre con reglas/log.
