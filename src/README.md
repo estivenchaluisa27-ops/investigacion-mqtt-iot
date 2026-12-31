@@ -434,3 +434,14 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   (AE11), aún >2 %; `cal_shift` da 6.05 % (AE12) y 1.72 % medio en AE11
   (semillas 2.78/1.12/1.25 %), con recall compromised 1.0 en AE11 y 0.0 en
   mimic_l1. Evidencia: `out/fase1_e2_cal/*`.
+
+### Bloque piloto OOD real (1884)
+
+- `src/fase1_real_ood.py`: captura real en broker dedicado 1884 con el tap
+  pasivo: 8 clientes `near` + 8 `shift`, 600 publishes/cliente.
+- Comando: `.venv\\Scripts\\python.exe -m src.fase1_real_ood --messages 600`.
+- Resultado: 9600/9600 publishes recuperados, 0 errores, paridad 0.0; 96
+  ventanas no solapadas por grupo (insuficiente para el mínimo de 3000) y
+  4408 stride 1 por grupo; deriva real reproducida (near payload 23.7 B vs
+  shift 66.2 B; entropy 0.83 vs 1.93; qos 0.12 vs 0.46; retain 0 vs 0.020).
+  Evidencia: `out/fase1_real_ood/*`.

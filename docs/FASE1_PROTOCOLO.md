@@ -148,3 +148,12 @@ Se probó si un umbral calibrado con un bloque benigno **separado** de test (8 c
 - **Umbral cal_shift_p99 (solo bloque con deriva):** FPR OOD deriva 6.05 % (AE12; 4.6–8.9 % por semilla) / 1.72 % (AE11; semillas 2.78/1.12/1.25 %, una semilla >2 %); recall flood 1.0, compromised 1.0 (AE11), mimic_l1 0.0.
 - **Lectura:** quitar `payload_len_mean` mejora la robustez frente a deriva ligada al payload; la calibración específica de deriva casi alcanza el gate para AE11 pero no es consistente entre semillas, y AE12 falla. La deriva benigna fuerte sigue siendo una limitación real del AE sobre estas 12 features. **No se declara superado el gate E2.**
 - **Siguiente:** medir el bloque OOD real (cercano y con deriva) en el testbed y repetir esta comparación; si la deriva real es grande, reportar la limitación y evaluar capa híbrida o rediseño de features.
+
+### Enmienda 4 — 2026-12-30: bloque piloto OOD real en el testbed (1884)
+
+Se capturó tráfico benigno real en el broker Mosquitto dedicado 1884 con el tap TCP pasivo ya validado (`src/fase1_real_ood.py`): 8 clientes `near` y 8 clientes `shift` con ACL/passwd efímeros, 600 publishes por cliente, 143.2 s, sin tocar el servicio 1883 y sin guardar payload.
+
+- **Recuperación:** 9600/9600 publishes esperados y capturados (recovery 1.0), 0 errores de worker y 0 del tap; paridad de features ventana deslizante vs cálculo directo 0.0.
+- **Ventanas por cliente:** 96 ventanas no solapadas (stride 50) por grupo (192 totales), **por debajo del mínimo de 3000**; 4408 ventanas stride 1 por grupo como referencia de solapamiento. Por tanto este bloque sirve para validar captura y deriva, no para declarar el gate E2.
+- **Deriva real observada (medias):** `near` publish_rate 9.59, payload_len_mean 23.69 B, distinct_topics 2.0, topic_entropy 0.83, qos_mean 0.12, retain_ratio 0.0; `shift` publish_rate 6.35, payload_len_mean 66.18 B, distinct_topics 4.0, topic_entropy 1.93, qos_mean 0.46, retain_ratio 0.020, inter_arrival_std_ms 191.9 vs 9.8. La deriva benigna simulada es reproducible en tráfico real del testbed.
+- **Lectura:** el testbed produce captura real con recuperación y paridad verificadas; el bloque piloto es demasiado corto para el gate. Siguiente: captura larga (≥3000 ventanas no solapadas/test) con train/val/cal/test reales y evaluación de AE12, AE11 y regla `|z|`; no se toca el test final.

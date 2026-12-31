@@ -1,0 +1,82 @@
+{
+  "plan": "e2_real_ood_pilot",
+  "note": "Bloque piloto OOD real para validar captura y deriva; no es el gate E2 completo.",
+  "seed": 42,
+  "messages_per_client": 600,
+  "duration_s": 143.195,
+  "client_ids": {
+    "near": [
+      "n000",
+      "n001",
+      "n002",
+      "n003",
+      "n004",
+      "n005",
+      "n006",
+      "n007"
+    ],
+    "shift": [
+      "s000",
+      "s001",
+      "s002",
+      "s003",
+      "s004",
+      "s005",
+      "s006",
+      "s007"
+    ]
+  },
+  "expected_publishes": 9600,
+  "captured_publishes": 9600,
+  "matched_publishes": 9600,
+  "event_recovery_frac": 1.0,
+  "worker_errors": [],
+  "tap_errors": [],
+  "windows_total": 8816,
+  "windows_per_group": {
+    "near": 4408,
+    "shift": 4408
+  },
+  "feature_parity_max_abs_diff": 0.0,
+  "feature_means_by_group": {
+    "near": {
+      "publish_rate": 9.594319594109036,
+      "subscribe_rate": 0.0,
+      "inter_arrival_mean_ms": 111.3875425170068,
+      "inter_arrival_std_ms": 9.815021273977239,
+      "topic_len_mean": 11.0,
+      "topic_depth_mean": 3.0,
+      "distinct_topics": 2.0,
+      "topic_entropy": 0.8302666868156572,
+      "qos_mean": 0.12208333333333332,
+      "retain_ratio": 0.0,
+      "payload_len_mean": 23.690208333333334,
+      "payload_len_std": 2.8007809134867507
+    },
+    "shift": {
+      "publish_rate": 6.350307732263961,
+      "subscribe_rate": 0.0,
+      "inter_arrival_mean_ms": 189.3233418367347,
+      "inter_arrival_std_ms": 191.91673908578,
+      "topic_len_mean": 11.0,
+      "topic_depth_mean": 3.0,
+      "distinct_topics": 4.0,
+      "topic_entropy": 1.9292346837278422,
+      "qos_mean": 0.46375000000000005,
+      "retain_ratio": 0.020416666666666666,
+      "payload_len_mean": 66.17770833333334,
+      "payload_len_std": 6.879030762170665
+    }
+  },
+  "real_ood_capture_ok": true,
+  "windows_total_stride50": 192,
+  "windows_per_group_stride50": {
+    "near": 96,
+    "shift": 96
+  },
+  "windows_per_group_stride1": {
+    "near": 4408,
+    "shift": 4408
+  },
+  "min_3000_nonoverlap_met": false
+}
