@@ -665,3 +665,28 @@ Por semilla, recall global: AE12 0.72 / 0.24 / 18.99 %, AE11 2.16 / 16.95 / 11.1
 Con umbral shift el CUSUM da 0 % en los tres recalls y el hibrido queda igual a la regla (50.00 % global / 0 % L2 / 100 % L1_sub). **Lectura:** la regla ACL resuelve L1_sub sin falsas alarmas; el CUSUM calibrado con pools fijos no recupera L2 (0 %) y su senal a umbral oraculo era un artefacto de umbral optimista. El hibrido no supera el cuello de botella de L2 con el contrato actual. No se afirma superioridad; no se reajusta el umbral con `attack_val5`; la siguiente accion valida es captura nueva con benignos dificiles/churn y L2 dentro de soporte, o documentar limite de observabilidad si L2 sigue indistinguible.
 
 **Veredicto.** Enmienda 33 implementada y calibrada; resultado exploratorio negativo para L2 y positivo solo para la regla ACL en L1_sub. `attack_val5`/`val5_*` siguen quemados. 160 tests OK (`out/fase1_v33_final_tests.log`). Evidencia: `src/fase1_v33_hybrid_cusum.py`, `tests/test_fase1_v33_hybrid_cusum.py`, `out/fase1_v33_hybrid_cusum/*`, `out/fase1_v33_hybrid_cusum_run.log`, `out/fase1_v33_final_tests.log`.
+
+### Enmienda 34 - 2026-12-31: captura nueva con benignos dificiles/churn y L2 in-support
+
+**Preregistro.** Se define antes de capturar y sin mirar resultados: (1) bloques `val7_near` (64 clientes benignos, 2450 publishes), `val7_shift` (64 benignos, 2450) y `attack_val6` (32 benignos, 16 L2, 16 L1_sub, 2450); (2) los benignos usan 3-4 topics (near) o 3-5 (shift), se suscriben a sus topics y rotan de conjunto de topics entre los publishes 900-1600 sin cambiar cardinalidad ni estadisticas; (3) el L2 rota a `c0..c{k-1}` con la MISMA cardinalidad y mismas `base_ms`, `jitter`, `pl_mean`, `pl_std`, `qos_p`, `retain_p`, `pause_every`, `pause_ms` del perfil pre, de modo que las 12 features agregadas queden dentro del soporte; (4) el L1_sub conserva rate alto, QoS/retain altos y SUBSCRIBE no autorizado `lab/av000/t0`; (5) `attack_val6` usa prefijo `av`, `val7_near` `yn`, `val7_shift` `ys`, semilla 20270103; (6) no se usa `attack_val4`, `attack_val5` ni `val5_*`; (7) los umbrales de cualquier comparador deben provenir de pools benignos fijos ya existentes o congelarse antes de evaluar; `attack_val6` es bloque nuevo y se congela antes de evaluar.
+
+**Criterio de lectura.** El bloque nuevo sirve para separar tres cosas: (a) si la regla ACL sigue resolviendo L1_sub con 0 FA; (b) si CUSUM/Mahalanobis con umbral congelado de Enmienda 33 recupera L2 dentro de soporte; (c) si las reglas de topics (`distinct_topics`) caen al nivel del azar porque el churn benigno las neutraliza. Si L2 sigue en ~0 % a igual FA/h, se documenta limite de observabilidad del contrato de 12 features; no se reajusta el umbral con el bloque nuevo.
+
+**Implementacion y ejecucion.** `src/fase1_v34_capture.py`, `tests/test_fase1_v34_capture.py`; salida `out/fase1_v34_capture/{val7_near,val7_shift,attack_val6}/`. Las tres capturas se ejecutaron completas: `val7_near` y `val7_shift` 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas benignas cada una (4.9935 h y 6.4352 h); `attack_val6` 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas = 2368 benignas (3.4626 h) + 416 `compromise_L2` + 416 `compromise_L1_sub`; recovery 1.0, 0 errores, 0 desalineaciones, paridad 0.0 en los tres bloques. Evaluacion congelada con `src/fase1_v34_eval.py` en `out/fase1_v34_eval/summary.json` usando umbrales de Enmienda 33 (near 206.8743, shift 190111.7815), sin recalibrar ni reajustar.
+
+| Bloque / umbral | Metodo | FA/h | Recall global | L2 | L1_sub |
+|---|---|---:|---:|---:|---:|
+| `val7_near` (near) | CUSUM | 153.60 (767 FA) | - | - | - |
+| `val7_near` (near) | Regla ACL | 0.00 | - | - | - |
+| `val7_near` (near) | Hibrido OR | 153.60 | - | - | - |
+| `val7_near` (near) | `distinct_topics >= 4` | 356.06 (1778 FA) | - | - | - |
+| `val7_shift` (shift) | CUSUM / regla / hibrido | 0.00 | - | - | - |
+| `val7_shift` (shift) | `distinct_topics >= 4` | 306.90 (1975 FA) | - | - | - |
+| `attack_val6` (near) | CUSUM | 119.56 (414 FA) | 55.89 % | 37.50 % | 74.28 % |
+| `attack_val6` (near) | Regla ACL | 0.00 | 50.00 % | 0.00 % | 100.00 % |
+| `attack_val6` (near) | Hibrido OR | 119.56 | 68.75 % | 37.50 % | 100.00 % |
+| `attack_val6` (near) | `distinct_topics >= 4` | 389.02 (1347 FA) | 81.97 % | 63.94 % | 100.00 % |
+| `attack_val6` (shift) | CUSUM | 0.00 | 0.00 % | 0.00 % | 0.00 % |
+| `attack_val6` (shift) | Regla ACL / hibrido | 0.00 | 50.00 % | 0.00 % | 100.00 % |
+
+**Lectura.** Los benignos dificiles con 3-4 topics y churn rompen el umbral near congelado: CUSUM da 153.60 FA/h en `val7_near` (y 119.56 FA/h en `attack_val6` con umbral near), por lo que el criterio de 1 FA/h no se cumple y el L2 recuperado al 37.50 % no es admisible. Con umbral shift el CUSUM queda en 0 FA pero tambien 0 % recall. La regla ACL mantiene 0 FA y 100 % en L1_sub en `attack_val6`, pero 0 % en L2; el hibrido a igual FA/h no es viable. `distinct_topics >= 4` alcanza 63.94 % en L2 a costa de 389.02 FA/h (1347 FA benignas) y 356.06/306.90 FA/h en los bloques benignos: el churn neutraliza esa regla. Veredicto: **limite de observabilidad del contrato de 12 features para L2**; CUSUM/Mahalanobis con umbral congelado no sobrevive a benignos dificiles, la regla ACL solo cubre L1_sub, y no se reajusta el umbral ni se afirma superioridad. `val7_near`, `val7_shift` y `attack_val6` quedan quemados. Evidencia: `out/fase1_v34_capture/*/summary.json`, `out/fase1_v34_eval/summary.json`, `out/fase1_v34_*_run.log`; 168 tests OK (`out/fase1_v34_final_tests.log`).

@@ -1,0 +1,208 @@
+{
+  "plan": "fase1_v34_eval",
+  "enmienda": 34,
+  "thresholds_frozen_from_enmienda33": {
+    "near": 206.874296220244,
+    "shift": 190111.7814777854
+  },
+  "topic_rule": "distinct_topics >= 4",
+  "blocks": {
+    "val7_near": {
+      "threshold": 206.874296220244,
+      "benign_hours": 4.993536111111111,
+      "windows": 3200,
+      "benign_windows": 3200,
+      "attack_windows": 0,
+      "methods": {
+        "cusum": {
+          "false_alarms": 767,
+          "benign_windows": 3200,
+          "recall_global": NaN,
+          "recall_L2": NaN,
+          "recall_L1_sub": NaN,
+          "n_L2": 0,
+          "n_L1_sub": 0,
+          "fa_per_hour": 153.5985688164644
+        },
+        "rule": {
+          "false_alarms": 0,
+          "benign_windows": 3200,
+          "recall_global": NaN,
+          "recall_L2": NaN,
+          "recall_L1_sub": NaN,
+          "n_L2": 0,
+          "n_L1_sub": 0,
+          "fa_per_hour": 0.0
+        },
+        "hybrid": {
+          "false_alarms": 767,
+          "benign_windows": 3200,
+          "recall_global": NaN,
+          "recall_L2": NaN,
+          "recall_L1_sub": NaN,
+          "n_L2": 0,
+          "n_L1_sub": 0,
+          "fa_per_hour": 153.5985688164644
+        },
+        "distinct_topics_ge4": {
+          "false_alarms": 1778,
+          "benign_windows": 3200,
+          "recall_global": NaN,
+          "recall_L2": NaN,
+          "recall_L1_sub": NaN,
+          "n_L2": 0,
+          "n_L1_sub": 0,
+          "fa_per_hour": 356.0603068522473
+        }
+      }
+    },
+    "val7_shift": {
+      "threshold": 190111.7814777854,
+      "benign_hours": 6.43522,
+      "windows": 3200,
+      "benign_windows": 3200,
+      "attack_windows": 0,
+      "methods": {
+        "cusum": {
+          "false_alarms": 0,
+          "benign_windows": 3200,
+          "recall_global": NaN,
+          "recall_L2": NaN,
+          "recall_L1_sub": NaN,
+          "n_L2": 0,
+          "n_L1_sub": 0,
+          "fa_per_hour": 0.0
+        },
+        "rule": {
+          "false_alarms": 0,
+          "benign_windows": 3200,
+          "recall_global": NaN,
+          "recall_L2": NaN,
+          "recall_L1_sub": NaN,
+          "n_L2": 0,
+          "n_L1_sub": 0,
+          "fa_per_hour": 0.0
+        },
+        "hybrid": {
+          "false_alarms": 0,
+          "benign_windows": 3200,
+          "recall_global": NaN,
+          "recall_L2": NaN,
+          "recall_L1_sub": NaN,
+          "n_L2": 0,
+          "n_L1_sub": 0,
+          "fa_per_hour": 0.0
+        },
+        "distinct_topics_ge4": {
+          "false_alarms": 1975,
+          "benign_windows": 3200,
+          "recall_global": NaN,
+          "recall_L2": NaN,
+          "recall_L1_sub": NaN,
+          "n_L2": 0,
+          "n_L1_sub": 0,
+          "fa_per_hour": 306.90481444301827
+        }
+      }
+    },
+    "attack_val6": {
+      "threshold": 206.874296220244,
+      "benign_hours": 3.462585277777778,
+      "windows": 3200,
+      "benign_windows": 2368,
+      "attack_windows": 832,
+      "methods": {
+        "cusum": {
+          "false_alarms": 414,
+          "benign_windows": 2368,
+          "recall_global": 0.5588942307692307,
+          "recall_L2": 0.375,
+          "recall_L1_sub": 0.7427884615384616,
+          "n_L2": 416,
+          "n_L1_sub": 416,
+          "fa_per_hour": 119.56384227039094
+        },
+        "rule": {
+          "false_alarms": 0,
+          "benign_windows": 2368,
+          "recall_global": 0.5,
+          "recall_L2": 0.0,
+          "recall_L1_sub": 1.0,
+          "n_L2": 416,
+          "n_L1_sub": 416,
+          "fa_per_hour": 0.0
+        },
+        "hybrid": {
+          "false_alarms": 414,
+          "benign_windows": 2368,
+          "recall_global": 0.6875,
+          "recall_L2": 0.375,
+          "recall_L1_sub": 1.0,
+          "n_L2": 416,
+          "n_L1_sub": 416,
+          "fa_per_hour": 119.56384227039094
+        },
+        "distinct_topics_ge4": {
+          "false_alarms": 1347,
+          "benign_windows": 2368,
+          "recall_global": 0.8197115384615384,
+          "recall_L2": 0.6394230769230769,
+          "recall_L1_sub": 1.0,
+          "n_L2": 416,
+          "n_L1_sub": 416,
+          "fa_per_hour": 389.01568970583713
+        }
+      }
+    },
+    "attack_val6_shift_threshold": {
+      "threshold": 190111.7814777854,
+      "benign_hours": 3.462585277777778,
+      "windows": 3200,
+      "benign_windows": 2368,
+      "attack_windows": 832,
+      "methods": {
+        "cusum": {
+          "false_alarms": 0,
+          "benign_windows": 2368,
+          "recall_global": 0.0,
+          "recall_L2": 0.0,
+          "recall_L1_sub": 0.0,
+          "n_L2": 416,
+          "n_L1_sub": 416,
+          "fa_per_hour": 0.0
+        },
+        "rule": {
+          "false_alarms": 0,
+          "benign_windows": 2368,
+          "recall_global": 0.5,
+          "recall_L2": 0.0,
+          "recall_L1_sub": 1.0,
+          "n_L2": 416,
+          "n_L1_sub": 416,
+          "fa_per_hour": 0.0
+        },
+        "hybrid": {
+          "false_alarms": 0,
+          "benign_windows": 2368,
+          "recall_global": 0.5,
+          "recall_L2": 0.0,
+          "recall_L1_sub": 1.0,
+          "n_L2": 416,
+          "n_L1_sub": 416,
+          "fa_per_hour": 0.0
+        },
+        "distinct_topics_ge4": {
+          "false_alarms": 1347,
+          "benign_windows": 2368,
+          "recall_global": 0.8197115384615384,
+          "recall_L2": 0.6394230769230769,
+          "recall_L1_sub": 1.0,
+          "n_L2": 416,
+          "n_L1_sub": 416,
+          "fa_per_hour": 389.01568970583713
+        }
+      }
+    }
+  },
+  "note": "Evaluacion congelada de bloques nuevos; no se usa attack_val4, attack_val5 ni val5_*; sin reajuste de umbral."
+}
