@@ -462,3 +462,11 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   66.33 B, qos 0.44, entropy 1.95, retain 0.0248. Calibración real: `cal_near`
   y `cal_shift` 64×800 = 51200 publishes cada uno, recovery 1.0, 1024 ventanas
   no solapadas por bloque. Dataset real completo (train/val/test/ood/cal).
+
+### Evaluación real benigna (AE12/AE11/reglas |z|)
+
+- `src/fase1_real_eval.py`: entrena AE12 y AE11 con `train` real benigno y mide
+  FPR en test/ood_near/ood_shift con umbrales val/cal. Resultado cal_mix_p99:
+  FPR test/ood_near 0 % y ood_shift 0.02 % (AE12) / 0.06 % (AE11); con val_p99
+  FPR ood_shift 99.54 % (AE12) / 90.26 % (AE11). No hay ataques reales aún:
+  no se calcula recall/AUC de ataque. Evidencia `out/fase1_real_eval/*`.

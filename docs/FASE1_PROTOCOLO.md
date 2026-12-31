@@ -188,3 +188,27 @@ Se capturaron los bloques de calibración con 64 clientes nuevos × 800 publishe
 - **cal_near:** 51200/51200 recuperados (recovery 1.0), 128.6 s, 0 errores, paridad 0.0; 1024 ventanas no solapadas. Medias: publish_rate 9.37, payload 25.77 B, distinct 1.83, entropy 0.71, qos 0.16, retain 0, inter_arrival_std 13.1 ms.
 - **cal_shift:** 51200/51200 recuperados (recovery 1.0), 206.4 s, 0 errores, paridad 0.0; 1024 ventanas no solapadas. Medias: publish_rate 8.54, payload 67.61 B, distinct 3.95, entropy 1.92, qos 0.41, retain 0.0259, inter_arrival_std 181.4 ms.
 - **Estado del dataset real:** completos `train` (3136), `val` (256), `test` (3136), `ood_near` (3136), `ood_shift` (3136), `cal_near` (1024), `cal_shift` (1024), todos con recovery 1.0 y paridad 0.0. Calibración separada de val/test. Siguiente: entrenar AE12/AE11 con `train` benigno real y evaluar en `test` y OOD, reportando FPR/recall@FPR 1 % y 5 % y la regla `|z|`.
+
+### Enmienda 9 — 2026-12-30: entrenamiento y evaluación real solo-benigno (AE12, AE11, reglas |z|)
+
+Se ejecutó `src/fase1_real_eval.py`: entrena AE12 y AE11 (sin `payload_len_mean`) solo con `train` real benigno (3136 ventanas, 3 semillas 42/43/44; scaler ajustado solo en train) y mide FPR realizado en `test`, `ood_near` y `ood_shift` reales con umbrales p95/p99 de `val`, `cal_near`, `cal_shift` y `cal_mix` (near+shift). Reglas: `max|z|` sobre 12 features y `|z|` oráculo sobre `payload_len_mean`.
+
+**Limitación de alcance:** el dataset real capturado es solo benigno (`label=0` en todas las particiones). No existe aún bloque real de ataques, por lo que **no se calcula recall ni AUC de ataque**; el script lo declara (`attack_recall_available: false`). El placebo también queda pendiente. Solo se evalúa la parte de FPR benigno OOD del gate E2.
+
+**Resultados (media de 3 semillas, ventanas no solapadas):**
+
+| Modelo | Umbral | FPR test (3136) | FPR ood_near (3136) | FPR ood_shift (3136) |
+|---|---|---:|---:|---:|
+| AE12 | val_p99 | 3.23 % | 3.98 % | 99.54 % |
+| AE12 | cal_mix_p99 | 0.00 % | 0.00 % | 0.02 % |
+| AE11 sin payload | val_p99 | 3.17 % | 4.00 % | 90.26 % |
+| AE11 sin payload | cal_mix_p99 | 0.00 % | 0.00 % | 0.06 % |
+| `max|z|` 12 features | val_p99 | 5.52 % | 4.82 % | 100.00 % |
+| `max|z|` 12 features | cal_mix_p99 | 0.00 % | 0.00 % | 0.06 % |
+| oráculo `|z|` payload_mean | val_p99 | 1.24 % | 0.06 % | 100.00 % |
+| oráculo `|z|` payload_mean | cal_mix_p99 | 0.00 % | 0.00 % | 1.18 % |
+
+- **Hallazgo 1 (calibración sola):** el umbral p99 de `val` (256 ventanas) no controla el FPR nominal 1 %: realizado 3.2 % en test y ~4 % en ood_near para AE12/AE11, y ~99.5 % / 90.3 % en ood_shift. La deriva benigna fuerte real dispara el error de reconstrucción (mediana ood_shift 13.49 vs test 0.0086 en AE12 seed 42; cal_shift aún más alta, mediana 11.09). `cal_near_p99` tampoco generaliza (FPR test 3.8 %, ood_shift 98.8 %).
+- **Hallazgo 2 (calibración OOD):** `cal_mix_p99` (2048 ventanas near+shift) sí cumple la parte benigna del gate (FPR ≤2 % en test, ood_near y ood_shift) para AE12, AE11, `max|z|` y oráculo, pero el umbral resultante es muy alto (AE12 66.7–78.4; AE11 18.7–175.1, fuerte variabilidad por semilla) y puede costar recall. Sin ataques reales no se sabe si conserva detección.
+- **Hallazgo 3 (simetría AE/regla):** en benigno real, AE12, AE11 y `max|z|` se comportan de forma casi idéntica (mismo orden de FPR con cada política); no hay evidencia de superioridad del AE (Puerta 1 activa).
+- **Estado del gate E2:** la parte de FPR benigno OOD se cumple con `cal_mix_p99`; placebo y recall de ataque siguen pendientes, así que **E2 no se declara superado**. Siguiente: diseñar/capturar ataques reales por familia y variantes en el testbed y medir recall@FPR 1 %/5 % y placebo sin ajustar ataques contra el detector.

@@ -1,0 +1,43 @@
+{
+  "features": [
+    "publish_rate",
+    "subscribe_rate",
+    "inter_arrival_mean_ms",
+    "inter_arrival_std_ms",
+    "topic_len_mean",
+    "topic_depth_mean",
+    "distinct_topics",
+    "topic_entropy",
+    "qos_mean",
+    "retain_ratio",
+    "payload_len_std"
+  ],
+  "mean": [
+    9.024907211674007,
+    0.0,
+    119.81234381507706,
+    13.304594597379937,
+    12.0,
+    3.0,
+    2.078125,
+    0.9066351438027471,
+    0.16332270408163269,
+    0.0,
+    3.1269196324806012
+  ],
+  "std": [
+    2.324239281630177,
+    1.0,
+    26.837735898170802,
+    6.806334010027911,
+    1.0,
+    1.0,
+    0.8159482118216818,
+    0.6360278136791522,
+    0.11577183509321777,
+    1.0,
+    1.4227984299300662
+  ],
+  "train_partition": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_real_capture\\train\\windows_stride50.csv",
+  "architecture": "11-32-16-8-16-32-11 relu/linear"
+}

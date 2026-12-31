@@ -1,0 +1,89 @@
+{
+  "plan": "fase1_real_eval_benign_only",
+  "data_dir": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_real_capture",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "partition_counts": {
+    "train": {
+      "windows": 3136,
+      "clients": 64
+    },
+    "val": {
+      "windows": 256,
+      "clients": 16
+    },
+    "cal_near": {
+      "windows": 1024,
+      "clients": 64
+    },
+    "cal_shift": {
+      "windows": 1024,
+      "clients": 64
+    },
+    "test": {
+      "windows": 3136,
+      "clients": 64
+    },
+    "ood_near": {
+      "windows": 3136,
+      "clients": 64
+    },
+    "ood_shift": {
+      "windows": 3136,
+      "clients": 64
+    }
+  },
+  "evaluation_blocks": [
+    "test",
+    "ood_near",
+    "ood_shift"
+  ],
+  "threshold_policies": [
+    "val_p95",
+    "val_p99",
+    "cal_near_p99",
+    "cal_shift_p99",
+    "cal_mix_p95",
+    "cal_mix_p99"
+  ],
+  "attack_recall_available": false,
+  "limitation": "Las particiones reales capturadas son solo benignas (label=0). No existe aun bloque real de ataques; no se reportan recall ni AUC de ataque. Cualquier recall previo es de simulacion de desarrollo.",
+  "cal_mix_p99": {
+    "ae11_nopayload": {
+      "fpr_test_mean": 0.0,
+      "fpr_ood_near_mean": 0.0,
+      "fpr_ood_shift_mean": 0.0006377551020408163,
+      "fpr_ood_near_ok_le_2pct": true,
+      "fpr_ood_shift_ok_le_2pct": true,
+      "e2_fpr_gate_ok": true
+    },
+    "ae12": {
+      "fpr_test_mean": 0.0,
+      "fpr_ood_near_mean": 0.0,
+      "fpr_ood_shift_mean": 0.00021258503401360543,
+      "fpr_ood_near_ok_le_2pct": true,
+      "fpr_ood_shift_ok_le_2pct": true,
+      "e2_fpr_gate_ok": true
+    },
+    "max_abs_z_12": {
+      "fpr_test_mean": 0.0,
+      "fpr_ood_near_mean": 0.0,
+      "fpr_ood_shift_mean": 0.0006377551020408163,
+      "fpr_ood_near_ok_le_2pct": true,
+      "fpr_ood_shift_ok_le_2pct": true,
+      "e2_fpr_gate_ok": true
+    },
+    "oracle_abs_z_payload_mean": {
+      "fpr_test_mean": 0.0,
+      "fpr_ood_near_mean": 0.0,
+      "fpr_ood_shift_mean": 0.011798469387755103,
+      "fpr_ood_near_ok_le_2pct": true,
+      "fpr_ood_shift_ok_le_2pct": true,
+      "e2_fpr_gate_ok": true
+    }
+  },
+  "e2_gate_scope": "Solo cubre FPR benigno OOD del gate E2; placebo y recall de ataque requieren bloques reales aun no capturados."
+}
