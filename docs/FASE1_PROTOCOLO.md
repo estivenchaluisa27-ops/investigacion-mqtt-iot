@@ -323,3 +323,31 @@ Se implemento `src/fase1_tau_protocol.py` para cerrar la regla operativa de umbr
 - **Estado:** protocolo de tau cerrado en su parte metodologica; validacion independiente pendiente con `--external-csv` sobre un bloque benigno nuevo y, despues, recall de ataques a tau fijo. **No se toco `final_test`**; Puertas 1 y 2 siguen activas y no se afirma superioridad del AE.
 - **Evidencia:** `out/fase1_tau_protocol/{tau_eval_per_seed.csv,tau_eval_summary.csv,tau_primary_1fa_h.csv,tau_thresholds_per_seed.csv,tau_protocol_summary.json}`, `src/fase1_tau_protocol.py`, `tests/test_fase1_tau_protocol.py`.
 
+### Enmienda 16 - 2026-12-30: validacion externa del protocolo de tau (holdout benigno v2)
+
+Se capturaron dos bloques benignos nuevos e independientes con el mismo generador v2 y suscripciones benignas, usando clientes nuevos (`holdout_near` -> `hnNNN`, `holdout_shift` -> `hsNNN`, offsets de semilla 70/80; no se reutilizaron clientes de train/cal/test/final):
+
+- `holdout_near`: 64 clientes x 2450 publishes = 156800/156800, 6208/6208 subscribes, 3200 ventanas, 0 errores, paridad 0.0, **4.854 h** de exposicion (393.4 s de pared).
+- `holdout_shift`: 64 x 2450 = 156800/156800, 6208/6208 subscribes, 3200 ventanas, 0 errores, paridad 0.0, **6.658 h** (637.4 s).
+- Combinado: **6400 ventanas, 11.512 h**, suficiente para ~11 falsas alarmas esperadas a 1 FA/h.
+
+Validacion con `--external-csv` (sin reentrenar el umbral ni usar `final_test`), presupuesto 1 FA/h, media de 3 semillas; `eval` es el bloque holdout:
+
+| Calibracion | Metodo | Tau medio | holdout_near | holdout_shift | holdout_mix |
+|---|---|---:|---:|---:|---:|
+| `cal_mix` | AE12 | 102.65 | 0.00 FA/h | 2.55 FA/h (17 FA) | 1.48 FA/h (17 FA) |
+| `cal_mix` | AE11 | 178.69 | 0.00 FA/h | 3.00 FA/h (17-26 FA) | 1.74 FA/h (17-26 FA) |
+| `cal_mix` | `max|z|` 12 | 68.32 | 0.00 FA/h | 9.91 FA/h (66 FA) | 5.73 FA/h (66 FA) |
+| `cal_shift` | AE12 | 105.07 | 0.00 FA/h | 2.55 FA/h | 1.48 FA/h |
+| `cal_shift` | AE11 | 179.41 | 0.00 FA/h | 2.90 FA/h | 1.68 FA/h |
+| `cal_shift` | `max|z|` 12 | 68.38 | 0.00 FA/h | 9.91 FA/h | 5.73 FA/h |
+| `cal_near` | AE12 | 0.134 | 11.40 FA/h (±17.79) | 463.16 FA/h | 272.68 FA/h |
+| `cal_near` | AE11 | 0.105 | 1.85 FA/h (±1.15) | 458.70 FA/h | 266.08 FA/h |
+| `cal_near` | `max|z|` 12 | 3.155 | 0.00 FA/h | 475.83 FA/h | 275.20 FA/h |
+
+- **Resultado principal:** con el umbral `cal_mix` a 1 FA/h, el holdout independiente **no cumple** el presupuesto: AE12 1.48 FA/h, AE11 1.74 FA/h y `max|z|` 5.73 FA/h en el combinado; en `holdout_shift` suben a 2.55, 3.00 y 9.91 FA/h. El umbral calibrado con `cal_near` se rompe en shift (458-476 FA/h), como ya mostraba la validacion interna.
+- **Interpretacion:** el error de calibracion no era solo falta de horas: nuevos clientes del mismo perfil contienen colas de score mas altas que los 64 clientes de calibracion. El umbral de 64 clientes / 3.561 h no es transportable a una poblacion nueva; se necesita mas cobertura de clientes y/o un umbral por cliente/robusto, no solo alargar horas con los mismos clientes.
+- **Bloque quemado:** `holdout_near`/`holdout_shift` queda consumido como validacion; no se usara para elegir tau. Cualquier ajuste de metodo (por ejemplo, umbral por cliente, calibracion jerarquica o margen de variabilidad entre clientes) debe congelarse y validarse en una captura nueva.
+- **Estado:** protocolo de tau local por FA/h cerrado como procedimiento, pero **la validacion externa no supera el criterio de 1 FA/h**; no hay recall porque el bloque es solo benigno. Puertas 1 y 2 siguen activas; no se modifica `final_test` ni se afirma superioridad del AE.
+- **Evidencia:** `out/fase1_v2_capture/holdout_near/*`, `out/fase1_v2_capture/holdout_shift/*`, `out/fase1_tau_protocol_external_near/*`, `out/fase1_tau_protocol_external_shift/*`, `out/fase1_tau_protocol_external_mix/*`, `src/fase1_real_capture.py` (prefijos/offsets holdout), `src/fase1_tau_protocol.py`.
+

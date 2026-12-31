@@ -220,8 +220,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Protocolo tau por FA/h")
     ap.add_argument("--external-csv", type=Path, default=None,
                     help="bloque benigno externo (mismas features, label=0)")
+    ap.add_argument("--out-dir", type=Path, default=OUT,
+                    help="directorio de salida")
     args = ap.parse_args()
-    print(json.dumps(run(external_csv=args.external_csv),
+    print(json.dumps(run(out_dir=args.out_dir, external_csv=args.external_csv),
                      indent=2, ensure_ascii=False))
 
 

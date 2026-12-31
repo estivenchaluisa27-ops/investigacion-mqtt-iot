@@ -535,3 +535,17 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   hacen falta >=10 h por sitio (100 h para 0.1 FA/h). Los tau actuales son
   preeliminares. Evidencia `out/fase1_tau_protocol/*`, Enmienda 15.
 
+### Validacion externa del tau (holdout benigno v2)
+
+- `holdout_near` (hnNNN) y `holdout_shift` (hsNNN): bloques benignos nuevos
+  capturados con `fase1_v2_capture`; 64 clientes x 2450 publishes cada uno;
+  3200 ventanas por bloque; 4.854 h y 6.658 h; recovery 1.0 y paridad 0.0.
+- A 1 FA/h con tau `cal_mix`: AE12 1.48 FA/h, AE11 1.74 FA/h y
+  `max|z|` 5.73 FA/h en holdout_mix (shift: 2.55/3.00/9.91 FA/h).
+  **No se cumple el presupuesto en clientes nuevos**; `cal_near` se rompe
+  en shift (~459-476 FA/h).
+- `holdout_*` queda quemado como validacion; no se usa para elegir tau.
+  Siguiente: umbral por cliente o calibracion robusta con mas cobertura de
+  clientes, congelar y capturar un holdout nuevo. Evidencia
+  `out/fase1_tau_protocol_external_{near,shift,mix}/*`, Enmienda 16.
+
