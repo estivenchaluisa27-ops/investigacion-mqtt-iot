@@ -1,0 +1,33 @@
+{
+  "plan": "e2_real_capture_cal_near",
+  "partition": "cal_near",
+  "seed": 42,
+  "clients": 64,
+  "messages_per_client": 800,
+  "duration_s": 128.647,
+  "expected_publishes": 51200,
+  "captured_publishes": 51200,
+  "matched_publishes": 51200,
+  "event_recovery_frac": 1.0,
+  "worker_errors": [],
+  "tap_errors": [],
+  "windows_stride50": 1024,
+  "windows_stride1": 48064,
+  "min_3000_nonoverlap_met": false,
+  "feature_parity_max_abs_diff": 0.0,
+  "feature_means": {
+    "publish_rate": 9.366256582361878,
+    "subscribe_rate": 0.0,
+    "inter_arrival_mean_ms": 114.86623086734693,
+    "inter_arrival_std_ms": 13.148029377936785,
+    "topic_len_mean": 12.0,
+    "topic_depth_mean": 3.0,
+    "distinct_topics": 1.828125,
+    "topic_entropy": 0.7056385727853757,
+    "qos_mean": 0.15785156250000001,
+    "retain_ratio": 0.0,
+    "payload_len_mean": 25.76875,
+    "payload_len_std": 3.1549814419381574
+  },
+  "capture_ok": true
+}

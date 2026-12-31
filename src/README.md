@@ -459,4 +459,6 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   Crudos grandes locales ignorados; se versionan `summary.json` y
   `windows_stride50.csv`. OOD: `ood_near` y `ood_shift` 64×2450 cada uno,
   recovery 1.0, 3136 ventanas no solapadas por bloque; shift con payload
-  66.33 B, qos 0.44, entropy 1.95, retain 0.0248. Faltan bloques cal reales.
+  66.33 B, qos 0.44, entropy 1.95, retain 0.0248. Calibración real: `cal_near`
+  y `cal_shift` 64×800 = 51200 publishes cada uno, recovery 1.0, 1024 ventanas
+  no solapadas por bloque. Dataset real completo (train/val/test/ood/cal).

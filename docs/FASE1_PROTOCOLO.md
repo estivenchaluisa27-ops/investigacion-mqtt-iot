@@ -180,3 +180,11 @@ Se capturaron dos bloques benignos OOD reales independientes, con clientes nuevo
 - **ood_near:** 156800/156800 recuperados (recovery 1.0), 390.0 s, 0 errores, paridad 0.0; **3136 ventanas no solapadas**. Medias: publish_rate 9.18, payload 24.94 B, distinct_topics 2.02, entropy 0.88, qos 0.17, retain 0, inter_arrival_std 12.9 ms.
 - **ood_shift:** 156800/156800 recuperados (recovery 1.0), 630.4 s, 0 errores, paridad 0.0; **3136 ventanas no solapadas**. Medias: publish_rate 7.55, payload 66.33 B, distinct_topics 4.05, entropy 1.95, qos 0.44, retain 0.0248, inter_arrival_std 184.9 ms.
 - **Lectura:** `ood_near` es consistente con train/test; `ood_shift` reproduce deriva benigna fuerte real (payload ×2.6, QoS ×2.6, entropía ×2.2, retain no nulo, pausas). Ambos bloques cumplen ≥3000 ventanas no solapadas. Faltan bloques `cal_near`/`cal_shift` reales; después entrenamiento/evaluación con AE12, AE11 y regla `|z|`.
+
+### Enmienda 8 — 2026-12-30: captura real de cal_near y cal_shift (1884)
+
+Se capturaron los bloques de calibración con 64 clientes nuevos × 800 publishes por bloque (IDs `cnNNN`/`csNNN`; 16 ventanas no solapadas por cliente → **1024 ventanas no solapadas por bloque**, 2048 en el bloque mixto `cal`):
+
+- **cal_near:** 51200/51200 recuperados (recovery 1.0), 128.6 s, 0 errores, paridad 0.0; 1024 ventanas no solapadas. Medias: publish_rate 9.37, payload 25.77 B, distinct 1.83, entropy 0.71, qos 0.16, retain 0, inter_arrival_std 13.1 ms.
+- **cal_shift:** 51200/51200 recuperados (recovery 1.0), 206.4 s, 0 errores, paridad 0.0; 1024 ventanas no solapadas. Medias: publish_rate 8.54, payload 67.61 B, distinct 3.95, entropy 1.92, qos 0.41, retain 0.0259, inter_arrival_std 181.4 ms.
+- **Estado del dataset real:** completos `train` (3136), `val` (256), `test` (3136), `ood_near` (3136), `ood_shift` (3136), `cal_near` (1024), `cal_shift` (1024), todos con recovery 1.0 y paridad 0.0. Calibración separada de val/test. Siguiente: entrenar AE12/AE11 con `train` benigno real y evaluar en `test` y OOD, reportando FPR/recall@FPR 1 % y 5 % y la regla `|z|`.
