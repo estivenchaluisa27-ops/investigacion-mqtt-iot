@@ -1,0 +1,12 @@
+{
+  "rule": "subscribe_rate > 0",
+  "recall_subscribe_family": 1.0,
+  "recall_flood_family": 0.0,
+  "recall_compromised_family": 0.0,
+  "fpr_benign_mixed": 0.0,
+  "fpr_test_benign": 0.0,
+  "fpr_ood_near_benign": 0.0,
+  "fpr_ood_shift_benign": 0.0,
+  "n_subscribe_attack_windows": 230,
+  "n_benign_windows_test": 3136
+}

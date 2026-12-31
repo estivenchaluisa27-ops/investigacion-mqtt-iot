@@ -1,0 +1,85 @@
+{
+  "plan": "fase1_dev_fusion_cusum",
+  "scope": "DESARROLLO attack_test actual; no evaluacion final",
+  "note": "CUSUM con 8 ventanas/cliente es piloto; requiere capturas largas.",
+  "summary": [
+    {
+      "method": "ae",
+      "cusum": "cusum",
+      "fpr_test": 0.0019132653061224492,
+      "fpr_ood_near": 0.003932823129251701,
+      "fpr_ood_shift": 0.9637542517006802,
+      "recall_all": 0.6295238095238095,
+      "recall_no_subscribe": 0.5765957446808511,
+      "recall_L2": 0.1818181818181818,
+      "recall_compromised": 0.3444444444444444,
+      "recall_flood": 0.8188405797101449,
+      "n_seeds": 3
+    },
+    {
+      "method": "ae",
+      "cusum": "none",
+      "fpr_test": 0.009460034013605442,
+      "fpr_ood_near": 0.013180272108843538,
+      "fpr_ood_shift": 0.8559736394557823,
+      "recall_all": 0.7776190476190475,
+      "recall_no_subscribe": 0.6985815602836879,
+      "recall_L2": 0.5136363636363637,
+      "recall_compromised": 0.5236111111111111,
+      "recall_flood": 0.881159420289855,
+      "n_seeds": 3
+    },
+    {
+      "method": "fused",
+      "cusum": "cusum",
+      "fpr_test": 0.0,
+      "fpr_ood_near": 0.00010629251700680272,
+      "fpr_ood_shift": 0.9853316326530613,
+      "recall_all": 0.5947619047619047,
+      "recall_no_subscribe": 0.5531914893617021,
+      "recall_L2": 0.09696969696969697,
+      "recall_compromised": 0.3333333333333333,
+      "recall_flood": 0.7826086956521738,
+      "n_seeds": 3
+    },
+    {
+      "method": "fused",
+      "cusum": "none",
+      "fpr_test": 0.009247448979591837,
+      "fpr_ood_near": 0.013073979591836734,
+      "fpr_ood_shift": 0.946109693877551,
+      "recall_all": 0.7761904761904762,
+      "recall_no_subscribe": 0.697163120567376,
+      "recall_L2": 0.5090909090909091,
+      "recall_compromised": 0.5208333333333334,
+      "recall_flood": 0.881159420289855,
+      "n_seeds": 3
+    },
+    {
+      "method": "rule",
+      "cusum": "cusum",
+      "fpr_test": 0.0,
+      "fpr_ood_near": 0.0,
+      "fpr_ood_shift": 0.985969387755102,
+      "recall_all": 0.3314285714285714,
+      "recall_no_subscribe": 0.49361702127659574,
+      "recall_L2": 0.0,
+      "recall_compromised": 0.3333333333333333,
+      "recall_flood": 0.6608695652173913,
+      "n_seeds": 3
+    },
+    {
+      "method": "rule",
+      "cusum": "none",
+      "fpr_test": 0.005739795918367347,
+      "fpr_ood_near": 0.007971938775510204,
+      "fpr_ood_shift": 1.0,
+      "recall_all": 0.7171428571428572,
+      "recall_no_subscribe": 0.7340425531914893,
+      "recall_L2": 0.24090909090909088,
+      "recall_compromised": 0.55,
+      "recall_flood": 0.9260869565217392,
+      "n_seeds": 3
+    }
+  ]
+}

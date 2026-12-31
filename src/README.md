@@ -483,3 +483,25 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   superioridad); AE12 71.62 %. `val_p99` recall 85–86 % pero FPR ood_shift
   90–99 %; `cal_mix_p99` FPR ≤0.06 % pero recall 0–0.76 %. Evidencia
   `out/fase1_real_attack_eval/*`.
+
+### Auditoria de atajo subscribe y v2 congelado (desarrollo)
+
+- `src/fase1_dev_shortcut_audit.py`: sin familia `subscribe`, recall@FPR1
+  flood+compromised AE11 70.07 %, AE12 66.74 %, `max|z|` 75.11 %; regla
+  `subscribe_rate > 0` detecta 100 % de subscribe con 0 % FPR benigno en v1
+  porque ningun benigno v1 se suscribia. Bootstrap pareado L2 AE11-max|z|
+  +24.09 pp (IC95 +8.83 a +39.94), global -5.04 pp en flood+compromised.
+  Evidencia `out/fase1_dev_shortcut_audit/*`.
+- `src/fase1_dev_fusion_cusum.py`: fusion AE11+max|z| sin CUSUM ~0.5 pp por
+  debajo de AE11; CUSUM piloto con 8 ventanas/cliente no mejora (recall
+  0.595-0.630). Solo desarrollo; evidencia `out/fase1_dev_fusion_cusum/*`.
+- `src/fase1_v2_capture.py`: banco corregido con SUBSCRIBE benigno cada 25
+  publishes y `final_test` escalonado (32 benignos, 16 L2, 16 L1_sub; cambio
+  tras 1200 publishes). Protocolo v2 congelado en Enmienda 12 antes de capturar.
+- `src/fase1_v2_final_eval.py`: evaluacion final congelada a igual 1 falsa
+  alarma/hora, AE12 principal, AE11 ablacion, max|z| y fusion, con CUSUM.
+  Resultado en `final_test` (semilla 20261230, 3200 ventanas, 832 ataque,
+  3.747 h benignas): recall global AE12 20.51 %, AE11 24.52 %, fusion
+  25.40 %, max|z| 38.58 %; L2 5.61/5.29/5.21/1.92 %; L1_sub
+  35.42/43.75/45.59/75.24 %; CUSUM ~0. Fusion no mejora; puertas 1 y 2
+  siguen activas. Evidencia `out/fase1_v2_final_eval/*`, Enmienda 13.

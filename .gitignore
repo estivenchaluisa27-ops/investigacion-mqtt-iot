@@ -31,6 +31,14 @@ out/fase1_real_attacks/*/tap_events.jsonl
 out/fase1_real_attacks/*/manifest.json
 out/fase1_real_attacks/*/broker.log
 out/fase1_real_attacks/*/windows_stride1.csv
+out/fase1_v2_capture/*/tap_events.jsonl
+out/fase1_v2_capture/*/manifest.json
+out/fase1_v2_capture/*/broker.log
+out/fase1_v2_capture/*/windows_stride1.csv
+out/fase1_v2_final_test/*/tap_events.jsonl
+out/fase1_v2_final_test/*/manifest.json
+out/fase1_v2_final_test/*/broker.log
+out/fase1_v2_final_test/*/windows_stride1.csv
 
 # Firmware ESP-IDF (artefactos generados localmente)
 firmware/build/

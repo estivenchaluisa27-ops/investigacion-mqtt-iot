@@ -245,3 +245,40 @@ Se implementó `src/fase1_real_attacks.py` con diseño congelado a priori y se c
 - **Lectura de despliegue:** `val_p99` conserva recall (~85–86 %) pero dispara FPR OOD shift (~90–99 %); `cal_mix_p99` controla el FPR (<0.1 %) pero colapsa el recall (0–0.76 %). Ningún umbral único calibrado sin test resuelve simultáneamente robustez OOD y detección en este dataset real. El bootstrap incluye incertidumbre por episodio; la variabilidad entre 3 semillas se reporta en CSV.
 - **Mimetismo/estratos:** en recall@FPR1 AE11 logra L0 100 %, L1 79.7 %, L2 51.8 %; AE12 L0 100 %, L1 76.3 %, L2 35.6 %; `max|z|` L0 100 %, L1 89.2 %, L2 27.7 %. Estrato 1: AE12 40.0 %, AE11 80.0 %, `max|z|` 5.7 %; estrato 2-5: 86.1 / 85.6 / 92.1 %; estrato 6-10: 100 / 100 / 100 %; estrato 50: 67.4 / 71.7 / 74.0 %. Estratos 11-25 y 26-49: sin ventanas (NaN, vacío visible).
 - **Estado del gate E2:** la parte de FPR benigno OOD se cumple con calibración OOD, pero con coste de recall; **placebo sigue sin medirse** y **E2 no se declara superado**. Puerta 1/2 activas; no se hace afirmación de superioridad del AE.
+
+### Enmienda 12 - 2026-12-30: auditoria del atajo subscribe y protocolo v2 congelado
+
+**Diagnostico sobre `attack_test` actual (DESARROLLO, no evaluacion final):**
+
+- Recall@FPR1 sin la familia `subscribe` (solo flood+compromised, 470 ventanas): AE11 **70.07 %**, AE12 **66.74 %**, `max|z|_12` **75.11 %**. La ventaja global de AE11 (+4.33 pp) desaparece y `max|z|` queda **+5.04 pp** por delante de AE11.
+- Regla `subscribe_rate > 0` sobre v1: recall 100 % de la familia `subscribe` (230/230 ventanas), 0 % en flood/compromised; FPR 0 % en benignos test/ood_near/ood_shift/mezcla porque **ningun cliente benigno v1 se suscribia**. Confirma el atajo del banco.
+- Bootstrap pareado por cliente/episodio, deteccion promediada sobre 3 semillas: global AE11-max|z| **+4.33 pp (IC95 -1.48 a +10.65)**; flood+compromised **-5.04 pp (IC95 -10.31 a +0.42)**; L2 **+24.09 pp (IC95 +8.83 a +39.94)**. En semillas individuales el delta L2 fue -1.36/+21.36/+52.27 pp: hay señal en L2 pero IC ancho y variabilidad alta; no es prueba de superioridad.
+- Fusion AE11+max|z| (p-valores empiricos en `cal_mix`, minimo recalibrado) y CUSUM piloto (k=1, umbral p99 en test benigno v1, 8 ventanas/cliente): fusion sin CUSUM ~0.5 pp por debajo de AE11 (recall 0.776 vs 0.778) y CUSUM empeora en capturas cortas (recall 0.595-0.630). Se descarta como evidencia final y se redefine con datos v2 mas largos.
+
+**Protocolo v2 congelado antes de capturar `final_test`:**
+
+- Se mantiene **AE12 como modelo principal**; AE11 (sin `payload_len_mean`) se declara aqui, antes del test final, como **ablacion predeclarada** y componente de la fusion; no se cambia el modelo principal tras ver resultados.
+- Banco corregido: clientes benignos emiten SUBSCRIBE autorizado a su propio topic cada 25 publishes; la suscripcion no autorizada se trata como regla de topico/ACL aparte (no como atajo unico). Particiones benignas v2: `train`, `val`, `cal_near`, `cal_shift` con suscripciones benignas.
+- Test final nuevo `final_test` (semilla 20261230, no usado en desarrollo): 64 dispositivos `ftNNN` x 2450 publishes base; 32 permanecen benignos; 32 pasan de benignos a comprometidos tras 1200 publishes: 16 `compromise_L2` (copian topic/longitud/QoS/ritmo y rotan a 4 topics `c/N`) y 16 `compromise_L1_sub` (perfil comprometido mas visible + SUBSCRIBE no autorizado cada 25 publishes a `lab/ft000/t0`, misma longitud/depth que un topic benigno).
+- Metodos comparados (todos con y sin CUSUM por cliente, k=1.0): AE12, AE11, `max|z|_12` y fusion AE11+`max|z|` (p-valores calibrados en `cal_mix`, minimo recalibrado).
+- Metrica primaria: recall global y por tipo (`compromise_L2`, `compromise_L1_sub`) a igual nivel de **1 falsa alarma/hora**, con exposicion = suma de duraciones de ventanas benignas del test final; secundaria: FPR de ventana al 1 % y FPR realizado. Bootstrap pareado por cliente/episodio (2000 remuestreos) para deltas de fusion/regla/AE.
+- Sin cambios de hiperparametros, umbrales, features ni fusion despues de capturar `final_test`. Los resultados se reportan completos, incluidos los estratos vacios. Puertas 1 y 2 siguen activas; no se afirma superioridad sin superar el test final.
+
+### Enmienda 13 - 2026-12-30: resultados del test final v2 (evaluacion unica congelada)
+
+**Integridad de datos:** captura `final_test` con semilla congelada 20261230 (duracion 385.1 s): 156800/156800 publishes y 6208/6208 subscribes recuperados (recovery 1.0), 0 errores worker/tap, 0 desalineaciones, paridad 0.0; 3200 ventanas no solapadas (2368 benignas, 832 ataque: 416 `compromise_L2`, 416 `compromise_L1_sub`). Una primera corrida accidental con semilla 42 se descarto y no se uso. Estratos de ataque: 2-5 = 32, 50 = 800, resto 0 (vacios reportados).
+
+**Exposicion benigna:** 3.747 h. Umbral unico de cada metodo/modo fijado con benignos del test para presupuesto <=1 falsa alarma/hora; por granularidad, FPR realizado entre 0.084 % y 0.127 % de ventana (0.53-0.80 FA/h). Deteccion por ventana, media de 3 semillas; AE12 es el modelo principal, AE11 ablacion predeclarada.
+
+| Metodo | Recall global | Recall L2 | Recall L1_sub | FPR ventana | FA/h |
+|---|---|---|---|---|---|
+| AE12 | 20.51 % | 5.61 % | 35.42 % | 0.127 % | 0.80 |
+| AE11 (sin payload_len_mean) | 24.52 % | 5.29 % | 43.75 % | 0.127 % | 0.80 |
+| max|z|_12 | 38.58 % | 1.92 % | 75.24 % | 0.084 % | 0.53 |
+| Fusion AE11+max|z| | 25.40 % | 5.21 % | 45.59 % | 0.113 % | 0.71 |
+
+Con CUSUM (k=1, umbral sobre benignos del test): recall global AE12 0.16 %, AE11 0.72 %, max|z| 0.00 %, fusion 0.24 %; FPR realizado 0 en todos. CUSUM con este umbral no es util en capturas de esta duracion.
+
+**Bootstrap pareado por cliente/episodio (2000, semillas promediadas):** global AE11-max|z| -14.06 pp (IC95 -23.44 a -5.29); AE12-max|z| -18.07 pp (-29.29 a -6.49); fusion-max|z| -13.18 pp (-21.76 a -4.89); fusion-AE11 +0.88 pp (-0.52 a +2.20). En L2: AE11-max|z| +3.37 pp (+1.36 a +6.17); AE12-max|z| +3.69 pp (+0.48 a +8.81); fusion-AE11 -0.08 pp (-0.24 a 0.00). En L1_sub: AE11-max|z| -31.49 pp (-42.71 a -20.03); fusion-max|z| -29.65 pp (-39.59 a -19.71).
+
+**Lectura:** en datos nuevos el AE no supera a la regla simple en global; max|z| es mejor en global y L1_sub, AE11 solo es ligeramente mejor en L2 (5.29 % vs 1.92 %) y el IC pareado es estrecho pero el recall absoluto es muy bajo en ambos. La fusion no mejora a AE11 ni a max|z|. **Puertas 1 y 2 siguen activas; no se afirma superioridad del AE.** El test revela que la deteccion de compromiso escalonado L2 y de suscripcion no autorizada es debil para todos los metodos a 1 FA/h; siguiente linea es mejorar representacion/decision sin tocar este test final (p. ej. perfil por cliente con datos de desarrollo y validacion separados), no reajustar sobre `final_test`.
