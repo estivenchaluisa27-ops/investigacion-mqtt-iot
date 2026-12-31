@@ -1,0 +1,167 @@
+test_audit_temporal_reports_100_purged (test_baseline.TestBaselineSplits.test_audit_temporal_reports_100_purged) ... ok
+test_grouped_groups_disjoint (test_baseline.TestBaselineSplits.test_grouped_groups_disjoint) ... ok
+test_metrics_recall_benign_is_finite (test_baseline.TestBaselineSplits.test_metrics_recall_benign_is_finite) ... ok
+test_temporal_purge_and_counts (test_baseline.TestBaselineSplits.test_temporal_purge_and_counts) ... ok
+test_parse_score_line_ignores_other_lines (test_calibrate_tflm.TestCalibrateTflm.test_parse_score_line_ignores_other_lines) ... ok
+test_parse_score_line_valid (test_calibrate_tflm.TestCalibrateTflm.test_parse_score_line_valid) ... ok
+test_thresholds_from_val_p95_p99_and_counts (test_calibrate_tflm.TestCalibrateTflm.test_thresholds_from_val_p95_p99_and_counts) ... ok
+test_cliff_delta_identical_is_zero (test_e0_matrix.TestE0Matrix.test_cliff_delta_identical_is_zero) ... ok
+test_cliff_delta_perfect_separation (test_e0_matrix.TestE0Matrix.test_cliff_delta_perfect_separation) ... ok
+test_feature_row_constant_benign_std_zero (test_e0_matrix.TestE0Matrix.test_feature_row_constant_benign_std_zero) ... ok
+test_feature_row_does_not_move_for_noise_inside_support (test_e0_matrix.TestE0Matrix.test_feature_row_does_not_move_for_noise_inside_support) ... ok
+test_feature_row_moves_by_cliff (test_e0_matrix.TestE0Matrix.test_feature_row_moves_by_cliff) ... ok
+test_outside_support_fraction (test_e0_matrix.TestE0Matrix.test_outside_support_fraction) ... ok
+test_cusum_accumulates_on_high_evidence (test_fase1_dev_fusion_cusum.TestDevFusionCusum.test_cusum_accumulates_on_high_evidence) ... ok
+test_cusum_block_per_client_independent (test_fase1_dev_fusion_cusum.TestDevFusionCusum.test_cusum_block_per_client_independent) ... ok
+test_cusum_sequence_orders_by_time (test_fase1_dev_fusion_cusum.TestDevFusionCusum.test_cusum_sequence_orders_by_time) ... ok
+test_empirical_p_decreases_with_score (test_fase1_dev_fusion_cusum.TestDevFusionCusum.test_empirical_p_decreases_with_score) ... ok
+test_paired_bootstrap_identical_detectors_delta_zero (test_fase1_dev_shortcut_audit.TestDevShortcutAudit.test_paired_bootstrap_identical_detectors_delta_zero) ... ok
+test_paired_bootstrap_positive_delta (test_fase1_dev_shortcut_audit.TestDevShortcutAudit.test_paired_bootstrap_positive_delta) ... ok
+test_feature_sets (test_fase1_e2.TestFase1E2.test_feature_sets) ... ok
+test_placebo_aucs_around_half_on_random_scores (test_fase1_e2.TestFase1E2.test_placebo_aucs_around_half_on_random_scores) ... ok
+test_placebo_aucs_detects_shifted_client (test_fase1_e2.TestFase1E2.test_placebo_aucs_detects_shifted_client) ... ok
+test_feature_sets (test_fase1_e2_cal.TestFase1E2Cal.test_feature_sets) ... ok
+test_score_identity_is_zero (test_fase1_e2_cal.TestFase1E2Cal.test_score_identity_is_zero) ... ok
+test_attack_windows_label (test_fase1_episodes.TestFase1Episodes.test_attack_windows_label) ... ok
+test_benign_generator_dataframe (test_fase1_episodes.TestFase1Episodes.test_benign_generator_dataframe) ... ok
+test_benign_session_shape_and_ts (test_fase1_episodes.TestFase1Episodes.test_benign_session_shape_and_ts) ... ok
+test_ood_differs_from_id (test_fase1_episodes.TestFase1Episodes.test_ood_differs_from_id) ... ok
+test_windows_stride_1 (test_fase1_episodes.TestFase1Episodes.test_windows_stride_1) ... ok
+test_windows_stride_50 (test_fase1_episodes.TestFase1Episodes.test_windows_stride_50) ... ok
+test_stratum_boundaries (test_fase1_pilot.TestFase1Pilot.test_stratum_boundaries) ... ok
+test_tap_to_envelopes_maps_publish_and_subscribe (test_fase1_pilot.TestFase1Pilot.test_tap_to_envelopes_maps_publish_and_subscribe) ... ok
+test_windows_fewer_than_50 (test_fase1_pilot.TestFase1Pilot.test_windows_fewer_than_50) ... ok
+test_windows_stride_one_and_attack_fraction (test_fase1_pilot.TestFase1Pilot.test_windows_stride_one_and_attack_fraction) ... ok
+test_threshold_at_fpr_five_percent (test_fase1_real_attack_eval.TestFase1RealAttackEval.test_threshold_at_fpr_five_percent) ... ok
+test_threshold_at_fpr_respects_budget (test_fase1_real_attack_eval.TestFase1RealAttackEval.test_threshold_at_fpr_respects_budget) ... ok
+test_align_attack_flags_by_order (test_fase1_real_attacks.TestFase1RealAttacks.test_align_attack_flags_by_order) ... ok
+test_compromised_l2_has_four_topics (test_fase1_real_attacks.TestFase1RealAttacks.test_compromised_l2_has_four_topics) ... ok
+test_flood_l2_burst_plan_has_attack_events (test_fase1_real_attacks.TestFase1RealAttacks.test_flood_l2_burst_plan_has_attack_events) ... ok
+test_profiles_cover_families_and_variants (test_fase1_real_attacks.TestFase1RealAttacks.test_profiles_cover_families_and_variants) ... ok
+test_subscribe_plan_attack_only_subscribes (test_fase1_real_attacks.TestFase1RealAttacks.test_subscribe_plan_attack_only_subscribes) ... ok
+test_partition_ids_equal_length_and_unique (test_fase1_real_capture.TestFase1RealCapture.test_partition_ids_equal_length_and_unique) ... ok
+test_profiles_keep_topics_lengths (test_fase1_real_capture.TestFase1RealCapture.test_profiles_keep_topics_lengths) ... ok
+test_abs_z_feature (test_fase1_real_eval.TestFase1RealEval.test_abs_z_feature) ... ok
+test_fpr_rows_and_cal_mix (test_fase1_real_eval.TestFase1RealEval.test_fpr_rows_and_cal_mix) ... ok
+test_max_abs_z (test_fase1_real_eval.TestFase1RealEval.test_max_abs_z) ... ok
+test_policy_thresholds_all_present (test_fase1_real_eval.TestFase1RealEval.test_policy_thresholds_all_present) ... ok
+test_profiles_same_client_id_length (test_fase1_real_ood.TestFase1RealOod.test_profiles_same_client_id_length) ... ok
+test_windows_per_client_stride_50 (test_fase1_real_ood.TestFase1RealOod.test_windows_per_client_stride_50) ... ok
+test_windows_stays_per_client (test_fase1_real_ood.TestFase1RealOod.test_windows_stays_per_client) ... ok
+test_parse_connect_client_id (test_fase1_tap.TestFase1Tap.test_parse_connect_client_id) ... ok
+test_parse_publish_qos0 (test_fase1_tap.TestFase1Tap.test_parse_publish_qos0) ... ok
+test_parse_publish_qos1_with_packet_id (test_fase1_tap.TestFase1Tap.test_parse_publish_qos1_with_packet_id) ... ok
+test_parse_publish_truncated_raises (test_fase1_tap.TestFase1Tap.test_parse_publish_truncated_raises) ... ok
+test_parse_subscribe (test_fase1_tap.TestFase1Tap.test_parse_subscribe) ... ok
+test_remaining_length_incomplete (test_fase1_tap.TestFase1Tap.test_remaining_length_incomplete) ... ok
+test_remaining_length_roundtrip (test_fase1_tap.TestFase1Tap.test_remaining_length_roundtrip) ... ok
+test_cluster_bootstrap_is_deterministic_and_conservative (test_fase1_tau_protocol.TestFase1TauProtocol.test_cluster_bootstrap_is_deterministic_and_conservative) ... ok
+test_exposure_hours (test_fase1_tau_protocol.TestFase1TauProtocol.test_exposure_hours) ... ok
+test_pool_calibration_concatena_y_rechaza_ataques (test_fase1_tau_protocol.TestFase1TauProtocol.test_pool_calibration_concatena_y_rechaza_ataques) ... ok
+test_threshold_allows_at_most_floor_target_times_hours (test_fase1_tau_protocol.TestFase1TauProtocol.test_threshold_allows_at_most_floor_target_times_hours) ... ok
+test_threshold_budget_large_returns_all_alarm (test_fase1_tau_protocol.TestFase1TauProtocol.test_threshold_budget_large_returns_all_alarm) ... ok
+test_threshold_zero_fp_is_above_max (test_fase1_tau_protocol.TestFase1TauProtocol.test_threshold_zero_fp_is_above_max) ... ok
+test_evaluate_fixed_threshold_metrics_and_criteria (test_fase1_v2_attack_val3_eval.TestFase1V2AttackVal3Eval.test_evaluate_fixed_threshold_metrics_and_criteria) ... ok
+test_false_alarm_budget_fails_criteria (test_fase1_v2_attack_val3_eval.TestFase1V2AttackVal3Eval.test_false_alarm_budget_fails_criteria) ... ok
+test_load_frozen_thresholds_and_missing (test_fase1_v2_attack_val3_eval.TestFase1V2AttackVal3Eval.test_load_frozen_thresholds_and_missing) ... ok
+test_benign_final_never_attacks (test_fase1_v2_capture.TestFase1V2Capture.test_benign_final_never_attacks) ... ok
+test_benign_plan_includes_authorized_subscriptions (test_fase1_v2_capture.TestFase1V2Capture.test_benign_plan_includes_authorized_subscriptions) ... ok
+test_final_kind_counts (test_fase1_v2_capture.TestFase1V2Capture.test_final_kind_counts) ... ok
+test_final_plan_attack_starts_after_pre (test_fase1_v2_capture.TestFase1V2Capture.test_final_plan_attack_starts_after_pre) ... ok
+test_l2_post_rotates_to_four_topics (test_fase1_v2_capture.TestFase1V2Capture.test_l2_post_rotates_to_four_topics) ... ok
+test_l2_topics_tres_y_prefijo_nuevo (test_fase1_v2_capture.TestFase1V2Capture.test_l2_topics_tres_y_prefijo_nuevo) ... ok
+test_empirical_p_monotonic (test_fase1_v2_final_eval.TestFase1V2FinalEval.test_empirical_p_monotonic) ... ok
+test_threshold_at_fa_per_hour_enforces_budget (test_fase1_v2_final_eval.TestFase1V2FinalEval.test_threshold_at_fa_per_hour_enforces_budget) ... ok
+test_placebo_auc_near_half_for_uninformative_scores (test_fase1_v2_placebo.TestFase1V2Placebo.test_placebo_auc_near_half_for_uninformative_scores) ... ok
+test_placebo_constant_scores_are_exactly_half (test_fase1_v2_placebo.TestFase1V2Placebo.test_placebo_constant_scores_are_exactly_half) ... ok
+test_placebo_needs_two_clients (test_fase1_v2_placebo.TestFase1V2Placebo.test_placebo_needs_two_clients) ... ok
+test_fa_per_hour_counts_alarm_and_hours (test_fase1_v31_board_calib.TestBoardCalib.test_fa_per_hour_counts_alarm_and_hours) ... ok
+test_host_int8_matches_golden_score (test_fase1_v31_board_calib.TestBoardCalib.test_host_int8_matches_golden_score) ... WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798752861.579292   11040 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798752868.088407   11040 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+ok
+test_external_audit_reporta_features_faltantes (test_fase1_v31_dev.TestFase1V31Dev.test_external_audit_reporta_features_faltantes) ... ok
+[v31-freeze] escrito en C:\Users\Sebazzz\AppData\Local\Temp\tmpfxgtcxc3\out
+test_freeze_genera_dos_perfiles_por_semilla (test_fase1_v31_dev.TestFase1V31Dev.test_freeze_genera_dos_perfiles_por_semilla) ... ok
+test_score_candidates_elbo_y_feature_scale (test_fase1_v31_dev.TestFase1V31Dev.test_score_candidates_elbo_y_feature_scale) ... ok
+test_decide_doors_positive_requires_all_and_fa (test_fase1_v31_doors_eval.TestDoorsEval.test_decide_doors_positive_requires_all_and_fa) ... ok
+test_decide_doors_simple_rule_match_triggers_door1 (test_fase1_v31_doors_eval.TestDoorsEval.test_decide_doors_simple_rule_match_triggers_door1) ... ok
+test_simple_scores_columns_and_two_sided_payload (test_fase1_v31_doors_eval.TestDoorsEval.test_simple_scores_columns_and_two_sided_payload) ... ok
+test_component_summary_y_feature_error (test_fase1_v3_diagnose.TestFase1V3Diagnose.test_component_summary_y_feature_error) ... ok
+test_latent_kl_y_deteccion_por_cliente (test_fase1_v3_diagnose.TestFase1V3Diagnose.test_latent_kl_y_deteccion_por_cliente) ... ok
+test_rank_auc_basica_y_empates (test_fase1_v3_diagnose.TestFase1V3Diagnose.test_rank_auc_basica_y_empates) ... ok
+test_vae_components_coinciden_con_vae_scores (test_fase1_v3_diagnose.TestFase1V3Diagnose.test_vae_components_coinciden_con_vae_scores) ... ok
+test_attack_eval_genera_criterios_y_pareado (test_fase1_v3_eval.TestFase1V3Eval.test_attack_eval_genera_criterios_y_pareado) ... ok
+test_benign_eval_cuenta_fa_y_horas (test_fase1_v3_eval.TestFase1V3Eval.test_benign_eval_cuenta_fa_y_horas) ... ok
+test_load_primary_thresholds_ok_y_falta_error (test_fase1_v3_eval.TestFase1V3Eval.test_load_primary_thresholds_ok_y_falta_error) ... ok
+test_pi3_counts_windows_with_three_topics (test_fase1_v3_l2_audit.TestL2Audit.test_pi3_counts_windows_with_three_topics) ... ok
+test_topic_audit_detects_novel_after_warmup_and_split (test_fase1_v3_l2_audit.TestL2Audit.test_topic_audit_detects_novel_after_warmup_and_split) ... ok
+test_conv1d_batch_estatico_para_conversion_tflm (test_fase1_v3_tflm_spike.TestFase1V3Models.test_conv1d_batch_estatico_para_conversion_tflm) ... ok
+test_conv1d_conserva_secuencia (test_fase1_v3_tflm_spike.TestFase1V3Models.test_conv1d_conserva_secuencia) ... ok
+test_dae_conserva_arquitectura_y_forma (test_fase1_v3_tflm_spike.TestFase1V3Models.test_dae_conserva_arquitectura_y_forma) ... ok
+test_gru_conserva_secuencia (test_fase1_v3_tflm_spike.TestFase1V3Models.test_gru_conserva_secuencia) ... ok
+test_specs_congeladas_enmienda_20 (test_fase1_v3_tflm_spike.TestFase1V3Models.test_specs_congeladas_enmienda_20) ... ok
+test_vae_devuelve_recon_mu_logvar (test_fase1_v3_tflm_spike.TestFase1V3Models.test_vae_devuelve_recon_mu_logvar) ... ok
+test_missing_tflm_ops (test_fase1_v3_tflm_spike.TestFase1V3TflmSpikeHelpers.test_missing_tflm_ops) ... ok
+test_parse_tflm_ops_header (test_fase1_v3_tflm_spike.TestFase1V3TflmSpikeHelpers.test_parse_tflm_ops_header) ... ok
+test_representative_vectors_por_forma (test_fase1_v3_tflm_spike.TestFase1V3TflmSpikeHelpers.test_representative_vectors_por_forma) ... ok
+test_secuencia_5x12_alineada_y_paridad_cero (test_fase1_v3_train.TestFase1V3Data.test_secuencia_5x12_alineada_y_paridad_cero) ... ok
+test_secuencia_rechaza_ventana_desalineada (test_fase1_v3_train.TestFase1V3Data.test_secuencia_rechaza_ventana_desalineada) ... ok
+test_dae_pesos_coinciden_inferencia (test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_dae_pesos_coinciden_inferencia) ... ok
+test_method_scores_todos_los_metodos (test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_method_scores_todos_los_metodos) ... WARNING:tensorflow:5 out of the last 5 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000001C44BB97560> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000001C44BB97EC0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+ok
+test_scaler_std_cero_se_reemplaza_por_uno (test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_scaler_std_cero_se_reemplaza_por_uno) ... ok
+test_vae_loss_coincide_con_vae_scores (test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_vae_loss_coincide_con_vae_scores) ... ok
+test_vae_pesos_coinciden_y_forma_empaquetada (test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_vae_pesos_coinciden_y_forma_empaquetada) ... WARNING:tensorflow:From C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\keras\src\backend\tensorflow\ops\core.py:238: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+ok
+test_feature_names_frozen (test_features.TestContract.test_feature_names_frozen) ... ok
+test_parse_valid_envelope (test_features.TestContract.test_parse_valid_envelope) ... ok
+test_rejects_invalid_values (test_features.TestContract.test_rejects_invalid_values) ... ok
+test_rejects_missing_fields (test_features.TestContract.test_rejects_missing_fields) ... ok
+test_rejects_non_monotonic_ts (test_features.TestContract.test_rejects_non_monotonic_ts) ... ok
+test_features_to_dict_requires_12 (test_features.TestFeatures.test_features_to_dict_requires_12) ... ok
+test_flood_like_window (test_features.TestFeatures.test_flood_like_window) ... ok
+test_normal_window_exact_values (test_features.TestFeatures.test_normal_window_exact_values) ... ok
+test_sliding_window_emits_at_50 (test_features.TestFeatures.test_sliding_window_emits_at_50) ... ok
+test_control_events_have_zero_payload (test_prepare_mqttset.TestPayloadLen.test_control_events_have_zero_payload) ... ok
+test_envelope_from_row_connect_has_zero_payload (test_prepare_mqttset.TestPayloadLen.test_envelope_from_row_connect_has_zero_payload) ... ok
+test_envelope_from_row_uses_real_payload_and_validates (test_prepare_mqttset.TestPayloadLen.test_envelope_from_row_uses_real_payload_and_validates) ... ok
+test_malformed_lengths_clamp_to_zero (test_prepare_mqttset.TestPayloadLen.test_malformed_lengths_clamp_to_zero) ... ok
+test_publish_qos0_subtracts_topic_and_length_prefix (test_prepare_mqttset.TestPayloadLen.test_publish_qos0_subtracts_topic_and_length_prefix) ... ok
+test_publish_qos1_subtracts_packet_id (test_prepare_mqttset.TestPayloadLen.test_publish_qos1_subtracts_packet_id) ... ok
+test_publish_topic_length_is_utf8_bytes (test_prepare_mqttset.TestPayloadLen.test_publish_topic_length_is_utf8_bytes) ... ok
+test_publish_uses_raw_topic_before_truncation (test_prepare_mqttset.TestPayloadLen.test_publish_uses_raw_topic_before_truncation) ... ok
+test_feature_groups_partition (test_shortcut_audit.TestShortcutAudit.test_feature_groups_partition) ... ok
+test_group_and_rule_rows_have_policy (test_shortcut_audit.TestShortcutAudit.test_group_and_rule_rows_have_policy) ... ok
+test_lag1_autocorrelation (test_shortcut_audit.TestShortcutAudit.test_lag1_autocorrelation) ... ok
+test_maha_scores_detect_shift (test_shortcut_audit.TestShortcutAudit.test_maha_scores_detect_shift) ... ok
+test_random_split_is_stratified_and_sized (test_shortcut_audit.TestShortcutAudit.test_random_split_is_stratified_and_sized) ... ok
+test_rule_direction (test_shortcut_audit.TestShortcutAudit.test_rule_direction) ... ok
+test_simple_rule_transform_and_threshold (test_shortcut_audit.TestShortcutAudit.test_simple_rule_transform_and_threshold) ... ok
+test_time_disjoint_fraction_detects_overlap (test_shortcut_audit.TestShortcutAudit.test_time_disjoint_fraction_detects_overlap) ... ok
+test_two_sided_rule_detects_both_tails (test_shortcut_audit.TestShortcutAudit.test_two_sided_rule_detects_both_tails) ... ok
+test_flood_has_expected_diversity (test_sim_envelopes.TestSimEnvelopes.test_flood_has_expected_diversity) ... ok
+test_normal_count_and_fields (test_sim_envelopes.TestSimEnvelopes.test_normal_count_and_fields) ... ok
+test_rejects_bad_args (test_sim_envelopes.TestSimEnvelopes.test_rejects_bad_args) ... ok
+test_per_family_rows (test_validity_audit.TestValidityAudit.test_per_family_rows) ... ok
+test_saturation_perfect_separation (test_validity_audit.TestValidityAudit.test_saturation_perfect_separation) ... ok
+test_saturation_ties_flag (test_validity_audit.TestValidityAudit.test_saturation_ties_flag) ... ok
+test_saturation_without_attack (test_validity_audit.TestValidityAudit.test_saturation_without_attack) ... ok
+test_threshold_for_fpr_handles_ties (test_validity_audit.TestValidityAudit.test_threshold_for_fpr_handles_ties) ... ok
+test_threshold_free_monotone_in_fpr_budget (test_validity_audit.TestValidityAudit.test_threshold_free_monotone_in_fpr_budget) ... ok
+test_threshold_free_perfect (test_validity_audit.TestValidityAudit.test_threshold_free_perfect) ... ok
+
+----------------------------------------------------------------------
+Ran 146 tests in 29.440s
+
+OK

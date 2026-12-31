@@ -570,3 +570,56 @@ Por semilla, recall global: AE12 0.72 / 0.24 / 18.99 %, AE11 2.16 / 16.95 / 11.1
 **Veredicto.** L2 se cierra como **resultado negativo** para el contrato de 12 features por ventana: con 3 topics dentro del soporte benigno near, el VAE no lo detecta (1.12 %, inferior a `max_abs_z_12` 2.16 %), y el techo lo fija la fraccion benigna con 3 topics. Cualquier extension con estado por cliente/CUSUM o novedad de topics exige un modelo de trafico benigno con churn real, captura nueva y preregistro; no rescata al VAE actual. La afirmacion final queda: **VAE v3.1 INT8 en ESP32-S3, banco controlado, mejora recall global (+13.82 pp) y L1_sub (+28.69 pp) frente a `max|z|` a igual FA/h; L2 es inferior (-1.04 pp, IC95 -1.84 a -0.32) y no hay validacion externa.** Evidencia: `src/fase1_v3_l2_audit.py`, `tests/test_fase1_v3_l2_audit.py`, `out/fase1_v3_l2_audit/l2_audit_summary.json`, `l2_detections_by_seed.csv`, `l2_client_detections.csv`, `l2_detections_by_window.csv`; 143 tests OK.
 
 **Cierre en placa (mismo dia).** `src/fase1_v31_board_calib.py` transmitio por UART0 las ventanas de los pools fijos de Enmienda 20 (`cal_near+holdout_near+val2_near+val3_near`, 10 624 ventanas, 15.987 h; `cal_shift+holdout_shift+val2_shift+val3_shift`, 10 624, 22.983 h) y capturo `infer_score_scaled` del modelo INT8 seed42 ya desplegado, con bootstrap por cluster B=400 y alpha=0.95. Umbrales de placa a 1 FA/h: `tau_near=1.88351548`, `tau_shift=723.717896` (host INT8: 1.88351532 y 723.717929). Se fijo `thr=1.88351548f` en `firmware/main/main.c` y se recompilo con `CONFIG_COMPILER_OPTIMIZATION_SIZE=y` (build de produccion; imagen 0xfbbe0 B, 2 % libre) y se flasheo por COM3. Holdout de despliegue nuevo `val6_near`/`val6_shift` (64 clientes x 2450 publishes, 3200 ventanas cada uno, recovery 1.0, paridad 0.0, 4.870 h y 6.223 h): a 1 FA/h, `val6_near` 3 FA = 0.616 FA/h y `val6_shift` 0 FA = 0.000 FA/h; el host INT8 con el mismo tau da los mismos conteos. Paridad placa-vs-host INT8 en 4 bloques: Pearson 0.99999, max abs diff 0.0149 (near) y 0.309 (shift); en una ventana real de `val6_near` (cliente `qn000`, replay de 50 eventos con sus timestamps) la placa dio `score=1.126710 anomaly=0` frente a host `1.1267100`. `infer_us` con trafico MQTT real (replay de 100 eventos benignos de `qn000` de `val6_near`): mediana 461 us (min 456, max 1084; 100 inferencias; todas `anomaly=0`, scores 0.716-1.113); la ventana de paridad dio 474 us. `val6_*` queda quemado como holdout de despliegue; tau no se reajusta. Evidencia: `out/fase1_v2_capture/val6_{near,shift}/summary.json`, `out/fase1_v31_board_calib/board_calib_summary.json`, `out/fase1_v31_board_traffic.log`, `out/fase1_v31_board_replay.log`, `out/fase1_v31_firmware_build.log`, `out/fase1_v31_flash.log`.
+
+### Enmienda 30 - 2026-12-31: evaluacion de cierre de Puertas 1 y 2 con comparadores simples y no supervisados (preregistro)
+
+**Motivo.** La Enmienda 27 comparo `vae_elbo_b03` solo contra `max_abs_z_12`. Las Puertas 1 y 2 exigen comparar contra reglas simples/features y contra no supervisados (PCA/Mahalanobis). Esta enmienda fija el conjunto de comparadores, los umbrales y la regla de decision **antes de mirar** `final_test`; no reentrena ni recalibra con `final_test`.
+
+**Bloque de cierre.** `out/fase1_v2_final_test/final_test/windows_stride50.csv` (64 clientes, 3200 ventanas: 2368 benignas, 416 `compromise_L2`, 416 `compromise_L1_sub`), nunca usado para entrenar, elegir ni calibrar `vae_elbo_b03` ni sus umbrales. Se evalua una sola vez. El bloque es del generador v2: el L2 puede estar fuera del soporte benigno near (hasta 4 topics); el resultado L2 se reporta como descriptivo y no reabre la Enmienda 29. El alcance de cierre es global/L1_sub en banco controlado, sin validez externa.
+
+**Candidato congelado.** `vae_elbo_b03` (modelos `out/fase1_v3_train/models/vae_seed{42,43,44}.keras`, score `MSE + 0.3*KL` con `z=mu`) y tau congelado `out/fase1_v31_freeze/tau_selected_per_seed.csv` (perfil near). No se reajusta.
+
+**Comparadores (todos a igual FA/h <= 1.00 en benignos de `final_test`).**
+1. `max_abs_z_12`: tau congelado de `out/fase1_v3_train/tau_thresholds_per_seed.csv` (control ya usado en Enmienda 26/27).
+2. `pca_recon`: PCA ajustado solo con `train` benigno v2 estandarizado con el escalador `raw12`; `n_components=0.95`; score = error cuadratico medio de reconstruccion.
+3. `mahalanobis_12`: distancia de Mahalanobis cuadrada con covarianza de `train` benigno estandarizado `raw12` y regularizacion `1e-3*I`.
+4. Reglas simples sobre features crudas (score mayor = mas anomalo): `subscribe_rate`; `subscribe_presence` (`subscribe_rate>0`); `distinct_topics`; `topic_entropy`; `abs_z_payload_len_mean`; `abs_z_payload_len_std`.
+   Los `abs_z` usan media/desvio de `train` benigno `raw12` y son de dos colas. `max_abs_z_12` cubre la regla de maximo sobre las 12 features.
+
+**Calibracion de comparadores nuevos.** Solo pools benignos fijos de Enmienda 20 (`cal+holdout+val2+val3`, near/shift), `threshold_cluster_bootstrap` B=400, `alpha=0.95`, objetivo 1.00 FA/h. PCA/Mahalanobis/reglas se ajustan con `train` y se calibran una vez por perfil (semilla de bootstrap 0); su umbral se replica en las 3 semillas de evaluacion. `max_abs_z_12` y `vae_elbo_b03` conservan sus tau congelados por semilla.
+
+**Metricas y decision (bootstrap pareado por cliente 2000, deteccion promediada en 3 semillas).**
+- Control: `vae_elbo_b03` debe cumplir FA/h <= 1.00 en ventanas benignas de `final_test`.
+- Puerta 1: se dispara si alguna regla simple/feature **iguala o supera** al AE: `recall_AE - recall_regla <= 0` o IC95 del delta incluye 0; en ese caso **no se afirma superioridad**.
+- Puerta 2 (positiva): `vae_elbo_b03` debe superar a **todos** los comparadores (`max_abs_z_12`, `pca_recon`, `mahalanobis_12` y reglas simples) por >= +5 pp de recall global con IC95 pareado >0, y cumplir FA/h.
+- Si no se cumple Puerta 2 positiva, se aplica la Puerta 2 tal como esta definida: AE funcional sin superioridad demostrada y el benchmark/estudio de validez queda como aporte principal. En ambos casos las puertas quedan cerradas y no se reajusta nada con `final_test`.
+- Multiplicidad: se reporta IC95 por contraste y, como secundario, Bonferroni (IC99.4 para 8 comparadores). El L2 y L1_sub se reportan por separado; no se afirma detector general de anomalias MQTT.
+
+**Salidas esperadas.** `out/fase1_v31_doors_eval/{thresholds.csv,attack_per_seed.csv,summary.csv,paired_delta.csv,doors_eval_summary.json}` y `src/fase1_v31_doors_eval.py`.
+
+### Enmienda 31 - 2026-12-31: resultado de cierre de Puertas 1 y 2 en `final_test`
+
+**Ejecucion.** `src/fase1_v31_doors_eval.py` sobre `out/fase1_v2_final_test/final_test/windows_stride50.csv` (3200 ventanas: 2368 benignas, 416 `compromise_L2`, 416 `compromise_L1_sub`; 3.7471 h benignas), una sola vez, con los umbrales de `out/fase1_v31_doors_eval/thresholds.csv`. El bloque `final_test` queda usado para cierre; no se reajusta nada.
+
+| Metodo | FA/h benigno | Recall global | L2 | L1_sub |
+|---|---:|---:|---:|---:|
+| `vae_elbo_b03` (candidato) | 0.979 (semillas 1.067/0.534/1.334) | 47.40 % | 4.01 % | 90.79 % |
+| `max_abs_z_12` | 0.267 | 34.38 % | 1.92 % | 66.83 % |
+| `pca_recon` | 0.267 | 1.08 % | 0.96 % | 1.20 % |
+| `mahalanobis_12` | 0.267 | **51.20 %** | 3.37 % | **99.04 %** |
+| `distinct_topics` | 0.000 | **99.04 %** | 99.04 % | 99.04 % |
+| `topic_entropy` | 0.000 | **97.12 %** | 97.12 % | 97.12 % |
+| `subscribe_rate` | 2.669 | 21.88 % | 0.00 % | 43.75 % |
+| `subscribe_presence` | 0.000 | 0.00 % | 0.00 % | 0.00 % |
+| `abs_z_payload_len_mean` | 0.000 | 0.12 % | 0.24 % | 0.00 % |
+| `abs_z_payload_len_std` | 0.267 | 0.00 % | 0.00 % | 0.00 % |
+
+**Contrastes pareados por cliente (global, 3 semillas).** `vae_elbo_b03 - max_abs_z_12`: +13.02 pp (IC95 +6.85 a +19.95). `vae_elbo_b03 - mahalanobis_12`: **-3.81 pp (IC95 -7.05 a -0.44)**; Mahalanobis supera al VAE. `vae_elbo_b03 - distinct_topics`: **-51.64 pp (IC95 -67.43 a -36.30)**. `vae_elbo_b03 - topic_entropy`: **-49.72 pp (IC95 -65.51 a -34.45)**. `vae_elbo_b03 - pca_recon`: +46.31 pp (IC95 +30.65 a +61.82).
+
+**Decision (Enmienda 30).** `door1_triggered=true`: la regla simple `distinct_topics` (y `topic_entropy`) iguala y supera al AE a 0 FA/h; `door2_positive_superiority=false`; `fa_control_ok=false` en el criterio estricto por semilla (media 0.979, pero semilla 44 = 1.334 FA/h). Veredicto: **`puertas_cerradas_negativo_sin_superioridad`**. Aun aceptando solo la media de FA/h, el resultado no cambia: Mahalanobis y las reglas simples superan al AE. La Puerta 1 queda disparada y la Puerta 2 se aplica como AE funcional sin superioridad demostrada; el benchmark y el estudio de validez pasan a ser el aporte principal.
+
+**Alcance.** En `final_test` el 99.04 % de las ventanas L2 y L1_sub tiene `distinct_topics>=4` (L2 max 6), fuera del soporte benigno near (max 3). El L2 de `final_test` es por tanto descriptivo y no reabre la Enmienda 29; el cierre de puertas se apoya en el contraste global/L1_sub y en Mahalanobis/reglas simples. No hay validacion externa; `MQTTset` y `MQTTEEB-D` no son validos para extender la afirmacion.
+
+**Afirmacion final revisada.** VAE v3.1 INT8 en ESP32-S3, banco controlado: supera a `max_abs_z_12` en recall global (+13.82 pp en `attack_val5`) y L1_sub, pero **no supera a `mahalanobis_12` ni a reglas simples de `distinct_topics`/`topic_entropy`** a igual FA/h; L2 es inferior (-1.04 pp en `attack_val5`) y no hay validacion externa. Puertas 1 y 2 cerradas en negativo: detector funcional sin superioridad demostrada.
+
+**Evidencia.** `out/fase1_v31_doors_eval/{doors_eval_summary.json,summary.csv,attack_per_seed.csv,paired_delta.csv,thresholds.csv}`, `out/fase1_v31_doors_eval_run.log`, `src/fase1_v31_doors_eval.py`, `tests/test_fase1_v31_doors_eval.py`; 146 tests OK (`out/fase1_v31_doors_final_tests.log`).
