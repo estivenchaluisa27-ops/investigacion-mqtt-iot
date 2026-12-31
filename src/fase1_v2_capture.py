@@ -64,8 +64,9 @@ def _benign_partition_profile(partition: str, index: int, seed: int) -> dict:
             "pre_publishes": None, "post_kind": None}
 
 
-def _final_profile(index: int, seed: int) -> dict:
-    cid = f"{FINAL_PREFIX}{index:03d}"
+def _final_profile(index: int, seed: int, prefix: str = FINAL_PREFIX,
+                   l2_topics: int = 4) -> dict:
+    cid = f"{prefix}{index:03d}"
     base = client_profile("near", index, seed + 100)
     topics = [f"lab/{cid}/t{k}" for k in range(base["n_topics"])]
     if index < 32:
@@ -80,6 +81,8 @@ def _final_profile(index: int, seed: int) -> dict:
         "pre_publishes": PRE_PUBLISHES if kind != "benign" else None,
         "post_kind": kind if kind != "benign" else None,
         "final_kind": kind,
+        "l2_topics": int(l2_topics),
+        "unauth_target": f"lab/{prefix}000/t0",
     }
 
 
@@ -87,9 +90,10 @@ def _final_post_profile(prof: dict) -> dict:
     cid = prof["client_id"]
     rng = random.Random(f"final-post:{cid}:{prof.get('seed', 42)}")
     if prof["final_kind"] == "compromise_L2":
+        n_l2 = int(prof.get("l2_topics", 4))
         return {
-            **prof, "n_topics": 4,
-            "topics": [f"lab/{cid}/c{k}" for k in range(4)],
+            **prof, "n_topics": n_l2,
+            "topics": [f"lab/{cid}/c{k}" for k in range(n_l2)],
             "base_ms": prof["base_ms"], "jitter": prof["jitter"],
             "pl_mean": prof["pl_mean"], "pl_std": prof["pl_std"],
             "qos_p": prof["qos_p"], "retain_p": prof["retain_p"],
@@ -129,7 +133,7 @@ def build_plan(prof: dict, messages: int, seed: int,
         })
         if prof.get("benign_subscribe") and sub_every > 0 and i > 0 and i % sub_every == 0:
             if post is not None and pre is not None and i >= pre and prof["final_kind"] == "compromise_L1_sub":
-                target = "lab/ft000/t0"
+                target = prof.get("unauth_target", "lab/ft000/t0")
                 events.append({
                     "kind": "subscribe", "topic": target, "qos": 1,
                     "retain": 0, "payload_len": 0, "delay_ms": 0.0,
@@ -398,12 +402,14 @@ def capture_benign(partition: str, out_root: Path = DEFAULT_OUT,
     return _run(profiles, out_root / partition, messages, seed, plans, partition)
 
 
-def capture_final(out_root: Path = FINAL_OUT, seed: int = 20261230) -> dict:
+def capture_final(out_root: Path = FINAL_OUT, seed: int = 20261230,
+                  prefix: str = FINAL_PREFIX, l2_topics: int = 4) -> dict:
     if mqtt is None:
         raise RuntimeError("paho-mqtt no instalado")
     if wait_port(HOST, LISTEN_PORT, 0.2) or wait_port(HOST, BACKEND_PORT, 0.2):
         raise RuntimeError("puerto 1884/11884 ocupado")
-    profiles = [_final_profile(i, seed) for i in range(N_CLIENTS)]
+    profiles = [_final_profile(i, seed, prefix=prefix, l2_topics=l2_topics)
+                for i in range(N_CLIENTS)]
     plans = {p["client_id"]: build_plan(p, MESSAGES, seed) for p in profiles}
     return _run(profiles, out_root / FINAL_DIR, MESSAGES, seed, plans, "final_test")
 
@@ -416,10 +422,13 @@ def main() -> None:
     ap.add_argument("--clients", type=int, default=None)
     ap.add_argument("--messages", type=int, default=None)
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--final-prefix", default=FINAL_PREFIX)
+    ap.add_argument("--l2-topics", type=int, default=4)
     args = ap.parse_args()
     if args.final_test:
         seed = 20261230 if args.seed is None else args.seed
-        s = capture_final(FINAL_OUT if args.out is None else args.out, seed)
+        s = capture_final(FINAL_OUT if args.out is None else args.out, seed,
+                          prefix=args.final_prefix, l2_topics=args.l2_topics)
     elif args.partition:
         seed = 42 if args.seed is None else args.seed
         s = capture_benign(args.partition,

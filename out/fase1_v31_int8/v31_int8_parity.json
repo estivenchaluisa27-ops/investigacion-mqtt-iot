@@ -1,0 +1,128 @@
+{
+  "plan": "fase1_v31_int8",
+  "enmienda": 26,
+  "model_fp32": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v3_train\\models\\vae_seed42.keras",
+  "model_int8": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\models\\VAE_v3_int8.tflite",
+  "int8_bytes": 9944,
+  "n_outputs": 3,
+  "outputs": [
+    {
+      "name": "StatefulPartitionedCall_1:1",
+      "shape": [
+        1,
+        8
+      ],
+      "dtype": "<class 'numpy.int8'>",
+      "quantization": [
+        0.01576545089483261,
+        -9
+      ]
+    },
+    {
+      "name": "StatefulPartitionedCall_1:0",
+      "shape": [
+        1,
+        12
+      ],
+      "dtype": "<class 'numpy.int8'>",
+      "quantization": [
+        0.015002242289483547,
+        -10
+      ]
+    },
+    {
+      "name": "StatefulPartitionedCall_1:2",
+      "shape": [
+        1,
+        8
+      ],
+      "dtype": "<class 'numpy.int8'>",
+      "quantization": [
+        0.011036436073482037,
+        102
+      ]
+    }
+  ],
+  "semantic_order": {
+    "mu_index": 18,
+    "recon_index": 21,
+    "logvar_index": 17
+  },
+  "input_quantization": [
+    0.01963970996439457,
+    -15
+  ],
+  "golden": {
+    "input_scaled": [
+      0.26045048236846924,
+      -1.5268198251724243,
+      -0.44087815284729004,
+      -1.1428349018096924,
+      0.0,
+      0.0,
+      -1.3213155269622803,
+      -1.426010012626648,
+      0.04295928031206131,
+      0.0,
+      -0.7985120415687561,
+      -2.2388224601745605
+    ],
+    "input_q": [
+      -2,
+      -93,
+      -37,
+      -73,
+      -15,
+      -15,
+      -82,
+      -88,
+      -13,
+      -15,
+      -56,
+      -128
+    ],
+    "output_mu_q": [
+      -4,
+      104,
+      -11,
+      -8,
+      -14,
+      21,
+      -2,
+      -28
+    ],
+    "output_recon_q": [
+      -24,
+      -25,
+      -6,
+      -27,
+      -11,
+      -6,
+      -79,
+      -91,
+      26,
+      -9,
+      -73,
+      -72
+    ],
+    "output_logvar_q": [
+      102,
+      -1,
+      115,
+      107,
+      -31,
+      24,
+      87,
+      107
+    ],
+    "score_fp32": 1.1661237478256226,
+    "score_int8": 1.169139379262924,
+    "names": {
+      "mu": "StatefulPartitionedCall_1:1",
+      "recon": "StatefulPartitionedCall_1:0",
+      "logvar": "StatefulPartitionedCall_1:2"
+    }
+  },
+  "score_diff_golden": 0.003015631437301547,
+  "note": "verifica orden/semantica de salidas y paridad de un vector; falta TFLM en placa"
+}

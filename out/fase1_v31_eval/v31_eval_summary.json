@@ -1,0 +1,65 @@
+{
+  "plan": "fase1_v31_eval",
+  "enmienda": 26,
+  "attack_val5": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v3_attack_val5\\final_test\\windows_stride50.csv",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "threshold_target_fa_per_hour": 1.0,
+  "paired_bootstrap_resamples": 2000,
+  "fa_control_ok": {
+    "vae_elbo_b03": true,
+    "vae_elbo_b01": false,
+    "max_abs_z_12": true
+  },
+  "superiority_5pp_ci95_excludes_0": true,
+  "summary": [
+    {
+      "method": "max_abs_z_12",
+      "false_alarms_mean": 0.0,
+      "fa_per_hour_mean": 0.0,
+      "recall_global": 0.33774038461538464,
+      "recall_L2": 0.02163461538461538,
+      "recall_L1_sub": 0.6538461538461539,
+      "val5_near": 0.40207400942785365,
+      "val5_shift": 0.0
+    },
+    {
+      "method": "vae_elbo_b01",
+      "false_alarms_mean": 0.3333333333333333,
+      "fa_per_hour_mean": 0.08834650677912197,
+      "recall_global": 0.4551282051282051,
+      "recall_L2": 0.009615384615384616,
+      "recall_L1_sub": 0.9006410256410257,
+      "val5_near": 1.0721973584742763,
+      "val5_shift": 0.0
+    },
+    {
+      "method": "vae_elbo_b03",
+      "false_alarms_mean": 0.3333333333333333,
+      "fa_per_hour_mean": 0.08834650677912197,
+      "recall_global": 0.4759615384615385,
+      "recall_L2": 0.011217948717948718,
+      "recall_L1_sub": 0.9407051282051282,
+      "val5_near": 0.40207400942785365,
+      "val5_shift": 0.0
+    }
+  ],
+  "paired_global_b03": {
+    "subset": "global",
+    "contrast": "vae_elbo_b03-max_abs_z_12",
+    "seed": -1,
+    "n": 832,
+    "recall_a": 0.47596153846153844,
+    "recall_b": 0.33774038461538464,
+    "mean_delta": 0.13822115384615385,
+    "ci95_lo": 0.07571113782051282,
+    "ci95_hi": 0.20353565705128196
+  },
+  "n_attack": 832,
+  "n_benign": 2368,
+  "n_L2": 416,
+  "n_L1_sub": 416
+}

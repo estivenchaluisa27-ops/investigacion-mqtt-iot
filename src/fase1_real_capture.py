@@ -52,6 +52,7 @@ PARTITION_PREFIX = {
     "val2_near": "vn", "val2_shift": "vs",
     "val3_near": "wn", "val3_shift": "ws",
     "val4_near": "xn", "val4_shift": "xs",
+    "val5_near": "gn", "val5_shift": "gs",
 }
 PARTITION_GROUP = {
     "train": "near", "val": "near", "test": "near",
@@ -61,6 +62,7 @@ PARTITION_GROUP = {
     "val2_near": "near", "val2_shift": "shift",
     "val3_near": "near", "val3_shift": "shift",
     "val4_near": "near", "val4_shift": "shift",
+    "val5_near": "near", "val5_shift": "shift",
 }
 PARTITION_SEED_OFFSET = {
     "train": 0, "val": 10, "test": 20,
@@ -70,6 +72,7 @@ PARTITION_SEED_OFFSET = {
     "val2_near": 90, "val2_shift": 100,
     "val3_near": 110, "val3_shift": 120,
     "val4_near": 130, "val4_shift": 140,
+    "val5_near": 150, "val5_shift": 160,
 }
 
 

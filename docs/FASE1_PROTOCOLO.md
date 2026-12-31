@@ -525,3 +525,34 @@ Por semilla, recall global: AE12 0.72 / 0.24 / 18.99 %, AE11 2.16 / 16.95 / 11.1
 **Descarga y licencia.** MQTTEEB-D del International University of Rabat (Mendeley Data `10.17632/jfttfjn6tr.1`, CC BY 4.0): `data/raw/mqtteeb_d/MQTTEEB-D_cleaned_data.csv`, 222,813 filas y 13 columnas; etiquetas: malformed 105,528; DoS 41,802; bruteforce 27,377; slowite 20,090; legitimate 17,557; flood 10,213. `tcp_time_delta` iguala al timestamp absoluto (fraccion ~1.0), artefacto ya conocido de este dataset.
 
 **Contrato de features.** De las 12 features de MQTT-STF solo `qos_mean` esta presente; `inter_arrival_mean_ms` y `inter_arrival_std_ms` son derivables de timestamps; faltan 9: `publish_rate` (sin client_id ni tipo PUBLISH fiable), `subscribe_rate` (sin SUBSCRIBE/topics), `topic_len_mean`, `topic_depth_mean`, `distinct_topics`, `topic_entropy` (no hay columna topic), `retain_ratio`, `payload_len_mean` y `payload_len_std` (`tcp_len` incluye cabeceras; `mqtt_msg` es entero sin longitud de payload). **Zero-shot y recalibracion de tau no son validos** con features imputadas; se documenta como limite de validez externa. Evidencia: `src/fase1_v3_external_audit.py`, `out/fase1_v3_external_audit/mqtteeb_d_audit.json`, `feature_map.csv`. Se requiere captura externa con tap MQTT y contrato de 12 features, o un adaptador nuevo con reentrenamiento y preregistro (no equivaldria al mismo modelo).
+
+### Enmienda 26 - 2026-12-31: captura confirmatoria v3.1 con L2 dentro de soporte (preregistro)
+
+**Motivo.** El candidato `vae_elbo_b03` (Enmienda 24) fue elegido mirando `attack_val4` quemado y L2 tenia un atajo de soporte (`distinct_topics >= 4` en near, Enmienda 23). Esta enmienda preregistra una captura nueva para evaluarlo sin reutilizar bloques quemados. **No se afirma superioridad hasta ejecutar y evaluar; Puertas 1 y 2 activas; `final_test` intacto.**
+
+**Candidato congelado (sin reentrenar).** Modelo `out/fase1_v3_train/models/vae_seed{42,43,44}.keras` (VAE v3, beta entrenado 0.1, latente 8); score `MSE + 0.3*KL` con `z=mu`; tau congelado en `out/fase1_v31_freeze/tau_selected_per_seed.csv` (near 1.8584/2.1257/1.8605; shift 1286.24/688.12/733.00; 1 FA/h). Controles: `vae_elbo_b01` (mismo modelo, score `MSE + 0.1*KL`, tau congelado de `out/fase1_v3_train/tau_thresholds_per_seed.csv`) y `max_abs_z_12` (tau congelado del mismo archivo); sin recalibrar con los bloques nuevos.
+
+**Capturas nuevas (con `src/fase1_v2_capture.py`/`src/fase1_real_capture.py`, broker dedicado 1884, 64 clientes x 2450 publishes, semilla 20261230, 3200 ventanas stride50; integridad: publishes >=0.999, subscribes >=0.99, 0 errores de tap, 0 desalineaciones, paridad 0.0).**
+- `val5_near`: prefijo `gnNNN`, offsets de semilla +150, `--partition val5_near`.
+- `val5_shift`: prefijo `gsNNN`, offsets de semilla +160, `--partition val5_shift`.
+- `attack_val5`: `--final-test --out out/fase1_v3_attack_val5 --seed 20270102 --final-prefix ga --l2-topics 3` (64x2450: 32 benignos `ga000..ga031`; 16 `compromise_L2` `ga032..ga047` que tras 1200 publishes rotan a **3 topics** `lab/gaNNN/c0..c2` para permanecer dentro del soporte benigno near max 3; 16 `compromise_L1_sub` `ga048..ga063` con suscripcion no autorizada a `lab/ga000/t0`; suscripciones benignas cada 25). El L2 de 4 topics de `attack_val4` queda como antecedente de desarrollo, no se repite.
+
+**Evaluacion congelada (`src/fase1_v31_eval.py`).** Lee `val5_near` con tau near, `val5_shift` con tau shift y `attack_val5` con tau near; reporta por semilla y agregado FA/h realizadas, recall global/L2/L1_sub, bootstrap pareado por cliente 2000 contra `max_abs_z_12`. Criterios: (a) FA/h <=1.00 en los tres bloques para `vae_elbo_b03`; (b) superioridad >= +5 pp de recall global frente a `max_abs_z_12` con IC95 pareado >0 y consistente en la media de 3 semillas; (c) reportar L2 y L1_sub. Si no cumple, cerrar la linea como resultado negativo sin abrir mas arquitecturas. `val5_*`/`attack_val5` quedan quemados; sin reajuste posterior. Evidencia esperada: `out/fase1_v2_capture/val5_*/*`, `out/fase1_v3_attack_val5/final_test/*`, `out/fase1_v31_eval/*`.
+
+### Enmienda 27 - 2026-12-31: resultados confirmatorios v3.1 en val5/attack_val5
+
+**Capturas completadas (todas `capture_ok=true`, 0 errores, paridad 0.0).** `val5_near` (gn, seed 20261230): 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas, 390.2 s; `val5_shift` (gs, seed 20261230): 156800/156800, 6208/6208, 3200 ventanas; `attack_val5` (ga, seed 20270102, `--l2-topics 3`): 156800/156800, 6208/6208, 3200 ventanas = 2368 benignas + 416 L2 + 416 L1_sub. El L2 nuevo usa 3 topics (dentro del soporte benigno near, max 3); el atajo `distinct_topics>=4` de `attack_val4` no aplica.
+
+**Resultado a tau congelado (1 FA/h, medias 3 semillas; `src/fase1_v31_eval.py`, `out/fase1_v31_eval/*`).**
+
+| Metodo | FA/h val5_near | FA/h val5_shift | FA/h benigno ataque | Recall global | L2 | L1_sub |
+|---|---:|---:|---:|---:|---:|---:|
+| `vae_elbo_b03` | 0.402 | 0.000 | 0.088 | **47.60 %** | 1.12 % | 94.07 % |
+| `vae_elbo_b01` (control) | 1.072 | 0.000 | 0.088 | 45.51 % | 0.96 % | 90.06 % |
+| `max_abs_z_12` | 0.402 | 0.000 | 0.000 | 33.77 % | 2.16 % | 65.38 % |
+
+**Criterios de Enmienda 26:** `vae_elbo_b03` cumple FA/h <=1.00 en los tres bloques. Superioridad global vs `max_abs_z_12`: **+13.82 pp (IC95 pareado por cliente +7.57 a +20.35)**, consistente en las 3 semillas (+14.90, +13.22, +13.34 pp; IC95 por semilla >0). `vae_elbo_b01` no cumple FA/h (val5_near 1.072). En `L1_sub` hay mejora +28.69 pp (IC95 +21.15 a +36.22); **en L2 no hay mejora**: -1.04 pp (IC95 -1.84 a -0.32) con recall absoluto ~1 %, es decir, el VAE con 3 topics no detecta el L2 dentro de soporte. Lectura: resultado confirmatorio favorable para `vae_elbo_b03` en el banco controlado, concentrado en `L1_sub`; **no** hay evidencia de mejora en L2, no se generaliza a MQTT real y no hay validacion externa. `val5_*`/`attack_val5` quemados; sin reajuste; Puertas 1 y 2 activas; `final_test` intacto.
+
+### Enmienda 28 - 2026-12-31: conversion INT8 del VAE v3.1 y paridad FP32/INT8
+
+`src/fase1_v31_int8.py`: convertido `out/fase1_v3_train/models/vae_seed42.keras` (score `MSE + 0.3*KL` con z=mu) a INT8 con 512 vectores representativos benignos de `train` v2. Modelo `models/VAE_v3_int8.tflite`: **9,944 B**, 3 salidas INT8 (mu 8, recon 12, logvar 8), ops `FULLY_CONNECTED`; orden/semantica verificado contra Keras (mu index 18, recon index 21, logvar index 17). Paridad de un vector dorado: score FP32 1.166124 vs INT8 1.169139 (diff 0.003015); vector y cuantizaciones en `out/fase1_v31_int8/v31_int8_parity.json`. **Pendiente:** TFLM en ESP32-S3 (arena, latencia, paridad de placa) y calibracion de tau en placa antes de uso; no es aun despliegue TinyML cerrado.

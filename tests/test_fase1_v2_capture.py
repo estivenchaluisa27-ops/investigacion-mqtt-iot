@@ -45,6 +45,18 @@ class TestFase1V2Capture(unittest.TestCase):
         plan = build_plan(p, 100, 42)
         self.assertTrue(all(not e["is_attack"] for e in plan))
 
+    def test_l2_topics_tres_y_prefijo_nuevo(self):
+        p = _final_profile(32, 42, prefix="ga", l2_topics=3)
+        self.assertEqual(p["client_id"], "ga032")
+        post = _final_post_profile(p)
+        self.assertEqual(len(post["topics"]), 3)
+        self.assertEqual(post["topics"][0], "lab/ga032/c0")
+        p1 = _final_profile(48, 42, prefix="ga", l2_topics=3)
+        plan = build_plan(p1, 1300, 42)
+        unauth = [e for e in plan if e["kind"] == "subscribe" and e["is_attack"]]
+        self.assertTrue(unauth)
+        self.assertTrue(all(e["topic"] == "lab/ga000/t0" for e in unauth))
+
 
 if __name__ == "__main__":
     unittest.main()
