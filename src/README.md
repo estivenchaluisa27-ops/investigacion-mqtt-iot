@@ -445,3 +445,15 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   4408 stride 1 por grupo; deriva real reproducida (near payload 23.7 B vs
   shift 66.2 B; entropy 0.83 vs 1.93; qos 0.12 vs 0.46; retain 0 vs 0.020).
   Evidencia: `out/fase1_real_ood/*`.
+
+### Captura larga real por particiones (1884)
+
+- `src/fase1_real_capture.py`: captura benigna por partición (`train`, `val`,
+  `test`, `ood_near`, `ood_shift`, `cal_near`, `cal_shift`) con IDs únicos de
+  5 caracteres, ACL/passwd efímeros y tap pasivo.
+- Comandos: `.venv\\Scripts\\python.exe -m src.fase1_real_capture --partition train`
+  y `--partition val`.
+- Resultado train: 64×2450 publishes = 156800, recovery 1.0, paridad 0.0, 3136
+  ventanas no solapadas (≥3000); val 16×800 = 12800, 256 ventanas. Crudos
+  grandes locales ignorados; se versionan `summary.json` y `windows_stride50.csv`.
+  Faltan test/ood/cal reales.

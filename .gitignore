@@ -22,6 +22,12 @@ Desktop.ini
 data/raw/
 data/processed/mqttset_windows.csv
 
+# Capturas crudas largas de Fase 1 (locales; resumen/ventanas si se versionan)
+out/fase1_real_capture/*/tap_events.jsonl
+out/fase1_real_capture/*/manifest.json
+out/fase1_real_capture/*/broker.log
+out/fase1_real_capture/*/windows_stride1.csv
+
 # Firmware ESP-IDF (artefactos generados localmente)
 firmware/build/
 firmware/sdkconfig

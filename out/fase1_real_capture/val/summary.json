@@ -1,0 +1,33 @@
+{
+  "plan": "e2_real_capture_val",
+  "partition": "val",
+  "seed": 42,
+  "clients": 16,
+  "messages_per_client": 800,
+  "duration_s": 128.643,
+  "expected_publishes": 12800,
+  "captured_publishes": 12800,
+  "matched_publishes": 12800,
+  "event_recovery_frac": 1.0,
+  "worker_errors": [],
+  "tap_errors": [],
+  "windows_stride50": 256,
+  "windows_stride1": 12016,
+  "min_3000_nonoverlap_met": false,
+  "feature_parity_max_abs_diff": 0.0,
+  "feature_means": {
+    "publish_rate": 8.850369017868314,
+    "subscribe_rate": 0.0,
+    "inter_arrival_mean_ms": 119.76068239795919,
+    "inter_arrival_std_ms": 12.348393901973276,
+    "topic_len_mean": 12.0,
+    "topic_depth_mean": 3.0,
+    "distinct_topics": 2.0,
+    "topic_entropy": 0.8554412099640594,
+    "qos_mean": 0.18640625000000002,
+    "retain_ratio": 0.0,
+    "payload_len_mean": 24.078046875000002,
+    "payload_len_std": 2.8369900218508226
+  },
+  "capture_ok": true
+}

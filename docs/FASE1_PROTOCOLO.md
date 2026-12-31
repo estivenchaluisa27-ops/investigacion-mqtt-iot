@@ -157,3 +157,12 @@ Se capturó tráfico benigno real en el broker Mosquitto dedicado 1884 con el ta
 - **Ventanas por cliente:** 96 ventanas no solapadas (stride 50) por grupo (192 totales), **por debajo del mínimo de 3000**; 4408 ventanas stride 1 por grupo como referencia de solapamiento. Por tanto este bloque sirve para validar captura y deriva, no para declarar el gate E2.
 - **Deriva real observada (medias):** `near` publish_rate 9.59, payload_len_mean 23.69 B, distinct_topics 2.0, topic_entropy 0.83, qos_mean 0.12, retain_ratio 0.0; `shift` publish_rate 6.35, payload_len_mean 66.18 B, distinct_topics 4.0, topic_entropy 1.93, qos_mean 0.46, retain_ratio 0.020, inter_arrival_std_ms 191.9 vs 9.8. La deriva benigna simulada es reproducible en tráfico real del testbed.
 - **Lectura:** el testbed produce captura real con recuperación y paridad verificadas; el bloque piloto es demasiado corto para el gate. Siguiente: captura larga (≥3000 ventanas no solapadas/test) con train/val/cal/test reales y evaluación de AE12, AE11 y regla `|z|`; no se toca el test final.
+
+### Enmienda 5 — 2026-12-30: captura larga real de train y val (1884)
+
+Se ejecutó `src/fase1_real_capture.py` por primera vez con clientes de ID único de 5 caracteres (`trNNN`, `vaNNN`; topics de igual longitud `lab/<id>/tK`), ACL/passwd efímeros y tap pasivo 1884→11884.
+
+- **train:** 64 clientes `near` × 2450 publishes = 156800 publishes; 389.6 s; **156800/156800 recuperados (recovery 1.0)**, 0 errores, paridad 0.0; **3136 ventanas no solapadas (stride 50)**, mínimo de 3000 cumplido; 153664 ventanas stride 1 locales.
+- **val:** 16 clientes `near` × 800 publishes = 12800 publishes; 128.6 s; 12800/12800 recuperados, 0 errores, paridad 0.0; 256 ventanas no solapadas.
+- **Medias de train (features reales):** publish_rate 9.02, inter_arrival_mean 119.8 ms, topic_len_mean 12.0, topic_depth 3.0, distinct_topics 2.08, entropy 0.91, qos 0.16, retain 0, payload_len_mean 25.17 B, payload_len_std 3.13. Val: publish_rate 8.85, payload 24.08 B, entropy 0.86, qos 0.19. Distribución consistente entre train y val.
+- **Estado:** train y val reales capturados; faltan test/ood_near/ood_shift/cal reales antes de entrenar y evaluar. Los crudos grandes quedan locales e ignorados en git; se versionan ventanas stride 50 y resúmenes.
