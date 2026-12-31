@@ -128,3 +128,13 @@ El log del broker (instancia dedicada, `log_type all`) se usa para decisiones de
 - `auth_fail` (CONNACK 5) sí aparece en el log del broker como `disconnected: not authorised`.
 - Un `SUBSCRIBE` a un tópico denegado por ACL devolvió `SUBACK` concedido (`[1]`) y **no** generó línea de denegación en el log con `log_type all`: Mosquitto filtra los mensajes en silencio. El tap solo observa el intento de suscripción en el cable (`subscribe_rate`), no la decisión ACL.
 - En consecuencia, las denegaciones silenciosas de suscripción quedan fuera del AE y se documentan como limitación de la capa de captura/ACL; para E2 se usará log/auditoría del broker y una regla explícita sobre suscripciones a tópicos ajenos si se decide incluirla.
+
+### Enmienda 2 — 2026-12-30: E2 de desarrollo con episodios simulados
+
+Antes de capturar bloques largos reales se ejecutó una prueba de **desarrollo** con episodios simulados (`src/fase1_episodes.py`, `src/fase1_e2.py`), manteniendo las 12 features congeladas. No sustituye al testbed ni cuenta como test final E3/E4.
+
+- **Splits de desarrollo:** train 2880 ventanas benignas (24 clientes), val 640 (8), test ID 1440 (12), OOD cercano 3200 (16 clientes nuevos de la misma población), OOD con deriva 3200 (16 clientes con cambios de payload/QoS/tópicos/pausas), ataque de sanity 3012 (flood/compromised/mimic_l1).
+- **Placebo (40 sorteos de cliente benigno por semilla):** AUC medio 0.5034 para AE12 y 0.4949 para AE sin `payload_len_mean`; dentro de 0.45–0.55.
+- **FPR a umbral p99 de validación benigna:** test ID ~0; OOD cercano 1.32 % (AE12) y 1.17 % (AE sin `payload_len_mean`), ≤2 %; **OOD con deriva 99.05 % (AE12) y 72.66 % (AE sin `payload_len_mean`)**, >2 %.
+- **Conclusión del desarrollo:** el harness de placebo no muestra sesgo de etiqueta, pero el AE es muy sensible a deriva benigna fuerte en las features (el OOD con deriva falla el gate E2). Antes de capturas largas hay que definir el bloque OOD realista, calibrar/adaptar el umbral o declarar la limitación y cubrirla con capas híbridas. **El gate E2 real sigue pendiente.**
+- **Lección de simulador:** una primera corrida dio FPR OOD cercano ~99 % porque los `client_id` tenían distinta longitud entre splits y eso cambiaba `topic_len_mean` (fuga artificial). Se igualó la longitud de todos los `client_id` antes de fijar estos resultados; el artefacto quedó documentado, no oculto.

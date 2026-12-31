@@ -409,3 +409,18 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   `SUBSCRIBE` denegado por ACL devuelve `SUBACK` concedido y Mosquitto no
   registra la denegación (filtra en silencio). El AE no puede ver la decisión
   ACL; se documenta como limitación y se cubre con reglas/log.
+
+### E2 de desarrollo (2026-12-30)
+
+- `src/fase1_episodes.py`: simulador de episodios benignos/ataque con las 12
+  features congeladas (solo desarrollo, no testbed).
+- `src/fase1_e2.py`: entrena AE-MQTT (12 features y sin `payload_len_mean`) y
+  mide placebo, FPR en OOD cercano/deriva y recall de sanity.
+- Comando: `.venv\\Scripts\\python.exe -m src.fase1_e2`.
+- Resultado (semillas 42/43/44, umbral p99): placebo AUC 0.5034/0.4949;
+  OOD cercano FPR 1.32 %/1.17 %; OOD con deriva FPR 99.05 %/72.66 %
+  (falla el gate E2 de desarrollo). Evidencia: `out/fase1_e2/e2_summary.json`,
+  `e2_metrics.csv`, `e2_placebo.csv`, `e2_split_summary.json`.
+- Lección: una primera corrida con `client_id` de distinta longitud entre
+  splits dio FPR OOD ~99 % por fuga artificial en `topic_len_mean`; se igualó
+  la longitud antes de fijar los resultados.

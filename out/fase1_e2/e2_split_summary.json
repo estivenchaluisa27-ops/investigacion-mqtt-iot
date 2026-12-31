@@ -1,0 +1,42 @@
+{
+  "train": {
+    "windows": 2880,
+    "clients": 24,
+    "attack_windows": 0,
+    "attack_families": []
+  },
+  "val": {
+    "windows": 640,
+    "clients": 8,
+    "attack_windows": 0,
+    "attack_families": []
+  },
+  "test_id": {
+    "windows": 1440,
+    "clients": 12,
+    "attack_windows": 0,
+    "attack_families": []
+  },
+  "ood_near": {
+    "windows": 3200,
+    "clients": 16,
+    "attack_windows": 0,
+    "attack_families": []
+  },
+  "ood_shift": {
+    "windows": 3200,
+    "clients": 16,
+    "attack_windows": 0,
+    "attack_families": []
+  },
+  "attack_dev": {
+    "windows": 3012,
+    "clients": 4,
+    "attack_windows": 3012,
+    "attack_families": [
+      "compromised",
+      "flood",
+      "mimic_l1"
+    ]
+  }
+}
