@@ -1,0 +1,16 @@
+{
+  "block": "attack_val7",
+  "variants": [
+    "L2-0",
+    "L2-seq",
+    "L2-cond",
+    "L2-drift",
+    "L2-takeover"
+  ],
+  "clients": 64,
+  "attack_per_variant": 8,
+  "matched_benign_per_variant": 4,
+  "base_benign": 4,
+  "pre_publishes": 1200,
+  "note": "E1: generador listo. No lanzar captura hasta preregistrar E2 y congelar el analisis."
+}
