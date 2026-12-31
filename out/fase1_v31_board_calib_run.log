@@ -1,0 +1,100 @@
+[board-calib] cache pool_near: 10624 ventanas
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798750390.358733   31936 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798750393.344968   31936 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[board-calib] cache pool_shift: 10624 ventanas
+[board-calib] cache holdout_near: 3200 ventanas
+[board-calib] enviando holdout_shift: 3200 ventanas
+  enviadas 1000/3200
+  enviadas 2000/3200
+  enviadas 3000/3200
+{
+  "taus": {
+    "near": {
+      "tau_board": 1.88351548,
+      "tau_host_int8": 1.8835153184618685,
+      "cal_pool_hours": 15.98705111111111,
+      "cal_pool_n": 10624
+    },
+    "shift": {
+      "tau_board": 723.717896,
+      "tau_host_int8": 723.7179285436046,
+      "cal_pool_hours": 22.98316638888889,
+      "cal_pool_n": 10624
+    }
+  },
+  "holdout": {
+    "near": {
+      "block": "val6_near",
+      "n": 3200,
+      "hours": 4.870048611111111,
+      "board": {
+        "fa": 3,
+        "hours": 4.870048611111111,
+        "fa_per_hour": 0.6160102782455685
+      },
+      "host_int8": {
+        "fa": 3,
+        "hours": 4.870048611111111,
+        "fa_per_hour": 0.6160102782455685
+      }
+    },
+    "shift": {
+      "block": "val6_shift",
+      "n": 3200,
+      "hours": 6.223171388888889,
+      "board": {
+        "fa": 0,
+        "hours": 6.223171388888889,
+        "fa_per_hour": 0.0
+      },
+      "host_int8": {
+        "fa": 0,
+        "hours": 6.223171388888889,
+        "fa_per_hour": 0.0
+      }
+    }
+  },
+  "parity": {
+    "pool_near": {
+      "n": 10624,
+      "max_abs_diff": 0.014805510979521319,
+      "mean_abs_diff": 0.0002911839797289327,
+      "p99_abs_diff": 0.005404401389968532,
+      "pearson": 0.9999936716404224,
+      "n_diff_gt_1e-3": 971
+    },
+    "pool_shift": {
+      "n": 10624,
+      "max_abs_diff": 0.3088102018394352,
+      "mean_abs_diff": 0.0026710211967015097,
+      "p99_abs_diff": 0.08424303432324715,
+      "pearson": 0.9999999923782483,
+      "n_diff_gt_1e-3": 1168
+    },
+    "holdout_near": {
+      "n": 3200,
+      "max_abs_diff": 0.01488914080855297,
+      "mean_abs_diff": 0.00029290986571135774,
+      "p99_abs_diff": 0.005736615069174735,
+      "pearson": 0.9999919289369052,
+      "n_diff_gt_1e-3": 275
+    },
+    "holdout_shift": {
+      "n": 3200,
+      "max_abs_diff": 0.2077489936086181,
+      "mean_abs_diff": 0.002946301613336806,
+      "p99_abs_diff": 0.09581917752386801,
+      "pearson": 0.9999999909277232,
+      "n_diff_gt_1e-3": 370
+    }
+  }
+}

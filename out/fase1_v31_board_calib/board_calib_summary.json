@@ -1,0 +1,111 @@
+{
+  "plan": "fase1_v31_board_calib",
+  "device": "ESP32-S3 N16R8 COM3",
+  "firmware": "MQTTSTF_CALIB=1; modelo models/VAE_v3_int8.tflite",
+  "model": "VAE v3.1 seed42 INT8; score MSE+0.3*KL con z=mu",
+  "target_fa_per_hour": 1.0,
+  "cluster_bootstrap": {
+    "alpha": 0.95,
+    "n_boot": 400,
+    "seed": 0
+  },
+  "calibration_pools": {
+    "near": [
+      "cal_near",
+      "holdout_near",
+      "val2_near",
+      "val3_near"
+    ],
+    "shift": [
+      "cal_shift",
+      "holdout_shift",
+      "val2_shift",
+      "val3_shift"
+    ]
+  },
+  "holdout_blocks": {
+    "near": "val6_near",
+    "shift": "val6_shift"
+  },
+  "taus": {
+    "near": {
+      "tau_board": 1.88351548,
+      "tau_host_int8": 1.8835153184618685,
+      "cal_pool_hours": 15.98705111111111,
+      "cal_pool_n": 10624
+    },
+    "shift": {
+      "tau_board": 723.717896,
+      "tau_host_int8": 723.7179285436046,
+      "cal_pool_hours": 22.98316638888889,
+      "cal_pool_n": 10624
+    }
+  },
+  "holdout": {
+    "near": {
+      "block": "val6_near",
+      "n": 3200,
+      "hours": 4.870048611111111,
+      "board": {
+        "fa": 3,
+        "hours": 4.870048611111111,
+        "fa_per_hour": 0.6160102782455685
+      },
+      "host_int8": {
+        "fa": 3,
+        "hours": 4.870048611111111,
+        "fa_per_hour": 0.6160102782455685
+      }
+    },
+    "shift": {
+      "block": "val6_shift",
+      "n": 3200,
+      "hours": 6.223171388888889,
+      "board": {
+        "fa": 0,
+        "hours": 6.223171388888889,
+        "fa_per_hour": 0.0
+      },
+      "host_int8": {
+        "fa": 0,
+        "hours": 6.223171388888889,
+        "fa_per_hour": 0.0
+      }
+    }
+  },
+  "parity_board_vs_host_int8": {
+    "pool_near": {
+      "n": 10624,
+      "max_abs_diff": 0.014805510979521319,
+      "mean_abs_diff": 0.0002911839797289327,
+      "p99_abs_diff": 0.005404401389968532,
+      "pearson": 0.9999936716404224,
+      "n_diff_gt_1e-3": 971
+    },
+    "pool_shift": {
+      "n": 10624,
+      "max_abs_diff": 0.3088102018394352,
+      "mean_abs_diff": 0.0026710211967015097,
+      "p99_abs_diff": 0.08424303432324715,
+      "pearson": 0.9999999923782483,
+      "n_diff_gt_1e-3": 1168
+    },
+    "holdout_near": {
+      "n": 3200,
+      "max_abs_diff": 0.01488914080855297,
+      "mean_abs_diff": 0.00029290986571135774,
+      "p99_abs_diff": 0.005736615069174735,
+      "pearson": 0.9999919289369052,
+      "n_diff_gt_1e-3": 275
+    },
+    "holdout_shift": {
+      "n": 3200,
+      "max_abs_diff": 0.2077489936086181,
+      "mean_abs_diff": 0.002946301613336806,
+      "p99_abs_diff": 0.09581917752386801,
+      "pearson": 0.9999999909277232,
+      "n_diff_gt_1e-3": 370
+    }
+  },
+  "note": "val6_* es captura nueva usada solo como holdout de despliegue; tau se calibro con los pools fijos Enmienda 20 y no se reajusta."
+}

@@ -299,7 +299,7 @@ static void process_envelope(const char *json, int len)
     int64_t t0 = esp_timer_get_time();
     int irc = infer_score_raw(f, &score);
     int64_t dt_us = esp_timer_get_time() - t0;
-    const float thr = 1.85836988f;
+    const float thr = 1.88351548f; /* tau calibrado en placa (pools Enmienda 20; val6 holdout) */
     if (irc == 0) {
         ESP_LOGI(TAG, "M4 score=%.6f thr=%.6f anomaly=%d infer_us=%lld",
                  score, thr, score >= thr ? 1 : 0, (long long)dt_us);

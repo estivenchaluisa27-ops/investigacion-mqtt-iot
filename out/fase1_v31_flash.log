@@ -1,0 +1,225 @@
+Your environment is not configured to handle Unicode characters.
+
+Recommended fix (persistent):
+ - Enable "Beta: Use Unicode UTF-8 for worldwide language support" in Windows language/region settings.
+
+If you still see issues or this warning persists, you can also try one of these workarounds:
+ - Run "chcp 65001" in the current console before running idf.py.
+ - Set PYTHONUTF8=1 before running idf.py (or set it globally).
+
+Note: "chcp 65001" must be run in each new console session unless your console/profile is configured to apply it automatically.
+[1/4] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build" && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/partition_table/partition-table.bin" "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/esp32s3_node.bin""
+esp32s3_node.bin binary size 0xe78f0 bytes. Smallest app partition is 0x100000 bytes. 0x18710 bytes (10%) free.
+
+[2/4] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build\bootloader" && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/bootloader/bootloader.bin""
+
+Bootloader binary size 0x50b0 bytes. 0x2f50 bytes (37%) free.
+
+
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+Adding "flash"'s dependency "all" to list of commands with default set of options.
+Executing action: all (aliases: build)
+Running ninja in directory 'C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build'
+Executing "ninja all"...
+Executing action: flash
+Running ninja in directory 'C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build'
+Executing "ninja flash"...
+[1/5] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build" && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/partition_table/partition-table.bin" "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/esp32s3_node.bin""
+
+esp32s3_node.bin binary size 0xe78f0 bytes. Smallest app partition is 0x100000 bytes. 0x18710 bytes (10%) free.
+
+
+[2/5] Performing build step for 'bootloader'
+
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build\bootloader" && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/bootloader/bootloader.bin""
+
+
+Bootloader binary size 0x50b0 bytes. 0x2f50 bytes (37%) free.
+
+
+
+[3/5] No install step for 'bootloader'
+
+[4/5] Completed 'bootloader'
+
+[4/5] Running utility command for flash
+
+esptool --chip esp32s3 -p COM3 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 80m --flash-size 16MB 0x0 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 esp32s3_node.bin --diff-with bootloader/bootloader_flashed.bin partition_table/partition-table_flashed.bin esp32s3_node_flashed.bin
+
+esptool v5.7.0
+
+Serial port COM3:
+
+Connecting....
+
+Connected to ESP32-S3 on COM3:
+
+Chip type:          ESP32-S3 (QFN56) (revision v0.2)
+
+Features:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 8MB (AP_3v3)
+
+Crystal frequency:  40MHz
+
+MAC:                f8:5b:1b:8d:83:dc
+
+
+
+Uploading stub flasher...
+
+Running stub flasher...
+
+Stub flasher running.
+
+Changing baud rate to 460800...
+
+Changed.
+
+
+
+Configuring flash size...
+
+
+
+Writing 'bootloader/bootloader.bin' at 0x00000000...
+
+SHA digest in image updated.
+
+SHA digest in image updated.
+
+Changed data sectors found, fast reflashing...
+
+Reflashing 1 changed sector at 0x00000000...
+
+Flash will be erased from 0x00000000 to 0x00000fff...
+
+Compressed 4096 bytes to 1539...
+
+Writing at 0x00001000 ============================== 100.0% 1.50kB/1.50kB [0s] 
+
+Wrote 4096 bytes (1539 compressed) at 0x00000000 in 0.0 seconds (788.4 kbit/s).
+
+Reflashing 1 changed sector at 0x00005000...
+
+Flash will be erased from 0x00005000 to 0x00005fff...
+
+Compressed 4096 bytes to 168...
+
+Writing at 0x00006000 ============================== 100.0% 168B/168B [0s] 
+
+Wrote 4096 bytes (168 compressed) at 0x00005000 in 0.0 seconds (1093.0 kbit/s).
+
+Verifying written data...
+
+Hash of data verified.
+
+
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+
+No changed sectors found, verifying if data is in flash...
+
+'partition_table/partition-table.bin' at 0x00008000 verified.
+
+
+
+Writing 'esp32s3_node.bin' at 0x00010000...
+
+Changed data sectors found, fast reflashing...
+
+Reflashing 232 changed sectors at 0x00010000...
+
+Flash will be erased from 0x00010000 to 0x000f7fff...
+
+Compressed 950272 bytes to 635457...
+
+Writing at 0x0001d133 >                                2.6% 16.00kB/620.56kB [0s] 
+
+Writing at 0x0002793f =>                               5.2% 32.00kB/620.56kB [0s] 
+
+Writing at 0x0002e93f ==                               7.7% 48.00kB/620.56kB [1s] 
+
+Writing at 0x00038f9b ===                             10.3% 64.00kB/620.56kB [1s] 
+
+Writing at 0x000409cd ===>                            12.9% 80.00kB/620.56kB [1s] 
+
+Writing at 0x0004659b ====>                           15.5% 96.00kB/620.56kB [2s] 
+
+Writing at 0x0004be84 =====                           18.0% 112.00kB/620.56kB [2s] 
+
+Writing at 0x0005142c ======                          20.6% 128.00kB/620.56kB [3s] 
+
+Writing at 0x00056e3e ======>                         23.2% 144.00kB/620.56kB [3s] 
+
+Writing at 0x0005cc9f =======>                        25.8% 160.00kB/620.56kB [3s] 
+
+Writing at 0x00062602 ========>                       28.4% 176.00kB/620.56kB [4s] 
+
+Writing at 0x00067b22 =========                       30.9% 192.00kB/620.56kB [4s] 
+
+Writing at 0x0006ccc9 ==========                      33.5% 208.00kB/620.56kB [4s] 
+
+Writing at 0x000720cd ==========>                     36.1% 224.00kB/620.56kB [5s] 
+
+Writing at 0x000777cc ===========>                    38.7% 240.00kB/620.56kB [5s] 
+
+Writing at 0x0007cfa5 ============                    41.3% 256.00kB/620.56kB [6s] 
+
+Writing at 0x0008238e =============                   43.8% 272.00kB/620.56kB [6s] 
+
+Writing at 0x0008786d =============>                  46.4% 288.00kB/620.56kB [6s] 
+
+Writing at 0x0008cc1c ==============>                 49.0% 304.00kB/620.56kB [7s] 
+
+Writing at 0x00091e16 ===============                 51.6% 320.00kB/620.56kB [7s] 
+
+Writing at 0x00097388 ================                54.1% 336.00kB/620.56kB [7s] 
+
+Writing at 0x0009cacc =================               56.7% 352.00kB/620.56kB [8s] 
+
+Writing at 0x000a2048 =================>              59.3% 368.00kB/620.56kB [8s] 
+
+Writing at 0x000a7453 ==================>             61.9% 384.00kB/620.56kB [8s] 
+
+Writing at 0x000ac9ab ===================             64.5% 400.00kB/620.56kB [9s] 
+
+Writing at 0x000b2113 ====================            67.0% 416.00kB/620.56kB [9s] 
+
+Writing at 0x000b7484 ====================>           69.6% 432.00kB/620.56kB [10s] 
+
+Writing at 0x000bc8ce =====================>          72.2% 448.00kB/620.56kB [10s] 
+
+Writing at 0x000c1a9a ======================          74.8% 464.00kB/620.56kB [10s] 
+
+Writing at 0x000c6cb5 =======================         77.3% 480.00kB/620.56kB [11s] 
+
+Writing at 0x000cc095 =======================>        79.9% 496.00kB/620.56kB [11s] 
+
+Writing at 0x000d127d ========================>       82.5% 512.00kB/620.56kB [11s] 
+
+Writing at 0x000d6507 =========================>      85.1% 528.00kB/620.56kB [12s] 
+
+Writing at 0x000dc06b ==========================      87.7% 544.00kB/620.56kB [12s] 
+
+Writing at 0x000e18a8 ===========================     90.2% 560.00kB/620.56kB [13s] 
+
+Writing at 0x000e7a2e ===========================>    92.8% 576.00kB/620.56kB [13s] 
+
+Writing at 0x000edcc0 ============================>   95.4% 592.00kB/620.56kB [13s] 
+
+Writing at 0x000f304b =============================   98.0% 608.00kB/620.56kB [14s] 
+
+Writing at 0x000f8000 ============================== 100.0% 620.56kB/620.56kB [14s] 
+
+Wrote 950272 bytes (635457 compressed) at 0x00010000 in 14.6 seconds (522.0 kbit/s).
+
+Verifying written data...
+
+Hash of data verified.
+
+
+
+Hard resetting via RTS pin...
+
+Done

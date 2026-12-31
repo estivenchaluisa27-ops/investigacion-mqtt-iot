@@ -1,0 +1,301 @@
+I (50953) node: FEAT_A pub=10.1765 sub=0.2077 ia_mean=98.2653 ia_std=20.0069 tlen=12.0000 tdepth=3.0000
+I (50953) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1600 retain=0.0000 plen=19.0200 plen_std=3.5749
+I (50963) node: M4 score=1.113441 thr=1.883515 anomaly=0 infer_us=482
+I (50993) node: FEAT_A pub=10.1723 sub=0.2076 ia_mean=98.3061 ia_std=19.9798 tlen=12.0000 tdepth=3.0000
+I (50993) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1600 retain=0.0000 plen=18.9000 plen_std=3.7054
+I (50993) node: M4 score=1.093477 thr=1.883515 anomaly=0 infer_us=460
+I (51003) node: FEAT_A pub=10.2215 sub=0.4259 ia_mean=95.8367 ia_std=24.0792 tlen=12.0000 tdepth=3.0000
+I (51013) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1600 retain=0.0000 plen=18.5600 plen_std=4.5482
+I (51023) node: M4 score=0.701088 thr=1.883515 anomaly=0 infer_us=461
+I (51033) node: FEAT_A pub=10.2171 sub=0.4257 ia_mean=95.8775 ia_std=24.0456 tlen=12.0000 tdepth=3.0000
+I (51033) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.6000 plen_std=4.5255
+I (51043) node: M4 score=0.710882 thr=1.883515 anomaly=0 infer_us=467
+I (51053) node: FEAT_A pub=10.3159 sub=0.4298 ia_mean=94.9592 ia_std=23.9659 tlen=12.0000 tdepth=3.0000
+I (51063) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.5400 plen_std=4.5264
+I (51073) node: M4 score=0.719568 thr=1.883515 anomaly=0 infer_us=456
+I (51083) node: FEAT_A pub=10.3851 sub=0.4327 ia_mean=94.3265 ia_std=23.8904 tlen=12.0000 tdepth=3.0000
+I (51083) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.5200 plen_std=4.5177
+I (51093) node: M4 score=0.734325 thr=1.883515 anomaly=0 infer_us=468
+I (51103) node: FEAT_A pub=10.3941 sub=0.4331 ia_mean=94.2449 ia_std=23.9426 tlen=12.0000 tdepth=3.0000
+I (51103) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.6400 plen_std=4.5023
+I (51113) node: M4 score=0.730037 thr=1.883515 anomaly=0 infer_us=459
+I (51123) node: FEAT_A pub=10.4371 sub=0.4349 ia_mean=93.8571 ia_std=23.6747 tlen=12.0000 tdepth=3.0000
+I (51133) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.6600 plen_std=4.5060
+I (51143) node: M4 score=0.742245 thr=1.883515 anomaly=0 infer_us=462
+I (51153) node: FEAT_A pub=10.3874 sub=0.4328 ia_mean=94.3061 ia_std=23.7299 tlen=12.0000 tdepth=3.0000
+I (51153) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.5600 plen_std=4.5306
+I (51163) node: M4 score=0.738521 thr=1.883515 anomaly=0 infer_us=1084
+I (51173) node: FEAT_A pub=10.4461 sub=0.4353 ia_mean=93.7755 ia_std=23.5062 tlen=12.0000 tdepth=3.0000
+I (51183) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.5400 plen_std=4.5220
+I (51193) node: M4 score=0.728871 thr=1.883515 anomaly=0 infer_us=458
+I (51203) node: FEAT_A pub=10.4758 sub=0.4365 ia_mean=93.5102 ia_std=23.6092 tlen=12.0000 tdepth=3.0000
+I (51203) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.4600 plen_std=4.5131
+I (51213) node: M4 score=0.733334 thr=1.883515 anomaly=0 infer_us=457
+I (51223) node: FEAT_A pub=10.4918 sub=0.4372 ia_mean=93.3673 ia_std=23.6027 tlen=12.0000 tdepth=3.0000
+I (51223) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.3600 plen_std=4.4889
+I (51233) node: M4 score=0.752452 thr=1.883515 anomaly=0 infer_us=468
+I (51253) node: FEAT_A pub=10.4325 sub=0.4347 ia_mean=93.8980 ia_std=23.9236 tlen=12.0000 tdepth=3.0000
+I (51253) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.3400 plen_std=4.4793
+I (51263) node: M4 score=0.751473 thr=1.883515 anomaly=0 infer_us=468
+I (51273) node: FEAT_A pub=10.4552 sub=0.4356 ia_mean=93.6939 ia_std=24.0410 tlen=12.0000 tdepth=3.0000
+I (51273) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.4200 plen_std=4.5259
+I (51283) node: M4 score=0.761653 thr=1.883515 anomaly=0 infer_us=458
+I (51293) node: FEAT_A pub=10.4735 sub=0.4364 ia_mean=93.5306 ia_std=23.9635 tlen=12.0000 tdepth=3.0000
+I (51303) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.4600 plen_std=4.5308
+I (51313) node: M4 score=0.749617 thr=1.883515 anomaly=0 infer_us=468
+I (51323) node: FEAT_A pub=10.4235 sub=0.4343 ia_mean=93.9796 ia_std=23.9118 tlen=12.0000 tdepth=3.0000
+I (51323) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.4600 plen_std=4.5308
+I (51333) node: M4 score=0.747314 thr=1.883515 anomaly=0 infer_us=464
+I (51343) node: FEAT_A pub=10.5010 sub=0.4375 ia_mean=93.2857 ia_std=23.8721 tlen=12.0000 tdepth=3.0000
+I (51343) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.4000 plen_std=4.5033
+I (51353) node: M4 score=0.765056 thr=1.883515 anomaly=0 infer_us=467
+I (51363) node: FEAT_A pub=10.5286 sub=0.4387 ia_mean=93.0408 ia_std=23.6884 tlen=12.0000 tdepth=3.0000
+I (51373) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.5400 plen_std=4.5352
+I (51383) node: M4 score=0.747850 thr=1.883515 anomaly=0 infer_us=460
+I (51393) node: FEAT_A pub=10.4781 sub=0.4366 ia_mean=93.4898 ia_std=23.8157 tlen=12.0000 tdepth=3.0000
+I (51393) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.4600 plen_std=4.5441
+I (51403) node: M4 score=0.769350 thr=1.883515 anomaly=0 infer_us=457
+I (51413) node: FEAT_A pub=10.4439 sub=0.4352 ia_mean=93.7959 ia_std=23.6850 tlen=12.0000 tdepth=3.0000
+I (51423) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.6600 plen_std=4.5193
+I (51433) node: M4 score=0.759577 thr=1.883515 anomaly=0 infer_us=459
+I (51443) node: FEAT_A pub=10.4280 sub=0.4345 ia_mean=93.9388 ia_std=23.6526 tlen=12.0000 tdepth=3.0000
+I (51443) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.5400 plen_std=4.5087
+I (51453) node: M4 score=0.764466 thr=1.883515 anomaly=0 infer_us=473
+I (51463) node: FEAT_A pub=10.4439 sub=0.4352 ia_mean=93.7959 ia_std=23.5155 tlen=12.0000 tdepth=3.0000
+I (51473) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.5200 plen_std=4.5088
+I (51473) node: M4 score=0.763795 thr=1.883515 anomaly=0 infer_us=466
+I (51493) node: FEAT_A pub=10.4552 sub=0.4356 ia_mean=93.6939 ia_std=23.5252 tlen=12.0000 tdepth=3.0000
+I (51493) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.5600 plen_std=4.5306
+I (51503) node: M4 score=0.762877 thr=1.883515 anomaly=0 infer_us=459
+I (51513) node: FEAT_A pub=10.4416 sub=0.4351 ia_mean=93.8163 ia_std=23.5369 tlen=12.0000 tdepth=3.0000
+I (51513) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.5400 plen_std=4.5352
+I (51523) node: M4 score=0.739472 thr=1.883515 anomaly=0 infer_us=460
+I (51533) node: FEAT_A pub=10.4872 sub=0.4370 ia_mean=93.4082 ia_std=23.2685 tlen=12.0000 tdepth=3.0000
+I (51543) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.5000 plen_std=4.5310
+I (51553) node: M4 score=0.747947 thr=1.883515 anomaly=0 infer_us=468
+I (51563) node: FEAT_A pub=10.2324 sub=0.4263 ia_mean=95.7347 ia_std=19.1469 tlen=12.0000 tdepth=3.0000
+I (51563) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.5400 plen_std=4.5616
+I (51573) node: M4 score=0.747998 thr=1.883515 anomaly=0 infer_us=459
+I (51583) node: FEAT_A pub=10.4925 sub=0.2141 ia_mean=95.3061 ia_std=18.9448 tlen=12.0000 tdepth=3.0000
+I (51593) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.8800 plen_std=3.7237
+I (51593) node: M4 score=1.175933 thr=1.883515 anomaly=0 infer_us=460
+I (51613) node: FEAT_A pub=10.5854 sub=0.2160 ia_mean=94.4694 ia_std=18.8291 tlen=12.0000 tdepth=3.0000
+I (51613) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.8800 plen_std=3.7237
+I (51623) node: M4 score=1.188649 thr=1.883515 anomaly=0 infer_us=461
+I (51633) node: FEAT_A pub=10.6171 sub=0.4424 ia_mean=92.2653 ia_std=22.9798 tlen=12.0000 tdepth=3.0000
+I (51633) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.4400 plen_std=4.5394
+I (51643) node: M4 score=0.760889 thr=1.883515 anomaly=0 infer_us=462
+I (51653) node: FEAT_A pub=10.6359 sub=0.4432 ia_mean=92.1020 ia_std=23.0024 tlen=12.0000 tdepth=3.0000
+I (51663) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.4000 plen_std=4.5519
+I (51673) node: M4 score=0.765934 thr=1.883515 anomaly=0 infer_us=467
+I (51683) node: FEAT_A pub=10.6833 sub=0.4451 ia_mean=91.6939 ia_std=22.8404 tlen=12.0000 tdepth=3.0000
+I (51683) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.3800 plen_std=4.5470
+I (51693) node: M4 score=0.769102 thr=1.883515 anomaly=0 infer_us=467
+I (51703) node: FEAT_A pub=10.6928 sub=0.4455 ia_mean=91.6122 ia_std=22.7890 tlen=12.0000 tdepth=3.0000
+I (51713) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.3000 plen_std=4.5530
+I (51713) node: M4 score=0.764214 thr=1.883515 anomaly=0 infer_us=460
+I (51733) node: FEAT_A pub=10.6880 sub=0.4453 ia_mean=91.6531 ia_std=22.7646 tlen=12.0000 tdepth=3.0000
+I (51733) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1600 retain=0.0000 plen=18.2800 plen_std=4.5389
+I (51743) node: M4 score=0.756336 thr=1.883515 anomaly=0 infer_us=468
+I (51753) node: FEAT_A pub=10.6596 sub=0.4441 ia_mean=91.8980 ia_std=22.9385 tlen=12.0000 tdepth=3.0000
+I (51753) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1600 retain=0.0000 plen=18.3000 plen_std=4.5442
+I (51763) node: M4 score=0.749150 thr=1.883515 anomaly=0 infer_us=464
+I (51773) node: FEAT_A pub=10.6312 sub=0.4430 ia_mean=92.1429 ia_std=22.8741 tlen=12.0000 tdepth=3.0000
+I (51783) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1600 retain=0.0000 plen=18.2800 plen_std=4.5345
+I (51793) node: M4 score=0.748580 thr=1.883515 anomaly=0 infer_us=467
+I (51803) node: FEAT_A pub=10.5914 sub=0.4413 ia_mean=92.4898 ia_std=23.1333 tlen=12.0000 tdepth=3.0000
+I (51803) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1600 retain=0.0000 plen=18.2000 plen_std=4.5033
+I (51813) node: M4 score=0.755025 thr=1.883515 anomaly=0 infer_us=457
+I (51823) node: FEAT_A pub=10.6077 sub=0.4420 ia_mean=92.3469 ia_std=23.1328 tlen=12.0000 tdepth=3.0000
+I (51833) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.1000 plen_std=4.4508
+I (51833) node: M4 score=0.779298 thr=1.883515 anomaly=0 infer_us=458
+I (51853) node: FEAT_A pub=10.6242 sub=0.4427 ia_mean=92.2041 ia_std=23.1190 tlen=12.0000 tdepth=3.0000
+I (51853) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1400 retain=0.0000 plen=18.1400 plen_std=4.4767
+I (51863) node: M4 score=0.771278 thr=1.883515 anomaly=0 infer_us=468
+I (51873) node: FEAT_A pub=10.6030 sub=0.4418 ia_mean=92.3878 ia_std=23.2474 tlen=12.0000 tdepth=3.0000
+I (51873) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.1200 plen_std=4.4616
+I (51883) node: M4 score=0.783905 thr=1.883515 anomaly=0 infer_us=460
+I (51893) node: FEAT_A pub=10.6619 sub=0.4442 ia_mean=91.8775 ia_std=22.8854 tlen=12.0000 tdepth=3.0000
+I (51903) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.2200 plen_std=4.5576
+I (51913) node: M4 score=0.773630 thr=1.883515 anomaly=0 infer_us=467
+I (51923) node: FEAT_A pub=10.6359 sub=0.4432 ia_mean=92.1020 ia_std=22.9002 tlen=12.0000 tdepth=3.0000
+I (51923) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1200 retain=0.0000 plen=18.1800 plen_std=4.5506
+I (51933) node: M4 score=0.778181 thr=1.883515 anomaly=0 infer_us=459
+I (51943) node: FEAT_A pub=10.7359 sub=0.4473 ia_mean=91.2449 ia_std=22.5864 tlen=12.0000 tdepth=3.0000
+I (51953) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.2600 plen_std=4.5467
+I (51963) node: M4 score=0.795443 thr=1.883515 anomaly=0 infer_us=654
+I (51973) node: FEAT_A pub=10.6904 sub=0.4454 ia_mean=91.6327 ia_std=22.8095 tlen=12.0000 tdepth=3.0000
+I (51973) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.3600 plen_std=4.5067
+I (51983) node: M4 score=0.792464 thr=1.883515 anomaly=0 infer_us=461
+I (51993) node: FEAT_A pub=10.6785 sub=0.4449 ia_mean=91.7347 ia_std=22.8310 tlen=12.0000 tdepth=3.0000
+I (51993) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.3000 plen_std=4.5177
+I (52003) node: M4 score=0.786558 thr=1.883515 anomaly=0 infer_us=461
+I (52013) node: FEAT_A pub=10.7672 sub=0.4486 ia_mean=90.9796 ia_std=22.5266 tlen=12.0000 tdepth=3.0000
+I (52023) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.3600 plen_std=4.5200
+I (52033) node: M4 score=0.792075 thr=1.883515 anomaly=0 infer_us=460
+I (52043) node: FEAT_A pub=10.7938 sub=0.4497 ia_mean=90.7551 ia_std=22.5303 tlen=12.0000 tdepth=3.0000
+I (52043) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.3000 plen_std=4.5044
+I (52053) node: M4 score=0.800077 thr=1.883515 anomaly=0 infer_us=459
+I (52063) node: FEAT_A pub=10.7431 sub=0.4476 ia_mean=91.1837 ia_std=22.6163 tlen=12.0000 tdepth=3.0000
+I (52073) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.2400 plen_std=4.4612
+I (52083) node: M4 score=0.808039 thr=1.883515 anomaly=0 infer_us=471
+I (52093) node: FEAT_A pub=10.7889 sub=0.4495 ia_mean=90.7959 ia_std=22.5044 tlen=12.0000 tdepth=3.0000
+I (52093) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.3000 plen_std=4.4643
+I (52103) node: M4 score=0.801317 thr=1.883515 anomaly=0 infer_us=458
+I (52113) node: FEAT_A pub=10.8035 sub=0.4501 ia_mean=90.6735 ia_std=22.5030 tlen=12.0000 tdepth=3.0000
+I (52113) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.3000 plen_std=4.4643
+I (52123) node: M4 score=0.802433 thr=1.883515 anomaly=0 infer_us=467
+I (52133) node: FEAT_A pub=10.8084 sub=0.4503 ia_mean=90.6327 ia_std=22.4806 tlen=12.0000 tdepth=3.0000
+I (52143) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.3400 plen_std=4.4793
+I (52153) node: M4 score=0.805486 thr=1.883515 anomaly=0 infer_us=461
+I (52163) node: FEAT_A pub=10.7623 sub=0.4484 ia_mean=91.0204 ia_std=22.5610 tlen=12.0000 tdepth=3.0000
+I (52163) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.4200 plen_std=4.4904
+I (52173) node: M4 score=0.813672 thr=1.883515 anomaly=0 infer_us=467
+I (52183) node: FEAT_A pub=10.5773 sub=0.4407 ia_mean=92.6122 ia_std=18.4621 tlen=12.0000 tdepth=3.0000
+I (52193) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.4800 plen_std=4.4238
+I (52203) node: M4 score=0.834005 thr=1.883515 anomaly=0 infer_us=458
+I (52213) node: FEAT_A pub=10.7930 sub=0.2203 ia_mean=92.6531 ia_std=18.4297 tlen=12.0000 tdepth=3.0000
+I (52213) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8000 plen_std=3.5721
+I (52223) node: M4 score=1.297450 thr=1.883515 anomaly=0 infer_us=461
+I (52233) node: FEAT_A pub=10.7057 sub=0.2185 ia_mean=93.4082 ia_std=18.4490 tlen=12.0000 tdepth=3.0000
+I (52233) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.9200 plen_std=3.6102
+I (52243) node: M4 score=1.277108 thr=1.883515 anomaly=0 infer_us=461
+I (52253) node: FEAT_A pub=10.6785 sub=0.4449 ia_mean=91.7347 ia_std=22.6489 tlen=12.0000 tdepth=3.0000
+I (52263) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.5800 plen_std=4.4725
+I (52273) node: M4 score=0.802594 thr=1.883515 anomaly=0 infer_us=467
+I (52283) node: FEAT_A pub=10.5843 sub=0.4410 ia_mean=92.5510 ia_std=22.8232 tlen=12.0000 tdepth=3.0000
+I (52283) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.5600 plen_std=4.4684
+I (52293) node: M4 score=0.801254 thr=1.883515 anomaly=0 infer_us=459
+I (52303) node: FEAT_A pub=10.6124 sub=0.4422 ia_mean=92.3061 ia_std=22.7956 tlen=12.0000 tdepth=3.0000
+I (52313) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.6200 plen_std=4.5206
+I (52323) node: M4 score=0.772660 thr=1.883515 anomaly=0 infer_us=461
+I (52333) node: FEAT_A pub=10.6477 sub=0.4437 ia_mean=92.0000 ia_std=22.6833 tlen=12.0000 tdepth=3.0000
+I (52333) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.6200 plen_std=4.5206
+I (52343) node: M4 score=0.773049 thr=1.883515 anomaly=0 infer_us=467
+I (52353) node: FEAT_A pub=10.6218 sub=0.4426 ia_mean=92.2245 ia_std=22.7267 tlen=12.0000 tdepth=3.0000
+I (52353) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.1000 retain=0.0000 plen=18.6800 plen_std=4.4919
+I (52363) node: M4 score=0.763601 thr=1.883515 anomaly=0 infer_us=459
+I (52373) node: FEAT_A pub=10.5960 sub=0.4415 ia_mean=92.4490 ia_std=22.6392 tlen=12.0000 tdepth=3.0000
+I (52383) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.6800 plen_std=4.4919
+I (52393) node: M4 score=0.785217 thr=1.883515 anomaly=0 infer_us=648
+I (52403) node: FEAT_A pub=10.5471 sub=0.4395 ia_mean=92.8775 ia_std=22.8059 tlen=12.0000 tdepth=3.0000
+I (52403) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.7000 plen_std=4.4866
+I (52413) node: M4 score=0.782855 thr=1.883515 anomaly=0 infer_us=459
+I (52423) node: FEAT_A pub=10.6077 sub=0.4420 ia_mean=92.3469 ia_std=22.4450 tlen=12.0000 tdepth=3.0000
+I (52433) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.7600 plen_std=4.4836
+I (52443) node: M4 score=0.780620 thr=1.883515 anomaly=0 infer_us=460
+I (52453) node: FEAT_A pub=10.5960 sub=0.4415 ia_mean=92.4490 ia_std=22.3772 tlen=12.0000 tdepth=3.0000
+I (52453) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8400 plen_std=4.5403
+I (52463) node: M4 score=0.774695 thr=1.883515 anomaly=0 infer_us=464
+I (52473) node: FEAT_A pub=10.5587 sub=0.4399 ia_mean=92.7755 ia_std=22.6150 tlen=12.0000 tdepth=3.0000
+I (52473) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8200 plen_std=4.5241
+I (52483) node: M4 score=0.774426 thr=1.883515 anomaly=0 infer_us=468
+I (52493) node: FEAT_A pub=10.5867 sub=0.4411 ia_mean=92.5306 ia_std=22.5788 tlen=12.0000 tdepth=3.0000
+I (52503) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.7800 plen_std=4.5223
+I (52513) node: M4 score=0.774223 thr=1.883515 anomaly=0 infer_us=461
+I (52523) node: FEAT_A pub=10.5680 sub=0.4403 ia_mean=92.6939 ia_std=22.5019 tlen=12.0000 tdepth=3.0000
+I (52523) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.7800 plen_std=4.5223
+I (52533) node: M4 score=0.776573 thr=1.883515 anomaly=0 infer_us=462
+I (52543) node: FEAT_A pub=10.6007 sub=0.4417 ia_mean=92.4082 ia_std=22.4326 tlen=12.0000 tdepth=3.0000
+I (52553) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.7200 plen_std=4.5389
+I (52563) node: M4 score=0.775446 thr=1.883515 anomaly=0 infer_us=468
+I (52573) node: FEAT_A pub=10.5843 sub=0.4410 ia_mean=92.5510 ia_std=22.5724 tlen=12.0000 tdepth=3.0000
+I (52573) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.6600 plen_std=4.5016
+I (52583) node: M4 score=0.792097 thr=1.883515 anomaly=0 infer_us=465
+I (52593) node: FEAT_A pub=10.5960 sub=0.4415 ia_mean=92.4490 ia_std=22.5905 tlen=12.0000 tdepth=3.0000
+I (52603) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.7800 plen_std=4.5091
+I (52603) node: M4 score=0.775566 thr=1.883515 anomaly=0 infer_us=467
+I (52623) node: FEAT_A pub=10.6242 sub=0.4427 ia_mean=92.2041 ia_std=22.6589 tlen=12.0000 tdepth=3.0000
+I (52623) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.7200 plen_std=4.4723
+I (52633) node: M4 score=0.792189 thr=1.883515 anomaly=0 infer_us=458
+I (52643) node: FEAT_A pub=10.7143 sub=0.4464 ia_mean=91.4286 ia_std=22.5841 tlen=12.0000 tdepth=3.0000
+I (52643) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.7600 plen_std=4.4567
+I (52653) node: M4 score=0.795145 thr=1.883515 anomaly=0 infer_us=459
+I (52663) node: FEAT_A pub=10.6762 sub=0.4448 ia_mean=91.7551 ia_std=22.6621 tlen=12.0000 tdepth=3.0000
+I (52673) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8400 plen_std=4.4782
+I (52683) node: M4 score=0.789527 thr=1.883515 anomaly=0 infer_us=468
+I (52693) node: FEAT_A pub=10.6454 sub=0.4436 ia_mean=92.0204 ia_std=22.8209 tlen=12.0000 tdepth=3.0000
+I (52693) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.6200 plen_std=4.5865
+I (52703) node: M4 score=0.779187 thr=1.883515 anomaly=0 infer_us=459
+I (52713) node: FEAT_A pub=10.6336 sub=0.4431 ia_mean=92.1225 ia_std=22.8631 tlen=12.0000 tdepth=3.0000
+I (52723) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0600 retain=0.0000 plen=18.7200 plen_std=4.6045
+I (52723) node: M4 score=0.793649 thr=1.883515 anomaly=0 infer_us=462
+I (52743) node: FEAT_A pub=10.6643 sub=0.4443 ia_mean=91.8571 ia_std=22.6824 tlen=12.0000 tdepth=3.0000
+I (52743) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0600 retain=0.0000 plen=18.7200 plen_std=4.6045
+I (52753) node: M4 score=0.795386 thr=1.883515 anomaly=0 infer_us=460
+I (52763) node: FEAT_A pub=10.7023 sub=0.4459 ia_mean=91.5306 ia_std=22.7642 tlen=12.0000 tdepth=3.0000
+I (52763) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0600 retain=0.0000 plen=18.7000 plen_std=4.5880
+I (52773) node: M4 score=0.799861 thr=1.883515 anomaly=0 infer_us=457
+I (52783) node: FEAT_A pub=10.6548 sub=0.4440 ia_mean=91.9388 ia_std=22.6791 tlen=12.0000 tdepth=3.0000
+I (52793) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0600 retain=0.0000 plen=18.8000 plen_std=4.6043
+I (52803) node: M4 score=0.791426 thr=1.883515 anomaly=0 infer_us=464
+I (52813) node: FEAT_A pub=10.4009 sub=0.4334 ia_mean=94.1837 ia_std=18.5326 tlen=12.0000 tdepth=3.0000
+I (52813) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8400 plen_std=4.6059
+I (52823) node: M4 score=0.778847 thr=1.883515 anomaly=0 infer_us=467
+I (52833) node: FEAT_A pub=10.5603 sub=0.2155 ia_mean=94.6939 ia_std=18.6167 tlen=12.0000 tdepth=3.0000
+I (52843) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.2400 plen_std=3.7393
+I (52843) node: M4 score=1.240056 thr=1.883515 anomaly=0 infer_us=457
+I (52863) node: FEAT_A pub=10.5946 sub=0.2162 ia_mean=94.3878 ia_std=18.7973 tlen=12.0000 tdepth=3.0000
+I (52863) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.2400 plen_std=3.7393
+I (52873) node: M4 score=1.224988 thr=1.883515 anomaly=0 infer_us=457
+I (52883) node: FEAT_A pub=10.6171 sub=0.4424 ia_mean=92.2653 ia_std=22.9949 tlen=12.0000 tdepth=3.0000
+I (52883) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8600 plen_std=4.6087
+I (52893) node: M4 score=0.762614 thr=1.883515 anomaly=0 infer_us=467
+I (52903) node: FEAT_A pub=10.6171 sub=0.4424 ia_mean=92.2653 ia_std=22.9949 tlen=12.0000 tdepth=3.0000
+I (52913) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0600 retain=0.0000 plen=18.8800 plen_std=4.5984
+I (52923) node: M4 score=0.790591 thr=1.883515 anomaly=0 infer_us=460
+I (52933) node: FEAT_A pub=10.6195 sub=0.4425 ia_mean=92.2449 ia_std=22.9761 tlen=12.0000 tdepth=3.0000
+I (52933) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0400 retain=0.0000 plen=18.7800 plen_std=4.6056
+I (52943) node: M4 score=0.820553 thr=1.883515 anomaly=0 infer_us=459
+I (52953) node: FEAT_A pub=10.5984 sub=0.4416 ia_mean=92.4286 ia_std=23.0093 tlen=12.0000 tdepth=3.0000
+I (52963) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0400 retain=0.0000 plen=18.8800 plen_std=4.6846
+I (52963) node: M4 score=0.800199 thr=1.883515 anomaly=0 infer_us=459
+I (52983) node: FEAT_A pub=10.6289 sub=0.4429 ia_mean=92.1633 ia_std=22.7868 tlen=12.0000 tdepth=3.0000
+I (52983) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0600 retain=0.0000 plen=18.8200 plen_std=4.6891
+I (52993) node: M4 score=0.777680 thr=1.883515 anomaly=0 infer_us=466
+I (53003) node: FEAT_A pub=10.6054 sub=0.4419 ia_mean=92.3673 ia_std=22.8023 tlen=12.0000 tdepth=3.0000
+I (53003) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.9000 plen_std=4.7085
+I (53013) node: M4 score=0.738441 thr=1.883515 anomaly=0 infer_us=461
+I (53023) node: FEAT_A pub=10.5704 sub=0.4404 ia_mean=92.6735 ia_std=22.8825 tlen=12.0000 tdepth=3.0000
+I (53033) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.9800 plen_std=4.7265
+I (53043) node: M4 score=0.732133 thr=1.883515 anomaly=0 infer_us=468
+I (53053) node: FEAT_A pub=10.5518 sub=0.4397 ia_mean=92.8367 ia_std=23.0548 tlen=12.0000 tdepth=3.0000
+I (53053) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.9000 plen_std=4.7085
+I (53063) node: M4 score=0.742901 thr=1.883515 anomaly=0 infer_us=457
+I (53073) node: FEAT_A pub=10.5356 sub=0.4390 ia_mean=92.9796 ia_std=23.0956 tlen=12.0000 tdepth=3.0000
+I (53083) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8800 plen_std=4.7017
+I (53093) node: M4 score=0.742322 thr=1.883515 anomaly=0 infer_us=476
+I (53103) node: FEAT_A pub=10.5309 sub=0.4388 ia_mean=93.0204 ia_std=23.1080 tlen=12.0000 tdepth=3.0000
+I (53103) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8000 plen_std=4.6303
+I (53113) node: M4 score=0.754751 thr=1.883515 anomaly=0 infer_us=459
+I (53123) node: FEAT_A pub=10.4644 sub=0.4360 ia_mean=93.6122 ia_std=23.1127 tlen=12.0000 tdepth=3.0000
+I (53123) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.8800 plen_std=4.6503
+I (53133) node: M4 score=0.742415 thr=1.883515 anomaly=0 infer_us=462
+I (53143) node: FEAT_A pub=10.4758 sub=0.4365 ia_mean=93.5102 ia_std=23.0334 tlen=12.0000 tdepth=3.0000
+I (53153) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.9200 plen_std=4.6684
+I (53163) node: M4 score=0.740215 thr=1.883515 anomaly=0 infer_us=460
+I (53173) node: FEAT_A pub=10.5171 sub=0.4382 ia_mean=93.1429 ia_std=23.0864 tlen=12.0000 tdepth=3.0000
+I (53173) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=18.9000 plen_std=4.6701
+I (53183) node: M4 score=0.750993 thr=1.883515 anomaly=0 infer_us=460
+I (53193) node: FEAT_A pub=10.5309 sub=0.4388 ia_mean=93.0204 ia_std=23.1609 tlen=12.0000 tdepth=3.0000
+I (53203) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.0400 plen_std=4.6860
+I (53213) node: M4 score=0.735615 thr=1.883515 anomaly=0 infer_us=470
+I (53223) node: FEAT_A pub=10.5148 sub=0.4381 ia_mean=93.1633 ia_std=23.1326 tlen=12.0000 tdepth=3.0000
+I (53223) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.0600 plen_std=4.6922
+I (53233) node: M4 score=0.724826 thr=1.883515 anomaly=0 infer_us=461
+I (53243) node: FEAT_A pub=10.4987 sub=0.4374 ia_mean=93.3061 ia_std=23.2328 tlen=12.0000 tdepth=3.0000
+I (53243) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.2000 plen_std=4.7624
+I (53253) node: M4 score=0.714072 thr=1.883515 anomaly=0 infer_us=468
+I (53263) node: FEAT_A pub=10.4257 sub=0.4344 ia_mean=93.9592 ia_std=23.5224 tlen=12.0000 tdepth=3.0000
+I (53273) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.1800 plen_std=4.7611
+I (53283) node: M4 score=0.712059 thr=1.883515 anomaly=0 infer_us=458
+I (53293) node: FEAT_A pub=10.3605 sub=0.4317 ia_mean=94.5510 ia_std=23.7290 tlen=12.0000 tdepth=3.0000
+I (53293) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.1600 plen_std=4.7597
+I (53303) node: M4 score=0.710694 thr=1.883515 anomaly=0 infer_us=468
+I (53313) node: FEAT_A pub=10.4009 sub=0.4334 ia_mean=94.1837 ia_std=23.7501 tlen=12.0000 tdepth=3.0000
+I (53323) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.1600 plen_std=4.7597
+I (53333) node: M4 score=0.715528 thr=1.883515 anomaly=0 infer_us=461
+I (53343) node: FEAT_A pub=10.3829 sub=0.4326 ia_mean=94.3469 ia_std=23.8512 tlen=12.0000 tdepth=3.0000
+I (53343) node: FEAT_B ntop=1.0000 ent=0.0000 qos=0.0800 retain=0.0000 plen=19.1600 plen_std=4.7597
+I (53353) node: M4 score=0.716061 thr=1.883515 anomaly=0 infer_us=460
+I (55733) node: alive | heap interno=258075 B | RSSI=-51 dBm

@@ -1,0 +1,256 @@
+{
+  "plan": "fase1_v3_l2_audit",
+  "enmienda": 29,
+  "scope": "exploratorio; no reentrena ni recalibra; val5/attack_val5 quemados",
+  "threshold_target_fa_per_hour": 1.0,
+  "methods": [
+    "vae_elbo_b03",
+    "max_abs_z_12"
+  ],
+  "l2_detection_summary": {
+    "vae_elbo_b03": {
+      "42": {
+        "detected_L2_windows": 7,
+        "n_L2_windows": 416,
+        "recall_L2": 0.016826923076923076,
+        "detected_ge4": 6,
+        "detected_dt_eq3": 1,
+        "clients_detected_any": 7,
+        "clients_detected_first10": 7,
+        "n_clients": 16,
+        "detected_window_dt_values": [
+          3.0,
+          5.0,
+          6.0
+        ]
+      },
+      "43": {
+        "detected_L2_windows": 3,
+        "n_L2_windows": 416,
+        "recall_L2": 0.007211538461538462,
+        "detected_ge4": 3,
+        "detected_dt_eq3": 0,
+        "clients_detected_any": 3,
+        "clients_detected_first10": 3,
+        "n_clients": 16,
+        "detected_window_dt_values": [
+          5.0,
+          6.0
+        ]
+      },
+      "44": {
+        "detected_L2_windows": 4,
+        "n_L2_windows": 416,
+        "recall_L2": 0.009615384615384616,
+        "detected_ge4": 4,
+        "detected_dt_eq3": 0,
+        "clients_detected_any": 4,
+        "clients_detected_first10": 4,
+        "n_clients": 16,
+        "detected_window_dt_values": [
+          5.0,
+          6.0
+        ]
+      }
+    },
+    "max_abs_z_12": {
+      "42": {
+        "detected_L2_windows": 9,
+        "n_L2_windows": 416,
+        "recall_L2": 0.021634615384615384,
+        "detected_ge4": 9,
+        "detected_dt_eq3": 0,
+        "clients_detected_any": 9,
+        "clients_detected_first10": 9,
+        "n_clients": 16,
+        "detected_window_dt_values": [
+          5.0,
+          6.0
+        ]
+      },
+      "43": {
+        "detected_L2_windows": 9,
+        "n_L2_windows": 416,
+        "recall_L2": 0.021634615384615384,
+        "detected_ge4": 9,
+        "detected_dt_eq3": 0,
+        "clients_detected_any": 9,
+        "clients_detected_first10": 9,
+        "n_clients": 16,
+        "detected_window_dt_values": [
+          5.0,
+          6.0
+        ]
+      },
+      "44": {
+        "detected_L2_windows": 9,
+        "n_L2_windows": 416,
+        "recall_L2": 0.021634615384615384,
+        "detected_ge4": 9,
+        "detected_dt_eq3": 0,
+        "clients_detected_any": 9,
+        "clients_detected_first10": 9,
+        "n_clients": 16,
+        "detected_window_dt_values": [
+          5.0,
+          6.0
+        ]
+      }
+    }
+  },
+  "topic_audit": {
+    "cal_near": {
+      "n_clients": 64,
+      "pubs_total": 51200,
+      "mean_topics_total": 1.828125,
+      "min_topics_total": 1,
+      "max_topics_total": 3,
+      "clients_with_novel_after_warmup": 0,
+      "novel_pubs_post_warmup_total": 0,
+      "post_warmup_pubs_total": 48000,
+      "novel_pubs_post_warmup_frac": 0.0,
+      "windows_with_novel_topic": 0,
+      "windows_total": 1024,
+      "topic_switch_rate_mean": 0.32593476220275347,
+      "pi3": {
+        "n_windows": 1024,
+        "distinct_topics_mean": 1.828125,
+        "distinct_topics_max": 3.0,
+        "pi3_ge3": 0.265625,
+        "pi3_ge3_entropy_ge15": 0.2490234375,
+        "frac_ge4": 0.0
+      }
+    },
+    "cal_shift": {
+      "n_clients": 64,
+      "pubs_total": 51200,
+      "mean_topics_total": 3.953125,
+      "min_topics_total": 3,
+      "max_topics_total": 5,
+      "clients_with_novel_after_warmup": 0,
+      "novel_pubs_post_warmup_total": 0,
+      "post_warmup_pubs_total": 48000,
+      "novel_pubs_post_warmup_frac": 0.0,
+      "windows_with_novel_topic": 0,
+      "windows_total": 1024,
+      "topic_switch_rate_mean": 0.7397723717146434,
+      "pi3": {
+        "n_windows": 1024,
+        "distinct_topics_mean": 3.953125,
+        "distinct_topics_max": 5.0,
+        "pi3_ge3": 1.0,
+        "pi3_ge3_entropy_ge15": 0.9794921875,
+        "frac_ge4": 0.71875
+      }
+    },
+    "val5_near": {
+      "n_clients": 64,
+      "pubs_total": 156800,
+      "mean_topics_total": 2.015625,
+      "min_topics_total": 1,
+      "max_topics_total": 3,
+      "clients_with_novel_after_warmup": 0,
+      "novel_pubs_post_warmup_total": 0,
+      "post_warmup_pubs_total": 153600,
+      "novel_pubs_post_warmup_frac": 0.0,
+      "windows_with_novel_topic": 0,
+      "windows_total": 3136,
+      "topic_switch_rate_mean": 0.39967844017966514,
+      "pi3": {
+        "n_windows": 3200,
+        "distinct_topics_mean": 2.015625,
+        "distinct_topics_max": 3.0,
+        "pi3_ge3": 0.328125,
+        "pi3_ge3_entropy_ge15": 0.3059375,
+        "frac_ge4": 0.0
+      }
+    },
+    "val5_shift": {
+      "n_clients": 64,
+      "pubs_total": 156800,
+      "mean_topics_total": 4.046875,
+      "min_topics_total": 3,
+      "max_topics_total": 5,
+      "clients_with_novel_after_warmup": 0,
+      "novel_pubs_post_warmup_total": 0,
+      "post_warmup_pubs_total": 153600,
+      "novel_pubs_post_warmup_frac": 0.0,
+      "windows_with_novel_topic": 0,
+      "windows_total": 3136,
+      "topic_switch_rate_mean": 0.7423629542670478,
+      "pi3": {
+        "n_windows": 3200,
+        "distinct_topics_mean": 4.046875,
+        "distinct_topics_max": 5.0,
+        "pi3_ge3": 1.0,
+        "pi3_ge3_entropy_ge15": 0.9784375,
+        "frac_ge4": 0.703125
+      }
+    },
+    "attack_val5_benign": {
+      "n_clients": 32,
+      "pubs_total": 78400,
+      "mean_topics_total": 1.8125,
+      "min_topics_total": 1,
+      "max_topics_total": 3,
+      "clients_with_novel_after_warmup": 0,
+      "novel_pubs_post_warmup_total": 0,
+      "post_warmup_pubs_total": 76800,
+      "novel_pubs_post_warmup_frac": 0.0,
+      "windows_with_novel_topic": 0,
+      "windows_total": 1568,
+      "topic_switch_rate_mean": 0.33231676194365045,
+      "pi3": {
+        "n_windows": 1600,
+        "distinct_topics_mean": 1.8125,
+        "distinct_topics_max": 3.0,
+        "pi3_ge3": 0.21875,
+        "pi3_ge3_entropy_ge15": 0.20625,
+        "frac_ge4": 0.0
+      }
+    },
+    "attack_val5_compromise_L2": {
+      "n_clients": 16,
+      "pubs_total": 39200,
+      "mean_topics_total": 5.3125,
+      "min_topics_total": 4,
+      "max_topics_total": 6,
+      "clients_with_novel_after_warmup": 16,
+      "novel_pubs_post_warmup_total": 20000,
+      "post_warmup_pubs_total": 38400,
+      "novel_pubs_post_warmup_frac": 0.5208333333333334,
+      "windows_with_novel_topic": 16,
+      "windows_total": 784,
+      "topic_switch_rate_mean": 0.5891435279706003,
+      "pre_n_topics_mean": 2.3125,
+      "post_n_topics_mean": 3.0,
+      "new_topics_in_post_mean": 3.0,
+      "post_pubs_on_new_topics_frac_mean": 1.0,
+      "attack_first_window_dt_mean": 4.5,
+      "attack_dt_ge4_frac": 0.03125
+    },
+    "attack_val5_compromise_L1_sub": {
+      "n_clients": 16,
+      "pubs_total": 39200,
+      "mean_topics_total": 3.0,
+      "min_topics_total": 3,
+      "max_topics_total": 3,
+      "clients_with_novel_after_warmup": 12,
+      "novel_pubs_post_warmup_total": 6601,
+      "post_warmup_pubs_total": 38400,
+      "novel_pubs_post_warmup_frac": 0.17190104166666667,
+      "windows_with_novel_topic": 12,
+      "windows_total": 784,
+      "topic_switch_rate_mean": 0.5432574520212332,
+      "pre_n_topics_mean": 2.0,
+      "post_n_topics_mean": 3.0,
+      "new_topics_in_post_mean": 1.0,
+      "post_pubs_on_new_topics_frac_mean": 0.33005
+    }
+  },
+  "notes": [
+    "lambda benigno se mide como publishes sobre topics nuevos despues de las primeras 50 publicaciones por cliente",
+    "las capturas benignas v2 usan un conjunto fijo de topics por cliente; lambda mide el generador, no MQTT real",
+    "pi3 se mide sobre distinct_topics >= 3 (soporte de L2 con 3 topics)"
+  ]
+}
