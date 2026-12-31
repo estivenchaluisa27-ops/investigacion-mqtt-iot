@@ -65,15 +65,16 @@ def build_dae(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
     return keras.Model(inp, out, name="ae_mqtt_dae")
 
 
-def build_vae_inference(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
+def build_vae_inference(input_shape: tuple[int, ...] = (FEATURE_DIM,),
+                        latent_dim: int = 8):
     """VAE de inferencia: decoder usa z=mu y devuelve [recon, mu, logvar]."""
     keras = _keras_layers_model()
     dim = input_shape[0]
     inp = keras.Input(shape=input_shape, name="input")
     x = keras.layers.Dense(32, activation="relu", name="enc1")(inp)
     x = keras.layers.Dense(16, activation="relu", name="enc2")(x)
-    mu = keras.layers.Dense(8, name="mu")(x)
-    logvar = keras.layers.Dense(8, name="logvar")(x)
+    mu = keras.layers.Dense(latent_dim, name="mu")(x)
+    logvar = keras.layers.Dense(latent_dim, name="logvar")(x)
     h = keras.layers.Dense(16, activation="relu", name="dec1")(mu)
     h = keras.layers.Dense(32, activation="relu", name="dec2")(h)
     recon = keras.layers.Dense(dim, activation="linear", name="recon")(h)
@@ -159,7 +160,8 @@ def _vae_sampling_layer():
     return VAESampling(name="vae_sampling")
 
 
-def build_vae_training(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
+def build_vae_training(input_shape: tuple[int, ...] = (FEATURE_DIM,),
+                       latent_dim: int = 8):
     """VAE de entrenamiento con salida empaquetada [recon, mu, logvar].
 
     El orden de los pesos coincide con `build_vae_inference`: encoder,
@@ -171,8 +173,8 @@ def build_vae_training(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
     inp = keras.Input(shape=input_shape, name="input")
     x = keras.layers.Dense(32, activation="relu", name="enc1")(inp)
     x = keras.layers.Dense(16, activation="relu", name="enc2")(x)
-    mu = keras.layers.Dense(8, name="mu")(x)
-    logvar = keras.layers.Dense(8, name="logvar")(x)
+    mu = keras.layers.Dense(latent_dim, name="mu")(x)
+    logvar = keras.layers.Dense(latent_dim, name="logvar")(x)
     z = _vae_sampling_layer()([mu, logvar])
     h = keras.layers.Dense(16, activation="relu", name="dec1")(z)
     h = keras.layers.Dense(32, activation="relu", name="dec2")(h)

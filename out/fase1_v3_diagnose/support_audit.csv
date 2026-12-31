@@ -1,0 +1,13 @@
+block,n_windows,distinct_topics_max,n_ge4,frac_ge4
+train,3200,3.0,0,0.0
+val,256,3.0,0,0.0
+cal_near,1024,3.0,0,0.0
+cal_shift,1024,5.0,736,0.71875
+holdout_near,3200,3.0,0,0.0
+holdout_shift,3200,5.0,2050,0.640625
+val2_near,3200,3.0,0,0.0
+val2_shift,3200,5.0,2350,0.734375
+val3_near,3200,3.0,0,0.0
+val3_shift,3200,5.0,2150,0.671875
+val4_near,3200,3.0,0,0.0
+val4_shift,3200,5.0,2100,0.65625

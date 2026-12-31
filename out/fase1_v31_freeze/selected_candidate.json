@@ -1,0 +1,65 @@
+{
+  "plan": "fase1_v31_freeze",
+  "enmienda": 23,
+  "candidate": {
+    "name": "vae_elbo_b03",
+    "model": "vae_v3_latent8 (out/fase1_v3_train/models/vae_seed*.keras)",
+    "trained_beta": 0.1,
+    "score": "MSE + 0.3*KL con z=mu",
+    "selected_on": "attack_val4 quemado, solo desarrollo; requiere captura nueva"
+  },
+  "thresholds": [
+    {
+      "method": "vae_elbo_b03",
+      "model": "vae_v3_latent8",
+      "seed": 42,
+      "calibration_profile": "near",
+      "target_fa_per_hour": 1.0,
+      "threshold": 1.8583698832455005
+    },
+    {
+      "method": "vae_elbo_b03",
+      "model": "vae_v3_latent8",
+      "seed": 42,
+      "calibration_profile": "shift",
+      "target_fa_per_hour": 1.0,
+      "threshold": 1286.2387352134856
+    },
+    {
+      "method": "vae_elbo_b03",
+      "model": "vae_v3_latent8",
+      "seed": 43,
+      "calibration_profile": "near",
+      "target_fa_per_hour": 1.0,
+      "threshold": 2.125729824335015
+    },
+    {
+      "method": "vae_elbo_b03",
+      "model": "vae_v3_latent8",
+      "seed": 43,
+      "calibration_profile": "shift",
+      "target_fa_per_hour": 1.0,
+      "threshold": 688.1248831410679
+    },
+    {
+      "method": "vae_elbo_b03",
+      "model": "vae_v3_latent8",
+      "seed": 44,
+      "calibration_profile": "near",
+      "target_fa_per_hour": 1.0,
+      "threshold": 1.8604889269176166
+    },
+    {
+      "method": "vae_elbo_b03",
+      "model": "vae_v3_latent8",
+      "seed": 44,
+      "calibration_profile": "shift",
+      "target_fa_per_hour": 1.0,
+      "threshold": 732.9981878783883
+    }
+  ],
+  "notes": [
+    "no se reentrena ni se recalibra; umbrales de score_probe (pools benignos Enmienda 20)",
+    "ataque_val4 y val4_* quedan como desarrollo, no confirmatorios"
+  ]
+}

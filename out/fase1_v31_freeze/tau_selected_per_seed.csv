@@ -1,0 +1,7 @@
+method,model,seed,calibration_profile,target_fa_per_hour,threshold
+vae_elbo_b03,vae_v3_latent8,42,near,1.0,1.8583698832455005
+vae_elbo_b03,vae_v3_latent8,42,shift,1.0,1286.2387352134856
+vae_elbo_b03,vae_v3_latent8,43,near,1.0,2.125729824335015
+vae_elbo_b03,vae_v3_latent8,43,shift,1.0,688.1248831410679
+vae_elbo_b03,vae_v3_latent8,44,near,1.0,1.8604889269176166
+vae_elbo_b03,vae_v3_latent8,44,shift,1.0,732.9981878783883

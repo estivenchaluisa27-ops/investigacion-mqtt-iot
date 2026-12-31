@@ -1,0 +1,168 @@
+{
+  "plan": "fase1_v3_diagnose",
+  "scope": "diagnostico exploratorio sobre attack_val4 quemado; no confirmatorio, no entrena, no recalibra",
+  "enmienda": 23,
+  "attack_csv": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v3_attack_val4\\final_test\\windows_stride50.csv",
+  "n_windows": 3200,
+  "n_attack": 832,
+  "n_benign": 2368,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "vae_beta": 0.1,
+  "threshold_profile": "near",
+  "threshold_target_fa_per_hour": 1.0,
+  "component_means": [
+    {
+      "subset": "attack_all",
+      "component": "elbo",
+      "mean": 1.4440641317889982,
+      "q95": 2.796926505474532,
+      "auc_vs_benign": 0.9290329053512648
+    },
+    {
+      "subset": "attack_all",
+      "component": "kl",
+      "mean": 3.6230570202303745,
+      "q95": 7.439635176316979,
+      "auc_vs_benign": 0.8574007262972106
+    },
+    {
+      "subset": "attack_all",
+      "component": "mse",
+      "mean": 1.0817584297659606,
+      "q95": 2.2183648242807306,
+      "auc_vs_benign": 0.9063009260763167
+    },
+    {
+      "subset": "benign",
+      "component": "elbo",
+      "mean": 0.4713968577915864,
+      "q95": 0.9072675372054468,
+      "auc_vs_benign": NaN
+    },
+    {
+      "subset": "benign",
+      "component": "kl",
+      "mean": 1.6048298477578629,
+      "q95": 3.3307233896973565,
+      "auc_vs_benign": NaN
+    },
+    {
+      "subset": "benign",
+      "component": "mse",
+      "mean": 0.31091387301580015,
+      "q95": 0.7295036141940638,
+      "auc_vs_benign": NaN
+    },
+    {
+      "subset": "compromise_L1_sub",
+      "component": "elbo",
+      "mean": 2.0711217561631767,
+      "q95": 3.021075109611495,
+      "auc_vs_benign": 0.986053361053361
+    },
+    {
+      "subset": "compromise_L1_sub",
+      "component": "kl",
+      "mean": 4.820216872786481,
+      "q95": 7.804722465452407,
+      "auc_vs_benign": 0.9389783789197853
+    },
+    {
+      "subset": "compromise_L1_sub",
+      "component": "mse",
+      "mean": 1.5891000688845287,
+      "q95": 2.4104355418144365,
+      "auc_vs_benign": 0.9856933255370756
+    },
+    {
+      "subset": "compromise_L2",
+      "component": "elbo",
+      "mean": 0.8170065074148192,
+      "q95": 1.2514431996388524,
+      "auc_vs_benign": 0.8720124496491684
+    },
+    {
+      "subset": "compromise_L2",
+      "component": "kl",
+      "mean": 2.4258971676742678,
+      "q95": 3.93546618766725,
+      "auc_vs_benign": 0.7758230736746361
+    },
+    {
+      "subset": "compromise_L2",
+      "component": "mse",
+      "mean": 0.5744167906473924,
+      "q95": 0.9771544096513197,
+      "auc_vs_benign": 0.8269085266155578
+    }
+  ],
+  "findings": {
+    "elbo_auc_L1_sub": 0.986053361053361,
+    "elbo_auc_L2": 0.8720124496491684,
+    "mse_auc_L1_sub": 0.9856933255370756,
+    "mse_auc_L2": 0.8269085266155578,
+    "kl_auc_L1_sub": 0.9389783789197853,
+    "kl_auc_L2": 0.7758230736746361
+  },
+  "top_features": {
+    "compromise_L2": [
+      {
+        "feature": "distinct_topics",
+        "mean_sq_error": 2.3455212595758637
+      },
+      {
+        "feature": "payload_len_mean",
+        "mean_sq_error": 1.2154118255684432
+      },
+      {
+        "feature": "qos_mean",
+        "mean_sq_error": 1.2034627819926769
+      },
+      {
+        "feature": "topic_entropy",
+        "mean_sq_error": 0.7031699986883359
+      },
+      {
+        "feature": "payload_len_std",
+        "mean_sq_error": 0.47290083967232466
+      }
+    ],
+    "compromise_L1_sub": [
+      {
+        "feature": "qos_mean",
+        "mean_sq_error": 11.330109746230528
+      },
+      {
+        "feature": "distinct_topics",
+        "mean_sq_error": 2.5681949087590983
+      },
+      {
+        "feature": "publish_rate",
+        "mean_sq_error": 1.212879284330344
+      },
+      {
+        "feature": "subscribe_rate",
+        "mean_sq_error": 1.1073401859597467
+      },
+      {
+        "feature": "payload_len_mean",
+        "mean_sq_error": 0.9761597412382826
+      }
+    ]
+  },
+  "l2_support_audit": {
+    "threshold": "distinct_topics >= 4",
+    "val4_attack_benign_false_alarms": 0,
+    "val4_attack_benign_windows": 2368,
+    "recall_L2": 0.9879807692307693,
+    "recall_L1_sub": 0.9783653846153846,
+    "attack_windows_dt_ge4_frac_L2": 0.9879807692307693,
+    "attack_windows_dt_ge4_frac_L1_sub": 0.9783653846153846,
+    "near_benign_max": 3.0,
+    "shift_benign_max": 5.0
+  }
+}

@@ -1,0 +1,13 @@
+feature,status,reason
+publish_rate,missing,no hay client_id ni tipo de paquete PUBLISH fiable por ventana
+subscribe_rate,missing,no hay columna de SUBSCRIBE/topics; mqtt_hdrflags no es un contrato estable
+inter_arrival_mean_ms,derivable,diferencias de timestamp; tcp_time_delta duplica timestamp absoluto
+inter_arrival_std_ms,derivable,diferencias de timestamp
+topic_len_mean,missing,no existe columna topic
+topic_depth_mean,missing,no existe columna topic
+distinct_topics,missing,no existe columna topic
+topic_entropy,missing,no existe columna topic
+qos_mean,present,columna mqtt_qos
+retain_ratio,missing,sin columna retain fiable
+payload_len_mean,missing,tcp_len incluye cabeceras; mqtt_msg es un entero sin longitud de payload
+payload_len_std,missing,mismo problema que payload_len_mean

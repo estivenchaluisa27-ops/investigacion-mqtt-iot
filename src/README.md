@@ -660,3 +660,31 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   quemados; `final_test` intacto; Puertas 1 y 2 se reevaluan con la evidencia
   TinyML pendiente. Evidencia `out/fase1_v3_eval/*`, Enmiendas 21-22.
 
+### Diagnóstico v3.1, candidato y auditoría externa (Enmiendas 23-25)
+
+- `src/fase1_v3_diagnose.py` descompone el score `vae_elbo` en MSE/KL y
+  errores por feature sobre `attack_val4` (quemado, solo desarrollo):
+  AUC ELBO 0.986 en L1_sub y 0.872 en L2; los mayores errores L2 están en
+  `distinct_topics`, `payload_len_mean`, `qos_mean`, `topic_entropy`.
+  `src/fase1_v3_score_probe.py` calibra scores derivados en los pools
+  benignos: `MSE + 0.3*KL` mejora a 48.84 % global (L2 5.29 %, L1_sub
+  92.39 %, 0.935 FA/h); `val4_near` 0.067, `val4_shift` 0.0 FA/h.
+- **Atajo L2:** en todos los bloques `near`, `distinct_topics` máximo 3;
+  en `attack_val4` L2 tiene >=4 en 98.80 % de ventanas de ataque. La regla
+  trivial `distinct_topics >= 4` da 0 FA en 2368 ventanas benignas y
+  98.80 % recall L2 / 97.84 % L1_sub; en `shift` el benigno llega a 5
+  topics y la regla no vale. L2 tal como se generó sale del soporte near.
+- `src/fase1_v31_train.py` entrena 5 variantes VAE × 3 semillas (15
+  modelos); ninguna supera al VAE v3 con score beta 0.3. Candidato
+  congelado `vae_elbo_b03` en `out/fase1_v31_freeze/` (modelo v3 original,
+  score `MSE + 0.3*KL`, τ near 1.8584/2.1257/1.8605 y shift
+  1286.24/688.12/733.00); **solo desarrollo, captura nueva obligatoria**.
+- `src/fase1_v3_external_audit.py`: MQTTEEB-D descargado (222,813 filas,
+  13 columnas, CC BY 4.0) pero solo `qos_mean` está presente y 2 features
+  de inter-arribo son derivables; faltan 9/12 (topic/client_id/PUBLISH/
+  SUBSCRIBE/retain/payload). Zero-shot y recalibración de τ no son
+  válidos; hace falta captura externa con tap MQTT o adaptador nuevo.
+  Evidencia `out/fase1_v3_diagnose/*`, `out/fase1_v3_score_probe/*`,
+  `out/fase1_v31_train/*`, `out/fase1_v31_freeze/*`,
+  `out/fase1_v3_external_audit/*`, Enmiendas 23-25.
+

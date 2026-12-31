@@ -1,0 +1,11 @@
+{
+  "threshold": "distinct_topics >= 4",
+  "val4_attack_benign_false_alarms": 0,
+  "val4_attack_benign_windows": 2368,
+  "recall_L2": 0.9879807692307693,
+  "recall_L1_sub": 0.9783653846153846,
+  "attack_windows_dt_ge4_frac_L2": 0.9879807692307693,
+  "attack_windows_dt_ge4_frac_L1_sub": 0.9783653846153846,
+  "near_benign_max": 3.0,
+  "shift_benign_max": 5.0
+}
