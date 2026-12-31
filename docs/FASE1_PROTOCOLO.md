@@ -623,3 +623,27 @@ Por semilla, recall global: AE12 0.72 / 0.24 / 18.99 %, AE11 2.16 / 16.95 / 11.1
 **Afirmacion final revisada.** VAE v3.1 INT8 en ESP32-S3, banco controlado: supera a `max_abs_z_12` en recall global (+13.82 pp en `attack_val5`) y L1_sub, pero **no supera a `mahalanobis_12` ni a reglas simples de `distinct_topics`/`topic_entropy`** a igual FA/h; L2 es inferior (-1.04 pp en `attack_val5`) y no hay validacion externa. Puertas 1 y 2 cerradas en negativo: detector funcional sin superioridad demostrada.
 
 **Evidencia.** `out/fase1_v31_doors_eval/{doors_eval_summary.json,summary.csv,attack_per_seed.csv,paired_delta.csv,thresholds.csv}`, `out/fase1_v31_doors_eval_run.log`, `src/fase1_v31_doors_eval.py`, `tests/test_fase1_v31_doors_eval.py`; 146 tests OK (`out/fase1_v31_doors_final_tests.log`).
+
+### Enmienda 32 - 2026-12-31: cribado exploratorio de familias de modelos y features v2 (desarrollo)
+
+**Motivo y alcance.** Tras el cierre negativo de Puertas 1 y 2 (Enmienda 31) se explora si el limite es el modelo o la representacion de 12 features. Todo es **exploratorio y no confirmatorio**: se usan bloques ya quemados (`attack_val4` como desarrollo supervisado, `attack_val5` como evaluacion, `train` benigno v2 para ajuste no supervisado). No se reentrena el VAE, no se recalibra ningun tau confirmatorio y no se reabre la afirmacion de superioridad. Script `src/fase1_v32_model_screen.py`; salidas `out/fase1_v32_model_screen/*`.
+
+**Cribado de modelos (3 semillas 42/43/44, 12 features actuales, `attack_val5`).** Se comparan reglas, one-class (Mahalanobis, GMM3/GMM8, PCA3/PCA5, kNN20, OneClassSVM, IsolationForest, LOF), supervisados entrenados con `attack_val4` (LogReg, MLP32-16, RF, ExtraTrees, HGB) y CUSUM por cliente sobre el score Mahalanobis con `k=1.0`. Los umbrales `oracle_test_fpr` se eligen con los benignos de `attack_val5` (cota optimista de cribado, no desplegable); `mahalanobis_cusum_k1_trainmax` usa el maximo CUSUM del `train` benigno (`thr=62.2232`), que si es fuera de la muestra de evaluacion.
+
+| Metodo (FPR objetivo) | FA en benignos | FA/h aprox. | Recall global | L2 | L1_sub |
+|---|---:|---:|---:|---:|---:|
+| `mahalanobis_cusum_k1` (0 FA, oraculo) | 0 | 0.00 | 62.98 % | 31.97 % | 93.99 % |
+| `mahalanobis_cusum_k1` (0.5 %, 12 FA) | 12 | 3.18 | 66.83 % | 38.22 % | 95.43 % |
+| `mahalanobis_cusum_k1_trainmax` (thr train) | 0 | 0.00 | 58.65 % | 24.76 % | 92.55 % |
+| `hist_gradient_boosting` (0 FA) | 0 | 0.00 | 51.68 % | 3.61 % | 99.76 % |
+| `extra_trees` (0 FA) | 0 | 0.00 | 51.64 % | 3.61 % | 99.68 % |
+| `gmm8` (0 FA) | 0 | 0.00 | 51.56 % | 3.53 % | 99.60 % |
+| `mahalanobis_12` (0 FA) | 0 | 0.00 | 51.44 % | 3.61 % | 99.28 % |
+| `rule_distinct_topics` (0 FA) | 0 | 0.00 | 50.84 % | 3.12 % | 98.56 % |
+| `max_abs_z_12` (0 FA) | 0 | 0.00 | 34.50 % | 2.16 % | 66.83 % |
+
+`mahalanobis_cusum_k1_trainmax` da **0 FA en las 3200 ventanas de `val5_near`** y 0 FA en benignos de `attack_val5`; es el unico metodo que se separa claramente del grupo ~51-52 % y el unico que sube L2 de forma sustancial (24.8-32.0 %). Los supervisados y GMM8/Mahalanobis no superan a la regla simple en L2 (~3.5-4.6 %); `max_abs_z_12` queda por debajo. **Ningun resultado es confirmatorio:** el umbral `trainmax` no esta calibrado a 1 FA/h, el bloque de ataque esta quemado y CUSUM usa estado por cliente que hay que preregistrar con umbral calibrado en pools benignos fijos y captura nueva. El VAE queda como comparador historico; la linea candidata pasa a Mahalanobis/CUSUM + reglas, sin afirmar superioridad.
+
+**Sonda de features v2 desde el tap (`src/fase1_v32_features_v2.py`, `out/fase1_v32_features_v2/*`).** Se derivan 9 features por ventana: `dominant_topic_share`, `topic_switch_rate`, `topic_run_mean`, `payload_std_within_topics`, `qos_std_within_topics`, `per_topic_rate_max`, `per_topic_rate_std`, `novel_topic_share` y `subscribe_novel_share`; la referencia de topics por cliente es la primera ventana (warmup). Paridad de las 12 features base 0.0. Resultados en `attack_val5` (0 FA / 0.5 %): `base12+static7` Mahalanobis 52.0/52.4 % global (L2 4.1/4.8 %), casi igual que `base12` 51.4/52.0 %; GMM8 empeora a 36.5/44.6 %; al anadir las 2 features de novedad (`base12+all9`) Mahalanobis y GMM8 suben a **100 %** global/L2/L1_sub; la regla `novel_topic_share` da 87.1 % global y 100 % L2, y `subscribe_novel_share` da 100 % con 0 FA. En `val5_near` `novel_topic_share` maximo es 0.0 (0/3200 ventanas). **Interpretacion:** la novedad de topics separa trivialmente porque el generador benigno tiene `lambda=0` (conjunto fijo de topics) y los ataques usan topics nuevos; no es una capacidad defendible. Las features por topico estaticas apenas mueven el resultado. Se necesita captura v4 con churn benigno real y ataques dentro de soporte antes de preregistrar H-L2 o cualquier feature v2; no se afirma nada con estos datos.
+
+**Veredicto.** Cribado completado sin cambiar la afirmacion: el contrato de 12 features sigue siendo el cuello de botella para L2; CUSUM por cliente es la unica senal prometedora y requiere preregistro y captura nueva; el VAE no se resucita. `attack_val4`/`attack_val5`/`val5_*` siguen quemados. Evidencia: `src/fase1_v32_model_screen.py`, `src/fase1_v32_features_v2.py`, `tests/test_fase1_v32_model_screen.py`, `tests/test_fase1_v32_features_v2.py`, `out/fase1_v32_model_screen/*`, `out/fase1_v32_features_v2/*`; 154 tests OK (`out/fase1_v32_final_tests.log`).
