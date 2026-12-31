@@ -1,0 +1,40 @@
+[v3] seed 42: inicio entrenamiento
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798726718.822114   13132 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798726721.506299   13132 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[v3] seed 42 ae12: ae12_seed42.keras val_score=0.0198718 val_mse=0.0198718
+[v3] seed 42 ae11_nopayload: ae11_nopayload_seed42.keras val_score=0.0173306 val_mse=0.0173306
+[v3] seed 42 dae: dae_seed42.keras val_score=0.0113795 val_mse=0.0113795
+WARNING:tensorflow:From C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\keras\src\backend\tensorflow\ops\core.py:238: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+[v3] seed 42 vae: vae_seed42.keras val_score=0.369637 val_mse=0.200183
+[v3] seed 42 ae_flat60: ae_flat60_seed42.keras val_score=0.0874209 val_mse=0.0874209
+[v3] seed 42 conv1d: conv1d_seed42.keras val_score=0.00454265 val_mse=0.00454265
+[v3] seed 42 gru: gru_seed42.keras val_score=0.0197608 val_mse=0.0197608
+[v3] seed 42: calibracion de tau sobre pools benignos
+[v3] seed 42 profile near: umbrales listos
+[v3] seed 42 profile shift: umbrales listos
+[v3] seed 43: inicio entrenamiento
+[v3] seed 43 ae12: ae12_seed43.keras val_score=0.0307443 val_mse=0.0307443
+[v3] seed 43 ae11_nopayload: ae11_nopayload_seed43.keras val_score=0.00968855 val_mse=0.00968855
+[v3] seed 43 dae: dae_seed43.keras val_score=0.0254891 val_mse=0.0254891
+[v3] seed 43 vae: vae_seed43.keras val_score=0.443448 val_mse=0.327128
+[v3] seed 43 ae_flat60: ae_flat60_seed43.keras val_score=0.0851887 val_mse=0.0851887
+[v3] seed 43 conv1d: conv1d_seed43.keras val_score=0.00373839 val_mse=0.00373839
+[v3] seed 43 gru: gru_seed43.keras val_score=0.020451 val_mse=0.020451
+[v3] seed 43: calibracion de tau sobre pools benignos
+[v3] seed 43 profile near: umbrales listos
+[v3] seed 43 profile shift: umbrales listos
+[v3] seed 44: inicio entrenamiento
+[v3] seed 44 ae12: ae12_seed44.keras val_score=0.0128939 val_mse=0.0128939
+[v3] seed 44 ae11_nopayload: ae11_nopayload_seed44.keras val_score=0.0109336 val_mse=0.0109336
+[v3] seed 44 dae: dae_seed44.keras val_score=0.00700503 val_mse=0.00700503
+[v3] seed 44 vae: vae_seed44.keras val_score=0.468985 val_mse=0.361572
+[v3] seed 44 ae_flat60: ae_flat60_seed44.keras val_score=0.0851497 val_mse=0.0851497
+[v3] seed 44 conv1d: conv1d_seed44.keras val_score=0.0122366 val_mse=0.0122366
+[v3] seed 44 gru: gru_seed44.keras val_score=0.019433 val_mse=0.019433
+[v3] seed 44: calibracion de tau sobre pools benignos
+[v3] seed 44 profile near: umbrales listos
+[v3] seed 44 profile shift: umbrales listos
+[v3] escrito en C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\out\fase1_v3_train

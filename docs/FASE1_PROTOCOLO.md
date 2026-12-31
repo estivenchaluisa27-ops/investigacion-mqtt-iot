@@ -460,3 +460,46 @@ Por semilla, recall global: AE12 0.72 / 0.24 / 18.99 %, AE11 2.16 / 16.95 / 11.1
 - **Riesgos/acciones antes de entrenar:** (1) `vae` tiene tres salidas TFLite en orden `[8,12,8]` con nombres no semanticos; antes de desplegar hay que fijar el orden `mu/recon/logvar` con un vector dorado y decidir si se despliega el score ELBO o solo reconstruccion; (2) los tamanos del spike son estructurales de modelos sin entrenar (el AE actual entrenado pesa 9056 B en firmware), no sustituyen la medicion final; (3) falta construir el modelo de control denso sobre 60 celdas y verificar el resto de controles; (4) arena/latencia en ESP32-S3 no se han medido para los candidatos.
 - **Evidencia:** `out/fase1_v3_tflm_spike/spike_summary.json`, `out/fase1_v3_tflm_spike/models/*_int8.tflite`, `out/fase1_v3_tflm_spike_run.log`, `src/fase1_v3_models.py`, `src/fase1_v3_tflm_spike.py`, `tests/test_fase1_v3_tflm_spike.py`. **Estado: solo preregistro y spike; no se ha entrenado ningun candidato; no hay resultado de deteccion; Puertas 1 y 2 activas; `final_test` intacto.**
 
+
+### Enmienda 21 - 2026-12-31: entrenamiento v3 congelado y captura/evaluacion confirmatoria val4 (preregistro)
+
+**Motivo y alcance.** La Enmienda 20 dejo el diseno y el spike TFLM; aqui se ejecuta el entrenamiento de los cuatro candidatos (`dae`, `vae`, `conv1d`, `gru`) y sus controles con los datos benignos v2 exactamente como se congelaron, se calibra tau en el pool benigno fijo y se prepara una captura nueva para la evaluacion confirmatoria. No se reabre ninguna afirmacion del AE actual; Puertas 1 y 2 siguen activas; `MQTTset`, `final_test` y `attack_val3` quedan excluidos de entrenamiento, seleccion y evaluacion.
+
+**Entrenamiento y calibracion (congelados antes de esta enmienda).** Script `src/fase1_v3_train.py`; datos `train` (3200 ventanas benignas, escalador ajustado solo con train) y `val` (256 ventanas benignas solo para early stopping); secuencia 5x12 por subventanas de 10 mensajes con paridad agregada 0.0 verificada contra `windows_stride50.csv`; semillas 42/43/44; Adam 1e-3; salida lineal; `ae12`/`ae11_nopayload` con el entrenamiento de Fase 1; `dae` con ruido gaussiano sigma=0.05 y MSE; `vae` con loss `MSE + 0.1*KL`, muestreo reparametrizado y score primario `-ELBO` (inferencia con `z=mu`) mas `vae_mse` de sensibilidad; `conv1d` y `gru` con MSE medio sobre 5x12; controles `ae_flat60` (AE denso sobre 60 celdas aplanadas), `max_abs_z_60`, `max_abs_z_12`. Salidas congeladas en `out/fase1_v3_train/`: `models/*.keras` (21), `scalers.json`, `training_summary.csv`, `training_history.csv`, `tau_thresholds_per_seed.csv`, `tau_thresholds_summary.csv`, `tau_primary_1fa_h.csv`, `v3_train_summary.json`. Tau calibrado por perfil (near/shift) sobre `cal_*+holdout_*+val2_*+val3_*` (near 10624 ventanas, 15.9871 h, 256 clientes; shift 10624, 22.9832 h, 256) con `threshold_cluster_bootstrap` (B=400, alpha=0.95, tie-aware), objetivo primario 1 FA/h y sensibilidad 0.1/0.5/2.0; el pool tiene >=10 h de exposicion por perfil (calibration_length_adequate=true).
+
+**Captura nueva (preregistrada antes de ejecutar).** No se reutilizan bloques quemados. Con `src/fase1_v2_capture.py` (broker dedicado 1884, mismos clientes benignos v2 con suscripciones benignas cada 25 publishes, 64 clientes x 2450 publishes, semilla 20261230, 3200 ventanas stride50 por bloque, `capture_ok=true` exigido con recovery >=0.999 y recovery de SUBSCRIBE >=0.99, 0 errores de tap y paridad 0.0):
+- `val4_near`: prefijo `xnNNN`, offsets de semilla +130, `--partition val4_near --seed 20261230 --out out/fase1_v2_capture`.
+- `val4_shift`: prefijo `xsNNN`, offsets de semilla +140, `--partition val4_shift --seed 20261230 --out out/fase1_v2_capture`.
+- `attack_val4`: bloque escalonado nuevo `--final-test --out out/fase1_v3_attack_val4 --seed 20270101` (64 x 2450: 32 benignos, 32 comprometidos tras 1200 publishes: 16 L2 + 16 L1_sub; suscripciones benignas cada 25). El seed 20270101 es nuevo y distinto de attack_val3 (20261231).
+
+**Evaluacion (congelada; script `src/fase1_v3_eval.py`).** Lee modelos, escaladores y tau congelados de `out/fase1_v3_train/`; evalua `val4_near` con tau de perfil near, `val4_shift` con tau de perfil shift y ventanas benignas de `attack_val4` con tau near; `attack_val4` con tau near, sin recalibrar. Reporta por semilla y agregado: FA/h realizadas en val4 y en benignos de attack_val4, recall global/L2/L1_sub, contrastes pareados por cliente contra `max_abs_z_12` (candidatos y controles) y contra `max_abs_z_60` (controles secuenciales), bootstrap 2000. Criterios: (a) media de 3 semillas <=1.00 FA/h en val4_near, val4_shift y benignos de attack_val4 para cada metodo; (b) superioridad de candidato = +5 pp o mas de recall global frente a `max_abs_z_12` con IC95 pareado por cliente que excluya 0 y consistente en la media de semillas; (c) reportar multiplicidad de los 5 contrastes primarios; si ningun candidato cumple, cerrar la linea como resultado negativo sin abrir mas arquitecturas.
+
+**Estado:** captura y evaluacion val4/attack_val4 pendientes de ejecutar; sin afirmacion de superioridad; `final_test` intacto.
+
+### Enmienda 22 - 2026-12-31: resultados confirmatorios val4/attack_val4 con tau congelado
+
+**Capturas completadas (todas `capture_ok=true`, 0 errores de tap, paridad 0.0):**
+- `val4_near` (prefijo xn; 64x2450, seed 20261230): 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas benignas, 393.0 s, 4.9820 h; `out/fase1_v2_capture/val4_near/*`.
+- `val4_shift` (prefijo xs; 64x2450, seed 20261230): 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas benignas, 637.2 s, 6.8601 h; `out/fase1_v2_capture/val4_shift/*`.
+- `attack_val4` (`--final-test`, seed 20270101): 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas = 2368 benignas (3.5663 h) + 416 L2 + 416 L1_sub (832 ataque), 391.4 s; 64 clientes `ftNNN` sin solapamiento con `train`; `out/fase1_v3_attack_val4/final_test/*`.
+
+**Evaluacion (1 FA/h, tau congelado de `out/fase1_v3_train/`, sin recalibrar; `out/fase1_v3_eval/*`):**
+
+| Metodo | FA/h val4_near | FA/h val4_shift | FA/h benigno ataque | Recall global | L2 | L1_sub | Delta global vs `max_abs_z_12` (IC95 pareado cliente, 2000) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `ae12` | 1.271 | 0.000 | 0.935 | 13.54 % | 3.29 % | 23.80 % | - |
+| `ae11_nopayload` | 0.134 | 0.000 | 2.430 | 18.31 % | 5.13 % | 31.49 % | - |
+| `max_abs_z_12` | 0.401 | 0.000 | 0.841 | 37.14 % | 1.68 % | 72.60 % | - |
+| `ae_flat60` | 0.335 | 0.000 | 1.028 | 4.21 % | 1.68 % | 6.73 % | - |
+| `max_abs_z_60` | 0.401 | 0.097 | 0.280 | 7.93 % | 0.72 % | 15.14 % | - |
+| `dae` | 0.535 | 0.000 | 0.093 | 12.70 % | 2.96 % | 22.44 % | -24.44 pp (-34.06 a -15.14) |
+| `vae_elbo` | 0.067 | 0.000 | 0.654 | 45.51 % | 3.21 % | 87.82 % | **+8.37 pp (+4.33 a +12.70)** |
+| `vae_mse` | 0.201 | 0.000 | 0.748 | 38.38 % | 1.68 % | 75.08 % | +1.24 pp (-1.44 a +4.09) |
+| `conv1d` | 0.134 | 0.000 | 0.280 | 20.51 % | 4.33 % | 36.70 % | -16.63 pp (-23.72 a -9.69) |
+| `gru` | 0.602 | 0.000 | 5.142 | 30.37 % | 8.33 % | 52.40 % | -6.77 pp (-13.26 a -1.04) |
+
+**Criterios de la Enmienda 20/21:**
+- **Control de FA/h por metodo:** `vae_elbo` cumple en los tres bloques (0.067 / 0.000 / 0.654 FA/h <= 1.00). No cumplen `ae12` (val4_near 1.271), `ae11_nopayload` (attack 2.430), `ae_flat60` (attack 1.028) ni `gru` (attack 5.142); `dae`, `vae_mse`, `conv1d` y los dos `max|z|` cumplen FA.
+- **Superioridad global vs `max_abs_z_12`:** solo `vae_elbo` cumple: +8.37 pp (IC95 +4.33 a +12.70), consistente en las 3 semillas (+4.81, +10.70, +9.62 pp; IC95 por semilla no cruza 0). Analisis secundario de multiplicidad (Bonferroni 0.05/5, IC99): +8.37 pp (IC99 +3.45 a +14.42), sigue excluyendo 0. `dae`, `conv1d` y `gru` quedan por debajo de `max|z|`; `vae_mse` empata (+1.24 pp, IC95 cruza 0).
+- **Desglose honesto de `vae_elbo`:** la ganancia se concentra en `L1_sub` (87.82 % vs 72.60 % de `max|z|`, +15.22 pp, IC95 +8.81 a +21.80); en `L2` la diferencia es +1.52 pp (IC95 -0.96 a +4.57), no significativa y con recall absoluto bajo (3.21 %). No hay evidencia de mejora en `compromise_L2`.
+- **Lectura:** en el banco controlado nuevo, con tau congelado y capturas no usadas en entrenamiento/calibracion, `vae_elbo` supera a `max_abs_z_12` en recall global (+8.37 pp, IC95 y IC99 positivos) y cumple el presupuesto de FA/h. Esto es un resultado confirmatorio favorable para el candidato VAE en este banco; **no** se extiende a MQTT real (sin validacion externa), **no** afirma superioridad de todos los AE (AE12/AE11 actuales no cumplen), y **no** esta desplegado en TinyML: falta conversion INT8 con orden/semantica de salidas verificado, vector dorado, paridad FP32/INT8/TFLM, arena y latencia en ESP32-S3. `val4_*` y `attack_val4` quedan quemados; no se reajustan. Evidencia: `out/fase1_v3_eval/*`, `out/fase1_v3_attack_val4/final_test/summary.json`, `out/fase1_v2_capture/val4_{near,shift}/*`, `src/fase1_v3_eval.py`.

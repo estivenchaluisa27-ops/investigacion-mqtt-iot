@@ -621,3 +621,42 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   `docs/FASE1_PROTOCOLO.md` Enmienda 20. **No hay modelos entrenados ni
   evaluados; Puertas 1 y 2 activas; `final_test` intacto; `MQTTset` excluido.**
 
+### Entrenamiento v3 y capturas val4 (Enmienda 21)
+
+- `src/fase1_v3_data.py` construye las secuencias `(N,5,12)` por cliente desde
+  el tap crudo (subventanas de 10 mensajes) con paridad agregada 0.0 contra
+  `windows_stride50.csv`; rechaza desalineaciones. `src/fase1_v3_train.py`
+  entrena 7 modelos x 3 semillas (21 `.keras`): `ae12`, `ae11_nopayload`,
+  `dae` (ruido gaussianos sigma=0.05), `vae` (loss `MSE+0.1*KL`, score
+  `-ELBO` con `z=mu` y sensibilidad `vae_mse`), `ae_flat60`, `conv1d`, `gru`;
+  `max_abs_z_12`/`max_abs_z_60` se calculan sin entrenar. Escaladores solo
+  `train`, early stopping en `val` benigno.
+- Tau congelado por perfil (`near`/`shift`) sobre
+  `cal_*+holdout_*+val2_*+val3_*` (10624 ventanas; 15.9871 h y 22.9832 h;
+  256 clientes por perfil) con `threshold_cluster_bootstrap` B=400,
+  alpha=0.95, objetivo primario 1 FA/h; `calibration_length_adequate=true`.
+  Evidencia `out/fase1_v3_train/{models/,scalers.json,training_summary.csv,
+  training_history.csv,tau_thresholds_per_seed.csv,tau_thresholds_summary.csv,
+  tau_primary_1fa_h.csv,v3_train_summary.json}`.
+- Capturas nuevas `val4_near` (xn) y `val4_shift` (xs): 64x2450, seed
+  20261230, 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas,
+  paridad 0.0, `capture_ok=true`; `attack_val4` nuevo (seed 20270101)
+  156800/156800 pubs, 6208/6208 subs, 3200 ventanas (832 ataque L2/L1_sub),
+  paridad 0.0, `capture_ok=true`.
+- `src/fase1_v3_eval.py` evalua `val4_near` (tau near), `val4_shift` (tau
+  shift) y `attack_val4` (tau near) sin recalibrar. A 1 FA/h: solo `vae_elbo`
+  cumple FA/h en los tres bloques (0.067/0/0.654) y supera a `max_abs_z_12`
+  en recall global: **45.51 % vs 37.14 %, +8.37 pp (IC95 pareado por cliente
+  +4.33 a +12.70; IC99 Bonferroni +3.45 a +14.42)**; L1_sub 87.82 % vs
+  72.60 % (+15.22 pp, IC95 +8.81 a +21.80); L2 3.21 % vs 1.68 % (+1.52 pp,
+  IC95 -0.96 a +4.57, no significativo). `dae` -24.44 pp, `conv1d` -16.63 pp,
+  `gru` -6.77 pp (y FA/h 5.14), `vae_mse` +1.24 pp (IC95 cruza 0); `ae12`,
+  `ae11_nopayload`, `ae_flat60` y `gru` fallan el control de FA/h.
+- Resultado confirmatorio favorable para el candidato VAE en el banco
+  controlado; **no** generaliza a MQTT real, **no** afirma superioridad de
+  todos los AE y **no** esta desplegado en TinyML: falta conversion INT8 del
+  VAE (orden/semantica de salidas `mu/recon/logvar`), vector dorado, paridad
+  FP32/INT8/TFLM, arena y latencia en ESP32-S3. `val4_*`/`attack_val4`
+  quemados; `final_test` intacto; Puertas 1 y 2 se reevaluan con la evidencia
+  TinyML pendiente. Evidencia `out/fase1_v3_eval/*`, Enmiendas 21-22.
+

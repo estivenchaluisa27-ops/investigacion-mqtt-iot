@@ -230,7 +230,7 @@ def _tf_seed(seed):
 
 
 def train_ae(X_train_benign, X_val_benign, seed, save_path=None,
-             output_activation=AE_OUTPUT_ACTIVATION):
+             output_activation=AE_OUTPUT_ACTIVATION, return_history=False):
     import keras
     _tf_seed(seed)
     model = keras.Sequential([
@@ -245,12 +245,14 @@ def train_ae(X_train_benign, X_val_benign, seed, save_path=None,
     model.compile(optimizer="adam", loss="mse")
     cb = [keras.callbacks.EarlyStopping(monitor="val_loss", patience=5,
                                          restore_best_weights=True)]
-    model.fit(X_train_benign, X_train_benign,
-              validation_data=(X_val_benign, X_val_benign),
-              epochs=60, batch_size=256, verbose=0, callbacks=cb)
+    history = model.fit(X_train_benign, X_train_benign,
+                        validation_data=(X_val_benign, X_val_benign),
+                        epochs=60, batch_size=256, verbose=0, callbacks=cb)
     if save_path is not None:
         save_path.parent.mkdir(parents=True, exist_ok=True)
         model.save(save_path)
+    if return_history:
+        return model, history
     return model
 
 

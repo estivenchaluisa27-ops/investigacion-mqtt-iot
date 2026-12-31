@@ -1,9 +1,9 @@
 """Arquitecturas candidatas v3 preregistradas en la Enmienda 20.
 
-El modulo solo construye los modelos de inferencia. El entrenamiento, el
-early stopping y la calibracion de tau se implementan en el script de
-entrenamiento cuando se apruebe la fase; el spike TFLM usa estos mismos
-constructores para verificar conversion y ops antes de entrenar.
+El modulo construye los modelos de inferencia y los envoltorios de
+entrenamiento (ruido del DAE, muestreo del VAE y control denso de 60 celdas).
+El entrenamiento, el early stopping y la calibracion de tau se implementan en
+`fase1_v3_train.py`; el spike TFLM usa los constructores de inferencia.
 """
 from __future__ import annotations
 
@@ -56,11 +56,11 @@ def build_dae(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
     keras = _keras_layers_model()
     dim = input_shape[0]
     inp = keras.Input(shape=input_shape, name="input")
-    x = keras.layers.Dense(32, activation="relu")(inp)
-    x = keras.layers.Dense(16, activation="relu")(x)
-    x = keras.layers.Dense(8, activation="relu")(x)
-    x = keras.layers.Dense(16, activation="relu")(x)
-    x = keras.layers.Dense(32, activation="relu")(x)
+    x = keras.layers.Dense(32, activation="relu", name="enc1")(inp)
+    x = keras.layers.Dense(16, activation="relu", name="enc2")(x)
+    x = keras.layers.Dense(8, activation="relu", name="bottleneck")(x)
+    x = keras.layers.Dense(16, activation="relu", name="dec1")(x)
+    x = keras.layers.Dense(32, activation="relu", name="dec2")(x)
     out = keras.layers.Dense(dim, activation="linear", name="recon")(x)
     return keras.Model(inp, out, name="ae_mqtt_dae")
 
@@ -70,12 +70,12 @@ def build_vae_inference(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
     keras = _keras_layers_model()
     dim = input_shape[0]
     inp = keras.Input(shape=input_shape, name="input")
-    x = keras.layers.Dense(32, activation="relu")(inp)
-    x = keras.layers.Dense(16, activation="relu")(x)
+    x = keras.layers.Dense(32, activation="relu", name="enc1")(inp)
+    x = keras.layers.Dense(16, activation="relu", name="enc2")(x)
     mu = keras.layers.Dense(8, name="mu")(x)
     logvar = keras.layers.Dense(8, name="logvar")(x)
-    h = keras.layers.Dense(16, activation="relu")(mu)
-    h = keras.layers.Dense(32, activation="relu")(h)
+    h = keras.layers.Dense(16, activation="relu", name="dec1")(mu)
+    h = keras.layers.Dense(32, activation="relu", name="dec2")(h)
     recon = keras.layers.Dense(dim, activation="linear", name="recon")(h)
     return keras.Model(inp, [recon, mu, logvar], name="ae_mqtt_vae_inference")
 
@@ -115,6 +115,112 @@ def build_gru_ae(input_shape: tuple[int, int] = (SEQ_LEN, FEATURE_DIM)):
     x = keras.layers.GRU(32, return_sequences=True)(x)
     out = keras.layers.Dense(channels, activation="linear", name="recon")(x)
     return keras.Model(inp, out, name="ae_mqtt_gru")
+
+
+def build_dae_training(input_shape: tuple[int, ...] = (FEATURE_DIM,),
+                       noise_sigma: float = 0.05):
+    """DAE de entrenamiento: GaussianNoise(0.05) antes del encoder denso.
+
+    Tiene exactamente las mismas capas con pesos que `build_dae` en el mismo
+    orden; la capa de ruido no tiene pesos y solo se activa en entrenamiento.
+    """
+    keras = _keras_layers_model()
+    dim = input_shape[0]
+    inp = keras.Input(shape=input_shape, name="input")
+    x = keras.layers.GaussianNoise(noise_sigma, name="gaussian_noise")(inp)
+    x = keras.layers.Dense(32, activation="relu", name="enc1")(x)
+    x = keras.layers.Dense(16, activation="relu", name="enc2")(x)
+    x = keras.layers.Dense(8, activation="relu", name="bottleneck")(x)
+    x = keras.layers.Dense(16, activation="relu", name="dec1")(x)
+    x = keras.layers.Dense(32, activation="relu", name="dec2")(x)
+    out = keras.layers.Dense(dim, activation="linear", name="recon")(x)
+    return keras.Model(inp, out, name="ae_mqtt_dae_train")
+
+
+def _vae_sampling_layer():
+    keras = _keras_layers_model()
+
+    class VAESampling(keras.layers.Layer):
+        """Reparametrizacion z = mu + exp(0.5*logvar)*eps.
+
+        En entrenamiento muestrea eps ~ N(0,1); en inferencia usa z = mu,
+        de modo que el modelo de entrenamiento coincide con
+        `build_vae_inference` en su pasada determinista.
+        """
+
+        def call(self, inputs, training=None):
+            mu, logvar = inputs
+            if training:
+                eps = keras.random.normal(
+                    shape=keras.ops.shape(mu), dtype=mu.dtype)
+                return mu + keras.ops.exp(0.5 * logvar) * eps
+            return mu
+
+    return VAESampling(name="vae_sampling")
+
+
+def build_vae_training(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
+    """VAE de entrenamiento con salida empaquetada [recon, mu, logvar].
+
+    El orden de los pesos coincide con `build_vae_inference`: encoder,
+    mu, logvar, decoder y reconstruccion. `vae_packed_loss` separa las tres
+    componentes de la salida y aplica MSE + beta*KL.
+    """
+    keras = _keras_layers_model()
+    dim = input_shape[0]
+    inp = keras.Input(shape=input_shape, name="input")
+    x = keras.layers.Dense(32, activation="relu", name="enc1")(inp)
+    x = keras.layers.Dense(16, activation="relu", name="enc2")(x)
+    mu = keras.layers.Dense(8, name="mu")(x)
+    logvar = keras.layers.Dense(8, name="logvar")(x)
+    z = _vae_sampling_layer()([mu, logvar])
+    h = keras.layers.Dense(16, activation="relu", name="dec1")(z)
+    h = keras.layers.Dense(32, activation="relu", name="dec2")(h)
+    recon = keras.layers.Dense(dim, activation="linear", name="recon")(h)
+    packed = keras.layers.Concatenate(name="vae_packed")(
+        [recon, mu, logvar])
+    return keras.Model(inp, packed, name="ae_mqtt_vae_train")
+
+
+def build_flat60_ae(input_shape: tuple[int, ...] = (SEQ_LEN * FEATURE_DIM,)):
+    """Control denso sobre las 60 celdas aplanadas de la secuencia 5x12."""
+    keras = _keras_layers_model()
+    dim = input_shape[0]
+    inp = keras.Input(shape=input_shape, name="input")
+    x = keras.layers.Dense(32, activation="relu")(inp)
+    x = keras.layers.Dense(16, activation="relu")(x)
+    x = keras.layers.Dense(8, activation="relu")(x)
+    x = keras.layers.Dense(16, activation="relu")(x)
+    x = keras.layers.Dense(32, activation="relu")(x)
+    out = keras.layers.Dense(dim, activation="linear", name="recon")(x)
+    return keras.Model(inp, out, name="ae_mqtt_flat60")
+
+
+def copy_weights_by_name(source, target) -> None:
+    """Copia pesos capa por capa por nombre (evita depender del orden del grafo).
+
+    El VAE de entrenamiento y el de inferencia tienen los mismos nombres de
+    capa (`enc1`, `enc2`, `mu`, `logvar`, `dec1`, `dec2`, `recon`), pero Keras
+    puede ordenar los tensores de pesos de forma distinta al haber ramas y
+    varias salidas. Por eso se copia por nombre y se valida cada forma.
+    """
+    src = {layer.name: layer for layer in source.layers
+           if getattr(layer, "weights", None)}
+    dst = {layer.name: layer for layer in target.layers
+           if getattr(layer, "weights", None)}
+    if set(src) != set(dst):
+        raise ValueError(
+            f"capas con pesos distintas: {sorted(set(src) ^ set(dst))}")
+    for name, dst_layer in dst.items():
+        dst_weights = dst_layer.get_weights()
+        src_weights = src[name].get_weights()
+        if len(dst_weights) != len(src_weights):
+            raise ValueError(f"capa {name}: numero de pesos distinto")
+        for a, b in zip(dst_weights, src_weights):
+            if tuple(a.shape) != tuple(b.shape):
+                raise ValueError(
+                    f"capa {name}: forma {tuple(a.shape)} != {tuple(b.shape)}")
+        dst_layer.set_weights(src_weights)
 
 
 def build_candidate(name: str, batch_size: int | None = None):
