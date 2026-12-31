@@ -11,7 +11,7 @@
 - **Rama:** `main`, árbol limpio.
 - **Repositorio:** `estivenchaluisa27-ops/investigacion-mqtt-iot` (privado).
 - **Meta vigente (2026-12-30):** ya no es entregar el 5 de enero; el 5 de enero pasa a hito interno. El objetivo es un aporte sólido en 3 capas: metodológica (detección real vs. artefacto), algorítmica (detector calibrado o demostrar que lo simple basta) y sistémica (latencia, energía, FL, tráfico propio).
-- **Hito activo:** M1, M2, M3 y **M4 cerrados** (M4 regenerado tras corregir `payload_len` y **umbral p95 recalibrado con scores TFLM reales en placa**: `0.00382812615`); **Bloque A ejecutado y revisado (puntos 1–5)**; **simulación federada `src/fl_sim.py` ejecutada** (K_FL=5 y K_FL=3, 3 semillas); **Fase 0 (auditoría de validez y atajos) completada y regenerada con `payload_len` corregido** (`validity_audit.py`, `shortcut_audit.py`, 43 tests OK). **Puerta 1 sigue disparada** (§4.3). **Siguiente: Fase 1 — benchmark difícil** (datos propios o escenario difícil con el testbed); después Fase 2 — testbed propio.
+- **Hito activo:** M1-M4 cerrados; Bloque A, FL simulada y Fase 0 ejecutados. **Decisión de consenso (2026-12-30):** AE-MQTT sigue siendo el modelo central y el benchmark difícil de Fase 1 es el instrumento de validación (no un artículo sobre sesgos de MQTTset). **Fase 1 iniciada:** protocolo preregistrado v1 en `docs/FASE1_PROTOCOLO.md` y E0 (matriz ataque × feature) ejecutado. **Siguiente:** piloto E1-E2 en broker dedicado 1884 (captura pcap/log, paridad y placebo).
 - **Skills activas para siguientes pasos:** `tflite-micro-integration`, `mqtt-security`, `research-paper-writing` (instaladas en `~\.agents\skills`); `session-guard` cargada; `scientific-thinking-scholar-evaluation`, `ml-pipeline-workflow`, `python-testing-patterns`, `documentation-and-adrs` revisadas desde disco. El catálogo actual no expone algunas como invocables; se usan sus `SKILL.md` como guía.
 - **VS Code:** funciona con la carpeta `firmware/` como raíz del workspace; extensión ESP-IDF 2.3.0, `idf.currentSetup` en `firmware/.vscode/settings.json`, target `esp32s3`, puerto COM3.
 - **Bloqueo de fase:** solo hay 1 ESP32‑S3 conectada (COM3). No hay Arduino UNO ni segunda placa (requeridos por el plan para energía y `N_placas=2`).
@@ -131,7 +131,7 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 | Fase | Trabajo | Estado |
 |---|---|---|
 | Fase 0 — Auditoría de validez | Métricas threshold-free, saturación del umbral, ablación por grupos, regla simple, fuga clase-captura, stride/solapamiento | ✅ Ejecutada 2026-12-30 (§4.3) |
-| Fase 1 — Benchmark difícil | Ventanas 1/5/10/25/50 mensajes de ataque, mimetismo de topic/longitud, benigno OOD, evaluaciones a igual FPR | ⏳ Siguiente |
+| Fase 1 — Benchmark difícil | Ventanas parciales por fracción de ataque, mimetismo L0/L1/L2, benigno OOD, evaluaciones a igual FPR y por episodio | ✅ Protocolo preregistrado v1 (`docs/FASE1_PROTOCOLO.md`) y E0 ejecutado (`out/fase1_e0_*`); piloto E1-E2 siguiente |
 | Fase 2 — Testbed propio | Mosquitto propio, clientes benignos, 3–4 familias controladas, captura/etiquetado por sesión/ventana | ⏳ Pendiente |
 | Fase 3 — Selección de modelo | Comparar AE, PCA, Mahalanobis, RF y regla simple en el benchmark difícil | ⏳ Pendiente |
 | Fase 4 — Federación con sentido | FL no-IID sobre benchmark difícil, métricas threshold-free, coste de comunicación, calibración local (ideal 2 placas) | ⏳ Pendiente |
@@ -140,7 +140,7 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 
 **Puertas de decisión:**
 - **Puerta 1 (disparada):** una sola feature (`payload_len_mean`) con regla de umbral simple iguala al AE a igual FPR; además la captura es identificable desde las features. → No se afirma superioridad del AE-MQTT.
-- **Puerta 2:** si en el benchmark difícil el AE no supera a PCA/Mahalanobis/regla simple, el aporte principal pasa a benchmark + estudio de validez. (Pendiente de Fase 1/3.)
+- **Puerta 2:** si en el benchmark difícil el AE no supera a PCA/Mahalanobis/regla simple, se aplica Puerta 2: AE funcional sin superioridad demostrada (no se abandona el detector; el benchmark queda como instrumento de validación). (Pendiente de Fase 1/3.)
 - **Puerta 3:** si la federación no mejora en el benchmark difícil, se reporta negativo con régimen no saturado. (Pendiente de Fase 4.)
 - **Puerta 4:** sin segunda placa ni medición de energía, FL y energía quedan como simulación/estimación teórica. (Activa: 1 placa, sin INA219.)
 
@@ -161,7 +161,8 @@ Fuente: `Plan ISIS/00_plan_5_enero.md`.
 - [x] Activación de salida (`out/ae_activation_comparison.csv`): `linear` (temporal bal_acc/macro-F1 0.9745/0.5930; agrupado 0.9754/0.9512) vs `tanh` (0.9751/0.5952; 0.9759/0.9523), diferencia ~0.0006; se mantiene `linear`
 - [x] `src/fl_sim.py` (local-only, FedAvg/FedProx con `τ_k` local) — ejecutado: `out/fl_metrics.csv`, `out/fl_convergence.csv`, `out/fl_partition.json`
 - [x] Cuantización INT8 → `models/AE_MQTT_int8.tflite` — 9 056 B; métricas FP32 vs INT8 en `out/int8_metrics.csv` y `out/int8_compare.json`
-- [ ] Ataques propios + captura etiquetada (compuerta 2 ene 12:00) — pendiente
+- [x] **Fase 1 — protocolo preregistrado v1 + E0**: criterio congelado antes del testbed (ventanas parciales por fracción de ataque, mimetismo L0/L1/L2, benigno OOD, splits por episodio con purga, recall@FPR 1/5 %, IC bootstrap por episodio, puertas E0-E5). E0: todas las familias de MQTTset mueven ≥1 feature (flood 8/12, malaria 10/12, malformed 10/12, bruteforce 8/12, slowite 8/12); cobertura planificada del testbed: flooding y dispositivo comprometido en AE, suscripción no autorizada parcial (`subscribe_rate`), anomalía de sesión/auth **no observable** → ACL/reglas. Evidencia: `docs/FASE1_PROTOCOLO.md`, `src/e0_matrix.py`, `tests/test_e0_matrix.py`, `out/fase1_e0_attack_feature_matrix.csv`, `out/fase1_e0_summary.json`, `out/fase1_e0_planned_coverage.csv`; 6 tests nuevos, 49 tests OK
+- [ ] Ataques propios + captura etiquetada (compuerta 2 ene 12:00) - pendiente: piloto E1-E2 en broker dedicado 1884
 
 ### 4.1 Resumen real del Bloque A revisado (media de 3 semillas)
 
@@ -245,6 +246,13 @@ Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`, `src/calibrate
 
 ---
 
+### 4.4 Fase 1 — protocolo preregistrado y E0 (2026-12-30)
+
+- **Protocolo:** `docs/FASE1_PROTOCOLO.md` (v1, preregistro) fija: AE-MQTT como modelo central y benchmark como instrumento; testbed propio en Mosquitto dedicado 1884; MQTTset no se rebanará; captura pcap/log/manifiesto; ventanas `W=50` stride 1 con etiqueta `k≥1` y estratos `1, 2-5, 6-10, 11-25, 26-49, 50`; splits por episodio/sesión con purga ≥49 mensajes; ≥30 episodios por celda y ≥3000 ventanas benignas no solapadas en test; recall@FPR 1 % y 5 % con IC bootstrap por episodio; mimetismo L0/L1/L2 fijado a priori; puertas E0-E5.
+- **E0 (matriz ataque × feature):** criterio `|Cliff's δ| ≥ 0.33` o `≥5 %` fuera del soporte benigno train p0.5-p99.5. En MQTTset: todas las familias mueven ≥1 feature — flood 8/12 (5 ventanas), malaria 10/12 (1089), malformed 10/12 (34), bruteforce 8/12 (29), slowite 8/12 (20). Esto confirma que las familias actuales son fáciles; no sustituye E0 sobre el testbed.
+- **Cobertura planificada del testbed (12 features congeladas):** flooding y dispositivo comprometido → AE; suscripción no autorizada/secuestro → parcial (`subscribe_rate`); anomalía de sesión/auth (`connect`, `disconnect`, `auth_fail`, denegaciones) → **no observable por el AE**, arquitectura híbrida ACL/reglas + log del broker.
+- **Artefactos:** `out/fase1_e0_attack_feature_matrix.csv`, `out/fase1_e0_summary.json`, `out/fase1_e0_planned_coverage.csv`; `tests/test_e0_matrix.py` (6 tests); suite completa 49 tests OK.
+
 ## 5. Infraestructura verificada
 
 | Componente | Estado | Evidencia |
@@ -266,6 +274,7 @@ Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`, `src/calibrate
 
 | Fecha | Qué se hizo | Evidencia / commit |
 |---|---|---|
+| 2026-12-30 (Fase 1) | Consenso metodológico con revisión externa (Claude/ChatGPT): AE-MQTT sigue como modelo central, benchmark como instrumento; protocolo preregistrado v1 y E0 ejecutado (todas las familias mueven ≥1 feature; anomalía de sesión/auth fuera del AE → ACL/reglas). Siguiente: piloto E1-E2 en broker dedicado 1884 | `docs/FASE1_PROTOCOLO.md`, `src/e0_matrix.py`, `tests/test_e0_matrix.py`, `out/fase1_e0_attack_feature_matrix.csv`, `out/fase1_e0_summary.json`, `out/fase1_e0_planned_coverage.csv`; 49 tests OK; este commit |
 | 2026-12-30 18:55 | Calibrado el umbral p95 del firmware con scores TFLM reales en placa: modo `APP_TFLM_CALIB` por UART0 en build separado, 8 749 ventanas benignas de validación + 4 677 de test enviadas; p95 TFLM placa `0.00382812615` (antes TFLite `0.0045425161`); test p95 bal_acc 0.9734 / FPR 0.05318 / recall 1.0, p99 bal_acc 0.9956 / FPR 0.00872 / recall 1.0; build normal recompilado sin modo calibración y verificado en COM3 (`thr=0.003828`) | `src/calibrate_tflm.py`, `tests/test_calibrate_tflm.py`, `firmware/main/main.c`, `firmware/main/CMakeLists.txt`, `out/tflm_calibration.json`, `out/tflm_calibration_scores_val.csv`, `out/tflm_calibration_scores_test.csv`, `out/tflm_metrics.csv`; 43 tests OK; este commit |
 | 2026-12-30 18:45 | Corregido bug `payload_len` (antes `mqtt.len` incluía topic/header; ahora payload de aplicación), regenerados 62 451 ventanas, baseline, Fase 0, INT8, TFLM en placa y `out/validity_*`/`out/shortcut_*`. **Puerta 1 se mantiene**: regla de dos caras `|z|` con `payload_len_mean` p99 iguala/supera al AE (0.9946/0.9956 vs 0.9951/0.9952) y captura identificable (macro-F1 0.9895 vs día benigno 0.125); ninguna regla de una cara iguala tras el arreglo. M4 regenerado: golden TFLM 0.00346292 vs TFLite 0.00453693 (1 LSB), `infer_us` 391–405 (mediana ~394 µs) | `src/prepare_mqttset.py`, `tests/test_prepare_mqttset.py`, `src/validity_audit.py`, `src/shortcut_audit.py`, `out/payloadlen_fix_audit.json`, `out/baseline_metrics.csv`, `out/validity_*`, `out/shortcut_*`, `out/int8_metrics.csv`, `out/int8_compare.json`, `firmware/main/inference.cc`, `firmware/main/main.c`; 40 tests OK; este commit |
 | 2026-12-30 17:11 | Fase 0 completada: auditoría de validez (threshold-free, igual FPR, saturación, por familia) y de atajos (ablación por grupos, regla simple, fuga clase-captura, stride, split aleatorio). **Puerta 1 disparada** (cifras sustituidas por la fila 18:45 tras corregir `payload_len`): `payload_len_mean` con umbral simple iguala al AE (bal. acc 0.9739/0.9747 vs 0.9752/0.9753); captura identificable macro-F1 0.9893 vs día benigno 0.1247. Siguiente: Fase 1 benchmark difícil | `src/validity_audit.py`, `src/shortcut_audit.py`, `tests/test_validity_audit.py`, `tests/test_shortcut_audit.py`, `out/validity_*`, `out/shortcut_*`, `src/README.md`; 31 tests OK; commit `95bac05` |
@@ -298,4 +307,4 @@ Scripts nuevos: `src/validity_audit.py`, `src/shortcut_audit.py`, `src/calibrate
 - **Autocorrelación benigna:** razón de muestras efectivas ~0.71 (lag-1 0.167); los 61 274 ventanas benignas no son independientes.
 - **Hardware:** solo 1 ESP32-S3 (COM3); sin segunda placa ni INA219/Arduino UNO → Fases 4/5 (FL real, energía) quedan como simulación/estimación (Puerta 4 activa).
 - **Docker:** daemon detenido; la FL se simuló con procesos Python locales y así debe declararse.
-- **Siguiente paso bloqueado por decisión metodológica:** Fase 1 (benchmark difícil) antes de fijar modelo o redactar afirmaciones algorítmicas.
+- **Riesgos Fase 1:** (1) anomalía de sesión/auth y suscripciones no observables por las 12 features → fuera del AE, se cubren con ACL/reglas; (2) el testbed controlado puede sesgarse por el generador → benigno/ataque concurrentes, atacante con misma librería/IDs, mimetismo fijado a priori y placebo; (3) aún no se ejecuta el piloto E1-E2 ni existe captura del testbed.

@@ -1,0 +1,5 @@
+family,description,features_expected,ae_scope,decision
+flooding_publish,PUBLISH de alta tasa dentro de topicos permitidos,"publish_rate,inter_arrival_mean_ms,inter_arrival_std_ms",principal,"AE-MQTT (deteccion por timing/tasa), no asumir superioridad"
+compromised_device_mimic,Dispositivo comprometido publica dentro de su ACL con topico/payload/ritmo benignos,"publish_rate,inter_arrival_mean_ms,inter_arrival_std_ms,distinct_topics,topic_entropy,qos_mean,retain_ratio,payload_len_mean,payload_len_std",principal,AE-MQTT (aprendizaje multivariable; mimetismo L1/L2)
+unauthorized_subscribe_hijack,SUBSCRIBE a topicos ajenos o intento de secuestro de topico,subscribe_rate,parcial,"AE-MQTT solo si subscribe_rate se mueve; si no, ACL/reglas"
+session_anomaly_auth,"CONNECT/DISCONNECT repetidos, auth_fail, denegaciones ACL",,no observable,Fuera del AE: ACL/reglas + log del broker (arquitectura hibrida)

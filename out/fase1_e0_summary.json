@@ -1,0 +1,158 @@
+{
+  "reference": "grouped split train benigno (make_grouped_split)",
+  "criterion": {
+    "cliff_delta_min": 0.33,
+    "outside_support_min": 0.05,
+    "support_pct": [
+      0.5,
+      99.5
+    ],
+    "expression": "|Cliff's delta| >= 0.33 OR outside support frac >= 0.05"
+  },
+  "features": [
+    "publish_rate",
+    "subscribe_rate",
+    "inter_arrival_mean_ms",
+    "inter_arrival_std_ms",
+    "topic_len_mean",
+    "topic_depth_mean",
+    "distinct_topics",
+    "topic_entropy",
+    "qos_mean",
+    "retain_ratio",
+    "payload_len_mean",
+    "payload_len_std"
+  ],
+  "families": [
+    {
+      "attack_type": "flood",
+      "n_windows": 5,
+      "n_features_moved": 8,
+      "moved_features": [
+        "publish_rate",
+        "inter_arrival_mean_ms",
+        "inter_arrival_std_ms",
+        "topic_len_mean",
+        "distinct_topics",
+        "topic_entropy",
+        "payload_len_mean",
+        "payload_len_std"
+      ],
+      "moves_any_feature": true,
+      "single_feature_only": false,
+      "max_abs_cliff_delta": 1.0,
+      "max_outside_support_frac": 1.0
+    },
+    {
+      "attack_type": "malaria",
+      "n_windows": 1089,
+      "n_features_moved": 10,
+      "moved_features": [
+        "publish_rate",
+        "inter_arrival_mean_ms",
+        "inter_arrival_std_ms",
+        "topic_len_mean",
+        "topic_depth_mean",
+        "distinct_topics",
+        "topic_entropy",
+        "qos_mean",
+        "payload_len_mean",
+        "payload_len_std"
+      ],
+      "moves_any_feature": true,
+      "single_feature_only": false,
+      "max_abs_cliff_delta": 1.0,
+      "max_outside_support_frac": 1.0
+    },
+    {
+      "attack_type": "malformed",
+      "n_windows": 34,
+      "n_features_moved": 10,
+      "moved_features": [
+        "publish_rate",
+        "subscribe_rate",
+        "inter_arrival_mean_ms",
+        "inter_arrival_std_ms",
+        "topic_len_mean",
+        "topic_depth_mean",
+        "distinct_topics",
+        "topic_entropy",
+        "payload_len_mean",
+        "payload_len_std"
+      ],
+      "moves_any_feature": true,
+      "single_feature_only": false,
+      "max_abs_cliff_delta": 1.0,
+      "max_outside_support_frac": 1.0
+    },
+    {
+      "attack_type": "bruteforce",
+      "n_windows": 29,
+      "n_features_moved": 8,
+      "moved_features": [
+        "publish_rate",
+        "inter_arrival_mean_ms",
+        "inter_arrival_std_ms",
+        "topic_len_mean",
+        "distinct_topics",
+        "topic_entropy",
+        "payload_len_mean",
+        "payload_len_std"
+      ],
+      "moves_any_feature": true,
+      "single_feature_only": false,
+      "max_abs_cliff_delta": 1.0,
+      "max_outside_support_frac": 1.0
+    },
+    {
+      "attack_type": "slowite",
+      "n_windows": 20,
+      "n_features_moved": 8,
+      "moved_features": [
+        "publish_rate",
+        "inter_arrival_mean_ms",
+        "inter_arrival_std_ms",
+        "topic_len_mean",
+        "distinct_topics",
+        "topic_entropy",
+        "payload_len_mean",
+        "payload_len_std"
+      ],
+      "moves_any_feature": true,
+      "single_feature_only": false,
+      "max_abs_cliff_delta": 1.0,
+      "max_outside_support_frac": 1.0
+    }
+  ],
+  "all_families_move_any_feature": true,
+  "planned_coverage": [
+    {
+      "family": "flooding_publish",
+      "description": "PUBLISH de alta tasa dentro de topicos permitidos",
+      "features_expected": "publish_rate,inter_arrival_mean_ms,inter_arrival_std_ms",
+      "ae_scope": "principal",
+      "decision": "AE-MQTT (deteccion por timing/tasa), no asumir superioridad"
+    },
+    {
+      "family": "compromised_device_mimic",
+      "description": "Dispositivo comprometido publica dentro de su ACL con topico/payload/ritmo benignos",
+      "features_expected": "publish_rate,inter_arrival_mean_ms,inter_arrival_std_ms,distinct_topics,topic_entropy,qos_mean,retain_ratio,payload_len_mean,payload_len_std",
+      "ae_scope": "principal",
+      "decision": "AE-MQTT (aprendizaje multivariable; mimetismo L1/L2)"
+    },
+    {
+      "family": "unauthorized_subscribe_hijack",
+      "description": "SUBSCRIBE a topicos ajenos o intento de secuestro de topico",
+      "features_expected": "subscribe_rate",
+      "ae_scope": "parcial",
+      "decision": "AE-MQTT solo si subscribe_rate se mueve; si no, ACL/reglas"
+    },
+    {
+      "family": "session_anomaly_auth",
+      "description": "CONNECT/DISCONNECT repetidos, auth_fail, denegaciones ACL",
+      "features_expected": "",
+      "ae_scope": "no observable",
+      "decision": "Fuera del AE: ACL/reglas + log del broker (arquitectura hibrida)"
+    }
+  ]
+}

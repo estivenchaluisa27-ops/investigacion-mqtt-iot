@@ -1,0 +1,116 @@
+# Protocolo preregistrado — Fase 1: benchmark difícil para AE-MQTT
+
+- **Versión:** 1.0 (preregistro) — 2026-12-30
+- **Sistema:** MQTT-STF · **Modelo central:** AE-MQTT (autoencoder denso `12→32→16→8→16→32→12`, entrenado solo con benigno, score = error de reconstrucción, umbral `τ_k` en percentil de validación benigna).
+- **Estado:** congelado antes de generar datos del testbed. Cualquier cambio posterior se documenta como enmienda con fecha y motivo, sin borrar esta versión.
+
+## 1. Objetivo y postura
+
+El objetivo es **validar AE-MQTT como detector no supervisado de anomalías en tráfico MQTT** para inferencia TinyML en ESP32-S3 con potencial de integración federada. El benchmark difícil de Fase 1 es el **instrumento de validación**, no el objetivo del proyecto. No se convierte la investigación en un artículo sobre sesgos de MQTTset.
+
+Propiedades a demostrar:
+
+1. **Capacidad de detección:** detecta distintas familias de ataques MQTT.
+2. **Generalización:** detecta variantes y sesiones no vistas en entrenamiento ni calibración.
+3. **Robustez:** mantiene detección ante ataques miméticos y tráfico benigno OOD.
+4. **Viabilidad TinyML:** ejecuta el pipeline en ESP32-S3 con recursos limitados.
+
+La superioridad frente a baselines es deseable pero no condiciona la existencia del aporte (Puertas 1 y 2 vigentes: no se afirma superioridad sin superarla a igual FPR en el test final).
+
+## 2. Alcance del AE y arquitectura híbrida
+
+Las 12 features congeladas (`src/features.py`) **no incluyen** `connect`, `disconnect` ni `auth_fail`; `subscribe_rate` cuenta suscripciones pero un evento aislado se diluye en `W=50`.
+
+- **AE-MQTT:** abuso dentro de lo autorizado (flooding, dispositivo comprometido que publica en su ACL, variantes miméticas) y, si `subscribe_rate` se mueve, suscripciones anómalas.
+- **ACL + reglas + log del broker:** autenticación fallida, conexiones/desconexiones anómalas y denegaciones ACL. Queda **fuera del alcance del AE** (se reporta como capa híbrida).
+- La decisión de alcance se verifica con la matriz **E0** (ataque × feature).
+
+## 3. Fuente de datos: testbed propio controlado
+
+- **Fuente principal:** testbed propio sobre Mosquitto (**instancia dedicada en puerto 1884**, configuración, ACL, contraseñas y log propios, sin persistencia). El servicio del puerto 1883 queda congelado como banco.
+- **MQTTset:** queda como caso de estudio de validez (evidencia de fuga clase-captura ya documentada en `out/shortcut_capture_leakage.json`). **No se rebanará** para fabricar ventanas parciales o mimetismo artificial.
+- **Captura:**
+  - `pcap`/tshark para las features (solo tráfico cliente→broker, reconstrucción de mensajes MQTT dentro de segmentos TCP, captura previa al CONNECT para mapear `client_id`).
+  - Log del broker para decisiones de ACL/autenticación.
+  - Manifiesto de los clientes solo para etiquetas.
+  - El extractor offline y el online usan la misma definición de `src/features.py`; se verifica paridad.
+- **Evitar sesgo de generador:**
+  - Benigno y ataque concurrentes en capturas mixtas, con inicio, duración e intensidad aleatorios.
+  - Atacante como dispositivo comprometido: misma librería, host, patrón de conexión y pool de IDs que clientes benignos.
+  - Benigno con periodicidad + jitter, eventos, ráfagas, reconexiones y variación de QoS, retain y payload.
+  - Al menos un cliente benigno de implementación distinta solo en test (p. ej. publicador en la ESP32-S3).
+  - **Placebo:** etiquetar como atacante a un cliente benigno al azar; el AUC debe rondar 0.5.
+
+## 4. Familias de ataque y mimetismo
+
+| Familia | Descripción | Mimetismo |
+|---|---|---|
+| Flooding | PUBLISH de alta tasa dentro de tópicos permitidos | L0/L1/L2 |
+| Dispositivo comprometido | Publica dentro de su ACL con tópico/payload/ritmo benignos; abuso multivariable o sutil | L1/L2 |
+| Suscripción no autorizada / secuestro de tópico | SUBSCRIBE a tópicos ajenos o intento de control de tópico | L1/L2 |
+| Anomalía de sesión / auth | CONNECT/DISCONNECT repetidos, `auth_fail`, denegaciones ACL | cubierto por ACL/reglas; **no AE** |
+
+Niveles de mimetismo fijados **a priori** (nunca ajustados contra los detectores):
+
+- **L0 ingenuo:** tópico, payload y ritmo distintos al benigno.
+- **L1 copia tópico y longitud de payload benignos.**
+- **L2 copia además ritmo y QoS.**
+
+## 5. Ventanas, etiquetas y splits
+
+- **Ventana:** `W=50` mensajes; flujo por nodo; buffer reiniciado en cada sesión/desconexión.
+- **Stride:** 1 para ventanas parciales (se reporta también evaluación no solapada stride 50).
+- **Etiqueta:** ataque si `k ≥ 1` mensaje de ataque en la ventana.
+- **Estratos por fracción de ataque:** `k = 1`, `2–5`, `6–10`, `11–25`, `26–49`, `50` (reporte por familia × estrato; celdas vacías visibles).
+- **Unidad de independencia:** episodio/sesión, no ventana.
+- **Splits:** bloques completos y distintos para train, validación, calibración y test (por sesión/tiempo, sin solape de clientes atacantes entre particiones cuando aplique). Purga ≥49 mensajes si se corta dentro de una sesión; ventanas solapadas nunca cruzan particiones.
+- **Mínimos:** ≥30 episodios independientes por celda principal; ≥3000 ventanas benignas **no solapadas** en test para FPR 1 %.
+- **Benigno OOD:** bloque nuevo separado (clientes/sesiones/periodo no vistos en train) para medir deriva benigna.
+- **Normalización:** ajustada solo con train benigno, aplicada a validación/test.
+
+## 6. Modelos y experimentos
+
+- **AE-MQTT 12 features** (principal).
+- **AE-MQTT sin `payload_len_mean`** (prueba de aprendizaje multivariable).
+- **Regla simple `|z|`** de dos caras respecto a train benigno (p99), y `max|z|` sobre las 12 features. La regla sobre `payload_len_mean` se declara **oráculo** (se eligió mirando ataques) y no sustituye a la regla `max|z|`.
+- **Baselines:** PCA, Mahalanobis, IsolationForest, Random Forest y MLP (supervisados con las mismas features; evaluar dejando fuera familias/variantes en test).
+- **Federación:** dimensión secundaria (entrenamiento federado simulado sin afirmar mejora ni validación física).
+- **Ética:** no se fabrican ataques para favorecer al AE; los criterios y ataques se congelan antes de ver resultados de test.
+
+## 7. Métricas y evaluación
+
+- **Primarias:** recall @ FPR 1 % y recall @ FPR 5 % (umbral sobre benignos de test, tie-aware), por familia y por estrato de fracción de ataque.
+- **Secundarias:** ROC-AUC, PR-AUC (depende de prevalencia artificial → se reporta con prevalencia), FPR realizado con umbral calibrado, detección por episodio, retardo hasta primera alarma, falsas alarmas/hora.
+- **Incertidumbre:** bootstrap pareado por episodio/sesión (IC95 %); las 3 semillas (42, 43, 44) miden variabilidad de entrenamiento, no de los datos.
+- **Comparaciones:** mismo split, mismas ventanas, misma calibración de umbral; FPR igualado separado de despliegue.
+
+## 8. Puertas de decisión go/no-go (fijadas antes de test)
+
+| Prueba | Go | Si falla |
+|---|---|---|
+| **E0** matriz ataque × feature | Cada familia mueve ≥1 feature: `|Cliff's δ| ≥ 0.33` o ≥5 % de ventanas fuera del soporte benigno train p0.5–p99.5 | Sacar la familia del alcance del AE (cubrir con ACL/reglas) |
+| **E1** piloto y paridad | ≥99.9 % eventos recuperados; paridad PC↔placa de features/decisiones ≥99.9 % | Corregir captura o extractor |
+| **E2** placebo y benigno OOD | AUC placebo 0.45–0.55; FPR en bloque benigno nuevo ≤2 % con nominal 1 % | Buscar artefacto o deriva |
+| **E3** dificultad | Alguna celda ni saturada (recall@1 %=1 con margen enorme) ni al azar | Un solo rediseño con datos de desarrollo; el test no se toca |
+| **E4** superioridad (test final) | AE supera al mejor no supervisado/regla en ≥5 puntos de recall@1 % y el IC95 excluye 0 | Aplicar Puerta 2: AE funcional sin superioridad; no reclamar ventaja |
+| **E5** margen FL | Centralizado supera a local en ≥5 puntos | No invertir en FL; reportar negativo |
+
+Los umbrales son propuestas fijadas antes de mirar resultados del testbed. El piloto nunca entra en test.
+
+## 9. Escenarios de resultado
+
+| Resultado experimental | Conclusión |
+|---|---|
+| AE detecta ataques difíciles y supera baselines | Capacidad y ventaja comparativa demostradas |
+| AE detecta ataques difíciles, iguala baselines | Modelo funcional y viable, sin superioridad demostrada |
+| AE solo detecta en condiciones fáciles | Generalización insuficientemente demostrada |
+
+En los tres escenarios se evalúa la ejecución real en ESP32-S3 (el modelo desplegado, no solo FP32).
+
+## 10. Trabajo futuro explícito
+
+Energía con INA219 (no disponible), FL real en dos placas (solo 1 ESP32-S3), TLS, MQTT v5, atacante adaptativo, deriva larga y despliegue en producción. La federación queda como simulación; no se afirma mejora federada ni validación física.
+
+## 11. Preregistro
+
+Este archivo se versiona y se etiqueta con `fase1-preregistro-v1` antes de generar datos del testbed. Los cambios se registran en una sección de enmiendas al final.

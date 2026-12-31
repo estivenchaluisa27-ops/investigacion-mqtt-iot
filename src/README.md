@@ -376,3 +376,18 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
 `out/shortcut_group_ablation.csv`, `out/shortcut_simple_rule.csv`,
 `out/shortcut_capture_leakage.json`, `out/shortcut_overlap_stride.json`,
 `out/shortcut_leaky_split_demo.csv`, `out/shortcut_summary.json`.
+
+## Fase 1 — protocolo preregistrado y E0 (2026-12-30)
+
+- Protocolo: `docs/FASE1_PROTOCOLO.md` (v1). AE-MQTT sigue siendo el modelo central;
+  el benchmark difícil es el instrumento de validación. Testbed propio en Mosquitto
+  dedicado (puerto 1884), MQTTset solo como antecedente de validez.
+- E0: `.venv\Scripts\python.exe -m src.e0_matrix` genera
+  `out/fase1_e0_attack_feature_matrix.csv`, `out/fase1_e0_summary.json` y
+  `out/fase1_e0_planned_coverage.csv`.
+- Criterio E0: una feature "se mueve" si `|Cliff's δ| ≥ 0.33` o ≥5 % de ventanas de
+  ataque fuera del soporte benigno train p0.5-p99.5. En MQTTset todas las familias
+  mueven ≥1 feature (flood 8/12, malaria 10/12, malformed 10/12, bruteforce 8/12,
+  slowite 8/12). Cobertura planificada: flooding y dispositivo comprometido → AE;
+  suscripción no autorizada → parcial (`subscribe_rate`); anomalía de sesión/auth →
+  no observable por el AE, se cubre con ACL/reglas y log del broker.
