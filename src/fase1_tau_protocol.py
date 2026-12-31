@@ -66,6 +66,46 @@ def count_fa(scores: np.ndarray, threshold: float) -> int:
     return int(np.sum(np.asarray(scores, dtype=float) >= threshold))
 
 
+def threshold_cluster_bootstrap(df: pd.DataFrame, scores: np.ndarray,
+                                target_hour: float, alpha: float = 0.95,
+                                n_boot: int = 400, seed: int = 0) -> float:
+    """Umbral conservador por bootstrap de clientes (cluster bootstrap).
+
+    Cada cliente benigno es un cluster; se remuestrean clientes con reemplazo
+    y se exige que el cuantil ``alpha`` de la tasa FA/h bootstrap sea
+    <= ``target_hour``. Asi se penaliza la heterogeneidad entre clientes, que
+    es el mecanismo que rompio la portabilidad de tau en holdout_*.
+    """
+    df = df[["client_id", "window_start_ms", "window_end_ms"]].copy()
+    df["score"] = np.asarray(scores, dtype=float)
+    if n_boot <= 0 or not (0.0 < alpha < 1.0):
+        raise ValueError("n_boot debe ser >0 y alpha en (0, 1)")
+    clients = sorted(df["client_id"].unique())
+    if not clients:
+        raise ValueError("sin clientes para calibrar")
+    per_client = [np.sort(df.loc[df["client_id"] == c, "score"].to_numpy(float))
+                  for c in clients]
+    per_hours = np.array([
+        exposure_hours(df[df["client_id"] == c]) for c in clients
+    ], dtype=float)
+    if np.any(per_hours <= 0):
+        raise ValueError("horas de exposicion no positivas en calibracion")
+    rng = np.random.default_rng(seed)
+    boot_idx = rng.integers(0, len(clients), size=(int(n_boot), len(clients)))
+    candidates = np.unique(df["score"].to_numpy(float))
+    rates = np.empty((int(n_boot), len(candidates)), dtype=float)
+    for b, idx in enumerate(boot_idx):
+        sample = np.sort(np.concatenate([per_client[i] for i in idx]))
+        hours = float(per_hours[idx].sum())
+        fa = len(sample) - np.searchsorted(sample, candidates, side="left")
+        rates[b] = fa / hours
+    upper = np.quantile(rates, alpha, axis=0)
+    ok = np.flatnonzero(upper <= target_hour)
+    if len(ok):
+        return float(candidates[ok[0]])
+    return float(np.nextafter(candidates[-1], np.inf))
+
+
 def _method_scores(parts: dict[str, pd.DataFrame], seed: int) -> dict[str, np.ndarray]:
     """Scores de AE12, AE11 y max|z|; scaler y AE solo con train/val."""
     out: dict[str, np.ndarray] = {}
@@ -97,7 +137,10 @@ def _method_scores(parts: dict[str, pd.DataFrame], seed: int) -> dict[str, np.nd
 
 
 def run(seed_list=SEEDS, targets=TARGETS_FA_PER_HOUR, out_dir: Path = OUT,
-        external_csv: Path | None = None) -> dict:
+        external_csv: Path | None = None, calibration_method: str = "point",
+        bootstrap_alpha: float = 0.95, bootstrap_resamples: int = 400) -> dict:
+    if calibration_method not in {"point", "cluster_bootstrap"}:
+        raise ValueError(f"calibration_method invalido: {calibration_method!r}")
     out_dir.mkdir(parents=True, exist_ok=True)
     names = ["train", "val", "cal_near", "cal_shift"]
     parts = {n: pd.read_csv(DEFAULT_OUT / n / "windows_stride50.csv") for n in names}
@@ -123,16 +166,28 @@ def run(seed_list=SEEDS, targets=TARGETS_FA_PER_HOUR, out_dir: Path = OUT,
             for cal_source in CAL_SOURCES:
                 if cal_source == "cal_mix":
                     cal_scores = np.r_[per_block["cal_near"], per_block["cal_shift"]]
+                    cal_df = pd.concat([parts["cal_near"], parts["cal_shift"]],
+                                       ignore_index=True)
                 else:
                     cal_scores = per_block[cal_source]
+                    cal_df = parts[cal_source]
                 cal_hours = hours[cal_source]
                 for target in targets:
-                    thr = threshold_at_fa_per_hour(cal_scores, cal_hours, target)
+                    if calibration_method == "cluster_bootstrap":
+                        thr = threshold_cluster_bootstrap(
+                            cal_df, cal_scores, target,
+                            alpha=bootstrap_alpha, n_boot=bootstrap_resamples,
+                            seed=seed)
+                    else:
+                        thr = threshold_at_fa_per_hour(cal_scores, cal_hours, target)
                     max_fp = int(np.floor(target * cal_hours))
                     min_hours = (10.0 / target) if target > 0 else float("inf")
                     thresholds.append({
                         "method": method, "seed": seed, "cal_source": cal_source,
                         "target_fa_per_hour": target,
+                        "calibration_method": calibration_method,
+                        "bootstrap_alpha": bootstrap_alpha,
+                        "bootstrap_resamples": bootstrap_resamples,
                         "threshold": float(thr),
                         "cal_windows": int(len(cal_scores)),
                         "cal_hours": float(cal_hours),
@@ -198,6 +253,9 @@ def run(seed_list=SEEDS, targets=TARGETS_FA_PER_HOUR, out_dir: Path = OUT,
         "cal_sources": CAL_SOURCES,
         "eval_blocks": eval_blocks,
         "external_csv": str(external_csv) if external_csv is not None else None,
+        "calibration_method": calibration_method,
+        "bootstrap_alpha": bootstrap_alpha,
+        "bootstrap_resamples": bootstrap_resamples,
         "block_hours": hours,
         "block_windows": {n: int(len(parts[n])) for n in parts},
         "note": ("tau se elige solo con cal_source. cal_near/cal_shift evaluados con "
@@ -222,8 +280,17 @@ def main() -> None:
                     help="bloque benigno externo (mismas features, label=0)")
     ap.add_argument("--out-dir", type=Path, default=OUT,
                     help="directorio de salida")
+    ap.add_argument("--calibration-method", choices=["point", "cluster_bootstrap"],
+                    default="point",
+                    help="point: umbral empirico directo; cluster_bootstrap: "
+                         "cuantil bootstrap por cliente")
+    ap.add_argument("--bootstrap-alpha", type=float, default=0.95)
+    ap.add_argument("--bootstrap-resamples", type=int, default=400)
     args = ap.parse_args()
-    print(json.dumps(run(out_dir=args.out_dir, external_csv=args.external_csv),
+    print(json.dumps(run(out_dir=args.out_dir, external_csv=args.external_csv,
+                          calibration_method=args.calibration_method,
+                          bootstrap_alpha=args.bootstrap_alpha,
+                          bootstrap_resamples=args.bootstrap_resamples),
                      indent=2, ensure_ascii=False))
 
 

@@ -7,6 +7,7 @@ from src.fase1_tau_protocol import (
     count_fa,
     exposure_hours,
     threshold_at_fa_per_hour,
+    threshold_cluster_bootstrap,
 )
 
 
@@ -35,6 +36,30 @@ class TestFase1TauProtocol(unittest.TestCase):
         thr = threshold_at_fa_per_hour(scores, 1.0, 10.0)
         self.assertEqual(thr, -np.inf)
         self.assertEqual(count_fa(scores, thr), 3)
+
+    def test_cluster_bootstrap_is_deterministic_and_conservative(self):
+        rng = np.random.default_rng(7)
+        rows = []
+        for c in range(12):
+            for j in range(10):
+                start = j * 180_000.0
+                rows.append({
+                    "client_id": f"c{c:02d}",
+                    "window_start_ms": start,
+                    "window_end_ms": start + 180_000.0,
+                    "score": float(rng.normal() + (3.0 if c == 0 else 0.0)),
+                })
+        df = pd.DataFrame(rows)
+        scores = df["score"].to_numpy()
+        a = threshold_cluster_bootstrap(df, scores, 1.0, alpha=0.95,
+                                        n_boot=200, seed=5)
+        b = threshold_cluster_bootstrap(df, scores, 1.0, alpha=0.95,
+                                        n_boot=200, seed=5)
+        self.assertEqual(a, b)
+        point = threshold_at_fa_per_hour(scores, exposure_hours(df), 1.0)
+        self.assertGreaterEqual(a, point)
+        max_fp = int(np.floor(1.0 * exposure_hours(df)))
+        self.assertLessEqual(count_fa(scores, a), max_fp)
 
 
 if __name__ == "__main__":

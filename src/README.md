@@ -549,3 +549,19 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   clientes, congelar y capturar un holdout nuevo. Evidencia
   `out/fase1_tau_protocol_external_{near,shift,mix}/*`, Enmienda 16.
 
+### Calibracion robusta por cliente y validacion val2
+
+- `threshold_cluster_bootstrap` (`--calibration-method cluster_bootstrap`,
+  `B=400`, cuantil 0.95, tie-aware): remuestrea clientes de `cal_near` o
+  `cal_shift` y congela el umbral antes de validar en bloques nuevos
+  `val2_near`/`val2_shift` (64x2450 cada uno, 3200 ventanas, 4.8309 h y
+  7.3190 h; recovery 1.0, paridad 0.0). Evidencia
+  `out/fase1_v2_capture/val2_{near,shift}/*`.
+- A 1 FA/h (media 3 semillas): `val2_near` AE12 6.486 FA/h (7/67/20 FA),
+  AE11 4.002 (11/43/4), `max|z|` 0.207 (1/1/1); `val2_shift` AE12 0.638
+  (5/4/5), AE11 0.683 (5/5/5), `max|z|` 0.683 (5/5/5). **El criterio
+  preregistrado <=1 FA/h en ambos bloques emparejados no se cumple para
+  AE12/AE11**; `max|z|` si cumple en val2, sin recall. `val2_*` queda
+  quemado y no se reajusta. Evidencia
+  `out/fase1_tau_protocol_val2_{near,shift}/*`, Enmienda 17.
+

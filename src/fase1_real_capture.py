@@ -49,18 +49,21 @@ PARTITION_PREFIX = {
     "ood_near": "on", "ood_shift": "os",
     "cal_near": "cn", "cal_shift": "cs",
     "holdout_near": "hn", "holdout_shift": "hs",
+    "val2_near": "vn", "val2_shift": "vs",
 }
 PARTITION_GROUP = {
     "train": "near", "val": "near", "test": "near",
     "ood_near": "near", "ood_shift": "shift",
     "cal_near": "near", "cal_shift": "shift",
     "holdout_near": "near", "holdout_shift": "shift",
+    "val2_near": "near", "val2_shift": "shift",
 }
 PARTITION_SEED_OFFSET = {
     "train": 0, "val": 10, "test": 20,
     "ood_near": 30, "ood_shift": 40,
     "cal_near": 50, "cal_shift": 60,
     "holdout_near": 70, "holdout_shift": 80,
+    "val2_near": 90, "val2_shift": 100,
 }
 
 
