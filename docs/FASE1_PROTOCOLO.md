@@ -296,3 +296,30 @@ Se ejecuto `src/fase1_v2_placebo.py` sobre los **32 clientes realmente benignos*
 - **Lectura:** el AUC placebo medio queda en ~0.5 para los tres metodos; no hay evidencia de fuga de etiqueta en el harness de evaluacion. El AUC por sorteo individual es ancho (un cliente de 50 ventanas contra el resto), porque los clientes benignos reales no tienen el mismo nivel de score; eso es heterogeneidad de cliente, no fuga de etiqueta. El gate se evalua sobre la media de sorteos, como en E2.
 - **Estado de E2:** con el placebo medido y el FPR OOD <=2 % obtenido con `cal_mix_p99` (0.00-0.06 % en test/ood_near/ood_shift), la parte de validez de E2 queda cubierta. **No implica superioridad del AE ni resuelve el coste de recall de `cal_mix_p99`;** E4/Puertas 1 y 2 siguen activas y el despliegue con τ debe reportar FA/h y recall juntos.
 - **Evidencia:** `out/fase1_v2_placebo/{placebo_per_seed.csv,placebo_draws.csv,placebo_summary.csv,placebo_summary.json}`, `src/fase1_v2_placebo.py`, `tests/test_fase1_v2_placebo.py`; suite completa 103 tests OK.
+
+### Enmienda 15 - 2026-12-30: protocolo de tau local por presupuesto de FA/h
+
+Se implemento `src/fase1_tau_protocol.py` para cerrar la regla operativa de umbral sin volver a usar `final_test`. El script **no carga `final_test` ni los bloques `test`/`ood_*` v1** (estos no se recapturaron con suscripciones benignas y no son comparables). Los unicos bloques benignos v2 usados son `cal_near` (1024 ventanas, 1.543 h), `cal_shift` (1024, 2.018 h) y `cal_mix` (2048, 3.561 h); `train`/`val` se usan solo para entrenar el AE y ajustar el scaler.
+
+**Regla operativa:** para cada perfil/sitio, elegir tau SOLO con su bloque benigno de calibracion y un presupuesto predeclarado de falsas alarmas/hora; no usar p95 por defecto como si garantizara una tasa. El umbral es tie-aware: permite como maximo `floor(target_fa_per_hour * horas_calibracion)` falsas alarmas en calibracion. Se reportan presupuesto (0.1, 0.5, 1.0 y 2.0 FA/h), tau, FPR de ventana y FA/h realizado; el presupuesto primario es **1 FA/h**. Para validacion independiente queda preparado `--external-csv RUTA` (bloque benigno nuevo, mismas features, `label=0`); no se ejecuto sobre `final_test`.
+
+**Resultado primario (1 FA/h, media de 3 semillas; in-sample = mismo bloque que calibra; cross-profile = bloque opuesto):**
+
+| Calibracion | Metodo | Tau medio | FA/h en cal_near | FA/h en cal_shift |
+|---|---|---:|---:|---:|
+| `cal_near` | AE12 | 0.134 | 0.65 (in-sample) | **499.2 (cross-profile)** |
+| `cal_near` | AE11 | 0.105 | 0.65 (in-sample) | **488.2 (cross-profile)** |
+| `cal_near` | `max|z|` 12 | 3.155 | 0.00 (in-sample) | **507.5 (cross-profile)** |
+| `cal_shift` | AE12 | 105.07 | 0.00 (cross-profile) | 0.99 (in-sample) |
+| `cal_shift` | AE11 | 179.41 | 0.00 (cross-profile) | 0.99 (in-sample) |
+| `cal_shift` | `max|z|` 12 | 68.38 | 0.00 (cross-profile) | 0.99 (in-sample) |
+| `cal_mix` | AE12 | 102.65 | 0.00 | 1.49 |
+| `cal_mix` | AE11 | 178.69 | 0.00 | 1.49 |
+| `cal_mix` | `max|z|` 12 | 68.32 | 0.00 | 1.49 |
+
+- **Lectura 1 (la calibracion local no es opcional):** un tau calibrado en `cal_near` con presupuesto 1 FA/h se dispara a ~490-508 FA/h al pasar a `cal_shift`. La deriva benigna cambia la escala del score; el umbral de un perfil no se puede reutilizar en otro. El tau de `cal_shift` es conservador en `cal_near` (0 FA/h), como era de esperar.
+- **Lectura 2 (presupuesto agregado vs. por perfil):** `cal_mix` a 1 FA/h produce 0 FA en `cal_near` y 3 en `cal_shift` (1.49 FA/h en ese bloque; 0.84 FA/h agregado en 3.561 h). Cumple el presupuesto agregado de calibracion, pero no garantiza <=1 FA/h en cada perfil: si el despliegue es por sitio/perfil, hay que calibrar y reportar por separado.
+- **Lectura 3 (limite de exposicion):** a 1 FA/h, `cal_mix` (3.561 h) solo permite 3 falsas alarmas; para estimar una tasa con ~10 alarmas esperadas harian falta >=10 h por sitio (100 h para 0.1 FA/h). Todos los bloques actuales tienen `calibration_length_adequate = false`; los tau son preeliminares y demuestran el protocolo, no una garantia de despliegue. El umbral p95 no se reporta como FA/h.
+- **Estado:** protocolo de tau cerrado en su parte metodologica; validacion independiente pendiente con `--external-csv` sobre un bloque benigno nuevo y, despues, recall de ataques a tau fijo. **No se toco `final_test`**; Puertas 1 y 2 siguen activas y no se afirma superioridad del AE.
+- **Evidencia:** `out/fase1_tau_protocol/{tau_eval_per_seed.csv,tau_eval_summary.csv,tau_primary_1fa_h.csv,tau_thresholds_per_seed.csv,tau_protocol_summary.json}`, `src/fase1_tau_protocol.py`, `tests/test_fase1_tau_protocol.py`.
+

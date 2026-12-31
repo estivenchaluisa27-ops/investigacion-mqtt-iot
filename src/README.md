@@ -517,3 +517,21 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   los tres dentro de 0.45-0.55. No hay evidencia de fuga de etiqueta. El AUC
   por sorteo es ancho por heterogeneidad de clientes benignos, no por fuga.
   Evidencia `out/fase1_v2_placebo/*`, Enmienda 14.
+
+### Protocolo de tau local por FA/h
+
+- `src/fase1_tau_protocol.py`: calibra tau solo con `cal_near` (1024
+  ventanas, 1.543 h), `cal_shift` (1024, 2.018 h) o `cal_mix` (2048,
+  3.561 h), para presupuestos 0.1/0.5/1.0/2.0 FA/h; no carga `final_test`
+  ni `test`/`ood_*` v1. `--external-csv` queda listo para un bloque benigno
+  independiente.
+- A 1 FA/h: tau `cal_near` AE12 0.134 / AE11 0.105 / max|z| 3.155;
+  in-sample 0.65/0.65/0 FA/h, pero en `cal_shift` cross-profile
+  499.2/488.2/507.5 FA/h. Tau `cal_shift` AE12 105.07 / AE11 179.41 /
+  max|z| 68.38 con 0.99 FA/h in-sample y 0 en near. Tau `cal_mix`
+  AE12 102.65 / AE11 178.69 / max|z| 68.32 con 0 FA/h en near y 1.49 en
+  shift (0.84 agregado).
+- Limite: 3.561 h solo permiten 3 FA a 1 FA/h; para ~10 alarmas esperadas
+  hacen falta >=10 h por sitio (100 h para 0.1 FA/h). Los tau actuales son
+  preeliminares. Evidencia `out/fase1_tau_protocol/*`, Enmienda 15.
+
