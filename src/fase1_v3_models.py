@@ -1,0 +1,142 @@
+"""Arquitecturas candidatas v3 preregistradas en la Enmienda 20.
+
+El modulo solo construye los modelos de inferencia. El entrenamiento, el
+early stopping y la calibracion de tau se implementan en el script de
+entrenamiento cuando se apruebe la fase; el spike TFLM usa estos mismos
+constructores para verificar conversion y ops antes de entrenar.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+
+FEATURE_DIM = 12
+SEQ_LEN = 5
+SEEDS = (42, 43, 44)
+CANDIDATES = ("dae", "vae", "conv1d", "gru")
+
+CANDIDATE_SPECS: dict[str, dict[str, Any]] = {
+    "dae": {
+        "input_shape": (FEATURE_DIM,),
+        "output_shapes": ((FEATURE_DIM,),),
+        "training_input": "12 features estandarizadas; ruido gaussiano sigma=0.05",
+        "score": "MSE de reconstruccion sobre entrada limpia",
+    },
+    "vae": {
+        "input_shape": (FEATURE_DIM,),
+        "output_shapes": ((FEATURE_DIM,), (8,), (8,)),
+        "training_input": "12 features estandarizadas; muestreo reparametrizado",
+        "score": "ELBO negativo con z=mu (primario); MSE de reconstruccion (sensibilidad)",
+    },
+    "conv1d": {
+        "input_shape": (SEQ_LEN, FEATURE_DIM),
+        "output_shapes": ((SEQ_LEN, FEATURE_DIM),),
+        "training_input": "secuencia 5x12 de subventanas de 10 mensajes",
+        "score": "MSE de reconstruccion medio sobre 5x12",
+    },
+    "gru": {
+        "input_shape": (SEQ_LEN, FEATURE_DIM),
+        "output_shapes": ((SEQ_LEN, FEATURE_DIM),),
+        "training_input": "secuencia 5x12 de subventanas de 10 mensajes",
+        "score": "MSE de reconstruccion medio sobre 5x12",
+        "note": "referencia PC; solo desplegable si conversion INT8 y ops TFLM lo permiten",
+    },
+}
+
+
+def _keras_layers_model():
+    import keras
+
+    return keras
+
+
+def build_dae(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
+    """AE denoising denso 12->32->16->8->16->32->12 (salida lineal)."""
+    keras = _keras_layers_model()
+    dim = input_shape[0]
+    inp = keras.Input(shape=input_shape, name="input")
+    x = keras.layers.Dense(32, activation="relu")(inp)
+    x = keras.layers.Dense(16, activation="relu")(x)
+    x = keras.layers.Dense(8, activation="relu")(x)
+    x = keras.layers.Dense(16, activation="relu")(x)
+    x = keras.layers.Dense(32, activation="relu")(x)
+    out = keras.layers.Dense(dim, activation="linear", name="recon")(x)
+    return keras.Model(inp, out, name="ae_mqtt_dae")
+
+
+def build_vae_inference(input_shape: tuple[int, ...] = (FEATURE_DIM,)):
+    """VAE de inferencia: decoder usa z=mu y devuelve [recon, mu, logvar]."""
+    keras = _keras_layers_model()
+    dim = input_shape[0]
+    inp = keras.Input(shape=input_shape, name="input")
+    x = keras.layers.Dense(32, activation="relu")(inp)
+    x = keras.layers.Dense(16, activation="relu")(x)
+    mu = keras.layers.Dense(8, name="mu")(x)
+    logvar = keras.layers.Dense(8, name="logvar")(x)
+    h = keras.layers.Dense(16, activation="relu")(mu)
+    h = keras.layers.Dense(32, activation="relu")(h)
+    recon = keras.layers.Dense(dim, activation="linear", name="recon")(h)
+    return keras.Model(inp, [recon, mu, logvar], name="ae_mqtt_vae_inference")
+
+
+def build_conv1d_ae(input_shape: tuple[int, int] = (SEQ_LEN, FEATURE_DIM),
+                    batch_size: int | None = None):
+    """AE de convoluciones 1D sobre la secuencia 5x12.
+
+    `batch_size=1` construye la variante de inferencia con lote fijo; es
+    necesaria para que TFLite genere un grafo CONV_2D/RESHAPE sin ops
+    dinamicas que TFLM no soporta. El modelo de entrenamiento usa lote
+    dinamico (`batch_size=None`) y comparte arquitectura y pesos.
+    """
+    keras = _keras_layers_model()
+    steps, channels = input_shape
+    inp = (keras.Input(batch_shape=(batch_size, steps, channels), name="input")
+           if batch_size is not None
+           else keras.Input(shape=input_shape, name="input"))
+    x = keras.layers.Conv1D(32, 3, padding="same", activation="relu")(inp)
+    x = keras.layers.Conv1D(16, 3, padding="same", activation="relu")(x)
+    x = keras.layers.Dense(8, activation="relu")(x)
+    x = keras.layers.Dense(16, activation="relu")(x)
+    x = keras.layers.Conv1D(32, 3, padding="same", activation="relu")(x)
+    out = keras.layers.Conv1D(channels, 3, padding="same",
+                              activation="linear", name="recon")(x)
+    assert steps == SEQ_LEN
+    return keras.Model(inp, out, name="ae_mqtt_conv1d")
+
+
+def build_gru_ae(input_shape: tuple[int, int] = (SEQ_LEN, FEATURE_DIM)):
+    """AE GRU sobre la secuencia 5x12 (referencia PC, no TinyML por defecto)."""
+    keras = _keras_layers_model()
+    steps, channels = input_shape
+    inp = keras.Input(shape=input_shape, name="input")
+    x = keras.layers.GRU(32, return_sequences=False)(inp)
+    x = keras.layers.RepeatVector(steps)(x)
+    x = keras.layers.GRU(32, return_sequences=True)(x)
+    out = keras.layers.Dense(channels, activation="linear", name="recon")(x)
+    return keras.Model(inp, out, name="ae_mqtt_gru")
+
+
+def build_candidate(name: str, batch_size: int | None = None):
+    """Construye el modelo de inferencia de un candidato preregistrado."""
+    if name == "conv1d":
+        return build_conv1d_ae(CANDIDATE_SPECS[name]["input_shape"],
+                               batch_size=batch_size)
+    builders = {
+        "dae": build_dae,
+        "vae": build_vae_inference,
+        "gru": build_gru_ae,
+    }
+    if name not in builders:
+        raise ValueError(f"candidato desconocido: {name!r}")
+    if batch_size is not None:
+        raise ValueError("batch_size fijo solo esta definido para conv1d")
+    return builders[name](CANDIDATE_SPECS[name]["input_shape"])
+
+
+def tile_sequence(X: np.ndarray, steps: int = SEQ_LEN) -> np.ndarray:
+    """Convierte (N,12) en (N,steps,12) por repeticion (solo spike TFLM)."""
+    arr = np.asarray(X, dtype=np.float32)
+    if arr.ndim != 2 or arr.shape[1] != FEATURE_DIM:
+        raise ValueError(f"se esperaba (N, {FEATURE_DIM}), llego {arr.shape}")
+    return np.repeat(arr[:, None, :], steps, axis=1)

@@ -1,0 +1,279 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798723244.247394   19424 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798723247.297602   19424 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmp_fr9xlrh'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 12), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(None, 12), dtype=tf.float32, name=None)
+Captures:
+  2478303224720: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303221840: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303225680: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303225104: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303227024: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303226832: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303225872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303226256: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303227408: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303226640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303224912: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303226064: TensorSpec(shape=(), dtype=tf.resource, name=None)
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmpl080fna6'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 12), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(None, 12), dtype=tf.float32, name=None)
+Captures:
+  2478303224720: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303221840: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303225680: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303225104: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303227024: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303226832: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303225872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303226256: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303227408: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303226640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303224912: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303226064: TensorSpec(shape=(), dtype=tf.resource, name=None)
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\convert.py:960: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmpkoih60dx'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 12), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(None, 12), dtype=tf.float32, name=None)
+Captures:
+  2478340872464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340871888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340870736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340871504: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340872656: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340873424: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303229136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303231632: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303231248: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303227984: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340874768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340873232: TensorSpec(shape=(), dtype=tf.resource, name=None)
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmpre4f9v_7'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 12), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(None, 12), dtype=tf.float32, name=None)
+Captures:
+  2478340872464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340871888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340870736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340871504: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340872656: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340873424: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303229136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303231632: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303231248: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478303227984: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340874768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340873232: TensorSpec(shape=(), dtype=tf.resource, name=None)
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\convert.py:960: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmp7baj_i5m'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 12), dtype=tf.float32, name='input')
+Output Type:
+  List[TensorSpec(shape=(None, 12), dtype=tf.float32, name=None), TensorSpec(shape=(None, 8), dtype=tf.float32, name=None), TensorSpec(shape=(None, 8), dtype=tf.float32, name=None)]
+Captures:
+  2478340874960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340875728: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340876496: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340867664: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340876880: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340876688: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877840: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877456: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877648: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340875152: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877264: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877072: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340878032: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340875536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmps_5u4ynk'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 12), dtype=tf.float32, name='input')
+Output Type:
+  List[TensorSpec(shape=(None, 12), dtype=tf.float32, name=None), TensorSpec(shape=(None, 8), dtype=tf.float32, name=None), TensorSpec(shape=(None, 8), dtype=tf.float32, name=None)]
+Captures:
+  2478340874960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340875728: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340876496: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340867664: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340876880: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340876688: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877840: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877456: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877648: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340875152: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877264: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340877072: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340878032: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340875536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\convert.py:960: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmpuwqqvhn2'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(1, 5, 12), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(1, 5, 12), dtype=tf.float32, name=None)
+Captures:
+  2478340881104: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340882256: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340880912: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340882064: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351844944: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351843792: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845328: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845712: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845520: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351846096: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845904: TensorSpec(shape=(), dtype=tf.resource, name=None)
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmphvqeocz1'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(1, 5, 12), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(1, 5, 12), dtype=tf.float32, name=None)
+Captures:
+  2478340881104: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340882256: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340880912: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340882064: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351844944: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351843792: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845328: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845712: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845520: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351846096: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351845904: TensorSpec(shape=(), dtype=tf.resource, name=None)
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\convert.py:960: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmpoizpg59l'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 5, 12), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(None, 5, 12), dtype=tf.float32, name=None)
+Captures:
+  2478351849360: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340881872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351848400: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351848784: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351849744: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351849936: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351851280: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351848976: TensorSpec(shape=(), dtype=tf.resource, name=None)
+E0000 00:00:1798723253.297550    2440 node_def_util.cc:684] NodeDef mentions attribute Truncate which is not in the op definition: Op<name=Identity; signature=input:T -> output:T; attr=T:type> This may be expected if your graph generating binary is newer  than this binary. Unknown attributes will be ignored. NodeDef: {{node unnamed}}
+loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_8186"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): error: 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass
+loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_8186"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): error: failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %20 = "tf.TensorListReserve"(%18, %19) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>
+error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False
+WARNING:absl:SavedModel conversion failed. Fallback to freezing Keras model: <unknown>:0: error: loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_8186"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass
+<unknown>:0: note: loc(callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"])): called from
+<unknown>:0: note: loc(fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]): called from
+<unknown>:0: error: loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_8186"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %20 = "tf.TensorListReserve"(%18, %19) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>
+<unknown>:0: note: loc(callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"])): called from
+<unknown>:0: note: loc(fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]): called from
+<unknown>:0: error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False
+<unknown>:0: error: loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_8186"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass
+<unknown>:0: note: loc(callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"])): called from
+<unknown>:0: note: loc(fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]): called from
+<unknown>:0: error: loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_8186"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %20 = "tf.TensorListReserve"(%18, %19) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>
+<unknown>:0: note: loc(callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_8229"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"])): called from
+<unknown>:0: note: loc(fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]): called from
+<unknown>:0: error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False
+
+loc(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1"]): error: 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass
+loc(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1"]): error: failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %25 = "tf.TensorListReserve"(%23, %24) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>
+error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmpp0mcrp7x'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 5, 12), dtype=tf.float32, name='input')
+Output Type:
+  TensorSpec(shape=(None, 5, 12), dtype=tf.float32, name=None)
+Captures:
+  2478351849360: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478340881872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351848400: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351848784: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351849744: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351849936: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351851280: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  2478351848976: TensorSpec(shape=(), dtype=tf.resource, name=None)
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\convert.py:960: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_11165"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): error: 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass
+loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_11165"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): error: failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %20 = "tf.TensorListReserve"(%18, %19) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>
+error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False
+WARNING:absl:SavedModel conversion failed. Fallback to freezing Keras model: <unknown>:0: error: loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_11165"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass
+<unknown>:0: note: loc(callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"])): called from
+<unknown>:0: note: loc(fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]): called from
+<unknown>:0: error: loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_11165"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %20 = "tf.TensorListReserve"(%18, %19) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>
+<unknown>:0: note: loc(callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"])): called from
+<unknown>:0: note: loc(fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]): called from
+<unknown>:0: error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False
+<unknown>:0: error: loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_11165"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass
+<unknown>:0: note: loc(callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"])): called from
+<unknown>:0: note: loc(fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]): called from
+<unknown>:0: error: loc(callsite(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1@__inference_function_11165"] at callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]))): failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %20 = "tf.TensorListReserve"(%18, %19) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>
+<unknown>:0: note: loc(callsite(fused["StatefulPartitionedCall:", "StatefulPartitionedCall@__inference_signature_wrapper_11208"] at fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"])): called from
+<unknown>:0: note: loc(fused["StatefulPartitionedCall:", "StatefulPartitionedCall_1"]): called from
+<unknown>:0: error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False
+
+loc(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1"]): error: 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass
+loc(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1"]): error: failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %25 = "tf.TensorListReserve"(%23, %24) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>
+error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False
+       model  fp32_ok  fp32_bytes  int8_ok  int8_bytes                             ops missing_ops  tflm_deployable                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       error
+ae12_control     True     10552.0     True      6192.0                 FULLY_CONNECTED                         True                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+         dae     True     10556.0     True      6192.0                 FULLY_CONNECTED                         True                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+         vae     True     11520.0     True      6904.0                 FULLY_CONNECTED                         True                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+      conv1d     True     26844.0     True     13128.0 CONV_2D,FULLY_CONNECTED,RESHAPE                         True                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+         gru    False         NaN    False         NaN                                                        False ConverterError: <unknown>:0: error: loc(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1"]): 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass\n<unknown>:0: error: loc(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1"]): failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %25 = "tf.TensorListReserve"(%23, %24) {device = ""} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>\n<unknown>:0: error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\n converter._experimental_lower_tensor_list_ops = False\n<unknown>:0: error: loc(fused["TensorListReserve:", "ae_mqtt_gru/gru/TensorArrayV2_1"]): 'tf.TensorListReserve' op requires element_shape to
+summary: C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\out\fase1_v3_tflm_spike\spike_summary.json

@@ -594,3 +594,30 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   1 y 2 activas; `final_test` intacto. Evidencia
   `out/fase1_v2_attack_val3_eval/*`, Enmienda 19.
 
+### Candidatos AE v3 y spike de conversion TFLM (Enmienda 20)
+
+- `src/fase1_v3_models.py`: constructores preregistrados `dae` (`12->32->16->8->16->32->12`),
+  `vae` (encoder con `mu`/`logvar`, decoder desde `mu`), `conv1d` (AE
+  convolucional sobre secuencia `5x12`; admite `batch_size=1` solo para la
+  variante de conversion) y `gru` (AE GRU `5x12`, referencia PC). No entrena
+  ni calibra: las especificaciones congeladas viven en `CANDIDATE_SPECS` y
+  `SEEDS=(42,43,44)`.
+- `src/fase1_v3_tflm_spike.py` convierte los modelos **sin entrenar** a
+  TFLite FP32/INT8, inspecciona ops contra
+  `firmware/managed_components/espressif__esp-tflite-micro/.../micro_ops.h` y
+  guarda `out/fase1_v3_tflm_spike/spike_summary.json`. Resultado (TF 2.22.1 /
+  Keras 3.16.0, 512 vectores benignos): `ae12_control` 6192 B INT8
+  `FULLY_CONNECTED`; `dae` 6192 B `FULLY_CONNECTED`; `vae` 6904 B
+  `FULLY_CONNECTED` con 3 salidas `[8,12,8]`; `conv1d` 13128 B
+  `CONV_2D/FULLY_CONNECTED/RESHAPE` con lote fijo 1; `gru` falla la conversion
+  (`TensorListReserve`) y queda **PC-only**.
+- Riesgos abiertos (no bloquean el spike): fijar orden/semantica de las 3
+  salidas del VAE con vector dorado; copiar pesos del Conv1D dinamico al de
+  lote fijo y verificar paridad; construir el control de AE denso sobre 60
+  celdas; medir arena/latencia en ESP32-S3. Los tamanos del spike son
+  estructurales de modelos sin entrenar, no resultados de deteccion.
+- Pruebas: `tests/test_fase1_v3_tflm_spike.py` (9 tests). Evidencia:
+  `out/fase1_v3_tflm_spike/*`, `out/fase1_v3_tflm_spike_run.log`,
+  `docs/FASE1_PROTOCOLO.md` Enmienda 20. **No hay modelos entrenados ni
+  evaluados; Puertas 1 y 2 activas; `final_test` intacto; `MQTTset` excluido.**
+

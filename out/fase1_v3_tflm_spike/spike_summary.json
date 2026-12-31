@@ -1,0 +1,467 @@
+{
+  "timestamp_utc": "2026-12-31T13:20:54.634755+00:00",
+  "tensorflow": "2.22.1",
+  "keras": "3.16.0",
+  "train_csv": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v2_capture\\train\\windows_stride50.csv",
+  "train_windows": 3200,
+  "representative_n": 512,
+  "tflm_ops_header": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\firmware\\managed_components\\espressif__esp-tflite-micro\\tensorflow\\lite\\micro\\kernels\\micro_ops.h",
+  "tflm_ops_available": [
+    "ABS",
+    "ADD",
+    "ADD_N",
+    "ARG_MAX",
+    "ARG_MIN",
+    "ASSIGN_VARIABLE",
+    "AVERAGE_POOL_2D",
+    "BASIC_CLASSIFIER",
+    "BATCH_MATMUL",
+    "BATCH_TO_SPACE_ND",
+    "BROADCAST_ARGS",
+    "BROADCAST_TO",
+    "CALL_ONCE",
+    "CAST",
+    "CEIL",
+    "CIRCULAR_BUFFER",
+    "CONCATENATION",
+    "CONV_2D",
+    "COS",
+    "CUMSUM",
+    "DECODE",
+    "DELAY",
+    "DEPTHWISE_CONV_2D",
+    "DEPTH_TO_SPACE",
+    "DEQUANTIZE",
+    "DIV",
+    "DYNAMIC_UPDATE_SLICE",
+    "ELU",
+    "EMBEDDING_LOOKUP",
+    "ENERGY",
+    "EQUAL",
+    "ETHOSU",
+    "EXP",
+    "EXPAND_DIMS",
+    "FFT_AUTO_SCALE",
+    "FILL",
+    "FILTER_BANK",
+    "FILTER_BANK_LOG",
+    "FILTER_BANK_SPECTRAL_SUBTRACTION",
+    "FILTER_BANK_SQUARE_ROOT",
+    "FLOOR",
+    "FLOOR_DIV",
+    "FLOOR_MOD",
+    "FRAMER",
+    "FULLY_CONNECTED",
+    "GATHER",
+    "GATHER_ND",
+    "GREATER",
+    "GREATER_EQUAL",
+    "HARD_SWISH",
+    "IF",
+    "IRFFT",
+    "IRFFT_FLOAT",
+    "IRFFT_INT16",
+    "IRFFT_INT32",
+    "L2_NORMALIZATION",
+    "L2_POOL_2D",
+    "LEAKY_RELU",
+    "LESS",
+    "LESS_EQUAL",
+    "LOG",
+    "LOGICAL_AND",
+    "LOGICAL_NOT",
+    "LOGICAL_OR",
+    "LOGISTIC",
+    "LOG_SOFTMAX",
+    "MAXIMUM",
+    "MAX_POOL_2D",
+    "MEAN",
+    "MINIMUM",
+    "MIRROR_PAD",
+    "MUL",
+    "NEG",
+    "NOT_EQUAL",
+    "OVERLAP_ADD",
+    "PACK",
+    "PAD",
+    "PADV2",
+    "PCAN",
+    "PRELU",
+    "QUANTIZE",
+    "READ_VARIABLE",
+    "REDUCE_ALL",
+    "REDUCE_MAX",
+    "REDUCE_MIN",
+    "RELU",
+    "RELU6",
+    "RESHAPE",
+    "RESIZE_BILINEAR",
+    "RESIZE_NEAREST_NEIGHBOR",
+    "REVERSE_V2",
+    "RFFT",
+    "RFFT_FLOAT",
+    "RFFT_INT16",
+    "RFFT_INT32",
+    "ROUND",
+    "RSQRT",
+    "SELECT_V2",
+    "SHAPE",
+    "SIN",
+    "SLICE",
+    "SOFTMAX",
+    "SPACE_TO_BATCH_ND",
+    "SPACE_TO_DEPTH",
+    "SPLIT",
+    "SPLIT_V",
+    "SQRT",
+    "SQUARE",
+    "SQUARED_DIFFERENCE",
+    "SQUEEZE",
+    "STACKER",
+    "STRIDED_SLICE",
+    "SUB",
+    "SUM",
+    "SVDF",
+    "TANH",
+    "TRANSPOSE",
+    "TRANSPOSE_CONV",
+    "UNIDIRECTIONAL_SEQUENCE_LSTM",
+    "UNPACK",
+    "VAR_HANDLE",
+    "WHILE",
+    "WINDOW",
+    "ZEROS_LIKE"
+  ],
+  "models": {
+    "ae12_control": {
+      "name": "ae12_control",
+      "input_shape": [
+        12
+      ],
+      "output_shapes": [
+        [
+          12
+        ]
+      ],
+      "conversion_batch": null,
+      "keras_output_shapes": [
+        [
+          12
+        ]
+      ],
+      "params": 2164,
+      "representative_vectors": 512,
+      "representative_shape": [
+        12
+      ],
+      "fp32_ok": true,
+      "int8_ok": true,
+      "fp32_bytes": 10552,
+      "int8_bytes": 6192,
+      "ops": [
+        "FULLY_CONNECTED"
+      ],
+      "missing_tflm_ops": [],
+      "tflm_ops_supported": true,
+      "tflm_deployable": true,
+      "error_fp32": null,
+      "error_int8": null,
+      "input": {
+        "name": "serving_default_input:0",
+        "shape": [
+          1,
+          12
+        ],
+        "dtype": "<class 'numpy.int8'>",
+        "quantization": [
+          0.019450033083558083,
+          -12
+        ]
+      },
+      "outputs": [
+        {
+          "name": "StatefulPartitionedCall_1:0",
+          "shape": [
+            1,
+            12
+          ],
+          "dtype": "<class 'numpy.int8'>",
+          "quantization": [
+            0.002398793352767825,
+            41
+          ]
+        }
+      ]
+    },
+    "dae": {
+      "name": "dae",
+      "input_shape": [
+        12
+      ],
+      "output_shapes": [
+        [
+          12
+        ]
+      ],
+      "conversion_batch": null,
+      "keras_output_shapes": [
+        [
+          12
+        ]
+      ],
+      "params": 2164,
+      "representative_vectors": 512,
+      "representative_shape": [
+        12
+      ],
+      "fp32_ok": true,
+      "int8_ok": true,
+      "fp32_bytes": 10556,
+      "int8_bytes": 6192,
+      "ops": [
+        "FULLY_CONNECTED"
+      ],
+      "missing_tflm_ops": [],
+      "tflm_ops_supported": true,
+      "tflm_deployable": true,
+      "error_fp32": null,
+      "error_int8": null,
+      "input": {
+        "name": "serving_default_input:0",
+        "shape": [
+          1,
+          12
+        ],
+        "dtype": "<class 'numpy.int8'>",
+        "quantization": [
+          0.019450033083558083,
+          -12
+        ]
+      },
+      "outputs": [
+        {
+          "name": "StatefulPartitionedCall_1:0",
+          "shape": [
+            1,
+            12
+          ],
+          "dtype": "<class 'numpy.int8'>",
+          "quantization": [
+            0.003889214713126421,
+            40
+          ]
+        }
+      ]
+    },
+    "vae": {
+      "name": "vae",
+      "input_shape": [
+        12
+      ],
+      "output_shapes": [
+        [
+          12
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ]
+      ],
+      "conversion_batch": null,
+      "keras_output_shapes": [
+        [
+          12
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ]
+      ],
+      "params": 2300,
+      "representative_vectors": 512,
+      "representative_shape": [
+        12
+      ],
+      "fp32_ok": true,
+      "int8_ok": true,
+      "fp32_bytes": 11520,
+      "int8_bytes": 6904,
+      "ops": [
+        "FULLY_CONNECTED"
+      ],
+      "missing_tflm_ops": [],
+      "tflm_ops_supported": true,
+      "tflm_deployable": true,
+      "error_fp32": null,
+      "error_int8": null,
+      "input": {
+        "name": "serving_default_input:0",
+        "shape": [
+          1,
+          12
+        ],
+        "dtype": "<class 'numpy.int8'>",
+        "quantization": [
+          0.019450033083558083,
+          -12
+        ]
+      },
+      "outputs": [
+        {
+          "name": "StatefulPartitionedCall_1:1",
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "<class 'numpy.int8'>",
+          "quantization": [
+            0.013520248234272003,
+            -25
+          ]
+        },
+        {
+          "name": "StatefulPartitionedCall_1:0",
+          "shape": [
+            1,
+            12
+          ],
+          "dtype": "<class 'numpy.int8'>",
+          "quantization": [
+            0.0026996429078280926,
+            4
+          ]
+        },
+        {
+          "name": "StatefulPartitionedCall_1:2",
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "<class 'numpy.int8'>",
+          "quantization": [
+            0.012398047372698784,
+            -8
+          ]
+        }
+      ]
+    },
+    "conv1d": {
+      "name": "conv1d",
+      "input_shape": [
+        5,
+        12
+      ],
+      "output_shapes": [
+        [
+          5,
+          12
+        ]
+      ],
+      "conversion_batch": 1,
+      "keras_output_shapes": [
+        [
+          5,
+          12
+        ]
+      ],
+      "params": 5748,
+      "representative_vectors": 512,
+      "representative_shape": [
+        5,
+        12
+      ],
+      "fp32_ok": true,
+      "int8_ok": true,
+      "fp32_bytes": 26844,
+      "int8_bytes": 13128,
+      "ops": [
+        "CONV_2D",
+        "FULLY_CONNECTED",
+        "RESHAPE"
+      ],
+      "missing_tflm_ops": [],
+      "tflm_ops_supported": true,
+      "tflm_deployable": true,
+      "error_fp32": null,
+      "error_int8": null,
+      "input": {
+        "name": "serving_default_input:0",
+        "shape": [
+          1,
+          5,
+          12
+        ],
+        "dtype": "<class 'numpy.int8'>",
+        "quantization": [
+          0.019450033083558083,
+          -12
+        ]
+      },
+      "outputs": [
+        {
+          "name": "StatefulPartitionedCall_1:0",
+          "shape": [
+            1,
+            5,
+            12
+          ],
+          "dtype": "<class 'numpy.int8'>",
+          "quantization": [
+            0.005080340895801783,
+            17
+          ]
+        }
+      ]
+    },
+    "gru": {
+      "name": "gru",
+      "input_shape": [
+        5,
+        12
+      ],
+      "output_shapes": [
+        [
+          5,
+          12
+        ]
+      ],
+      "conversion_batch": null,
+      "keras_output_shapes": [
+        [
+          5,
+          12
+        ]
+      ],
+      "params": 11148,
+      "representative_vectors": 512,
+      "representative_shape": [
+        5,
+        12
+      ],
+      "fp32_ok": false,
+      "int8_ok": false,
+      "fp32_bytes": null,
+      "int8_bytes": null,
+      "ops": [],
+      "missing_tflm_ops": [],
+      "tflm_ops_supported": false,
+      "tflm_deployable": false,
+      "error_fp32": "ConverterError: <unknown>:0: error: loc(fused[\"TensorListReserve:\", \"ae_mqtt_gru/gru/TensorArrayV2_1\"]): 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass\n<unknown>:0: error: loc(fused[\"TensorListReserve:\", \"ae_mqtt_gru/gru/TensorArrayV2_1\"]): failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %25 = \"tf.TensorListReserve\"(%23, %24) {device = \"\"} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>\n<unknown>:0: error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\\n converter._experimental_lower_tensor_list_ops = False\n<unknown>:0: error: loc(fused[\"TensorListReserve:\", \"ae_mqtt_gru/gru/TensorArrayV2_1\"]): 'tf.TensorListReserve' op requires element_shape to",
+      "error_int8": "ConverterError: <unknown>:0: error: loc(fused[\"TensorListReserve:\", \"ae_mqtt_gru/gru/TensorArrayV2_1\"]): 'tf.TensorListReserve' op requires element_shape to be static during TF Lite transformation pass\n<unknown>:0: error: loc(fused[\"TensorListReserve:\", \"ae_mqtt_gru/gru/TensorArrayV2_1\"]): failed to legalize operation 'tf.TensorListReserve' that was explicitly marked illegal: %25 = \"tf.TensorListReserve\"(%23, %24) {device = \"\"} : (tensor<2xi32>, tensor<i32>) -> tensor<!tf_type.variant<tensor<?x32xf32>>>\n<unknown>:0: error: Lowering tensor list ops is failed. Please consider using Select TF ops and disabling `_experimental_lower_tensor_list_ops` flag in the TFLite converter object. For example, converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS, tf.lite.OpsSet.SELECT_TF_OPS]\\n converter._experimental_lower_tensor_list_ops = False\n<unknown>:0: error: loc(fused[\"TensorListReserve:\", \"ae_mqtt_gru/gru/TensorArrayV2_1\"]): 'tf.TensorListReserve' op requires element_shape to",
+      "input": null,
+      "outputs": []
+    }
+  },
+  "notes": [
+    "Modelos SIN ENTRENAR: el spike solo valida construccion, conversion y ops.",
+    "No mide accuracy, recall ni FA/h.",
+    "Las entradas secuenciales 5x12 se generan replicando el vector 12 a 5 pasos solo para fijar rangos de cuantizacion; no es una evaluacion temporal.",
+    "Conv1D se convierte con lote fijo=1 (forma de despliegue) para evitar ops dinamicas de TFLite que TFLM no soporta; el modelo de entrenamiento conserva lote dinamico.",
+    "tflm_deployable significa conversion INT8 OK y todas las ops presentes en micro_ops.h; no mide arena ni latencia en placa.",
+    "Las ops disponibles no garantizan el resolver del firmware: el firmware debe registrar exactamente las ops del modelo final."
+  ]
+}
