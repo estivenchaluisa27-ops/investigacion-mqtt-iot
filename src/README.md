@@ -565,3 +565,32 @@ seccion sustituyen a las del estado `pre-payloadlen-fix` (`95bac05`).
   quemado y no se reajusta. Evidencia
   `out/fase1_tau_protocol_val2_{near,shift}/*`, Enmienda 17.
 
+### Calibracion agregada y validacion val3 (Enmienda 18)
+
+- `--pool-val2-calibration` reutiliza `val2_*` (ya quemado) como calibracion:
+  `cal_near+val2_near` y `cal_shift+val2_shift` (128 clientes, 4224 ventanas,
+  6.3743 h y 9.3367 h; `calibration_length_adequate=false`). Umbrales
+  congelados antes de capturar `val3_near`/`val3_shift` (64x2450, semilla
+  20261230, prefijos wn/ws, 3200 ventanas, 4.7590 h y 6.9885 h; recovery 1.0,
+  paridad 0.0, 0 errores).
+- A 1 FA/h con tau congelado: **0 FA en las 3 semillas para AE12, AE11 y
+  `max|z|`** en ambos bloques (0.000 FA/h; cota superior Poisson 95 % 0.630 y
+  0.429 FA/h, ambas <1). Criterio <=1 FA/h: **cumple**. `val3_*` quemado; sin
+  reajuste. Evidencia `out/fase1_v2_capture/val3_{near,shift}/*`,
+  `out/fase1_tau_protocol_val3_{near,shift}/*`.
+
+### Validacion de ataque con tau congelado attack_val3 (Enmienda 19)
+
+- `src/fase1_v2_attack_val3_eval.py` evalua `attack_val3` (captura nueva
+  semilla 20261231: 3200 ventanas, 832 ataque L2/L1_sub, 2368 benignas,
+  3.6006 h; 156800/156800 pubs, 6208/6208 subs, 0 errores, paridad 0.0) con
+  los tau congelados de `out/fase1_tau_protocol_val3_near/` (perfil near
+  agregado, sin recalibrar), entrenando AE/scaler solo con train/val v2.
+- A 1 FA/h: FA/h AE12 0.000, AE11 0.093 (1 FA en semilla 44), `max|z|` 0.000;
+  recall global 6.65 / 10.10 / 14.18 %; L2 1.92 / 3.21 / 0.24 %; L1_sub 11.38
+  / 16.99 / 28.13 %. Bootstrap pareado global AE12-`max|z|` -7.53 pp
+  (IC95 -12.18 a -3.13), AE11-`max|z|` -4.09 pp (-8.05 a -0.32). Control
+  FA/h cumple; superioridad AE **no cumple**; `attack_val3` quemado; Puertas
+  1 y 2 activas; `final_test` intacto. Evidencia
+  `out/fase1_v2_attack_val3_eval/*`, Enmienda 19.
+

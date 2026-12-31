@@ -136,14 +136,26 @@ def _method_scores(parts: dict[str, pd.DataFrame], seed: int) -> dict[str, np.nd
     return out
 
 
+def pool_calibration(cal_df: pd.DataFrame, extra_df: pd.DataFrame) -> pd.DataFrame:
+    """Concatena un bloque de calibracion con un holdout benigno ya quemado."""
+    if "label" in extra_df.columns and int((extra_df["label"] != 0).any()) > 0:
+        raise ValueError("el bloque extra de calibracion debe ser benigno (label=0)")
+    return pd.concat([cal_df, extra_df], ignore_index=True)
+
+
 def run(seed_list=SEEDS, targets=TARGETS_FA_PER_HOUR, out_dir: Path = OUT,
         external_csv: Path | None = None, calibration_method: str = "point",
-        bootstrap_alpha: float = 0.95, bootstrap_resamples: int = 400) -> dict:
+        bootstrap_alpha: float = 0.95, bootstrap_resamples: int = 400,
+        pool_val2_calibration: bool = False) -> dict:
     if calibration_method not in {"point", "cluster_bootstrap"}:
         raise ValueError(f"calibration_method invalido: {calibration_method!r}")
     out_dir.mkdir(parents=True, exist_ok=True)
     names = ["train", "val", "cal_near", "cal_shift"]
     parts = {n: pd.read_csv(DEFAULT_OUT / n / "windows_stride50.csv") for n in names}
+    if pool_val2_calibration:
+        for profile in ("near", "shift"):
+            extra = pd.read_csv(DEFAULT_OUT / f"val2_{profile}" / "windows_stride50.csv")
+            parts[f"cal_{profile}"] = pool_calibration(parts[f"cal_{profile}"], extra)
     eval_blocks = ["cal_near", "cal_shift"]
     if external_csv is not None:
         ext = pd.read_csv(external_csv)
@@ -256,6 +268,7 @@ def run(seed_list=SEEDS, targets=TARGETS_FA_PER_HOUR, out_dir: Path = OUT,
         "calibration_method": calibration_method,
         "bootstrap_alpha": bootstrap_alpha,
         "bootstrap_resamples": bootstrap_resamples,
+        "pool_val2_calibration": bool(pool_val2_calibration),
         "block_hours": hours,
         "block_windows": {n: int(len(parts[n])) for n in parts},
         "note": ("tau se elige solo con cal_source. cal_near/cal_shift evaluados con "
@@ -286,11 +299,14 @@ def main() -> None:
                          "cuantil bootstrap por cliente")
     ap.add_argument("--bootstrap-alpha", type=float, default=0.95)
     ap.add_argument("--bootstrap-resamples", type=int, default=400)
+    ap.add_argument("--pool-val2-calibration", action="store_true",
+                    help="calibra con cal_* + val2_* (val2 ya quemado como validacion)")
     args = ap.parse_args()
     print(json.dumps(run(out_dir=args.out_dir, external_csv=args.external_csv,
                           calibration_method=args.calibration_method,
                           bootstrap_alpha=args.bootstrap_alpha,
-                          bootstrap_resamples=args.bootstrap_resamples),
+                          bootstrap_resamples=args.bootstrap_resamples,
+                          pool_val2_calibration=args.pool_val2_calibration),
                      indent=2, ensure_ascii=False))
 
 

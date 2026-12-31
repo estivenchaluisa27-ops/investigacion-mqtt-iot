@@ -364,3 +364,62 @@ Validacion con `--external-csv` (sin reentrenar el umbral ni usar `final_test`),
 
 - **Resultado (captura y evaluacion completadas):** `val2_near` 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas, 4.8309 h; `val2_shift` 156800/156800, 6208/6208, 3200 ventanas, 7.3190 h; recovery 1.0, 0 errores, paridad 0.0, `capture_ok=true` en ambos. A 1 FA/h con umbral cluster bootstrap (media 3 semillas): en `val2_near` AE12 6.486 FA/h (7/67/20 FA; tau medio 0.1493), AE11 4.002 FA/h (11/43/4 FA; tau 0.1228), `max|z|` 0.207 FA/h (1/1/1 FA; tau 3.1548); en `val2_shift` AE12 0.638 FA/h (5/4/5 FA; tau 159.795), AE11 0.683 FA/h (5/5/5 FA; tau 301.207), `max|z|` 0.683 FA/h (5/5/5 FA; tau 91.741). **Criterio de exito (<=1.00 FA/h en ambos bloques emparejados): NO se cumple para AE12 ni AE11** (fallan en `val2_near`); `max|z|` si cumple en `val2` (0.207 y 0.683), pero el bloque near solo tiene 1 FA y no se evaluo recall ni superioridad. `val2_*` queda quemado como validacion; no se reajusta con estos datos. **Puertas 1 y 2 activas.**
 
+### Enmienda 18 - 2026-12-31: calibracion agregada con `val2` quemado y validacion `val3`
+
+**Motivo.** La Enmienda 17 fallo el criterio para AE12/AE11 en `val2_near` con solo 1.543 h (16 ventanas por cliente) de calibracion. Se prueba una unica intervencion controlada: **mas datos de calibracion por cliente, mismo metodo cluster bootstrap sin cambios**. No se cambia el estimador, el alpha, el numero de remuestras, el modelo ni las features.
+
+**Calibracion congelada (primaria).** Se reutilizan `val2_*` como datos de calibracion porque ya estaban quemados como validacion (no se usan para validar de nuevo). Con `--pool-val2-calibration`:
+- `cal_near` + `val2_near`: 128 clientes, 4224 ventanas, 6.3743 h (antes 64 clientes, 1024 ventanas, 1.543 h).
+- `cal_shift` + `val2_shift`: 128 clientes, 4224 ventanas, 9.3367 h (antes 64, 1024, 2.018 h).
+El umbral de cada perfil se calcula con `--calibration-method cluster_bootstrap --bootstrap-alpha 0.95 --bootstrap-resamples 400` (identico a la Enmienda 17) y se congela antes de capturar `val3`. Los bloques combinados siguen por debajo de 10 h para ~10 FA esperadas (`calibration_length_adequate=false`), asi que el resultado sera preliminar aunque cumpla.
+
+**Validacion preregistrada.** Captura nueva con generador v2, semilla 20261230, 64 clientes x 2450 publishes, prefijos nuevos `val3_near` = `wnNNN` y `val3_shift` = `wsNNN` (offsets de semilla 110/120). Se evalua el umbral congelado de `cal_near + val2_near` sobre `val3_near` y el de `cal_shift + val2_shift` sobre `val3_shift` con `--external-csv`. **Criterio de exito:** media de 3 semillas <= 1.00 FA/h en ambos bloques emparejados; se reportan FA absolutos por semilla, horas, tau y cuantil bootstrap. **No se reajusta** con `val3`; si falla, se documenta y `val3_*` queda quemado. No hay ataques en `val3`; no hay recall ni se afirma superioridad; `final_test` intacto y Puertas 1/2 activas.
+
+**Resultado (captura y evaluacion completadas el 2026-12-31).** `val3_near`: 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas, 0 errores, 0 desalineaciones, paridad 0.0, 386.361 s, **4.7590 h** de exposicion. `val3_shift`: 156800/156800 publishes, 6208/6208 subscribes, 3200 ventanas, 0 errores, 0 desalineaciones, paridad 0.0, 718.663 s, **6.9885 h**. `capture_ok=true` en ambos.
+
+Umbrales congelados (cluster bootstrap, `cal_source` agregado, 1 FA/h; semillas 42/43/44):
+- `cal_near+val2_near` -> `val3_near`: AE12 0.331950 / 0.521242 / 0.130901 (media 0.328031, sd 0.195200); AE11 0.183980 / 0.127966 / 0.194048 (media 0.168665, sd 0.035604); `max|z|` 3.886986 en las 3 (media 3.886986).
+- `cal_shift+val2_shift` -> `val3_shift`: AE12 155.194987 / 171.060975 / 174.962229 (media 167.072730, sd 10.469744); AE11 380.741561 / 216.037591 / 360.550327 (media 319.109826, sd 89.832264); `max|z|` 95.010029 en las 3 (media 95.010029).
+
+Resultado a 1 FA/h con el umbral congelado (media de 3 semillas):
+
+| Bloque | Metodo | FA totales (por semilla) | FA/h realizado | FPR ventana | Criterio <=1.00 FA/h |
+|---|---|---:|---:|---:|---|
+| `val3_near` | AE12 | 0 (0/0/0) | 0.000 | 0.000 % | cumple |
+| `val3_near` | AE11 | 0 (0/0/0) | 0.000 | 0.000 % | cumple |
+| `val3_near` | `max|z|` | 0 (0/0/0) | 0.000 | 0.000 % | cumple |
+| `val3_shift` | AE12 | 0 (0/0/0) | 0.000 | 0.000 % | cumple |
+| `val3_shift` | AE11 | 0 (0/0/0) | 0.000 | 0.000 % | cumple |
+| `val3_shift` | `max|z|` | 0 (0/0/0) | 0.000 | 0.000 % | cumple |
+
+**Lectura:** el criterio preregistrado **se cumple** en ambos bloques emparejados: 0 FA en las 3 semillas y en los 3 metodos. Con 0 eventos, la cota superior exacta de Poisson al 95 % es 2.996/4.759 = **0.630 FA/h** en `val3_near` y 2.996/6.9885 = **0.429 FA/h** en `val3_shift`, ambas por debajo de 1 FA/h; el punto estimado 0.000 no demuestra por si solo una tasa nula. La calibracion sigue siendo preliminar (`calibration_length_adequate=false`: 6.3743 h y 9.3367 h < 10 h). `val3_*` queda quemado como validacion; no se reajusta con estos datos. Evidencia: `out/fase1_v2_capture/val3_{near,shift}/*`, `out/fase1_tau_protocol_val3_{near,shift}/*`. **El resultado habilita el paso P2 (validacion de ataque con tau fijo), no afirma superioridad del AE; Puertas 1 y 2 siguen activas y `final_test` permanece intacto.**
+
+### Enmienda 19 - 2026-12-31: validacion de ataque con tau congelado (`attack_val3`)
+
+**Motivo.** La Enmienda 18 cerro el criterio benigno de 1 FA/h con umbral congelado. Corresponde medir el coste de deteccion a ese mismo tau, sin volver a calibrar con datos de ataque y sin tocar `final_test`.
+
+**Captura preregistrada (antes de capturar).** Se usa el mismo diseno escalonado `final_test` de `src/fase1_v2_capture.py` (`--final-test`) con **semilla nueva 20261231** y salida nueva `out/fase1_v2_attack_val3/` (el generador escribe en `out/fase1_v2_attack_val3/final_test/`). 64 dispositivos `ftNNN` x 2450 publishes: 32 permanecen benignos; 32 pasan de benignos a comprometidos tras 1200 publishes (16 `compromise_L2`, 16 `compromise_L1_sub`), con suscripciones benignas cada 25 publishes y las mismas reglas de topic/ACL. Se exige integridad: publishes >=0.999, subscribes >=0.99, 0 errores worker/tap, 0 desalineaciones, paridad de features 0.0; se reportan ventanas totales/ataque/benignas y estratos, incluidos los vacios. El bloque nuevo no se usa para entrenar modelos, elegir features ni ajustar umbrales; `attack_val3` queda quemado tras la evaluacion.
+
+**Evaluacion preregistrada.** Para cada semilla 42/43/44 y metodo (AE12, AE11, `max|z|_12`):
+1. Entrenar AE y ajustar scaler solo con `train`/`val` benignos v2, igual que el protocolo tau (no se incluye `attack_val3` ni `final_test`).
+2. Cargar el tau congelado de la Enmienda 18 para el perfil near: `out/fase1_tau_protocol_val3_near/tau_thresholds_per_seed.csv`, fila `cal_source=cal_near`, `target_fa_per_hour=1.0`. No se recalibra.
+3. Aplicar `score >= tau` sobre puntuaciones raw (sin CUSUM; el tau protocolo se definio sobre score raw). Reportar por semilla y media: recall global, recall `compromise_L2`, recall `compromise_L1_sub`, FA absolutas, horas benignas de exposicion, FA/h realizado y FPR de ventana.
+4. Metricas secundarias: delta pareado AE12-`max|z|` y AE11-`max|z|` por bootstrap de clientes (2000 remuestreos) en global, L2 y L1_sub, con IC95; se reportan aunque el IC excluya 0 en contra del AE.
+5. **Criterios:** (a) control de FA/h en el bloque de ataque: media de 3 semillas <=1.00 FA/h en ventanas benignas; (b) superioridad del AE: solo si AE12 o AE11 supera a `max|z|` en recall global por >=5 pp y el IC95 pareado de la diferencia excluye 0 en ese sentido, con (a) cumplido. Si no se cumple (b), Puertas 1 y 2 siguen activas y se reporta el resultado sin reajustar tau, modelo, features ni fusion con `attack_val3`. No se evalua CUSUM ni fusiones no predeclaradas en este bloque; `final_test` permanece intacto.
+
+**Resultado (captura y evaluacion completadas el 2026-12-31).** `attack_val3` (semilla 20261231, salida `out/fase1_v2_attack_val3/final_test/`): 156800/156800 publishes, 6208/6208 subscribes, **3200 ventanas** (2368 benignas, 832 ataque: 416 `compromise_L2`, 416 `compromise_L1_sub`), 3.6006 h benignas, 385.65 s, recovery 1.0, 0 errores worker/tap, 0 desalineaciones, paridad 0.0, `capture_ok=true`. Estratos de ataque: 2-5 = 32, 50 = 800, resto 0. Umbrales congelados usados (perfil near agregado): AE12 0.331950 / 0.521242 / 0.130901; AE11 0.183980 / 0.127966 / 0.194048; `max|z|` 3.886986 (semillas 42/43/44).
+
+Resultado a tau fijo (media de 3 semillas; detalle por semilla en `attack_eval_per_seed.csv`):
+
+| Metodo | Recall global | Recall L2 | Recall L1_sub | FA totales | FA/h | FPR ventana |
+|---|---:|---:|---:|---:|---:|---:|
+| AE12 | 6.65 % (sd 10.69) | 1.92 % | 11.38 % | 0 | 0.000 | 0.000 % |
+| AE11 | 10.10 % (sd 7.45) | 3.21 % | 16.99 % | 0.333 (1 en semilla 44) | 0.093 | 0.014 % |
+| `max|z|` 12 | 14.18 % | 0.24 % | 28.13 % | 0 | 0.000 | 0.000 % |
+
+Por semilla, recall global: AE12 0.72 / 0.24 / 18.99 %, AE11 2.16 / 16.95 / 11.18 %, `max|z|` 14.18 % en las tres. FA: AE12 0/0/0, AE11 0/0/1, `max|z|` 0/0/0.
+
+**Bootstrap pareado por cliente (2000 remuestreos, deteccion promediada sobre semillas):** global AE12-`max|z|` **-7.53 pp (IC95 -12.18 a -3.13)**; AE11-`max|z|` **-4.09 pp (-8.05 a -0.32)**. L2: AE12-`max|z|` +1.68 pp (+1.12 a +2.24); AE11-`max|z|` +2.96 pp (+2.24 a +3.69). L1_sub: AE12-`max|z|` -16.75 pp (-23.40 a -10.58); AE11-`max|z|` -11.14 pp (-17.07 a -5.21).
+
+**Criterios:** (a) control de FA/h <=1.00 en el bloque de ataque: **cumple** (medias 0.000 / 0.093 / 0.000 FA/h; el unico FA es AE11 semilla 44 con 0.278 FA/h en ese bloque). (b) superioridad del AE (+5 pp global con IC95 que excluya 0): **NO cumple** para AE12 ni AE11; ambos quedan por debajo de `max|z|` en global y en L1_sub. El AE solo supera a `max|z|` en L2, con recalls absolutos muy bajos (1.92-3.21 % vs 0.24 %) y sin superar el umbral de +5 pp. **`attack_val3` queda quemado; no se reajustan tau, modelo, features ni fusion. Puertas 1 y 2 siguen activas; no se afirma superioridad del AE; `final_test` permanece intacto.** Evidencia: `out/fase1_v2_attack_val3/final_test/*`, `out/fase1_v2_attack_val3_eval/*`, `src/fase1_v2_attack_val3_eval.py`, `tests/test_fase1_v2_attack_val3_eval.py`.
+

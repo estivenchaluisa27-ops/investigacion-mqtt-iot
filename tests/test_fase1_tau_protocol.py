@@ -6,6 +6,7 @@ import pandas as pd
 from src.fase1_tau_protocol import (
     count_fa,
     exposure_hours,
+    pool_calibration,
     threshold_at_fa_per_hour,
     threshold_cluster_bootstrap,
 )
@@ -60,6 +61,16 @@ class TestFase1TauProtocol(unittest.TestCase):
         self.assertGreaterEqual(a, point)
         max_fp = int(np.floor(1.0 * exposure_hours(df)))
         self.assertLessEqual(count_fa(scores, a), max_fp)
+
+    def test_pool_calibration_concatena_y_rechaza_ataques(self):
+        cal = pd.DataFrame({"client_id": ["a", "b"], "label": [0, 0]})
+        extra = pd.DataFrame({"client_id": ["c"], "label": [0]})
+        pooled = pool_calibration(cal, extra)
+        self.assertEqual(pooled["client_id"].tolist(), ["a", "b", "c"])
+        self.assertEqual(list(pooled.index), [0, 1, 2])
+        attack = pd.DataFrame({"client_id": ["x"], "label": [1]})
+        with self.assertRaises(ValueError):
+            pool_calibration(cal, attack)
 
 
 if __name__ == "__main__":
