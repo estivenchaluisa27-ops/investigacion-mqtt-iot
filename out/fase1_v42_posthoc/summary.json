@@ -1,0 +1,328 @@
+{
+  "exploratory_posthoc": true,
+  "note": "Analisis post hoc EXPLORATORIO sobre los 4 bloques benignos de Enmienda 42/43; no modifica metodos, umbrales ni resultados; no es confirmatorio.",
+  "method": "MQTT-HSD v1 con tau_S congelado de Enmienda 41",
+  "tau": 0.9997430230765277,
+  "hours": 313.7650219444444,
+  "windows": 204288,
+  "clients": 512,
+  "fa_total": 414,
+  "fa_per_hour": 1.3194587383717467,
+  "parity": {
+    "conf42_ben_a": 0.0,
+    "conf42_ben_b": 0.0,
+    "conf42_ben_c": 0.0,
+    "conf42_ben_d": 0.0
+  },
+  "by_block": {
+    "conf42_ben_a": {
+      "hours": 76.71393944444443,
+      "windows": 51072,
+      "fa": 116,
+      "fa_per_hour": 1.5121111083599896,
+      "fa_cond": 14,
+      "fa_seq": 13,
+      "fa_drift": 90,
+      "fa_comb": 116,
+      "fa_rule": 0,
+      "clients_with_fa": 43,
+      "clients": 128
+    },
+    "conf42_ben_b": {
+      "hours": 79.25541222222222,
+      "windows": 51072,
+      "fa": 85,
+      "fa_per_hour": 1.0724819620099972,
+      "fa_cond": 10,
+      "fa_seq": 17,
+      "fa_drift": 58,
+      "fa_comb": 85,
+      "fa_rule": 0,
+      "clients_with_fa": 42,
+      "clients": 128
+    },
+    "conf42_ben_c": {
+      "hours": 76.61132166666665,
+      "windows": 51072,
+      "fa": 138,
+      "fa_per_hour": 1.8013003430541699,
+      "fa_cond": 7,
+      "fa_seq": 16,
+      "fa_drift": 115,
+      "fa_comb": 138,
+      "fa_rule": 0,
+      "clients_with_fa": 47,
+      "clients": 128
+    },
+    "conf42_ben_d": {
+      "hours": 81.18434861111112,
+      "windows": 51072,
+      "fa": 75,
+      "fa_per_hour": 0.9238233881664143,
+      "fa_cond": 15,
+      "fa_seq": 13,
+      "fa_drift": 47,
+      "fa_comb": 75,
+      "fa_rule": 0,
+      "clients_with_fa": 36,
+      "clients": 128
+    }
+  },
+  "by_layer_nonexclusive": {
+    "cond": 46,
+    "seq": 59,
+    "drift": 310,
+    "rule": 0,
+    "comb": 414,
+    "total_alarm": 414,
+    "frac_cond_of_total": 0.1111111111111111,
+    "frac_seq_of_total": 0.14251207729468598,
+    "frac_drift_of_total": 0.748792270531401,
+    "frac_rule_of_total": 0.0
+  },
+  "by_exclusive_cause": {
+    "drift": 309,
+    "seq": 59,
+    "cond": 45,
+    "cond+drift": 1
+  },
+  "by_session_quartile": {
+    "Q1": {
+      "hours": 78.39618444444446,
+      "windows": 51200,
+      "fa": 49,
+      "fa_per_hour": 0.6250304188557021,
+      "fa_cond": 13,
+      "fa_seq": 24,
+      "fa_drift": 12,
+      "fa_rule": 0,
+      "window_index_min": 0,
+      "window_index_max": 99
+    },
+    "Q2": {
+      "hours": 78.659055,
+      "windows": 51200,
+      "fa": 53,
+      "fa_per_hour": 0.673794008839796,
+      "fa_cond": 12,
+      "fa_seq": 10,
+      "fa_drift": 31,
+      "fa_rule": 0,
+      "window_index_min": 100,
+      "window_index_max": 199
+    },
+    "Q3": {
+      "hours": 78.1397711111111,
+      "windows": 50688,
+      "fa": 127,
+      "fa_per_hour": 1.6252927055469863,
+      "fa_cond": 12,
+      "fa_seq": 11,
+      "fa_drift": 105,
+      "fa_rule": 0,
+      "window_index_min": 200,
+      "window_index_max": 298
+    },
+    "Q4": {
+      "hours": 78.5700113888889,
+      "windows": 51200,
+      "fa": 185,
+      "fa_per_hour": 2.35458792393865,
+      "fa_cond": 9,
+      "fa_seq": 14,
+      "fa_drift": 162,
+      "fa_rule": 0,
+      "window_index_min": 299,
+      "window_index_max": 398
+    }
+  },
+  "warmup_window_index_lt20": {
+    "windows": 10240,
+    "hours": 15.72761,
+    "fa": 10,
+    "fa_per_hour": 0.6358245149771643,
+    "fa_cond": 4,
+    "fa_seq": 6,
+    "fa_drift": 0,
+    "fa_rule": 0
+  },
+  "scored_window_index_ge20": {
+    "windows": 194048,
+    "hours": 298.03741194444444,
+    "fa": 404,
+    "fa_per_hour": 1.3555345195230304,
+    "fa_cond": 42,
+    "fa_seq": 53,
+    "fa_drift": 310,
+    "fa_rule": 0
+  },
+  "by_client": {
+    "clients": 512,
+    "clients_with_fa": 168,
+    "fa_distribution": {
+      "0": 344,
+      "1": 96,
+      "2": 22,
+      "3": 19,
+      "4": 6,
+      "5": 5,
+      "6": 7,
+      "7": 4,
+      "8": 1,
+      "9": 3,
+      "10": 2,
+      "11": 1,
+      "15": 1,
+      "17": 1
+    },
+    "top_10": [
+      {
+        "client_id": "b42c085",
+        "block": "conf42_ben_c",
+        "hours": 0.37719027777777775,
+        "fa": 17,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 17,
+        "fa_rule": 0,
+        "fa_per_hour": 45.07009061886684
+      },
+      {
+        "client_id": "b42a029",
+        "block": "conf42_ben_a",
+        "hours": 0.38348027777777777,
+        "fa": 15,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 15,
+        "fa_rule": 0,
+        "fa_per_hour": 39.11544053040537
+      },
+      {
+        "client_id": "b42b030",
+        "block": "conf42_ben_b",
+        "hours": 0.4449444444444444,
+        "fa": 11,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 11,
+        "fa_rule": 0,
+        "fa_per_hour": 24.722187539018606
+      },
+      {
+        "client_id": "b42c019",
+        "block": "conf42_ben_c",
+        "hours": 0.3840813888888889,
+        "fa": 10,
+        "fa_cond": 0,
+        "fa_seq": 1,
+        "fa_drift": 9,
+        "fa_rule": 0,
+        "fa_per_hour": 26.036148299007806
+      },
+      {
+        "client_id": "b42c059",
+        "block": "conf42_ben_c",
+        "hours": 0.39785305555555556,
+        "fa": 10,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 10,
+        "fa_rule": 0,
+        "fa_per_hour": 25.13490812841983
+      },
+      {
+        "client_id": "b42c077",
+        "block": "conf42_ben_c",
+        "hours": 0.4009594444444444,
+        "fa": 9,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 9,
+        "fa_rule": 0,
+        "fa_per_hour": 22.446160390286078
+      },
+      {
+        "client_id": "b42c003",
+        "block": "conf42_ben_c",
+        "hours": 0.3794286111111111,
+        "fa": 9,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 9,
+        "fa_rule": 0,
+        "fa_per_hour": 23.719877037328793
+      },
+      {
+        "client_id": "b42d011",
+        "block": "conf42_ben_d",
+        "hours": 0.3883719444444444,
+        "fa": 9,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 9,
+        "fa_rule": 0,
+        "fa_per_hour": 23.173661560116702
+      },
+      {
+        "client_id": "b42a043",
+        "block": "conf42_ben_a",
+        "hours": 0.4019261111111111,
+        "fa": 8,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 8,
+        "fa_rule": 0,
+        "fa_per_hour": 19.904155960119812
+      },
+      {
+        "client_id": "b42c095",
+        "block": "conf42_ben_c",
+        "hours": 0.40571305555555554,
+        "fa": 7,
+        "fa_cond": 0,
+        "fa_seq": 0,
+        "fa_drift": 7,
+        "fa_rule": 0,
+        "fa_per_hour": 17.253573440999283
+      }
+    ],
+    "share_top10_of_all_fa": 0.2536231884057971,
+    "share_top1pct_of_all_fa": 0.15217391304347827,
+    "max_fa_single_client": 17
+  },
+  "by_block_x_layer": {
+    "conf42_ben_a": {
+      "cond": 14,
+      "seq": 13,
+      "drift": 90,
+      "rule": 0,
+      "comb": 116,
+      "total": 116
+    },
+    "conf42_ben_b": {
+      "cond": 10,
+      "seq": 17,
+      "drift": 58,
+      "rule": 0,
+      "comb": 85,
+      "total": 85
+    },
+    "conf42_ben_c": {
+      "cond": 7,
+      "seq": 16,
+      "drift": 115,
+      "rule": 0,
+      "comb": 138,
+      "total": 138
+    },
+    "conf42_ben_d": {
+      "cond": 15,
+      "seq": 13,
+      "drift": 47,
+      "rule": 0,
+      "comb": 75,
+      "total": 75
+    }
+  }
+}
