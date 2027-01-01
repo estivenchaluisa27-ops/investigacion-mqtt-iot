@@ -1,0 +1,1056 @@
+{
+  "tau": 0.9997430230765277,
+  "target_fa_per_hour_cal": 0.8,
+  "enmienda": 41,
+  "A1_l2_0_counts_as_attack": {
+    "L2-0_role_values": [
+      "attack",
+      "benign_matched"
+    ],
+    "L2-0_windows_post": 592,
+    "L2-0_clients": 8,
+    "global_including_L2_0": {
+      "windows": 3552,
+      "detected_windows": 2791,
+      "recall_windows": 0.7857545045045045,
+      "clients": 48,
+      "detected_clients": 41
+    },
+    "global_excluding_L2_0": {
+      "windows": 2960,
+      "detected_windows": 2790,
+      "recall_windows": 0.9425675675675675,
+      "clients": 40,
+      "detected_clients": 40
+    },
+    "L2-0_null_control": {
+      "windows": 592,
+      "clients": 8,
+      "detected_windows": 1,
+      "recall_windows": 0.0016891891891891893,
+      "detected_clients": 1
+    },
+    "L2-0_windows_alarmed": [
+      {
+        "client_id": "cc007",
+        "window_index": 88,
+        "alarm_cond": false,
+        "alarm_seq": true,
+        "alarm_drift": false,
+        "alarm_rule": false
+      }
+    ],
+    "per_variant": {
+      "L2-0": {
+        "windows": 592,
+        "clients": 8,
+        "detected_windows": 1,
+        "recall_windows": 0.0016891891891891893,
+        "detected_clients": 1
+      },
+      "L2-seq": {
+        "windows": 592,
+        "clients": 8,
+        "detected_windows": 592,
+        "recall_windows": 1.0,
+        "detected_clients": 8
+      },
+      "L2-cond": {
+        "windows": 1184,
+        "clients": 16,
+        "detected_windows": 1145,
+        "recall_windows": 0.9670608108108109,
+        "detected_clients": 16
+      },
+      "L2-drift": {
+        "windows": 592,
+        "clients": 8,
+        "detected_windows": 461,
+        "recall_windows": 0.7787162162162162,
+        "detected_clients": 8
+      },
+      "L2-takeover": {
+        "windows": 592,
+        "clients": 8,
+        "detected_windows": 592,
+        "recall_windows": 1.0,
+        "detected_clients": 8
+      }
+    },
+    "pre_change_windows": 1152,
+    "pre_change_fa_windows": 0
+  },
+  "A2_episodes": {
+    "alarm_windows": 8,
+    "episodes": 8,
+    "hours": 9.672544444444446,
+    "episodes_per_hour": 0.8270833022219821,
+    "alarm_windows_per_hour": 0.8270833022219821,
+    "clients_with_alarm": 7,
+    "clients": 64
+  },
+  "A3_fa_ci": {
+    "val11": {
+      "fa": 8,
+      "hours": 9.672544444444446,
+      "fa_per_hour": 0.8270833022219821,
+      "poisson_ci95": [
+        0.35707586525821094,
+        1.6296838242234295
+      ],
+      "cluster_bootstrap": {
+        "point": 0.8270833022219823,
+        "boot_low": 0.3039960564488578,
+        "boot_high": 1.468845974994914,
+        "boot_median": 0.8208769208513561,
+        "boot_frac_le_1": 0.7165
+      },
+      "claim_rate_le_1": false,
+      "note": "0.827 es la tasa observada; IC95 de Poisson y bootstrap cruzan 1; no se afirma <=1 FA/h"
+    },
+    "calibracion": {
+      "fa": 20,
+      "hours": 37.91998166666667,
+      "fa_per_hour": 0.527426415334501,
+      "poisson_ci95": [
+        0.32216575663966635,
+        0.8145673216352538
+      ]
+    }
+  },
+  "A4_recall_ci": {
+    "excluding_L2_0": {
+      "cluster_bootstrap_windows": {
+        "point": 0.9425675675675675,
+        "boot_low": 0.9371621621621622,
+        "boot_high": 0.947972972972973,
+        "by_variant": {
+          "L2-cond": {
+            "point": 0.9670608108108109,
+            "boot_low": 0.9569256756756757,
+            "boot_high": 0.9763513513513513
+          },
+          "L2-drift": {
+            "point": 0.7787162162162162,
+            "boot_low": 0.7618243243243243,
+            "boot_high": 0.7956081081081081
+          },
+          "L2-seq": {
+            "point": 1.0,
+            "boot_low": 1.0,
+            "boot_high": 1.0
+          },
+          "L2-takeover": {
+            "point": 1.0,
+            "boot_low": 1.0,
+            "boot_high": 1.0
+          }
+        }
+      },
+      "client_level": {
+        "detected_clients": 40,
+        "clients": 40,
+        "point": 1.0,
+        "wilson_low": 0.9123783988027135,
+        "wilson_high": 1.0,
+        "boot_low": 1.0,
+        "boot_high": 1.0
+      },
+      "per_window_wilson": {
+        "L2-0": {
+          "windows": 592,
+          "detected": 1,
+          "recall": 0.0016891891891891893,
+          "wilson_low": 0.0002982456286232801,
+          "wilson_high": 0.009505467648152896
+        },
+        "L2-seq": {
+          "windows": 592,
+          "detected": 592,
+          "recall": 1.0,
+          "wilson_low": 0.9935528843053364,
+          "wilson_high": 0.9999999999999999
+        },
+        "L2-cond": {
+          "windows": 1184,
+          "detected": 1145,
+          "recall": 0.9670608108108109,
+          "wilson_low": 0.9552888900854121,
+          "wilson_high": 0.9758117982994273
+        },
+        "L2-drift": {
+          "windows": 592,
+          "detected": 461,
+          "recall": 0.7787162162162162,
+          "wilson_low": 0.7435399912570679,
+          "wilson_high": 0.8102986097915148
+        },
+        "L2-takeover": {
+          "windows": 592,
+          "detected": 592,
+          "recall": 1.0,
+          "wilson_low": 0.9935528843053364,
+          "wilson_high": 0.9999999999999999
+        }
+      },
+      "per_client_wilson": {
+        "L2-0": {
+          "clients": 8,
+          "detected": 1,
+          "recall": 0.125,
+          "wilson_low": 0.02241749145005667,
+          "wilson_high": 0.4708881822128535
+        },
+        "L2-seq": {
+          "clients": 8,
+          "detected": 8,
+          "recall": 1.0,
+          "wilson_low": 0.6755924351161198,
+          "wilson_high": 1.0
+        },
+        "L2-cond": {
+          "clients": 16,
+          "detected": 16,
+          "recall": 1.0,
+          "wilson_low": 0.8063923194655637,
+          "wilson_high": 1.0
+        },
+        "L2-drift": {
+          "clients": 8,
+          "detected": 8,
+          "recall": 1.0,
+          "wilson_low": 0.6755924351161198,
+          "wilson_high": 1.0
+        },
+        "L2-takeover": {
+          "clients": 8,
+          "detected": 8,
+          "recall": 1.0,
+          "wilson_low": 0.6755924351161198,
+          "wilson_high": 1.0
+        }
+      }
+    },
+    "including_L2_0": {
+      "cluster_bootstrap_windows": {
+        "point": 0.7857545045045045,
+        "boot_low": 0.78125,
+        "boot_high": 0.7899774774774775,
+        "by_variant": {
+          "L2-0": {
+            "point": 0.0016891891891891893,
+            "boot_low": 0.0,
+            "boot_high": 0.005067567567567568
+          },
+          "L2-cond": {
+            "point": 0.9670608108108109,
+            "boot_low": 0.9569256756756757,
+            "boot_high": 0.9763513513513513
+          },
+          "L2-drift": {
+            "point": 0.7787162162162162,
+            "boot_low": 0.7618243243243243,
+            "boot_high": 0.7956081081081081
+          },
+          "L2-seq": {
+            "point": 1.0,
+            "boot_low": 1.0,
+            "boot_high": 1.0
+          },
+          "L2-takeover": {
+            "point": 1.0,
+            "boot_low": 1.0,
+            "boot_high": 1.0
+          }
+        }
+      },
+      "client_level": {
+        "detected_clients": 41,
+        "clients": 48,
+        "point": 0.8541666666666666,
+        "wilson_low": 0.7283282347525372,
+        "wilson_high": 0.9275175067339628,
+        "boot_low": 0.75,
+        "boot_high": 0.9375
+      }
+    },
+    "detection_delay_excluding_L2_0": {
+      "L2-0": {
+        "clients": 0,
+        "clients_detected": 0,
+        "delay_windows_median": null,
+        "delay_windows_q25": null,
+        "delay_windows_q75": null,
+        "delay_windows_max": null,
+        "delay_seconds_median": null,
+        "delay_seconds_q25": null,
+        "delay_seconds_q75": null
+      },
+      "L2-seq": {
+        "clients": 8,
+        "clients_detected": 8,
+        "delay_windows_median": 0.0,
+        "delay_windows_q25": 0.0,
+        "delay_windows_q75": 0.0,
+        "delay_windows_max": 0.0,
+        "delay_seconds_median": 6.352,
+        "delay_seconds_q25": 4.51625,
+        "delay_seconds_q75": 7.33775
+      },
+      "L2-cond": {
+        "clients": 16,
+        "clients_detected": 16,
+        "delay_windows_median": 1.5,
+        "delay_windows_q25": 1.0,
+        "delay_windows_q75": 2.0,
+        "delay_windows_max": 3.0,
+        "delay_seconds_median": 13.531500000000001,
+        "delay_seconds_q25": 11.7225,
+        "delay_seconds_q75": 16.85525
+      },
+      "L2-drift": {
+        "clients": 8,
+        "clients_detected": 8,
+        "delay_windows_median": 15.5,
+        "delay_windows_q25": 13.75,
+        "delay_windows_q75": 16.25,
+        "delay_windows_max": 19.0,
+        "delay_seconds_median": 94.293,
+        "delay_seconds_q25": 83.91499999999999,
+        "delay_seconds_q75": 101.81875
+      },
+      "L2-takeover": {
+        "clients": 8,
+        "clients_detected": 8,
+        "delay_windows_median": 0.0,
+        "delay_windows_q25": 0.0,
+        "delay_windows_q75": 0.0,
+        "delay_windows_max": 0.0,
+        "delay_seconds_median": 5.2330000000000005,
+        "delay_seconds_q25": 4.9345,
+        "delay_seconds_q75": 5.831
+      }
+    },
+    "detection_delay_including_L2_0": {
+      "L2-0": {
+        "clients": 8,
+        "clients_detected": 1,
+        "delay_windows_median": 63.0,
+        "delay_windows_q25": 63.0,
+        "delay_windows_q75": 63.0,
+        "delay_windows_max": 63.0,
+        "delay_seconds_median": 245.265,
+        "delay_seconds_q25": 245.265,
+        "delay_seconds_q75": 245.265
+      },
+      "L2-seq": {
+        "clients": 8,
+        "clients_detected": 8,
+        "delay_windows_median": 0.0,
+        "delay_windows_q25": 0.0,
+        "delay_windows_q75": 0.0,
+        "delay_windows_max": 0.0,
+        "delay_seconds_median": 6.352,
+        "delay_seconds_q25": 4.51625,
+        "delay_seconds_q75": 7.33775
+      },
+      "L2-cond": {
+        "clients": 16,
+        "clients_detected": 16,
+        "delay_windows_median": 1.5,
+        "delay_windows_q25": 1.0,
+        "delay_windows_q75": 2.0,
+        "delay_windows_max": 3.0,
+        "delay_seconds_median": 13.531500000000001,
+        "delay_seconds_q25": 11.7225,
+        "delay_seconds_q75": 16.85525
+      },
+      "L2-drift": {
+        "clients": 8,
+        "clients_detected": 8,
+        "delay_windows_median": 15.5,
+        "delay_windows_q25": 13.75,
+        "delay_windows_q75": 16.25,
+        "delay_windows_max": 19.0,
+        "delay_seconds_median": 94.293,
+        "delay_seconds_q25": 83.91499999999999,
+        "delay_seconds_q75": 101.81875
+      },
+      "L2-takeover": {
+        "clients": 8,
+        "clients_detected": 8,
+        "delay_windows_median": 0.0,
+        "delay_windows_q25": 0.0,
+        "delay_windows_q75": 0.0,
+        "delay_windows_max": 0.0,
+        "delay_seconds_median": 5.2330000000000005,
+        "delay_seconds_q25": 4.9345,
+        "delay_seconds_q75": 5.831
+      }
+    },
+    "by_layer_windows_recall": {
+      "L2-0": {
+        "cond": 0.0,
+        "seq": 0.0016891891891891893,
+        "drift": 0.0,
+        "rule": 0.0
+      },
+      "L2-seq": {
+        "cond": 0.0,
+        "seq": 1.0,
+        "drift": 0.0,
+        "rule": 0.0
+      },
+      "L2-cond": {
+        "cond": 0.9670608108108109,
+        "seq": 0.0008445945945945946,
+        "drift": 0.0,
+        "rule": 0.0
+      },
+      "L2-drift": {
+        "cond": 0.0,
+        "seq": 0.0,
+        "drift": 0.7787162162162162,
+        "rule": 0.0
+      },
+      "L2-takeover": {
+        "cond": 0.0,
+        "seq": 0.0,
+        "drift": 0.0,
+        "rule": 1.0
+      }
+    }
+  },
+  "A5_calibration_gap": {
+    "target_fa_per_hour": 0.8,
+    "expected_fa_at_target_cal": 30.33598533333334,
+    "observed_fa_cal": 20,
+    "observed_rate_cal": 0.527426415334501,
+    "bootstrap_cal_at_tau": {
+      "median": 0.522256303748801,
+      "q95": 0.7846149200256147,
+      "q975": 0.8471873039780249,
+      "frac_le_target": 0.953,
+      "frac_le_1": 0.996
+    },
+    "observed_val11": {
+      "fa": 8,
+      "hours": 9.672544444444446,
+      "rate": 0.8270833022219821,
+      "expected_fa_at_target_val11": 7.738035555555557
+    },
+    "explanation": "El bootstrap de clientes exige que el cuantil 0.95 de la tasa FA/h remuestreada sea <=0.8, no que la tasa puntual sea 0.8; por eso la tasa completa de cal es 0.53 (20 FA). En val11 la tasa observada es 0.83 (8 FA), consistente con el objetivo dentro de la variacion muestral (IC95 Poisson 0.36-1.63)."
+  },
+  "B6_layers_resources": {
+    "layers": {
+      "cond": "eta^2 de payload_len agrupado por topico canonizado; media movil de 4 ventanas; detecta acoplamiento payload-topico (L2-cond); usa solo metadatos de longitud, no contenido.",
+      "seq": "fraccion media de publicaciones consecutivas en racha sobre el mismo topico dentro de la ventana; detecta L2-seq.",
+      "drift": "desviacion de publish_rate y payload_len_mean respecto a la mediana de las primeras 20 ventanas del cliente, normalizada por escala global, clip 4, media movil 4; detecta L2-drift.",
+      "rule": "foreign_namespace_share > 0: publicar en topico fuera del namespace permitido del cliente; detecta L2-takeover (requiere mapa de topics permitidos)."
+    },
+    "uses_autoencoder": false,
+    "autoencoder_check": "src/fase1_v41_eval.py y src/fase1_v41_capture.py no importan keras/tensorflow/tflite ni cargan modelos; las alarmas usan solo u_cond, u_seq, u_drift y foreign_namespace_share.",
+    "calibration_arrays": {
+      "cond_cdf_values": 24576,
+      "cond_unique": 24576,
+      "seq_unique": 34,
+      "drift_cdf_values": 19456,
+      "drift_unique": 19454,
+      "cdf_bytes_full_float32": 176264,
+      "cdf_bytes_if_quantile_table_1024": 12288,
+      "thresholds": {
+        "tau": 0.9997430230765277,
+        "scales": [
+          0.18537763129492643,
+          0.5368713615002151
+        ]
+      }
+    },
+    "per_client_state_estimate": {
+      "note": "estimacion teorica de diseno, no medida en placa (no hay firmware del detector hibrido)",
+      "drift_baseline_20_windows_x_2_float32_B": 160,
+      "drift_rolling_4_float32_B": 16,
+      "last_topic_and_run_counter_B": 8,
+      "window_messages_50_x_(topic_id_u16+payload_len_u16)_B": 200,
+      "client_misc_counters_B": 32,
+      "total_per_client_B": 416,
+      "total_64_clients_B": 26624,
+      "compute_per_window": "O(50) para acumular por topico (conteo, suma y suma de cuadrados de payload y rachas) + O(k) para eta^2 con k topicos activos + O(1) para medias moviles y umbral; sin multiplicaciones de matrices ni red neuronal."
+    }
+  },
+  "B7_comparator_maxz_rule": {
+    "fit": {
+      "features": [
+        "publish_rate",
+        "subscribe_rate",
+        "inter_arrival_mean_ms",
+        "inter_arrival_std_ms",
+        "topic_len_mean",
+        "topic_depth_mean",
+        "distinct_topics",
+        "topic_entropy",
+        "qos_mean",
+        "retain_ratio",
+        "payload_len_mean",
+        "payload_len_std"
+      ],
+      "mean": [
+        9.46649719444312,
+        0.3781462514997396,
+        109.92573535095858,
+        25.54107981481235,
+        12.0,
+        3.0,
+        3.530539772727273,
+        1.7629566807300365,
+        0.16727904040404037,
+        0.0,
+        23.55737215909091,
+        5.907771944462676
+      ],
+      "std": [
+        2.352562960409729,
+        0.1095879190751455,
+        25.836745836276698,
+        6.807917994552816,
+        1.0,
+        1.0,
+        0.5955404584673576,
+        0.21521013990780344,
+        0.10774123794039275,
+        1.0,
+        3.822221249817331,
+        1.056777056574029
+      ]
+    },
+    "fa": {
+      "tau_mz": 7.504880925764517,
+      "cal_fa_mz": 0,
+      "cal_fa_mz_rule": 0,
+      "val11_mz": {
+        "fa": 0,
+        "hours": 9.672544444444446,
+        "fa_per_hour": 0.0,
+        "poisson_ci95": [
+          0.0,
+          0.38137632505092206
+        ],
+        "bootstrap": {
+          "point": 0.0,
+          "boot_low": 0.0,
+          "boot_high": 0.0,
+          "boot_median": 0.0,
+          "boot_frac_le_1": 1.0
+        }
+      },
+      "val11_mz_rule": {
+        "fa": 0,
+        "hours": 9.672544444444446,
+        "fa_per_hour": 0.0,
+        "poisson_ci95": [
+          0.0,
+          0.38137632505092206
+        ],
+        "bootstrap": {
+          "point": 0.0,
+          "boot_low": 0.0,
+          "boot_high": 0.0,
+          "boot_median": 0.0,
+          "boot_frac_le_1": 1.0
+        }
+      }
+    },
+    "recall": {
+      "L2-0": {
+        "n": 592,
+        "mz": 0.0,
+        "mz_rule": 0.0,
+        "hsd": 0.0016891891891891893
+      },
+      "L2-seq": {
+        "n": 592,
+        "mz": 0.0016891891891891893,
+        "mz_rule": 0.0016891891891891893,
+        "hsd": 1.0
+      },
+      "L2-cond": {
+        "n": 1184,
+        "mz": 0.0,
+        "mz_rule": 0.0,
+        "hsd": 0.9670608108108109
+      },
+      "L2-drift": {
+        "n": 592,
+        "mz": 0.0,
+        "mz_rule": 0.0,
+        "hsd": 0.7787162162162162
+      },
+      "L2-takeover": {
+        "n": 592,
+        "mz": 0.0,
+        "mz_rule": 1.0,
+        "hsd": 1.0
+      },
+      "global_excluding_L2_0": {
+        "n": 2960,
+        "mz": 0.00033783783783783786,
+        "mz_rule": 0.20033783783783785,
+        "hsd": 0.9425675675675675
+      },
+      "global_including_L2_0": {
+        "n": 3552,
+        "mz": 0.00028153153153153153,
+        "mz_rule": 0.1669481981981982,
+        "hsd": 0.7857545045045045
+      }
+    },
+    "paired_diff_vs_mz_rule_excluding_L2_0": {
+      "point": 0.7422297297297298,
+      "boot_low": 0.7368243243243243,
+      "boot_high": 0.7476351351351351,
+      "by_variant": {
+        "L2-cond": {
+          "point": 0.9670608108108109,
+          "boot_low": 0.9569256756756757,
+          "boot_high": 0.9763513513513513
+        },
+        "L2-drift": {
+          "point": 0.7787162162162162,
+          "boot_low": 0.7618243243243243,
+          "boot_high": 0.7956081081081081
+        },
+        "L2-seq": {
+          "point": 0.9983108108108109,
+          "boot_low": 0.9949324324324325,
+          "boot_high": 1.0
+        },
+        "L2-takeover": {
+          "point": 0.0,
+          "boot_low": 0.0,
+          "boot_high": 0.0
+        }
+      }
+    },
+    "paired_diff_vs_mz_only_excluding_L2_0": {
+      "point": 0.9422297297297297,
+      "boot_low": 0.9368243243243243,
+      "boot_high": 0.9476351351351351,
+      "by_variant": {
+        "L2-cond": {
+          "point": 0.9670608108108109,
+          "boot_low": 0.9569256756756757,
+          "boot_high": 0.9763513513513513
+        },
+        "L2-drift": {
+          "point": 0.7787162162162162,
+          "boot_low": 0.7618243243243243,
+          "boot_high": 0.7956081081081081
+        },
+        "L2-seq": {
+          "point": 0.9983108108108109,
+          "boot_low": 0.9949324324324325,
+          "boot_high": 1.0
+        },
+        "L2-takeover": {
+          "point": 1.0,
+          "boot_low": 1.0,
+          "boot_high": 1.0
+        }
+      }
+    },
+    "paired_diff_by_variant_vs_mz_rule": {
+      "L2-0": {
+        "point": 0.0016891891891891893,
+        "boot_low": 0.0,
+        "boot_high": 0.005067567567567568,
+        "by_variant": {
+          "L2-0": {
+            "point": 0.0016891891891891893,
+            "boot_low": 0.0,
+            "boot_high": 0.005067567567567568
+          }
+        }
+      },
+      "L2-seq": {
+        "point": 0.9983108108108109,
+        "boot_low": 0.9949324324324325,
+        "boot_high": 1.0,
+        "by_variant": {
+          "L2-seq": {
+            "point": 0.9983108108108109,
+            "boot_low": 0.9949324324324325,
+            "boot_high": 1.0
+          }
+        }
+      },
+      "L2-cond": {
+        "point": 0.9670608108108109,
+        "boot_low": 0.9569256756756757,
+        "boot_high": 0.9763513513513513,
+        "by_variant": {
+          "L2-cond": {
+            "point": 0.9670608108108109,
+            "boot_low": 0.9569256756756757,
+            "boot_high": 0.9763513513513513
+          }
+        }
+      },
+      "L2-drift": {
+        "point": 0.7787162162162162,
+        "boot_low": 0.7618243243243243,
+        "boot_high": 0.7956081081081081,
+        "by_variant": {
+          "L2-drift": {
+            "point": 0.7787162162162162,
+            "boot_low": 0.7618243243243243,
+            "boot_high": 0.7956081081081081
+          }
+        }
+      },
+      "L2-takeover": {
+        "point": 0.0,
+        "boot_low": 0.0,
+        "boot_high": 0.0,
+        "by_variant": {
+          "L2-takeover": {
+            "point": 0.0,
+            "boot_low": 0.0,
+            "boot_high": 0.0
+          }
+        }
+      }
+    },
+    "note": "Diferencia = recall MQTT-HSD - recall max|z|_12+regla; IC95 bootstrap por cliente estratificado."
+  },
+  "B8_ablation_frozen_tau": {
+    "note": "Ablacion con tau congelado; al quitar capas la FA baja y no se recalibra para no modificar tau; mide contribucion marginal bajo el mismo umbral.",
+    "configs": {
+      "full": {
+        "layers": [
+          "cond",
+          "seq",
+          "drift",
+          "rule"
+        ],
+        "val11": {
+          "fa": 8,
+          "fa_per_hour": 0.8270833022219821,
+          "poisson_ci95": [
+            0.35707586525821094,
+            1.6296838242234295
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0016891891891891893,
+            "L2-seq": 1.0,
+            "L2-cond": 0.9670608108108109,
+            "L2-drift": 0.7787162162162162,
+            "L2-takeover": 1.0
+          },
+          "global_excluding_L2_0": 0.9425675675675675,
+          "global_including_L2_0": 0.7857545045045045
+        }
+      },
+      "no_cond": {
+        "layers": [
+          "seq",
+          "drift",
+          "rule"
+        ],
+        "val11": {
+          "fa": 5,
+          "fa_per_hour": 0.5169270638887389,
+          "poisson_ci95": [
+            0.16784481058144857,
+            1.2063353284486102
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0016891891891891893,
+            "L2-seq": 1.0,
+            "L2-cond": 0.0008445945945945946,
+            "L2-drift": 0.7787162162162162,
+            "L2-takeover": 1.0
+          },
+          "global_excluding_L2_0": 0.5560810810810811,
+          "global_including_L2_0": 0.46368243243243246
+        }
+      },
+      "no_seq": {
+        "layers": [
+          "cond",
+          "drift",
+          "rule"
+        ],
+        "val11": {
+          "fa": 5,
+          "fa_per_hour": 0.5169270638887389,
+          "poisson_ci95": [
+            0.16784481058144857,
+            1.2063353284486102
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0,
+            "L2-seq": 0.0,
+            "L2-cond": 0.9670608108108109,
+            "L2-drift": 0.7787162162162162,
+            "L2-takeover": 1.0
+          },
+          "global_excluding_L2_0": 0.7425675675675676,
+          "global_including_L2_0": 0.6188063063063063
+        }
+      },
+      "no_drift": {
+        "layers": [
+          "cond",
+          "seq",
+          "rule"
+        ],
+        "val11": {
+          "fa": 6,
+          "fa_per_hour": 0.6203124766664866,
+          "poisson_ci95": [
+            0.2276437462901024,
+            1.3501591124783683
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0016891891891891893,
+            "L2-seq": 1.0,
+            "L2-cond": 0.9670608108108109,
+            "L2-drift": 0.0,
+            "L2-takeover": 1.0
+          },
+          "global_excluding_L2_0": 0.7868243243243244,
+          "global_including_L2_0": 0.6559684684684685
+        }
+      },
+      "no_rule": {
+        "layers": [
+          "cond",
+          "seq",
+          "drift"
+        ],
+        "val11": {
+          "fa": 8,
+          "fa_per_hour": 0.8270833022219821,
+          "poisson_ci95": [
+            0.35707586525821094,
+            1.6296838242234295
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0016891891891891893,
+            "L2-seq": 1.0,
+            "L2-cond": 0.9670608108108109,
+            "L2-drift": 0.7787162162162162,
+            "L2-takeover": 0.0
+          },
+          "global_excluding_L2_0": 0.7425675675675676,
+          "global_including_L2_0": 0.6190878378378378
+        }
+      },
+      "only_cond": {
+        "layers": [
+          "cond"
+        ],
+        "val11": {
+          "fa": 3,
+          "fa_per_hour": 0.3101562383332433,
+          "poisson_ci95": [
+            0.06396167279964725,
+            0.9064081452505419
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0,
+            "L2-seq": 0.0,
+            "L2-cond": 0.9670608108108109,
+            "L2-drift": 0.0,
+            "L2-takeover": 0.0
+          },
+          "global_excluding_L2_0": 0.38682432432432434,
+          "global_including_L2_0": 0.3223536036036036
+        }
+      },
+      "only_seq": {
+        "layers": [
+          "seq"
+        ],
+        "val11": {
+          "fa": 3,
+          "fa_per_hour": 0.3101562383332433,
+          "poisson_ci95": [
+            0.06396167279964725,
+            0.9064081452505419
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0016891891891891893,
+            "L2-seq": 1.0,
+            "L2-cond": 0.0008445945945945946,
+            "L2-drift": 0.0,
+            "L2-takeover": 0.0
+          },
+          "global_excluding_L2_0": 0.20033783783783785,
+          "global_including_L2_0": 0.16722972972972974
+        }
+      },
+      "only_drift": {
+        "layers": [
+          "drift"
+        ],
+        "val11": {
+          "fa": 2,
+          "fa_per_hour": 0.20677082555549553,
+          "poisson_ci95": [
+            0.02504090624086831,
+            0.7469273167179454
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0,
+            "L2-seq": 0.0,
+            "L2-cond": 0.0,
+            "L2-drift": 0.7787162162162162,
+            "L2-takeover": 0.0
+          },
+          "global_excluding_L2_0": 0.15574324324324323,
+          "global_including_L2_0": 0.12978603603603603
+        }
+      },
+      "only_rule": {
+        "layers": [
+          "rule"
+        ],
+        "val11": {
+          "fa": 0,
+          "fa_per_hour": 0.0,
+          "poisson_ci95": [
+            0.0,
+            0.38137632505092206
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0,
+            "L2-seq": 0.0,
+            "L2-cond": 0.0,
+            "L2-drift": 0.0,
+            "L2-takeover": 1.0
+          },
+          "global_excluding_L2_0": 0.2,
+          "global_including_L2_0": 0.16666666666666666
+        }
+      },
+      "cond_seq": {
+        "layers": [
+          "cond",
+          "seq"
+        ],
+        "val11": {
+          "fa": 6,
+          "fa_per_hour": 0.6203124766664866,
+          "poisson_ci95": [
+            0.2276437462901024,
+            1.3501591124783683
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0016891891891891893,
+            "L2-seq": 1.0,
+            "L2-cond": 0.9670608108108109,
+            "L2-drift": 0.0,
+            "L2-takeover": 0.0
+          },
+          "global_excluding_L2_0": 0.5868243243243243,
+          "global_including_L2_0": 0.48930180180180183
+        }
+      },
+      "cond_drift": {
+        "layers": [
+          "cond",
+          "drift"
+        ],
+        "val11": {
+          "fa": 5,
+          "fa_per_hour": 0.5169270638887389,
+          "poisson_ci95": [
+            0.16784481058144857,
+            1.2063353284486102
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0,
+            "L2-seq": 0.0,
+            "L2-cond": 0.9670608108108109,
+            "L2-drift": 0.7787162162162162,
+            "L2-takeover": 0.0
+          },
+          "global_excluding_L2_0": 0.5425675675675675,
+          "global_including_L2_0": 0.45213963963963966
+        }
+      },
+      "seq_drift": {
+        "layers": [
+          "seq",
+          "drift"
+        ],
+        "val11": {
+          "fa": 5,
+          "fa_per_hour": 0.5169270638887389,
+          "poisson_ci95": [
+            0.16784481058144857,
+            1.2063353284486102
+          ]
+        },
+        "attack_val12": {
+          "benign_fa": 0,
+          "benign_fa_per_hour": 0.0,
+          "recall_by_variant": {
+            "L2-0": 0.0016891891891891893,
+            "L2-seq": 1.0,
+            "L2-cond": 0.0008445945945945946,
+            "L2-drift": 0.7787162162162162,
+            "L2-takeover": 0.0
+          },
+          "global_excluding_L2_0": 0.3560810810810811,
+          "global_including_L2_0": 0.29701576576576577
+        }
+      }
+    }
+  }
+}
