@@ -897,3 +897,13 @@ Antes de E7 se reviso la literatura y se fijaron estos criterios para el banco c
 **8. Conclusion predefinida si falla.** Si la campana nueva no cumple el exito en cobertura (`diff >= +5 pp` y limite inferior IC95 >0) o se supera el margen de FA/h (`DeltaFA/h > +0.25 FA/h` o IC Poisson >1 FA/h), la conclusion sera: **cobertura sin superioridad demostrada**; no se afirma superioridad de MQTT-HSD sobre Alt-Z4 ni confirmacion. El resultado de `L2-drift` queda como **hallazgo secundario** predefinido (se reporta con su IC95 y su limitacion de muestra), sin convertirlo en confirmacion primaria ni reabrir ajustes. Si el resultado pasa, se reporta como confirmacion nueva; si falla, se entregan igualmente todos los resultados y estratos, pasen o no.
 
 **9. Estado:** Enmienda 42 revision 3 redactada y congelada (fecha de reloj confirmada 2027-01-01); captura confirmatoria pendiente de ejecucion. No se modificaron metodos, features ni los umbrales `tau_S`/`tau_AltZ4`.
+
+### Enmienda 43 (2027-01-01): alcance de ejecucion de la campana de Enmienda 42
+
+**Objeto.** Ajustar solo el alcance de ejecucion de la Enmienda 42; no cambian metodos, umbrales (`tau_S = 0.9997430230765277`, `tau_AltZ4 = 5.264852434933531`), features, metrica principal ni criterios primarios/FA/h.
+
+1. **Estres pasa a campana posterior.** El bloque `conf42_stress` y sus 6 condiciones no se capturan en esta campana; quedan pendientes en una campana posterior con enmienda propia. No afectan a la metrica primaria ni a los criterios de exito.
+2. **Sensores lentos:** no se reduce a 60-120 mensajes. Se documenta que el warm-up de 20 ventanas de W=50 exige 1.000 mensajes; a 1 mensaje cada 30-60 s son 8.3-16.7 h por cliente. Su captura queda pendiente.
+3. **Reinicios:** pendiente hasta que el runner soporte reconexion de sesion y tenga pruebas; no se capturan en esta campana.
+4. **Ejecucion autorizada ahora:** 4 bloques benignos `conf42_ben_a..d` (128 clientes nuevos, >=75 h cada uno, semillas 20270201-20270204, prefijos b42a-b42d) y `conf42_attack` (160 clientes nuevos, semilla 20270205, prefijo b42e). Verificacion solo de integridad de cada bloque al terminar; sin calcular puntajes ni metricas hasta tener los 5 bloques; luego una sola evaluacion y entrega de todos los resultados, pasen o no.
+
