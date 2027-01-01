@@ -91,7 +91,11 @@ class TestFase1V44Signals(unittest.TestCase):
         scales = fit_scales(df)
         self.assertEqual(scales["retain_ratio"], 0.0)
         sig = compute_signals(df, scales)
-        self.assertTrue(np.all(sig["s_retain"].to_numpy(float)[FIRST_VALID:] == 0.0))
+        v = sig["s_retain"].to_numpy(float)
+        # por cliente: filas 23..29 (z0) y 53..59 (z1) son puntuables
+        self.assertTrue(np.all(v[FIRST_VALID:30] == 0.0))
+        self.assertTrue(np.all(v[30 + FIRST_VALID:60] == 0.0))
+        self.assertTrue(np.isnan(v[:FIRST_VALID]).all())
         df2 = df.copy()
         df2.loc[df2.index[25], "retain_ratio"] = 0.5
         sig2 = compute_signals(df2, scales)
