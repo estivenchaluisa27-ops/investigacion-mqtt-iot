@@ -1,0 +1,134 @@
+{
+  "plan": "fase1_v44_ae_int8",
+  "enmienda": 44,
+  "arch": "ae9_l",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n_rep": 512,
+  "parity_n": 5000,
+  "per_seed": {
+    "42": {
+      "model_fp32": "out\\fase1_v44_ae\\models\\ae9_l_seed42.keras",
+      "model_int8": "out\\fase1_v44_ae\\int8\\ae9_l_seed42_int8.tflite",
+      "fp32_keras_bytes": 115251,
+      "int8_tflite_bytes": 15384,
+      "n_params": 5969,
+      "estimated_fp32_weights_bytes": 23876,
+      "input_quantization": [
+        0.029878051951527596,
+        -66
+      ],
+      "output_quantization": [
+        0.03007293865084648,
+        -65
+      ],
+      "parity": {
+        "pearson": 0.7745286204664369,
+        "spearman": 0.665331051765242,
+        "max_abs_score_diff": 0.8440770002003829,
+        "median_abs_score_diff": 0.0019921780700559687,
+        "mean_abs_score_diff": 0.003581525711673661,
+        "alarm_agreement_at_tau_iguala": 0.9984,
+        "alarm_float_fa": 11,
+        "alarm_int8_fa": 17,
+        "tau_iguala": 0.14657451107305497
+      }
+    },
+    "43": {
+      "model_fp32": "out\\fase1_v44_ae\\models\\ae9_l_seed43.keras",
+      "model_int8": "out\\fase1_v44_ae\\int8\\ae9_l_seed43_int8.tflite",
+      "fp32_keras_bytes": 115251,
+      "int8_tflite_bytes": 15384,
+      "n_params": 5969,
+      "estimated_fp32_weights_bytes": 23876,
+      "input_quantization": [
+        0.029878051951527596,
+        -66
+      ],
+      "output_quantization": [
+        0.030136199668049812,
+        -66
+      ],
+      "parity": {
+        "pearson": 0.55961017166096,
+        "spearman": 0.6819705592468223,
+        "max_abs_score_diff": 2.6149387196124385,
+        "median_abs_score_diff": 0.0008969521367884592,
+        "mean_abs_score_diff": 0.00325993483949963,
+        "alarm_agreement_at_tau_iguala": 0.9972,
+        "alarm_float_fa": 7,
+        "alarm_int8_fa": 21,
+        "tau_iguala": 0.11507402971714871
+      }
+    },
+    "44": {
+      "model_fp32": "out\\fase1_v44_ae\\models\\ae9_l_seed44.keras",
+      "model_int8": "out\\fase1_v44_ae\\int8\\ae9_l_seed44_int8.tflite",
+      "fp32_keras_bytes": 115251,
+      "int8_tflite_bytes": 15384,
+      "n_params": 5969,
+      "estimated_fp32_weights_bytes": 23876,
+      "input_quantization": [
+        0.029878051951527596,
+        -66
+      ],
+      "output_quantization": [
+        0.029910311102867126,
+        -66
+      ],
+      "parity": {
+        "pearson": 0.029879385716520837,
+        "spearman": 0.16504880887395235,
+        "max_abs_score_diff": 0.9771479821333912,
+        "median_abs_score_diff": 0.0008374349520598463,
+        "mean_abs_score_diff": 0.0017670545925145397,
+        "alarm_agreement_at_tau_iguala": 0.9918,
+        "alarm_float_fa": 5,
+        "alarm_int8_fa": 46,
+        "tau_iguala": 0.004297010246042035
+      }
+    }
+  },
+  "memory": {
+    "measured_file_bytes": {
+      "42": 15384,
+      "43": 15384,
+      "44": 15384
+    },
+    "measured_fp32_keras_bytes": {
+      "42": 115251,
+      "43": 115251,
+      "44": 115251
+    },
+    "estimated_tflm_arena_bytes": null,
+    "estimated_tflm_arena_note": "no medida: requiere compilar TFLM en la placa; fuera de esta prueba",
+    "estimated_per_client_state_bytes": {
+      "baseline_medians_first20": "8 features con linea base (publish_rate, payload_len_mean, inter_arrival_mean_ms, qos_mean, retain_ratio, subscribe_rate, distinct_topics, topic_entropy) x 4 B = 32 B; mediana de las primeras 20 ventanas",
+      "ma4_buffers": "8 senales con MA4 (cond, rate, payload, interval, qos, retain, subscribe, topics) x 4 valores x 4 B = 128 B",
+      "window_counters": "~8 B",
+      "total_estimated_per_client": "~168 B por cliente (estimacion teorica, no medida)"
+    }
+  },
+  "board_signals": {
+    "reuse_12_firmware_features": [
+      "publish_rate",
+      "subscribe_rate",
+      "inter_arrival_mean_ms",
+      "distinct_topics",
+      "topic_entropy",
+      "qos_mean",
+      "retain_ratio",
+      "payload_len_mean"
+    ],
+    "new_on_board": {
+      "s_cond": "payload_topic_eta2 + MA4: requiere asociar payload_len al topico dentro de la ventana (agrupacion por topico, suma/cuenta); no existe en el firmware actual de 12 features",
+      "s_seq": "topic_repeat_run_mean_frac: rachas de topicos consecutivos; requiere secuencia de topicos en ventana (no en 12 features)",
+      "s_rate,s_payload,s_interval,s_qos,s_retain,s_subscribe,s_topics": "desviacion |x - mediana(primeras 20 ventanas)| / sigma global con clip 4 y MA4; requiere guardar primeras 20 ventanas por cliente (o mediana online) y las constantes sigma congeladas",
+      "sigma_constants": "9 escalas globales float32 = 36 B (fijas, de calibracion)",
+      "namespace_rule": "foreign_namespace_share requiere conocer client_id y topic (ya disponible en el tap/gateway)"
+    }
+  }
+}

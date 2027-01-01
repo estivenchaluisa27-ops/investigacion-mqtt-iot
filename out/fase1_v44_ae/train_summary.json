@@ -1,0 +1,366 @@
+{
+  "architectures": {
+    "ae9_s": {
+      "42": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_s_seed42.keras",
+        "n_params": 669,
+        "epochs_ran": 100,
+        "best_val_loss": 0.32889729738235474,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 2.1842414142036928,
+          "fa_cal_bootstrap": 98,
+          "fa_per_hour_cal_bootstrap": 0.6590196329794137,
+          "tau_iguala": 2.1220852569525244,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 12,
+          "fa_per_hour": 0.8124242078266879
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 15,
+          "fa_per_hour": 1.01553025978336
+        }
+      },
+      "43": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_s_seed43.keras",
+        "n_params": 669,
+        "epochs_ran": 100,
+        "best_val_loss": 0.17857712507247925,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 1.470976886324908,
+          "fa_cal_bootstrap": 95,
+          "fa_per_hour_cal_bootstrap": 0.6388455625820847,
+          "tau_iguala": 1.4194120637627305,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 6,
+          "fa_per_hour": 0.40621210391334395
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 8,
+          "fa_per_hour": 0.5416161385511253
+        }
+      },
+      "44": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_s_seed44.keras",
+        "n_params": 669,
+        "epochs_ran": 100,
+        "best_val_loss": 0.16487658023834229,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 1.458411310646657,
+          "fa_cal_bootstrap": 99,
+          "fa_per_hour_cal_bootstrap": 0.6657443231118566,
+          "tau_iguala": 1.418525955604751,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 8,
+          "fa_per_hour": 0.5416161385511253
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 9,
+          "fa_per_hour": 0.6093181558700159
+        }
+      }
+    },
+    "ae9_m": {
+      "42": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_m_seed42.keras",
+        "n_params": 1969,
+        "epochs_ran": 100,
+        "best_val_loss": 0.026193996891379356,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 0.6554357386559307,
+          "fa_cal_bootstrap": 97,
+          "fa_per_hour_cal_bootstrap": 0.6522949428469706,
+          "tau_iguala": 0.5775600472373984,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 11,
+          "fa_per_hour": 0.7447221905077973
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 13,
+          "fa_per_hour": 0.8801262251455786
+        }
+      },
+      "43": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_m_seed43.keras",
+        "n_params": 1969,
+        "epochs_ran": 43,
+        "best_val_loss": 3.1071384000824764e-05,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 0.005344078864187713,
+          "fa_cal_bootstrap": 92,
+          "fa_per_hour_cal_bootstrap": 0.6186714921847557,
+          "tau_iguala": 0.003282212370558911,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 9,
+          "fa_per_hour": 0.6093181558700159
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 14,
+          "fa_per_hour": 0.9478282424644693
+        }
+      },
+      "44": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_m_seed44.keras",
+        "n_params": 1969,
+        "epochs_ran": 57,
+        "best_val_loss": 4.611958956957096e-06,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 0.001495414549595996,
+          "fa_cal_bootstrap": 82,
+          "fa_per_hour_cal_bootstrap": 0.5514245908603257,
+          "tau_iguala": 0.0009658678754008251,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 16,
+          "fa_per_hour": 1.0832322771022507
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 22,
+          "fa_per_hour": 1.4894443810155946
+        }
+      }
+    },
+    "ae9_l": {
+      "42": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_l_seed42.keras",
+        "n_params": 5969,
+        "epochs_ran": 73,
+        "best_val_loss": 0.0019418353913351893,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 0.21338587587170577,
+          "fa_cal_bootstrap": 78,
+          "fa_per_hour_cal_bootstrap": 0.5245258303305537,
+          "tau_iguala": 0.14657451107305497,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 2,
+          "fa_per_hour": 0.13540403463778133
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 2,
+          "fa_per_hour": 0.13540403463778133
+        }
+      },
+      "43": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_l_seed43.keras",
+        "n_params": 5969,
+        "epochs_ran": 100,
+        "best_val_loss": 0.001886339159682393,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 0.14362044376591618,
+          "fa_cal_bootstrap": 91,
+          "fa_per_hour_cal_bootstrap": 0.6119468020523127,
+          "tau_iguala": 0.11507402971714871,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 2,
+          "fa_per_hour": 0.13540403463778133
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 2,
+          "fa_per_hour": 0.13540403463778133
+        }
+      },
+      "44": {
+        "model": "out\\fase1_v44_ae\\models\\ae9_l_seed44.keras",
+        "n_params": 5969,
+        "epochs_ran": 74,
+        "best_val_loss": 2.7502510420163162e-05,
+        "thresholds": {
+          "hours_cal": 148.70573666666667,
+          "tau_bootstrap": 0.006820477313173424,
+          "fa_cal_bootstrap": 62,
+          "fa_per_hour_cal_bootstrap": 0.4169307882114658,
+          "tau_iguala": 0.004297010246042035,
+          "fa_cal_iguala": 118,
+          "fa_per_hour_cal_iguala": 0.7935134356282736
+        },
+        "selection_fa_bootstrap": {
+          "hours": 14.770608611111111,
+          "fa": 3,
+          "fa_per_hour": 0.20310605195667197
+        },
+        "selection_fa_iguala": {
+          "hours": 14.770608611111111,
+          "fa": 8,
+          "fa_per_hour": 0.5416161385511253
+        }
+      }
+    }
+  },
+  "old_ae12": {
+    "42": {
+      "model": "out\\fase1_v3_train\\models\\ae12_seed42.keras",
+      "n_params": 2164,
+      "thresholds": {
+        "hours_cal": 148.70573666666667,
+        "tau_bootstrap": 1.4485918364340675,
+        "fa_cal_bootstrap": 104,
+        "fa_per_hour_cal_bootstrap": 0.6993677737740717,
+        "tau_iguala": 1.3657467881234626,
+        "fa_cal_iguala": 118,
+        "fa_per_hour_cal_iguala": 0.7935134356282736
+      },
+      "selection_fa_bootstrap": {
+        "hours": 14.770608611111111,
+        "fa": 35,
+        "fa_per_hour": 2.369570606161173
+      }
+    },
+    "43": {
+      "model": "out\\fase1_v3_train\\models\\ae12_seed43.keras",
+      "n_params": 2164,
+      "thresholds": {
+        "hours_cal": 148.70573666666667,
+        "tau_bootstrap": 1.2425882267902058,
+        "fa_cal_bootstrap": 105,
+        "fa_per_hour_cal_bootstrap": 0.7060924639065146,
+        "tau_iguala": 1.1965722820766111,
+        "fa_cal_iguala": 118,
+        "fa_per_hour_cal_iguala": 0.7935134356282736
+      },
+      "selection_fa_bootstrap": {
+        "hours": 14.770608611111111,
+        "fa": 35,
+        "fa_per_hour": 2.369570606161173
+      }
+    },
+    "44": {
+      "model": "out\\fase1_v3_train\\models\\ae12_seed44.keras",
+      "n_params": 2164,
+      "thresholds": {
+        "hours_cal": 148.70573666666667,
+        "tau_bootstrap": 1.029845829579202,
+        "fa_cal_bootstrap": 104,
+        "fa_per_hour_cal_bootstrap": 0.6993677737740717,
+        "tau_iguala": 0.9922425478009341,
+        "fa_cal_iguala": 118,
+        "fa_per_hour_cal_iguala": 0.7935134356282736
+      },
+      "selection_fa_bootstrap": {
+        "hours": 14.770608611111111,
+        "fa": 42,
+        "fa_per_hour": 2.843484727393408
+      }
+    }
+  },
+  "hsd_altz4_copy": {
+    "hsd": {
+      "thresholds": {
+        "hours_cal": 148.70573666666667,
+        "tau_bootstrap": 1.0000000000000002,
+        "fa_cal_bootstrap": 0,
+        "fa_per_hour_cal_bootstrap": 0.0,
+        "tau_iguala": 0.9999593115514507,
+        "fa_cal_iguala": 117,
+        "fa_per_hour_cal_iguala": 0.7867887454958306
+      },
+      "selection_fa_bootstrap": {
+        "hours": 14.770608611111111,
+        "fa": 0,
+        "fa_per_hour": 0.0
+      }
+    },
+    "altz4": {
+      "thresholds": {
+        "hours_cal": 148.70573666666667,
+        "tau_bootstrap": 8.135676146113813,
+        "fa_cal_bootstrap": 93,
+        "fa_per_hour_cal_bootstrap": 0.6253961823171986,
+        "tau_iguala": 7.476473752686901,
+        "fa_cal_iguala": 118,
+        "fa_per_hour_cal_iguala": 0.7935134356282736
+      },
+      "selection_fa_bootstrap": {
+        "hours": 14.770608611111111,
+        "fa": 0,
+        "fa_per_hour": 0.0
+      }
+    }
+  },
+  "selection": {
+    "rule": "menor FA/h media en val9+val10 con tau_bootstrap; empate <0.05 FA/h -> menos parametros",
+    "table": {
+      "ae9_s": {
+        "mean_fa_per_hour_selection": 0.5867508167637191,
+        "per_seed": [
+          0.8124242078266879,
+          0.40621210391334395,
+          0.5416161385511253
+        ],
+        "n_params": 669
+      },
+      "ae9_m": {
+        "mean_fa_per_hour_selection": 0.812424207826688,
+        "per_seed": [
+          0.7447221905077973,
+          0.6093181558700159,
+          1.0832322771022507
+        ],
+        "n_params": 1969
+      },
+      "ae9_l": {
+        "mean_fa_per_hour_selection": 0.15797137374407821,
+        "per_seed": [
+          0.13540403463778133,
+          0.13540403463778133,
+          0.20310605195667197
+        ],
+        "n_params": 5969
+      }
+    },
+    "order": [
+      "ae9_l",
+      "ae9_s",
+      "ae9_m"
+    ],
+    "tied": [
+      "ae9_l"
+    ],
+    "selected": "ae9_l"
+  }
+}

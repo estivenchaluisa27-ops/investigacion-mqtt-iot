@@ -1,0 +1,198 @@
+{
+  "scales_cal_conf42_ben_c_d": {
+    "publish_rate": 0.24290782412030107,
+    "payload_len_mean": 0.5369107505036429,
+    "inter_arrival_mean_ms": 3.0513913721832773,
+    "qos_mean": 0.05152413781732561,
+    "retain_ratio": 0.0,
+    "subscribe_rate": 0.05495522517177276,
+    "distinct_topics": 0.15843953801708507,
+    "topic_entropy": 0.04894051090328685
+  },
+  "scales_altz4_cal10i_l": {
+    "roll_mean_4": 0.022846075806486996,
+    "topic_repeat_run_mean_frac": 0.002831386535969426,
+    "publish_rate": 0.18537763129492643,
+    "payload_len_mean": 0.5368713615002151
+  },
+  "blocks": {
+    "conf42_ben_a": {
+      "rows": 51072,
+      "clients": 128,
+      "scorable_rows": 48128,
+      "hours_total": 76.71393944444443,
+      "hours_scorable": 72.29358916666666,
+      "prefix4": [
+        "b42a"
+      ]
+    },
+    "conf42_ben_b": {
+      "rows": 51072,
+      "clients": 128,
+      "scorable_rows": 48128,
+      "hours_total": 79.25541222222222,
+      "hours_scorable": 74.69197111111112,
+      "prefix4": [
+        "b42b"
+      ]
+    },
+    "conf42_ben_c": {
+      "rows": 51072,
+      "clients": 128,
+      "scorable_rows": 48128,
+      "hours_total": 76.61132166666665,
+      "hours_scorable": 72.19855777777778,
+      "prefix4": [
+        "b42c"
+      ]
+    },
+    "conf42_ben_d": {
+      "rows": 51072,
+      "clients": 128,
+      "scorable_rows": 48128,
+      "hours_total": 81.18434861111112,
+      "hours_scorable": 76.50717888888889,
+      "prefix4": [
+        "b42d"
+      ]
+    },
+    "val9": {
+      "rows": 6336,
+      "clients": 64,
+      "scorable_rows": 4864,
+      "hours_total": 9.264279166666666,
+      "hours_scorable": 7.113417222222222,
+      "prefix4": [
+        "zm00",
+        "zm01",
+        "zm02",
+        "zm03",
+        "zm04",
+        "zm05",
+        "zm06"
+      ]
+    },
+    "val10": {
+      "rows": 6336,
+      "clients": 64,
+      "scorable_rows": 4864,
+      "hours_total": 9.971051666666666,
+      "hours_scorable": 7.657191388888888,
+      "prefix4": [
+        "zp00",
+        "zp01",
+        "zp02",
+        "zp03",
+        "zp04",
+        "zp05",
+        "zp06"
+      ]
+    },
+    "val11": {
+      "rows": 6336,
+      "clients": 64,
+      "scorable_rows": 4864,
+      "hours_total": 9.672544444444446,
+      "hours_scorable": 7.42756,
+      "prefix4": [
+        "zu00",
+        "zu01",
+        "zu02",
+        "zu03",
+        "zu04",
+        "zu05",
+        "zu06"
+      ]
+    },
+    "attack_val8": {
+      "rows": 6336,
+      "clients": 64,
+      "scorable_rows": 4864,
+      "hours_total": 9.474928888888888,
+      "hours_scorable": 7.2469174999999995,
+      "prefix4": [
+        "ay00",
+        "ay01",
+        "ay02",
+        "ay03",
+        "ay04",
+        "ay05",
+        "ay06"
+      ]
+    },
+    "attack_val9": {
+      "rows": 6336,
+      "clients": 64,
+      "scorable_rows": 4864,
+      "hours_total": 9.150115555555555,
+      "hours_scorable": 7.000286666666667,
+      "prefix4": [
+        "az00",
+        "az01",
+        "az02",
+        "az03",
+        "az04",
+        "az05",
+        "az06"
+      ]
+    },
+    "attack_val10": {
+      "rows": 6336,
+      "clients": 64,
+      "scorable_rows": 4864,
+      "hours_total": 9.46975861111111,
+      "hours_scorable": 7.247343611111112,
+      "prefix4": [
+        "ca00",
+        "ca01",
+        "ca02",
+        "ca03",
+        "ca04",
+        "ca05",
+        "ca06"
+      ]
+    },
+    "attack_val11": {
+      "rows": 6336,
+      "clients": 64,
+      "scorable_rows": 4864,
+      "hours_total": 9.832968333333334,
+      "hours_scorable": 7.522996666666667,
+      "prefix4": [
+        "cb00",
+        "cb01",
+        "cb02",
+        "cb03",
+        "cb04",
+        "cb05",
+        "cb06"
+      ]
+    },
+    "attack_val12": {
+      "rows": 6336,
+      "clients": 64,
+      "scorable_rows": 4864,
+      "hours_total": 9.783421944444445,
+      "hours_scorable": 7.483972222222222,
+      "prefix4": [
+        "cc00",
+        "cc01",
+        "cc02",
+        "cc03",
+        "cc04",
+        "cc05",
+        "cc06"
+      ]
+    },
+    "conf42_attack": {
+      "rows": 15840,
+      "clients": 160,
+      "scorable_rows": 12160,
+      "hours_total": 24.13663083333333,
+      "hours_scorable": 18.444290000000002,
+      "prefix4": [
+        "b42e"
+      ]
+    }
+  }
+}

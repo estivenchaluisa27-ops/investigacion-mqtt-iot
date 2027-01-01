@@ -73,3 +73,9 @@ firmware/managed_components/
 firmware/dependencies.lock
 firmware/secrets.local.json
 
+
+# Enmienda 44: caches derivadas grandes (features, senales, modelos)
+out/fase1_v44_ae/features/
+out/fase1_v44_ae/signals/
+out/fase1_v44_ae/models/
+out/fase1_v44_ae/int8/*.tflite

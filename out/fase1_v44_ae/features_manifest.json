@@ -1,0 +1,22 @@
+{
+  "blocks": {
+    "val11": "reusado_v41",
+    "attack_val12": "reusado_v41"
+  },
+  "overlaps": {},
+  "clients": {
+    "conf42_ben_a": 128,
+    "conf42_ben_b": 128,
+    "conf42_ben_c": 128,
+    "conf42_ben_d": 128,
+    "val9": 64,
+    "val10": 64,
+    "val11": 64,
+    "attack_val8": 64,
+    "attack_val9": 64,
+    "attack_val10": 64,
+    "attack_val11": 64,
+    "attack_val12": 64,
+    "conf42_attack": 160
+  }
+}
