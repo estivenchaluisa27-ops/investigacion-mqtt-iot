@@ -919,3 +919,44 @@ Antes de E7 se reviso la literatura y se fijaron estos criterios para el banco c
 
 **Veredicto predefinido:** **cobertura sin superioridad demostrada**; no se confirma superioridad de MQTT-HSD sobre Alt-Z4 ni la campana de Enmienda 42; el resultado de drift queda como hallazgo secundario. La validacion de FA/h fallo para ambos metodos en el bloque nuevo (HSD 1.319 FA/h, Alt-Z4 2.292 FA/h). Todos los resultados se entregan pasen o no. Evidencia: `out/fase1_v42_eval/{integrity.json,summary.json}`, capturas en `out/fase1_v42_capture/conf42_*`. Pendiente: estres, sensores lentos y reinicios (Enmienda 43).
 
+
+### Enmienda 44 (2027-01-01): prueba corta exploratoria - AE con senales por cliente (datos quemados)
+
+**Objeto.** Prueba corta exploratoria con datos ya quemados; no confirma nada, no captura y no entrena federado. V1 sigue congelada y V2 queda pausada. No modifica detectores, umbrales ni resultados de V1; todo es aditivo (`src/fase1_v44_*`, `out/fase1_v44_ae/`).
+
+**1. Entradas (9 senales por ventana y cliente).** Subconjunto comun: `window_index >= 23` (ventanas 0-19 = linea base; media movil 4 exige 20-23); todas las horas y FA/h se calculan solo sobre filas puntuables (`window_index >= 23`) para todos los metodos por igual. Escalas `sigma_f` y linea base: linea base = mediana de las primeras 20 ventanas del cliente (ventanas 0-19); `sigma_f` = desviacion estandar combinada (ddof=1) de los residuos `x_f - mediana_cliente(x_f)` de todas las ventanas de calibracion (`conf42_ben_c+d`), como en HSD/Alt-Z4; `clip4` = `min(., 4)`; `MA4` = media movil de 4 ventanas (min_periods=4).
+1. `s_cond` = `roll_mean_4(payload_topic_eta2)` (HSD/Alt-Z4, sin otra media).
+2. `s_seq` = `topic_repeat_run_mean_frac` (sin media movil, como HSD).
+3. `s_rate` = `MA4(clip4(|publish_rate - base| / sigma_publish_rate))`.
+4. `s_payload` = `MA4(clip4(|payload_len_mean - base| / sigma_payload_len_mean))`.
+5. `s_interval` = `MA4(clip4(|inter_arrival_mean_ms - base| / sigma_inter_arrival_mean_ms))`.
+6. `s_qos` = `MA4(clip4(|qos_mean - base| / sigma_qos_mean))`.
+7. `s_retain` = `MA4(clip4(|retain_ratio - base| / sigma_retain_ratio))`.
+8. `s_subscribe` = `MA4(clip4(|subscribe_rate - base| / sigma_subscribe_rate))`.
+9. `s_topics` = `MA4(mean(clip4(|distinct_topics - base| / sigma_distinct_topics), clip4(|topic_entropy - base| / sigma_topic_entropy)))` (las dos features de topico se combinan en una senal, igual que HSD combina tasa y payload en una).
+Cada AE se estandariza (media, desviacion) solo con las filas de entrenamiento.
+
+**2. Arquitecturas (maximo 3) y semillas (42, 43, 44).** Denso ReLU simetrico, salida lineal, perdida MSE de reconstruccion sobre las 9 entradas estandarizadas: `ae9_s` = 9-16-8-4-8-16-9 (669 parametros); `ae9_m` = 9-32-16-8-16-32-9 (1 969); `ae9_l` = 9-64-32-8-32-64-9 (5 969). Adam lr 1e-3, batch 256, max 100 epocas, early stopping patience 10 sobre `val_loss` benigno. `AE antiguo (12 features)` = modelos v3 ya entrenados `out/fase1_v3_train/models/ae12_seed{42,43,44}.keras` con su escalador `raw12` de `scalers.json` (MSE de reconstruccion, 12 features base); no se reentrenan.
+
+**3. Bloques (sin clientes compartidos entre ellos).**
+- Entrenamiento (fit): `conf42_ben_a` (prefijo `b42a`, 128 clientes, 76.71 h). Split interno por cliente 80/20: 102 clientes fit (~102/128 de las filas) y 26 clientes `val_loss`; el escalador se ajusta solo con filas de fit.
+- Calibracion (escalas + umbral): `conf42_ben_c + conf42_ben_d` (`b42c`, `b42d`; 256 clientes, 157.79 h).
+- Seleccion de arquitectura (solo benignos): `val9 + val10` (`zm0`, `zp0`; 128 clientes, 19.23 h).
+- Evaluacion benigna (FA/h): `conf42_ben_b` (`b42b`, 128 clientes, 79.26 h) + `val11` (`zu0`, 64 clientes, 9.67 h).
+- Evaluacion de ataque: `attack_val8..attack_val12` (`ay0,az0,ca0,cb0,cc0`; 64 clientes cada uno) + `conf42_attack` (`b42e`, 160 clientes): 344 clientes de ataque = `L2-seq` 64, `L2-cond` 96, `L2-drift` 64, `L2-takeover` 64, `L2-0` 56 (control nulo, fuera de cobertura global). Todas las ventanas post-cambio de clientes de ataque; `L2-0` aparte.
+- `AE antiguo` se entreno con `out/fase1_v2_capture/train` (`tr*`), sin cruce con lo anterior. Todos los prefijos de cliente son disjuntos; se verifica y registra.
+
+**4. Umbral (solo benignos de calibracion).** Procedimiento identico a HSD (Enmienda 41): `threshold_cluster_bootstrap(cal, score, target=0.8, alpha=0.95, n_boot=400, seed=0)` por modelo y semilla. Regla de topico `foreign_namespace_share > 0` aplicada aparte y OR, igual para todos los metodos. HSD y Alt-Z4: definiciones congeladas de Enmienda 41/42 (escalas/CDF de `cal10i-l`, `tau_S=0.9997430230765277`, `tau_AltZ4=5.264852434933531`) y, para igual trato, copias recalibradas sobre `conf42_ben_c+d` con el mismo procedimiento (no se modifica V1). Dos puntos de operacion, ambos con umbral elegido solo en calibracion:
+- `OP-0.8b`: umbral cluster bootstrap (regla HSD) a objetivo 0.8 FA/h.
+- `OP-iguala` (comparacion principal, "a igual FA/h realizada"): umbral tie-aware `threshold_at_fa_per_hour` sobre calibracion a 0.8 FA/h realizada, igual para todos; se reporta la FA/h realizada exacta en calibracion.
+Se reportan ambos; la decision usa `OP-iguala` y se reporta tambien `OP-0.8b`.
+
+**5. Seleccion de arquitectura (sin mirar ataque).** Para cada arquitectura, media de las 3 semillas de la FA/h realizada en `val9+val10` con `OP-0.8b`; se elige la de menor FA/h media; si la diferencia entre arquitecturas es < 0.05 FA/h se desempata por menor numero de parametros. Esa arquitectura (3 semillas) es "AE nuevo". No se anaden arquitecturas ni se cambian entradas tras ver resultados.
+
+**6. Metricas.** Cobertura global (clientes de ataque, excluyendo `L2-0`; ventana post-cambio detectada) y por variante L2; clientes detectados (>=1 alarma post-cambio); retardo (ventanas desde la primera ventana post-cambio hasta la primera alarma; detectados y global); FA/h en evaluacion benigna (Poisson IC95 + bootstrap por cliente); FA/h en benignos dentro de bloques de ataque (secundaria); pre-cambio FA. Diferencias pareadas por cliente con IC95 bootstrap de clientes (B=10000, semilla 20270101). Se reportan todas las arquitecturas y semillas.
+
+**7. Criterio de decision (predefinido).** Contra Alt-Z4, en `OP-iguala`: "competitivo" si (a) limite inferior IC95 de la diferencia pareada por cliente (AE - Alt-Z4) en cobertura >= -5 pp, y (b) dentro del margen de FA/h: FA/h realizada en evaluacion benigna del AE <= 1.0 FA/h (presupuesto) y limite superior IC95 de la diferencia pareada FA/h(AE) - FA/h(Alt-Z4) <= +0.25 FA/h. Si no se cumple (a) o (b): "no competitivo", se dice asi, el AE quedaria como candidato a capa generica y habria que demostrar que aporta antes de federarlo. No se anaden arquitecturas ni se cambian entradas tras ver resultados.
+
+**8. INT8.** Para la arquitectura seleccionada (3 semillas): conversion INT8 full-integer con 512 vectores representativos benignos de entrenamiento; paridad float/INT8 sobre benignos de calibracion (diferencia maxima/mediana de score, correlacion, acuerdo de alarma al umbral congelado) y tamano en bytes (medido del archivo) + parametros; se distingue memoria medida (archivo, tensores) de estimada (estado por cliente en la placa, arena TFLM no medida en esta prueba). Se indica que senales habria que calcular en la placa.
+
+**9. Estado.** Exploratoria con datos quemados; sin captura ni federado. Se registra y se hace commit antes de entrenar.
