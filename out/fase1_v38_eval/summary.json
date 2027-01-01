@@ -1,0 +1,430 @@
+{
+  "plan": "fase1_v38_eval",
+  "enmienda": 38,
+  "parity": {
+    "cal10c": 0.0,
+    "cal10d": 0.0,
+    "attack_val9": 0.0
+  },
+  "rows": {
+    "cal10cd": 12672,
+    "attack_val9": 6336
+  },
+  "cal_exposure_hours": 19.04629611111111,
+  "rows_by_role_attack_val9": {
+    "attack": 4752,
+    "benign_matched": 1188,
+    "benign_base": 396
+  },
+  "consistency": {
+    "attack_windows_total": 4752,
+    "attack_windows_post_change": 3552,
+    "attack_windows_label1": 3600,
+    "attack_post_change_label1": 3552
+  },
+  "thresholds": {
+    "rows": 12672,
+    "clients": 128,
+    "hours": 19.04629611111111,
+    "target_fa_per_hour": 1.0,
+    "scores": {
+      "roll_mean_4": {
+        "threshold": 0.16926761051166872,
+        "rows_used": 12288,
+        "fa_cal": 10,
+        "fa_per_hour_cal": 0.5250364659702136
+      },
+      "topic_repeat_run_mean_frac": {
+        "threshold": 0.04545454545454545,
+        "rows_used": 12672,
+        "fa_cal": 12,
+        "fa_per_hour_cal": 0.6300437591642563
+      },
+      "publish_rate": {
+        "threshold": 14.589665653495441,
+        "rows_used": 12672,
+        "fa_cal": 8,
+        "fa_per_hour_cal": 0.42002917277617086
+      },
+      "payload_topic_eta2": {
+        "threshold": 0.3112527955025749,
+        "rows_used": 12672,
+        "fa_cal": 12,
+        "fa_per_hour_cal": 0.6300437591642563
+      },
+      "mahalanobis_12": {
+        "threshold": 821.6051648502771,
+        "rows_used": 12672,
+        "fa_cal": 13,
+        "fa_per_hour_cal": 0.6825474057612776
+      },
+      "cusum_12": {
+        "threshold": 744.347704653617,
+        "rows_used": 12672,
+        "fa_cal": 6,
+        "fa_per_hour_cal": 0.31502187958212813
+      },
+      "foreign_namespace_share": {
+        "threshold": 0.0,
+        "fa_cal": 0,
+        "fa_per_hour_cal": 0.0
+      }
+    },
+    "drift_delta": {
+      "cal_clients": 128,
+      "threshold": 0.0449610577167401,
+      "mean": -0.0018208442446076083
+    }
+  },
+  "primary_by_variant": {
+    "L2-0": {
+      "detector": "roll_mean_4",
+      "recall": 0.0,
+      "fa_benign": 2,
+      "auc": {
+        "auc": 0.605377038970789,
+        "ci_low": 0.4914098491246929,
+        "ci_high": 0.7132795437482937,
+        "pr_auc": 0.33377980856384165
+      }
+    },
+    "L2-seq": {
+      "detector": "topic_repeat_run_mean_frac",
+      "recall": 1.0,
+      "fa_benign": NaN,
+      "auc": {
+        "auc": 0.49687222734097736,
+        "ci_low": 0.4010276967308218,
+        "ci_high": 0.5875499345225907,
+        "pr_auc": 0.26078735777891215
+      }
+    },
+    "L2-cond": {
+      "detector": "roll_mean_4",
+      "recall": 0.972972972972973,
+      "fa_benign": 2,
+      "auc": {
+        "auc": 0.9973211848211848,
+        "ci_low": 0.9951410083734302,
+        "ci_high": 0.9990079612638206,
+        "pr_auc": 0.9975296437290614
+      }
+    },
+    "L2-drift": {
+      "detector": "drift_delta_score",
+      "recall": 1.0,
+      "fa_benign": 0.0,
+      "auc": {
+        "auc": 0.5481653528528528,
+        "ci_low": 0.443662741221335,
+        "ci_high": 0.653449161164005,
+        "pr_auc": 0.2927186163581985
+      }
+    },
+    "L2-takeover": {
+      "detector": "foreign_namespace_share",
+      "recall": 1.0,
+      "fa_benign": 0,
+      "auc": {
+        "auc": 0.5695318898443898,
+        "ci_low": 0.4646383866110429,
+        "ci_high": 0.6623265755101693,
+        "pr_auc": 0.30480370773935195
+      }
+    }
+  },
+  "evaluation": {
+    "benign_hours": 2.431983333333333,
+    "per_variant": {
+      "L2-0": {
+        "n_attack_windows": 592,
+        "roll_mean_4": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "topic_repeat_run_mean_frac": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "publish_rate": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "payload_topic_eta2": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "drift_delta_score": {
+          "n_attack_clients": 8,
+          "recall": 0.0,
+          "benign_clients": 16,
+          "fa_benign_clients": 0
+        },
+        "foreign_namespace_share": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "alarm_roll": {
+          "recall": 0.0
+        },
+        "alarm_seq": {
+          "recall": 0.0
+        },
+        "alarm_drift": {
+          "recall": 0.0
+        },
+        "alarm_ns": {
+          "recall": 0.0
+        },
+        "alarm_or": {
+          "recall": 0.0
+        },
+        "roll_mean_4_auc": {
+          "auc": 0.605377038970789,
+          "ci_low": 0.4914098491246929,
+          "ci_high": 0.7132795437482937,
+          "pr_auc": 0.33377980856384165
+        }
+      },
+      "L2-seq": {
+        "n_attack_windows": 592,
+        "roll_mean_4": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "topic_repeat_run_mean_frac": {
+          "n_attack_windows": 592,
+          "recall": 1.0
+        },
+        "publish_rate": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "payload_topic_eta2": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "drift_delta_score": {
+          "n_attack_clients": 8,
+          "recall": 0.0,
+          "benign_clients": 16,
+          "fa_benign_clients": 0
+        },
+        "foreign_namespace_share": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "alarm_roll": {
+          "recall": 0.0
+        },
+        "alarm_seq": {
+          "recall": 1.0
+        },
+        "alarm_drift": {
+          "recall": 0.0
+        },
+        "alarm_ns": {
+          "recall": 0.0
+        },
+        "alarm_or": {
+          "recall": 1.0
+        },
+        "roll_mean_4_auc": {
+          "auc": 0.49687222734097736,
+          "ci_low": 0.4010276967308218,
+          "ci_high": 0.5875499345225907,
+          "pr_auc": 0.26078735777891215
+        }
+      },
+      "L2-cond": {
+        "n_attack_windows": 1184,
+        "roll_mean_4": {
+          "n_attack_windows": 1184,
+          "recall": 0.972972972972973
+        },
+        "topic_repeat_run_mean_frac": {
+          "n_attack_windows": 1184,
+          "recall": 0.0
+        },
+        "publish_rate": {
+          "n_attack_windows": 1184,
+          "recall": 0.0
+        },
+        "payload_topic_eta2": {
+          "n_attack_windows": 1184,
+          "recall": 0.39442567567567566
+        },
+        "drift_delta_score": {
+          "n_attack_clients": 16,
+          "recall": 0.0,
+          "benign_clients": 16,
+          "fa_benign_clients": 0
+        },
+        "foreign_namespace_share": {
+          "n_attack_windows": 1184,
+          "recall": 0.0
+        },
+        "alarm_roll": {
+          "recall": 0.972972972972973
+        },
+        "alarm_seq": {
+          "recall": 0.0
+        },
+        "alarm_drift": {
+          "recall": 0.0
+        },
+        "alarm_ns": {
+          "recall": 0.0
+        },
+        "alarm_or": {
+          "recall": 0.972972972972973
+        },
+        "roll_mean_4_auc": {
+          "auc": 0.9973211848211848,
+          "ci_low": 0.9951410083734302,
+          "ci_high": 0.9990079612638206,
+          "pr_auc": 0.9975296437290614
+        }
+      },
+      "L2-drift": {
+        "n_attack_windows": 592,
+        "roll_mean_4": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "topic_repeat_run_mean_frac": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "publish_rate": {
+          "n_attack_windows": 592,
+          "recall": 0.14527027027027026
+        },
+        "payload_topic_eta2": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "drift_delta_score": {
+          "n_attack_clients": 8,
+          "recall": 1.0,
+          "benign_clients": 16,
+          "fa_benign_clients": 0
+        },
+        "foreign_namespace_share": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "alarm_roll": {
+          "recall": 0.0
+        },
+        "alarm_seq": {
+          "recall": 0.0
+        },
+        "alarm_drift": {
+          "recall": 1.0
+        },
+        "alarm_ns": {
+          "recall": 0.0
+        },
+        "alarm_or": {
+          "recall": 1.0
+        },
+        "roll_mean_4_auc": {
+          "auc": 0.5481653528528528,
+          "ci_low": 0.443662741221335,
+          "ci_high": 0.653449161164005,
+          "pr_auc": 0.2927186163581985
+        }
+      },
+      "L2-takeover": {
+        "n_attack_windows": 592,
+        "roll_mean_4": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "topic_repeat_run_mean_frac": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "publish_rate": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "payload_topic_eta2": {
+          "n_attack_windows": 592,
+          "recall": 0.0
+        },
+        "drift_delta_score": {
+          "n_attack_clients": 8,
+          "recall": 0.0,
+          "benign_clients": 16,
+          "fa_benign_clients": 0
+        },
+        "foreign_namespace_share": {
+          "n_attack_windows": 592,
+          "recall": 1.0
+        },
+        "alarm_roll": {
+          "recall": 0.0
+        },
+        "alarm_seq": {
+          "recall": 0.0
+        },
+        "alarm_drift": {
+          "recall": 0.0
+        },
+        "alarm_ns": {
+          "recall": 1.0
+        },
+        "alarm_or": {
+          "recall": 1.0
+        },
+        "roll_mean_4_auc": {
+          "auc": 0.5695318898443898,
+          "ci_low": 0.4646383866110429,
+          "ci_high": 0.6623265755101693,
+          "pr_auc": 0.30480370773935195
+        }
+      }
+    },
+    "benign_alarms": {
+      "alarm_roll": {
+        "fa_benign": 2,
+        "hour_benign": 2.431983333333333,
+        "fa_per_hour": 0.8223740568397536
+      },
+      "alarm_seq": {
+        "fa_benign": 2,
+        "hour_benign": 2.431983333333333,
+        "fa_per_hour": 0.8223740568397536
+      },
+      "alarm_drift": {
+        "fa_benign": 0,
+        "hour_benign": 2.431983333333333,
+        "fa_per_hour": 0.0
+      },
+      "alarm_ns": {
+        "fa_benign": 0,
+        "hour_benign": 2.431983333333333,
+        "fa_per_hour": 0.0
+      },
+      "alarm_or": {
+        "fa_benign": 4,
+        "hour_benign": 2.431983333333333,
+        "fa_per_hour": 1.6447481136795072
+      }
+    },
+    "global_or": {
+      "recall_global": 0.8243243243243243,
+      "fa_per_hour": 1.6447481136795072,
+      "recall_by_variant": {
+        "L2-0": 0.0,
+        "L2-seq": 1.0,
+        "L2-cond": 0.972972972972973,
+        "L2-drift": 1.0,
+        "L2-takeover": 1.0
+      }
+    }
+  },
+  "note": "Confirmatorio Enmienda 38: roll_mean_4 y umbrales congelados en cal10c+cal10d; attack_val9 nuevo. attack_val8 solo exploratorio."
+}

@@ -1,0 +1,54 @@
+{
+  "rows": 12672,
+  "clients": 128,
+  "hours": 19.04629611111111,
+  "target_fa_per_hour": 1.0,
+  "scores": {
+    "roll_mean_4": {
+      "threshold": 0.16926761051166872,
+      "rows_used": 12288,
+      "fa_cal": 10,
+      "fa_per_hour_cal": 0.5250364659702136
+    },
+    "topic_repeat_run_mean_frac": {
+      "threshold": 0.04545454545454545,
+      "rows_used": 12672,
+      "fa_cal": 12,
+      "fa_per_hour_cal": 0.6300437591642563
+    },
+    "publish_rate": {
+      "threshold": 14.589665653495441,
+      "rows_used": 12672,
+      "fa_cal": 8,
+      "fa_per_hour_cal": 0.42002917277617086
+    },
+    "payload_topic_eta2": {
+      "threshold": 0.3112527955025749,
+      "rows_used": 12672,
+      "fa_cal": 12,
+      "fa_per_hour_cal": 0.6300437591642563
+    },
+    "mahalanobis_12": {
+      "threshold": 821.6051648502771,
+      "rows_used": 12672,
+      "fa_cal": 13,
+      "fa_per_hour_cal": 0.6825474057612776
+    },
+    "cusum_12": {
+      "threshold": 744.347704653617,
+      "rows_used": 12672,
+      "fa_cal": 6,
+      "fa_per_hour_cal": 0.31502187958212813
+    },
+    "foreign_namespace_share": {
+      "threshold": 0.0,
+      "fa_cal": 0,
+      "fa_per_hour_cal": 0.0
+    }
+  },
+  "drift_delta": {
+    "cal_clients": 128,
+    "threshold": 0.0449610577167401,
+    "mean": -0.0018208442446076083
+  }
+}
