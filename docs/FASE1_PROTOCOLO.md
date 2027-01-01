@@ -976,3 +976,36 @@ Se reportan ambos; la decision usa `OP-iguala` y se reporta tambien `OP-0.8b`.
 **Decision predefinida:** limite inferior IC95 cobertura (AE - Alt-Z4) = -23.89 pp < -5 pp -> **NO COMPETITIVO**. Margen FA/h: AE 0.402 <= 1.0 OK; IC95 sup DeltaFA/h -0.049 <= +0.25 OK. No se anaden arquitecturas ni se cambian entradas. Observaciones: inestabilidad alta entre semillas (L2-cond: ae9_s seed42 93.1 % vs seed43 10.4 %); ae9_s media 80.1 % cobertura / 0.678 FA/h (no elegida por la regla benigna). Detalle completo en `docs/FASE1_V44_RESULTADO.md`.
 
 **INT8 (ae9_l x3).** `.keras` 115 251 B; INT8 `.tflite` 15 384 B (7.5x), 5 969 params; Pearson float/INT8 0.775/0.560/0.030, Spearman 0.665/0.682/0.165; FA en 5 000 benignos de calibracion a igual tau: 11->17, 7->21, 5->46 -> **paridad al punto de operacion NO satisfactoria** (la cuantizacion anade ruido a scores MSE pequenos; requeriria recalibrar tau con scores INT8). Memoria medida: archivo; estimada: ~168 B estado/cliente en placa; arena TFLM no medida. Senales a calcular en placa: eta2+MA4 de payload-por-topico, racha de topicos, bases medianas de 20 ventanas de 8 features, 8 sigma congeladas, clip4 y MA4; regla de namespace ya observable en tap.
+
+## Enmienda 45 — paridad INT8 de ae9_l: diagnostico, dos esquemas y criterio (registro 2027-01-01 17:25 -05:00)
+
+**Alcance.** Sin cambiar arquitectura, entradas ni pesos de `ae9_l`. Solo cuantizacion post-entrenamiento y calibracion del umbral INT8 con benignos. V1 congelada; sin captura; sin reentrenar. Este texto se registra y se commitea **antes** de convertir los esquemas.
+
+### 1. Diagnostico previo (esquema 0 = full-int8 actual)
+
+Evidencia: `src/fase1_v45_int8_diag.py`, `out/fase1_v45_ae9_int8/diagnostico.json` (5 000 benignos de calibracion, `conf42_ben_c+d`).
+
+- **Entrada.** Rejilla int8 `[−1.85, 5.77]` (escala 0.0299, zp −66). En calibracion satura 0.11 % (0.07 % arriba, 0.04 % abajo); el representativo de 512 (linspace de `conf42_ben_a` fit) no cubre la cola benigna extrema (max 5.77 vs max 10.18 del fit). La saturacion de entrada **no** explica la caida.
+- **Salida.** Reconstruccion float en `[−2.14, 7.43]` (p0.1 −1.84, p99.9 5.42; 87 % en [−1, 2]) → rejilla int8 `[−1.85, 5.77]`, **paso 0.030**. El paso es grande frente a los errores de reconstruccion: score float mediano 3.2e-4 / 2.5e-4 / 1.0e-5 en semillas 42/43/44. Redondear **solo la salida** a la rejilla int8 multiplica el score mediano por 1.25 / 1.31 / 7.41 (Pearson 0.9998 / 0.9995 / 0.9945).
+- **Redondear solo la entrada** a la rejilla int8: Pearson 0.987 / 0.674 / 0.994; ratio mediano 1.03 / 1.04 / 1.001.
+- **Full-int8 real**: Pearson 0.589 / 0.283 / 0.080; ratio mediano 7.8 / 5.4 / 76.7; con tau_float sobre 5 000 benignos de cal, FA 5→17, 5→25, 6→47. La mayor parte de la perdida aparece al propagar la cuantizacion de activaciones intermedias (escalas por tensor: enc1 0.0145, enc2 0.0251, bottleneck 0.0478, dec1 0.0445, dec2 0.0363) contra una salida int8 de paso 0.030. Los pesos ya son int8 **por canal** (escalas por columna en cada capa densa). El intento anterior ademas aplico **tau_float** sobre scores INT8 sin recalibrar; en esta enmienda cada esquema usa tau INT8 calibrado solo con benignos.
+
+### 2. Dos esquemas a probar (maximo 2; mismas 9 entradas, mismos pesos float de partida, mismo ae9_l, 3 semillas 42/43/44)
+
+- **S1 — INT8 completo con representativo benigno estratificado (4096).** `TFLITE_BUILTINS_INT8`, I/O int8. Representativo solo benigno de `conf42_ben_a` fit (sin calibracion ni ataque): 2 048 ventanas aleatorias uniformes + 2 048 del 10 % mas extremo por max|z|. Se registra como la version corregida del esquema 0 (mas cobertura de cola benigna) con umbral INT8 propio.
+- **S2 — 16x8.** Pesos INT8 por canal + activaciones INT16 (`EXPERIMENTAL_TFLITE_BUILTINS_ACTIVATIONS_INT16_WEIGHTS_INT8`), I/O int16, mismo representativo que S1. Se registra como esquema separado: **no es INT8 estricto en activaciones**; si cumple se reporta como 16x8 y no se asume equivalencia con INT8 para placa.
+
+### 3. Criterio (fijado antes de convertir; deben cumplirlo las 3 semillas)
+
+- **Ventanas de evaluacion**: puntuables de benignos de evaluacion (`conf42_ben_b + val11`, 52 992) + ataque (`attack_val8..12 + conf42_attack`, 36 480) = **89 472 ventanas**. Alarma = (score ≥ tau) OR `foreign_namespace_share > 0` (regla identica en float y en el esquema).
+- **Float**: tau_iguala congelado de Enmienda 44. **Esquema**: tau calibrado **solo con benignos** de `conf42_ben_c+d` (ventanas puntuables), procedimiento tie-aware a 0.8 FA/h realizada (mismo procedimiento que OP-iguala de Enmienda 44).
+- (a) **Coincidencia de decisiones float/esquema ≥ 99.9 %** en cada semilla (≤ ~89 ventanas discrepantes de 89 472).
+- (b) **Sobre las ventanas que alarma float, ≥ 95 % tambien alarmadas** por el esquema en cada semilla.
+- Se reportan ademas FA/h benigna realizada en evaluacion (float y esquema), desglose benigno/ataque y conteos de discrepancias.
+
+### 4. Regla de decision y limite
+
+- **Limite: 4 horas** desde este registro (hasta 2027-01-01 21:25 -05:00) para diagnostico, conversion y evaluacion.
+- Si **S1 (INT8 estricto)** cumple (a) y (b) en las 3 semillas → `ae9_l` INT8 pasa al estudio.
+- Si **ninguno** de S1/S2 cumple → **se usa AE12 para el estudio** (FL, placa, energia) y `ae9_l` 9 senales queda como resultado exploratorio.
+- Si solo **S2 (16x8)** cumple: se reporta; el 16x8 no se sustituye por "INT8" en el estudio sin decision explicita (TFLM en ESP32-S3 tendria que soportar los kernels 16x8); por defecto aplica "si INT8 no cumple, AE12".
