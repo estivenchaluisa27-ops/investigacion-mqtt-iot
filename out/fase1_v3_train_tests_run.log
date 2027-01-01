@@ -1,0 +1,20 @@
+test_secuencia_5x12_alineada_y_paridad_cero (tests.test_fase1_v3_train.TestFase1V3Data.test_secuencia_5x12_alineada_y_paridad_cero) ... ok
+test_secuencia_rechaza_ventana_desalineada (tests.test_fase1_v3_train.TestFase1V3Data.test_secuencia_rechaza_ventana_desalineada) ... ok
+test_dae_pesos_coinciden_inferencia (tests.test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_dae_pesos_coinciden_inferencia) ... WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798726634.474915   27320 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798726637.164956   27320 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+ok
+test_method_scores_todos_los_metodos (tests.test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_method_scores_todos_los_metodos) ... WARNING:tensorflow:5 out of the last 5 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000001BF710159E0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000001BF71016520> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+ok
+test_scaler_std_cero_se_reemplaza_por_uno (tests.test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_scaler_std_cero_se_reemplaza_por_uno) ... ok
+test_vae_loss_coincide_con_vae_scores (tests.test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_vae_loss_coincide_con_vae_scores) ... ok
+test_vae_pesos_coinciden_y_forma_empaquetada (tests.test_fase1_v3_train.TestFase1V3ModelosEntrenamiento.test_vae_pesos_coinciden_y_forma_empaquetada) ... WARNING:tensorflow:From C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\keras\src\backend\tensorflow\ops\core.py:238: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.909s
+
+OK

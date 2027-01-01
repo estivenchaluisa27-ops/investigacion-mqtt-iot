@@ -1,0 +1,11 @@
+[main 26fc354] Fase 1: cierre negativo de Puertas 1 y 2 (Enmiendas 30-31) en final_test
+ 11 files changed, 1026 insertions(+)
+ create mode 100644 out/fase1_v31_doors_eval/attack_per_seed.csv
+ create mode 100644 out/fase1_v31_doors_eval/doors_eval_summary.json
+ create mode 100644 out/fase1_v31_doors_eval/paired_delta.csv
+ create mode 100644 out/fase1_v31_doors_eval/summary.csv
+ create mode 100644 out/fase1_v31_doors_eval/thresholds.csv
+ create mode 100644 out/fase1_v31_doors_eval_run.log
+ create mode 100644 out/fase1_v31_doors_final_tests.log
+ create mode 100644 src/fase1_v31_doors_eval.py
+ create mode 100644 tests/test_fase1_v31_doors_eval.py

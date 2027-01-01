@@ -1,0 +1,14 @@
+[v31-freeze] escrito en C:\Users\Sebazzz\AppData\Local\Temp\tmpqkd6pk3f\out
+......................................................................................WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798738799.071555    9992 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798738809.885504    9992 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+............WARNING:tensorflow:5 out of the last 5 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000017BA8992E80> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000017BA8A01580> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+...WARNING:tensorflow:From C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\keras\src\backend\tensorflow\ops\core.py:238: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+.....................................
+----------------------------------------------------------------------
+Ran 138 tests in 35.927s
+
+OK

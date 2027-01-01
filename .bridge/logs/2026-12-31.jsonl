@@ -1,0 +1,20 @@
+{"ts":"2026-12-31T20:18:19.192Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"ask batch started: 2 task(s), boot provider chatgpt"}}
+{"ts":"2026-12-31T20:18:24.623Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"claude-r1\" started"}}
+{"ts":"2026-12-31T20:18:24.622Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"chatgpt-r1\" started"}}
+{"ts":"2026-12-31T20:21:16.233Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"claude-r1\" completed ok in 171613ms"}}
+{"ts":"2026-12-31T20:23:08.653Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"chatgpt-r1\" failed after 284031ms: Timed out waiting for ChatGPT to start a new response."}}
+{"ts":"2026-12-31T20:23:08.653Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"ask batch finished: 1/2 task(s) ok"}}
+{"ts":"2026-12-31T20:23:17.999Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"ask batch started: 1 task(s), boot provider chatgpt"}}
+{"ts":"2026-12-31T20:23:18.159Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"chatgpt-r1b\" started"}}
+{"ts":"2026-12-31T20:28:59.788Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"ask batch finished: 0/1 task(s) ok"}}
+{"ts":"2026-12-31T20:28:59.788Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"chatgpt-r1b\" failed after 341627ms: Timed out waiting for ChatGPT to start a new response."}}
+{"ts":"2026-12-31T21:53:15.257Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"ask batch started: 2 task(s), boot provider chatgpt"}}
+{"ts":"2026-12-31T21:53:20.374Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"chatgpt-senior\" started"}}
+{"ts":"2026-12-31T21:53:20.374Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"claude-senior\" started"}}
+{"ts":"2026-12-31T21:56:20.048Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"claude-senior\" completed ok in 179677ms"}}
+{"ts":"2026-12-31T21:59:06.719Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"chatgpt-senior\" failed after 346348ms: Timed out waiting for ChatGPT to start a new response."}}
+{"ts":"2026-12-31T21:59:06.720Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"ask batch finished: 1/2 task(s) ok"}}
+{"ts":"2026-12-31T21:59:26.413Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"ask batch started: 1 task(s), boot provider gemini"}}
+{"ts":"2026-12-31T21:59:26.986Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"gemini-senior\" started"}}
+{"ts":"2026-12-31T22:01:14.923Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"task \"gemini-senior\" failed after 107933ms: locator.click: Target page, context or browser has been closed"}}
+{"ts":"2026-12-31T22:01:14.923Z","repoPath":"C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION","type":"gateway","data":{"line":"ask batch finished: 0/1 task(s) ok"}}

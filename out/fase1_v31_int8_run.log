@@ -1,0 +1,36 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798744572.529668    2568 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798744579.180880    2568 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Saved artifact at 'C:\Users\Sebazzz\AppData\Local\Temp\tmp2ekmnnde'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 12), dtype=tf.float32, name='input')
+Output Type:
+  List[TensorSpec(shape=(None, 12), dtype=tf.float32, name=None), TensorSpec(shape=(None, 8), dtype=tf.float32, name=None), TensorSpec(shape=(None, 8), dtype=tf.float32, name=None)]
+Captures:
+  1618022759888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618022759696: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618022760272: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040260176: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040259024: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040258640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040259600: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040259216: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040261136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040260368: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040262288: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040262480: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040261712: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  1618040261904: TensorSpec(shape=(), dtype=tf.resource, name=None)
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\convert.py:960: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\tensorflow\lite\python\interpreter.py:468: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[v31-int8] 9944 B -> C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\models\VAE_v3_int8.tflite; score fp32=1.166124 int8=1.169139

@@ -1,0 +1,1 @@
+{"jobId":"a057a6e2-3994-4574-a773-7673bc4965de","status":"completed","startedAtMs":1798754366218,"elapsedMs":108701,"result":{"total":1,"offset":0,"limit":20,"nextOffset":null,"results":[{"target":null,"ok":false,"error":"locator.click: Target page, context or browser has been closed","elapsedMs":107933,"label":"gemini-senior"}]},"error":null}

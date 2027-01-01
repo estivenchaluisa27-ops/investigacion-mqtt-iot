@@ -1,0 +1,14 @@
+[main f525a69] E0 auditoria full-tap de L2 y E1 escalera de variantes (Enmienda 35)
+ 14 files changed, 2147 insertions(+)
+ create mode 100644 out/fase1_v35_final_tests.log
+ create mode 100644 out/fase1_v35_ladder_catalog.json
+ create mode 100644 out/fase1_v35_tap_audit/auc_baselines.csv
+ create mode 100644 out/fase1_v35_tap_audit/auc_features_all.csv
+ create mode 100644 out/fase1_v35_tap_audit/auc_features_post.csv
+ create mode 100644 out/fase1_v35_tap_audit/multivariate_auc.json
+ create mode 100644 out/fase1_v35_tap_audit/summary.json
+ create mode 100644 out/fase1_v35_tap_audit_run.log
+ create mode 100644 src/fase1_v35_ladder.py
+ create mode 100644 src/fase1_v35_tap_audit.py
+ create mode 100644 tests/test_fase1_v35_ladder.py
+ create mode 100644 tests/test_fase1_v35_tap_audit.py

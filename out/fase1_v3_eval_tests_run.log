@@ -1,0 +1,24 @@
+test_attack_eval_genera_criterios_y_pareado (tests.test_fase1_v3_eval.TestFase1V3Eval.test_attack_eval_genera_criterios_y_pareado) ... FAIL
+test_benign_eval_cuenta_fa_y_horas (tests.test_fase1_v3_eval.TestFase1V3Eval.test_benign_eval_cuenta_fa_y_horas) ... FAIL
+test_load_primary_thresholds_ok_y_falta_error (tests.test_fase1_v3_eval.TestFase1V3Eval.test_load_primary_thresholds_ok_y_falta_error) ... ok
+
+======================================================================
+FAIL: test_attack_eval_genera_criterios_y_pareado (tests.test_fase1_v3_eval.TestFase1V3Eval.test_attack_eval_genera_criterios_y_pareado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\tests\test_fase1_v3_eval.py", line 94, in test_attack_eval_genera_criterios_y_pareado
+    self.assertTrue((res["summary"]["recall_global_mean"] > 0.5).all())
+AssertionError: np.False_ is not true
+
+======================================================================
+FAIL: test_benign_eval_cuenta_fa_y_horas (tests.test_fase1_v3_eval.TestFase1V3Eval.test_benign_eval_cuenta_fa_y_horas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\tests\test_fase1_v3_eval.py", line 61, in test_benign_eval_cuenta_fa_y_horas
+    self.assertEqual(bool(summary.iloc[0]["criterion_ok_all_seeds"]), True)
+AssertionError: False != True
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.771s
+
+FAILED (failures=2)

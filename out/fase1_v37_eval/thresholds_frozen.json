@@ -1,0 +1,54 @@
+{
+  "rows": 12672,
+  "clients": 128,
+  "hours": 19.008625000000002,
+  "target_fa_per_hour": 1.0,
+  "scores": {
+    "hgb_ladder": {
+      "threshold": 0.9557679927686161,
+      "fa_cal": 10,
+      "fa_per_hour_cal": 0.526076978213837
+    },
+    "topic_repeat_run_mean_frac": {
+      "threshold": 0.04545454545454545,
+      "fa_cal": 8,
+      "fa_per_hour_cal": 0.42086158257106965
+    },
+    "payload_topic_eta2": {
+      "threshold": 0.31810975928149965,
+      "fa_cal": 13,
+      "fa_per_hour_cal": 0.6839000716779882
+    },
+    "payload_topic_mean_span_norm": {
+      "threshold": 2.1626924242849177,
+      "fa_cal": 13,
+      "fa_per_hour_cal": 0.6839000716779882
+    },
+    "publish_rate": {
+      "threshold": 15.089594467148695,
+      "fa_cal": 8,
+      "fa_per_hour_cal": 0.42086158257106965
+    },
+    "mahalanobis_12": {
+      "threshold": 818.3802309540644,
+      "fa_cal": 13,
+      "fa_per_hour_cal": 0.6839000716779882
+    },
+    "cusum_12": {
+      "threshold": 700.0900546520279,
+      "fa_cal": 9,
+      "fa_per_hour_cal": 0.4734692803924534
+    },
+    "foreign_namespace_share": {
+      "threshold": 0.0,
+      "fa_cal": 0,
+      "fa_per_hour_cal": 0.0
+    }
+  },
+  "drift_delta": {
+    "cal_clients": 128,
+    "threshold": 0.055401740470776395,
+    "cal_client_scores_max": 0.055401740470776395,
+    "cal_client_scores_mean": -0.0020715165694420133
+  }
+}

@@ -1,0 +1,155 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798695814.804540   22436 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798695818.240125   22436 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{
+  "plan": "fase1_v2_attack_val3_eval",
+  "attack_csv": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v2_attack_val3\\final_test\\windows_stride50.csv",
+  "thresholds_csv": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_tau_protocol_val3_near\\tau_thresholds_per_seed.csv",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "criteria": {
+    "fa_control_ok_all_methods": true,
+    "superiority_ae_global_5pp_ci_excludes_0": {
+      "ae12_vs_max_abs_z_12": false,
+      "ae11_nopayload_vs_max_abs_z_12": false
+    },
+    "thresholds_frozen_cal_source": "cal_near",
+    "target_fa_per_hour": 1.0
+  },
+  "meta": {
+    "n_windows": 3200,
+    "n_attack": 832,
+    "n_benign": 2368,
+    "attack_by_kind": {
+      "benign": 0,
+      "compromise_L1_sub": 416,
+      "compromise_L2": 416
+    },
+    "benign_hours": 3.6005816666666663
+  },
+  "summary": [
+    {
+      "method": "ae12",
+      "threshold_mean": 0.32803085166683776,
+      "false_alarms_mean": 0.0,
+      "fa_per_hour_mean": 0.0,
+      "fpr_window_mean": 0.0,
+      "recall_global_mean": 0.06650641025641026,
+      "recall_global_std": 0.10689234708751469,
+      "recall_L2_mean": 0.019230769230769232,
+      "recall_L2_std": 0.01733438113203841,
+      "recall_L1_sub_mean": 0.11378205128205128,
+      "recall_L1_sub_std": 0.19707629380992034,
+      "n_seeds": 3,
+      "benign_hours": 3.6005816666666663,
+      "n_attack": 832,
+      "n_benign": 2368
+    },
+    {
+      "method": "ae11_nopayload",
+      "threshold_mean": 0.16866476769209537,
+      "false_alarms_mean": 0.3333333333333333,
+      "fa_per_hour_mean": 0.09257763444702687,
+      "fpr_window_mean": 0.00014076576576576576,
+      "recall_global_mean": 0.10096153846153848,
+      "recall_global_std": 0.07450953721071572,
+      "recall_L2_mean": 0.032051282051282055,
+      "recall_L2_std": 0.005551444896054094,
+      "recall_L1_sub_mean": 0.16987179487179485,
+      "recall_L1_sub_std": 0.14463751407675585,
+      "n_seeds": 3,
+      "benign_hours": 3.6005816666666663,
+      "n_attack": 832,
+      "n_benign": 2368
+    },
+    {
+      "method": "max_abs_z_12",
+      "threshold_mean": 3.886985542772212,
+      "false_alarms_mean": 0.0,
+      "fa_per_hour_mean": 0.0,
+      "fpr_window_mean": 0.0,
+      "recall_global_mean": 0.14182692307692307,
+      "recall_global_std": 0.0,
+      "recall_L2_mean": 0.002403846153846154,
+      "recall_L2_std": 0.0,
+      "recall_L1_sub_mean": 0.28125,
+      "recall_L1_sub_std": 0.0,
+      "n_seeds": 3,
+      "benign_hours": 3.6005816666666663,
+      "n_attack": 832,
+      "n_benign": 2368
+    }
+  ],
+  "paired_seedavg": [
+    {
+      "subset": "global",
+      "contrast": "ae12-max_abs_z_12",
+      "seed": -1,
+      "n_windows": 832,
+      "recall_a": 0.06650641025641026,
+      "recall_b": 0.14182692307692307,
+      "mean_delta": -0.07532051282051284,
+      "ci95_lo": -0.12179487179487182,
+      "ci95_hi": -0.03125000000000001
+    },
+    {
+      "subset": "global",
+      "contrast": "ae11_nopayload-max_abs_z_12",
+      "seed": -1,
+      "n_windows": 832,
+      "recall_a": 0.10096153846153845,
+      "recall_b": 0.14182692307692307,
+      "mean_delta": -0.04086538461538463,
+      "ci95_lo": -0.08052884615384616,
+      "ci95_hi": -0.0032051282051282107
+    },
+    {
+      "subset": "L2",
+      "contrast": "ae12-max_abs_z_12",
+      "seed": -1,
+      "n_windows": 416,
+      "recall_a": 0.019230769230769232,
+      "recall_b": 0.002403846153846154,
+      "mean_delta": 0.016826923076923076,
+      "ci95_lo": 0.011217948717948716,
+      "ci95_hi": 0.022435897435897433
+    },
+    {
+      "subset": "L2",
+      "contrast": "ae11_nopayload-max_abs_z_12",
+      "seed": -1,
+      "n_windows": 416,
+      "recall_a": 0.03205128205128205,
+      "recall_b": 0.002403846153846154,
+      "mean_delta": 0.029647435897435896,
+      "ci95_lo": 0.022435897435897433,
+      "ci95_hi": 0.03685897435897435
+    },
+    {
+      "subset": "L1_sub",
+      "contrast": "ae12-max_abs_z_12",
+      "seed": -1,
+      "n_windows": 416,
+      "recall_a": 0.11378205128205127,
+      "recall_b": 0.28125,
+      "mean_delta": -0.16746794871794876,
+      "ci95_lo": -0.233974358974359,
+      "ci95_hi": -0.10576923076923078
+    },
+    {
+      "subset": "L1_sub",
+      "contrast": "ae11_nopayload-max_abs_z_12",
+      "seed": -1,
+      "n_windows": 416,
+      "recall_a": 0.16987179487179485,
+      "recall_b": 0.28125,
+      "mean_delta": -0.11137820512820515,
+      "ci95_lo": -0.17067307692307693,
+      "ci95_hi": -0.052063301282051395
+    }
+  ]
+}

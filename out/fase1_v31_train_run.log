@@ -1,0 +1,22 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798737297.774589   30596 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798737302.533881   30596 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\.venv\Lib\site-packages\keras\src\backend\tensorflow\ops\core.py:238: The name tf.placeholder is deprecated. Please use tf.compat.v1.placeholder instead.
+
+[v31] seed 42 vae_b03_l8: val_score=0.6535 epochs=100
+[v31] seed 42 vae_b05_l8: val_score=0.654442 epochs=67
+[v31] seed 42 vae_b03_l4: val_score=0.573223 epochs=52
+[v31] seed 42 vae_b03_l16: val_score=0.652993 epochs=88
+[v31] seed 42 vae_b01_l16: val_score=0.39785 epochs=87
+[v31] seed 43 vae_b03_l8: val_score=0.582205 epochs=92
+[v31] seed 43 vae_b05_l8: val_score=0.654963 epochs=97
+[v31] seed 43 vae_b03_l4: val_score=0.572097 epochs=52
+[v31] seed 43 vae_b03_l16: val_score=0.65403 epochs=55
+[v31] seed 43 vae_b01_l16: val_score=0.495058 epochs=100
+[v31] seed 44 vae_b03_l8: val_score=0.652537 epochs=68
+[v31] seed 44 vae_b05_l8: val_score=0.651485 epochs=63
+[v31] seed 44 vae_b03_l4: val_score=0.578282 epochs=65
+[v31] seed 44 vae_b03_l16: val_score=0.652963 epochs=61
+[v31] seed 44 vae_b01_l16: val_score=0.407449 epochs=88
+[v31] escrito en C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\out\fase1_v31_train

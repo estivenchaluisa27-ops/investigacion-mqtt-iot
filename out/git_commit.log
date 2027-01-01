@@ -1,0 +1,29 @@
+[main 47142d8] Fase 1: cierre L2 negativo (Enmienda 29) y calibracion/validacion en placa del VAE v3.1 INT8
+ 32 files changed, 40525 insertions(+), 2 deletions(-)
+ create mode 100644 out/fase1_v2_capture/val6_near/summary.json
+ create mode 100644 out/fase1_v2_capture/val6_near/windows_stride50.csv
+ create mode 100644 out/fase1_v2_capture/val6_shift/summary.json
+ create mode 100644 out/fase1_v2_capture/val6_shift/windows_stride50.csv
+ create mode 100644 out/fase1_v2_capture_val6_near_run.log
+ create mode 100644 out/fase1_v2_capture_val6_shift_run.log
+ create mode 100644 out/fase1_v31_board_calib/board_calib_summary.json
+ create mode 100644 out/fase1_v31_board_calib/board_scores.csv
+ create mode 100644 out/fase1_v31_board_calib/cache/holdout_near_board.npy
+ create mode 100644 out/fase1_v31_board_calib/cache/holdout_shift_board.npy
+ create mode 100644 out/fase1_v31_board_calib/cache/pool_near_board.npy
+ create mode 100644 out/fase1_v31_board_calib/cache/pool_shift_board.npy
+ create mode 100644 out/fase1_v31_board_calib_run.log
+ create mode 100644 out/fase1_v31_board_replay.log
+ create mode 100644 out/fase1_v31_board_replay_traffic.log
+ create mode 100644 out/fase1_v31_board_traffic.log
+ create mode 100644 out/fase1_v31_final_tests.log
+ create mode 100644 out/fase1_v31_firmware_build.log
+ create mode 100644 out/fase1_v31_flash.log
+ create mode 100644 out/fase1_v3_l2_audit/l2_audit_summary.json
+ create mode 100644 out/fase1_v3_l2_audit/l2_client_detections.csv
+ create mode 100644 out/fase1_v3_l2_audit/l2_detections_by_seed.csv
+ create mode 100644 out/fase1_v3_l2_audit_run.log
+ create mode 100644 src/fase1_v31_board_calib.py
+ create mode 100644 src/fase1_v3_l2_audit.py
+ create mode 100644 tests/test_fase1_v31_board_calib.py
+ create mode 100644 tests/test_fase1_v3_l2_audit.py

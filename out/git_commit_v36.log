@@ -1,0 +1,18 @@
+[main 28ab764] E2 captura attack_val7 y evaluacion escalera L2 (Enmienda 36)
+ 18 files changed, 13302 insertions(+)
+ create mode 100644 out/fase1_v35_capture/attack_val7/attack_windows_stride50.csv
+ create mode 100644 out/fase1_v35_capture/attack_val7/manifest.json
+ create mode 100644 out/fase1_v35_capture/attack_val7/summary.json
+ create mode 100644 out/fase1_v35_capture/attack_val7/windows_stride50.csv
+ create mode 100644 out/fase1_v36_attack_val7_run.log
+ create mode 100644 out/fase1_v36_final_tests.log
+ create mode 100644 out/fase1_v36_ladder_eval/features_extended.csv
+ create mode 100644 out/fase1_v36_ladder_eval/summary.json
+ create mode 100644 out/fase1_v36_ladder_eval/univariate_L2-0.csv
+ create mode 100644 out/fase1_v36_ladder_eval/univariate_L2-cond.csv
+ create mode 100644 out/fase1_v36_ladder_eval/univariate_L2-drift.csv
+ create mode 100644 out/fase1_v36_ladder_eval/univariate_L2-seq.csv
+ create mode 100644 out/fase1_v36_ladder_eval/univariate_L2-takeover.csv
+ create mode 100644 out/fase1_v36_ladder_eval_run.log
+ create mode 100644 src/fase1_v36_ladder_eval.py
+ create mode 100644 tests/test_fase1_v36_ladder_eval.py
