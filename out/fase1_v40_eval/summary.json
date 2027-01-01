@@ -1,0 +1,172 @@
+{
+  "plan": "fase1_v40_eval",
+  "enmienda": 40,
+  "parity": {
+    "cal10g": 0.0,
+    "cal10h": 0.0,
+    "val10": 0.0,
+    "attack_val11": 0.0
+  },
+  "rows": {
+    "cal10gh": 12672,
+    "val10": 6336,
+    "attack_val11": 6336
+  },
+  "cal_exposure_hours": 19.32064111111111,
+  "consistency": {
+    "attack_windows_total": 4752,
+    "attack_windows_post_change": 3552,
+    "attack_windows_label1": 3600,
+    "rows_by_role": {
+      "attack": 4752,
+      "benign_matched": 1188,
+      "benign_base": 396
+    }
+  },
+  "thresholds": {
+    "rows": 12672,
+    "clients": 128,
+    "hours": 19.32064111111111,
+    "target_fa_per_hour": 1.0,
+    "tau_comb": 0.9997210080907654,
+    "fa_cal": 12,
+    "fa_per_hour_cal": 0.6210974020473325,
+    "floors_publish_rate": 0.14551408526208734,
+    "floors_payload_len_mean": 0.4733839849069534
+  },
+  "val10_benign": {
+    "hours": 9.971051666666666,
+    "windows": 6336,
+    "clients": 64,
+    "scorable_windows": 5376,
+    "alarm_cond": {
+      "fa": 1,
+      "fa_per_hour": 0.10029032377226675
+    },
+    "alarm_seq": {
+      "fa": 2,
+      "fa_per_hour": 0.2005806475445335
+    },
+    "alarm_drift": {
+      "fa": 32,
+      "fa_per_hour": 3.209290360712536
+    },
+    "alarm_comb": {
+      "fa": 35,
+      "fa_per_hour": 3.5101613320293366
+    },
+    "alarm_rule": {
+      "fa": 0,
+      "fa_per_hour": 0.0
+    },
+    "alarm_total": {
+      "fa": 35,
+      "fa_per_hour": 3.5101613320293366
+    }
+  },
+  "attack_val11": {
+    "benign_hours": 2.3693908333333336,
+    "per_variant": {
+      "L2-0": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 0.0,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0
+      },
+      "L2-seq": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 1.0,
+        "recall_cond": 0.0,
+        "recall_seq": 1.0,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0
+      },
+      "L2-cond": {
+        "n_attack_windows": 1184,
+        "clients": 16,
+        "recall_total": 0.9704391891891891,
+        "recall_cond": 0.9704391891891891,
+        "recall_seq": 0.0,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0
+      },
+      "L2-drift": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 0.8243243243243243,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.8243243243243243,
+        "recall_rule": 0.0
+      },
+      "L2-takeover": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 1.0,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0016891891891891893,
+        "recall_drift": 0.0,
+        "recall_rule": 1.0
+      }
+    },
+    "global": {
+      "recall_total": 0.7942004504504504,
+      "n_attack_windows": 3552,
+      "client_recall": 0.8333333333333334
+    },
+    "attack_clients_pre_change_fa": {
+      "windows": 1152,
+      "fa_windows": 1,
+      "fa_frac": 0.0008680555555555555
+    },
+    "benign_alarms": {
+      "alarm_cond": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_seq": {
+        "fa": 1,
+        "fa_per_hour": 0.4220494086208515
+      },
+      "alarm_drift": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_comb": {
+        "fa": 1,
+        "fa_per_hour": 0.4220494086208515
+      },
+      "alarm_rule": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_total": {
+        "fa": 1,
+        "fa_per_hour": 0.4220494086208515
+      }
+    }
+  },
+  "criteria": {
+    "fa_val10_le_1": false,
+    "global_recall_ge_75": true,
+    "variant_recalls": {
+      "L2-0": 0.0,
+      "L2-seq": 1.0,
+      "L2-cond": 0.9704391891891891,
+      "L2-drift": 0.8243243243243243,
+      "L2-takeover": 1.0
+    },
+    "variant_checks": {
+      "L2-seq": true,
+      "L2-cond": true,
+      "L2-takeover": true,
+      "L2-drift": true
+    },
+    "confirmed": false
+  },
+  "note": "Confirmatorio Enmienda 40; cal10g+cal10h congelados; val10 y attack_val11 nuevos."
+}
