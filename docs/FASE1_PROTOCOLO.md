@@ -1122,3 +1122,75 @@ Con AE12 las 12 entradas son crudas: la unica personalizacion es el **umbral loc
 ### 8. Parada
 
 Registrado y commiteado antes de entrenar. **No se ejecuta ningun entrenamiento FL hasta autorizacion del usuario.** Evidencia de particiones: `src/fase1_v46_partition.py`, `out/fase1_v46_fl/partition.json`.
+
+## Enmienda 47 — MODIFICA la Enmienda 46 corregida (commit 1668f28) — registro 2027-01-01 18:42 -05:00
+
+**Estado: PRELIMINAR (datos ya vistos). Aprobada. Se registra y commitea antes de capturar. Sin capturar ni entrenar al registrarse.**
+
+**Alcance.** Esta enmienda **modifica** la Enmienda 46 corregida; no la sustituye. **Lo no mencionado sigue vigente**: modelo AE12 (12 features de `src/features.py`, 32-16-8-16-32, 2 164 params), metodos local-only y FedAvg (20 epocas / 20 rondas x 1 epoca, Adam 1e-3, batch 1024, MSE), escaladores (local propio por nodo; FedAvg agregado con n_k, mu_k, var_k), K=5 principal y K=3 ablacion, control IID round-robin, particion no-IID KMeans por perfil benigno, tau_k principal tie-aware a 0.8 FA/h en C_k (p95 descriptivo), entrenamiento `conf42_ben_a` y calibracion `conf42_ben_c`.
+
+**Reproduccion previa (Tarea 1, commit 700921e; `src/fase1_v47_repro.py`, `out/fase1_v47_repro/summary.json`).** AE12 centralizado Keras (20 epocas, semillas 42/43/44), escalador en `conf42_ben_a` (sigma=0 -> escala 1: `topic_len_mean`, `topic_depth_mean`, `retain_ratio`), tau tie-aware a 0.8 FA/h en `conf42_ben_c` (61 FA / 76.61 h = 0.796 FA/h): `conf42_ben_b` 0.1312 % / 0.1664 % / 0.1312 % (cumple <=1 %); `val11` 100 % (6336/6336) y `attack_test` benigno (label=0) 100 % (276/276) en las 3 semillas (fallan). No contradice lo descrito.
+
+### a) Ambito y exclusiones
+- **Fuera de las metricas del AE:** `attack_test` (desarrollo Enmienda 12 + incompatible), `val11`, `attack_val8..12` y bloques antiguos con `topic_len_mean = 12` (`cal10*`, `val9/10`, etc.); tambien sus ventanas benignas.
+- **Prueba benigna: solo `conf42_ben_b`** (128 clientes, 51 072 ventanas, 79.26 h). Entrenamiento `conf42_ben_a` (76.71 h); calibracion tau `conf42_ben_c` (76.61 h).
+- **Criba de compatibilidad.** AE12 **centralizado entrenado en `conf42_ben_a` (con su escalador)**, tau tie-aware a 0.8 FA/h en `conf42_ben_c`, alarma si score >= tau, semillas **42-51**. **No usa los modelos local-only ni FedAvg.** Criterio: <=1 % de ventanas benignas con score >= tau en cada una de las semillas 42-51. Se aplica a las ventanas benignas de todo bloque candidato antes de puntuarlo con el AE. No acredita 0.8 FA/h. `conf42_attack` solo en reporte aparte (L2) y solo si sus ventanas benignas pasan la criba; no es ataque principal.
+- No se puntua ninguna ventana de ataque hasta que el bloque nuevo pase la criba en sus tramos benignos previos.
+
+### b) Ataques nuevos (captura `attack_conf47`; `src/fase1_v47_capture.py`)
+- **90 atacantes** = 3 familias x 3 variantes x 10 clientes; prefijo nuevo **`c47a`** (`c47a000`..`c47a089`, 7 caracteres), semilla nueva **`20270301`**. Ademas **16 benignos base** `c47b000`..`c47b015` (generador benigno conf42, prefijo `c47b`, misma semilla) como propietarios de los topicos ajenos y referencia benigna (2000 publishes cada uno, con churn benigno del generador).
+- **Generador benigno conf42** (`_difficult_profile("near", ...)`): 3-4 topicos `lab/{cid}/t{k}`, suscripciones autorizadas cada 25 publishes a topico propio (QoS 0), ritmo/payload/QoS del perfil. **Churn benigno:** el generador benigno cambia de `t{k}` a `d{k}` en el publish 900-1600. **Atacantes sin churn**, como `conf42_attack`: `churn_at = pre_publishes`; la fase post sigue sobre `t{k}` salvo donde la variante indique otros topicos. Cada atacante: **1 250-2 000 publishes benignos** y despues **~400 en fase de ataque**.
+- **Todos los topicos (incluidos SUBSCRIBE) con 14 bytes y profundidad 3:** `lab/{id7}/t0` (4+7+3); ajeno = `lab/{otro7}/t0` (`otro7` de `c47b*`, un solo destino ajeno fijo por atacante). Nuevos: `lab/{cid}/x0`, `lab/{cid}/c0..c5`.
+- **Tabla de variantes (fase post respecto al perfil benigno propio):**
+
+| Familia | Var. | Fase de ataque (~400 publishes) frente al perfil benigno propio | Senal esperada AE12 |
+|---|---|---|---|
+| flood | L0 | 1 topico nuevo propio `lab/{cid}/x0`; intervalo U(12,20) ms; payload N(24,2); QoS 0; retain 0 | publish_rate sube mucho, inter_arrival baja, distinct_topics baja, entropy baja |
+| flood | L1 | mismos topicos propios; payload N(mu,sigma) propio; QoS/retain propios; intervalo = b x U(0.35, 0.50) (2.0-2.9x tasa) | publish_rate sube, inter_arrival baja; resto igual |
+| flood | L2 | mismos topicos/payload/QoS/retain y cadencia b; cada 50 publishes inserta rafaga de 5 publishes extra a 2 ms sobre el mismo topico | inter_arrival_std sube, publish_rate +~10 %; solo eventos de rafaga etiquetados ataque |
+| compromised | L0 | 6 topicos nuevos propios `lab/{cid}/c{k}`; b propio; payload N(2mu,2sigma); QoS 0.5; retain 0.2 | distinct_topics sube, entropy sube, payload mean/std suben, qos/retain suben |
+| compromised | L1 | mismos topicos propios; b propio; payload N(mu+8, sigma); QoS 0.5; retain 0.2 | payload_len_mean sube, qos/retain suben; rate/topics igual |
+| compromised | L2 | mismos topicos, payload marginal N(mu,sigma), b y QoS/retain propios; solo cambia acoplamiento topico-payload (offsets por topico de media 0) y ciclo determinista de topicos | 12 features marginales iguales -> **control nulo por diseno**, reportado aparte |
+| subscribe | L0 | en la fase post, la suscripcion autorizada (cada 25, topico propio) **se sustituye** por SUBSCRIBE cada 8 publishes a `lab/{otro7}/t0` (QoS 0, un destino ajeno fijo por atacante); publishes benignos propios | subscribe_rate sube mucho (~3.1x), distinct_topics +1 y topic_entropy cambian por el topico ajeno |
+| subscribe | L1 | igual, sustituye por SUBSCRIBE cada 16 publishes a `lab/{otro7}/t0` (QoS 0, destino fijo) | subscribe_rate sube (~1.6x), distinct_topics +1, topic_entropy |
+| subscribe | L2 | misma cadencia benigna (cada 25) pero el SUBSCRIBE va a `lab/{otro7}/t0` (QoS 0, destino fijo) en vez de a topico propio; sustituye a la autorizada | subscribe_rate igual al benigno; **distinct_topics +1 (k->k+1) y topic_entropy cambian** porque los topicos de SUBSCRIBE entran en la ventana -> detectable por AE12 via topicos; **no es "aprox. benigno"** |
+
+- **Regla de etiquetado:** cada evento lleva `is_attack` por construccion: flood L0/L1, compromised L0/L1/L2 y subscribe L0/L1/L2 -> eventos post indicados (publishes post en flood/compromised; SUBSCRIBE post en subscribe, cuyos publishes son benignos); flood L2 -> solo publishes de rafaga. **Ventana de ataque = >=1 evento `is_attack`.** **Ventana post-cambio = `window_index >= floor(primer_evento_ataque / 50)`**; pre-cambio = anteriores. Cobertura primaria sobre ventanas post-cambio; TPR por etiqueta de ventana, secundaria.
+
+### c) Nodo de cada atacante
+Perfil con **solo ventanas anteriores al primer evento de ataque**: mediana de `[publish_rate, payload_len_mean, topic_entropy]`; nodo = centroide mas cercano del KMeans no-IID (K=5; K=3 en ablacion) ajustado en `conf42_ben_a`. Sin usar el detector ni tasas de alarma. Se reporta reparto por nodo de familia/variante. **Control IID:** atacantes asignados por round-robin de `client_id` (k = idx mod 5), como en la 46.
+
+### d) Veredicto predefinido (Delta = FedAvg - local; AE solo; tau_k principal 0.8 FA/h)
+- **Semillas: 10 (42-51) en ambos metodos**; por cliente se promedia sobre las 10 semillas, en cobertura y en FA/h. Se muestra tambien Delta por semilla.
+- **Cobertura primaria:** 80 clientes de ataque (excluye compromised L2 como control nulo): flood 30, compromised L0+L1 20, subscribe 30. Delta cob = media sobre clientes de la diferencia pareada FedAvg - local (media de 10 semillas por cliente).
+- **FA/h primaria:** `conf42_ben_b` (128 clientes benignos, 79.26 h), alarmas AE solo con el tau_k del nodo de cada cliente; Delta FA/h pareada por cliente benigno (media de 10 semillas por cliente, agregada ponderada por horas).
+- **IC95 (B=10 000, semilla 20270101):** cobertura -> **bootstrap estratificado por celda** (8 celdas familia x variante de la cobertura primaria, 10 clientes cada una; se remuestrea dentro de cada celda manteniendo sus 10 clientes y peso igual por celda). FA/h -> bootstrap de clientes benignos.
+- **Orden de decision fijado:**
+  1. **FedAvg relevante:** Delta cob >= +5 pp, IC95 inf > 0 y IC95 sup Delta FA/h <= +0.25.
+  2. **Local relevante:** Delta cob <= -5 pp, IC95 sup < 0 e IC95 inf Delta FA/h >= -0.25.
+  3. **Equivalentes:** IC95 de Delta cob dentro de [-5, +5] pp y de Delta FA/h dentro de [-0.25, +0.25].
+  4. **Resto:** no concluyente o compromiso.
+- **Secundario:** Delta cob por familia x variante (9 celdas, 10 clientes cada una, incluida compromised L2), con bootstrap dentro de cada celda. Sin point-adjust; sin rescate de semilla ni cambio de tau tras ver ataque.
+
+### e) Brazo secundario
+- **FedAvg con el escalador local de cada nodo:** mismas 20 rondas y agregacion de pesos, pero cada nodo estandariza T_k con su propio escalador (media/sigma de T_k; sigma=0 -> 1) y la evaluacion de sus clientes usa ese escalador local. Exploratorio; no entra en la regla del veredicto principal.
+- **Optimizador FedAvg:** **Adam nuevo en cada nodo y ronda**; el estado del optimizador no se conserva ni se comparte.
+
+### f) tau y heterogeneidad
+- **p95 solo descriptivo** (percentil 95 de los scores benignos de C_k por nodo); sin veredicto.
+- **Heterogeneidad: eta^2 sin valores p** (se eliminan Kruskal-Wallis y p de la Enmienda 46). Se mantienen particion y tabla de medianas: eta^2 (K=5) publish_rate 0.568, payload_len_mean 0.686, distinct_topics/topic_entropy 0.833; K=3: 0.720 / 0.006 / 0.757; control IID round-robin <=0.063.
+
+### g) Limitaciones
+- El IC95 solo remuestrea clientes de prueba; no propaga la variabilidad de entrenamiento entre semillas -> se muestra Delta por semilla.
+- **Ruido entre semillas en FA/h:** se declara que el ruido entre semillas en FA/h es comparable al margen de relevancia de 0.25 FA/h; por eso se promedia por cliente sobre 10 semillas y se reporta la dispersion entre semillas, mientras el IC95 bootstrap de clientes no incluye esa variabilidad.
+- Alarmas que sostienen cada tau_k (tie-aware 0.8 FA/h en C_k): **K=5: 13/17/12/7/10; K=3: 24/25/10** (59 en ambos) -> pocas alarmas por nodo, gran varianza de FA/h.
+- Con escala 1 en las tres constantes (sigma=0), un cambio de longitud de topico pesa mucho (z = -2 para 14->12) y uno de retain casi nada (z = +0.2 para 0->0.2).
+- Datos ya vistos (`conf42_ben_a/b/c`; diseno derivado de ellos; captura nueva aun no realizada al registrar) -> **preliminar**, no confirmatorio. En AE12 la unica personalizacion es tau_k; la personalizacion de entradas del AE9 queda fuera.
+- Cualquier fallo en recuperacion, paridad o criba <=1 % en los tramos benignos previos -> **PARA**.
+
+### Tarea 3 (ejecucion tras aprobacion)
+1. Commit y push de esta enmienda antes de capturar.
+2. Captura `attack_conf47`; verificar recuperacion, paridad y criba <=1 % (AE12 centralizado, semillas 42-51) solo en los tramos benignos previos; si algo falla, PARA.
+3. Comprobar `topic_len_mean = 14` y `topic_depth_mean = 3` en todas las ventanas, y que las cadencias de SUBSCRIBE y rafagas coinciden con la tabla.
+4. Aunque la criba pase, **no puntuar ventanas de ataque con ningun modelo** hasta autorizacion del entrenamiento.
+5. Reportar y PARA. No entrenar FL.
