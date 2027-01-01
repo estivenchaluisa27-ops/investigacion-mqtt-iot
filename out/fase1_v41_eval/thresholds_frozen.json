@@ -1,0 +1,11 @@
+{
+  "rows": 25344,
+  "clients": 256,
+  "hours": 37.91998166666667,
+  "target_fa_per_hour": 0.8,
+  "tau_comb": 0.9997430230765277,
+  "fa_cal": 20,
+  "fa_per_hour_cal": 0.527426415334501,
+  "scale_publish_rate": 0.18537763129492643,
+  "scale_payload_len_mean": 0.5368713615002151
+}

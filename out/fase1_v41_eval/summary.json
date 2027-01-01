@@ -1,0 +1,215 @@
+{
+  "plan": "fase1_v41_eval",
+  "enmienda": 41,
+  "parity": {
+    "cal10i": 0.0,
+    "cal10j": 0.0,
+    "cal10k": 0.0,
+    "cal10l": 0.0,
+    "val11": 0.0,
+    "attack_val12": 0.0
+  },
+  "rows": {
+    "cal_all": 25344,
+    "val11": 6336,
+    "attack_val12": 6336
+  },
+  "cal_exposure_hours": 37.91998166666667,
+  "consistency": {
+    "attack_windows_total": 4752,
+    "attack_windows_post_change": 3552,
+    "attack_windows_label1": 3600,
+    "rows_by_role": {
+      "attack": 4752,
+      "benign_matched": 1188,
+      "benign_base": 396
+    }
+  },
+  "thresholds": {
+    "rows": 25344,
+    "clients": 256,
+    "hours": 37.91998166666667,
+    "target_fa_per_hour": 0.8,
+    "tau_comb": 0.9997430230765277,
+    "fa_cal": 20,
+    "fa_per_hour_cal": 0.527426415334501,
+    "scale_publish_rate": 0.18537763129492643,
+    "scale_payload_len_mean": 0.5368713615002151
+  },
+  "val11_benign": {
+    "hours": 9.672544444444446,
+    "windows": 6336,
+    "clients": 64,
+    "scorable_windows": 4864,
+    "alarm_cond": {
+      "fa": 3,
+      "fa_per_hour": 0.3101562383332433
+    },
+    "alarm_seq": {
+      "fa": 3,
+      "fa_per_hour": 0.3101562383332433
+    },
+    "alarm_drift": {
+      "fa": 2,
+      "fa_per_hour": 0.20677082555549553
+    },
+    "alarm_comb": {
+      "fa": 8,
+      "fa_per_hour": 0.8270833022219821
+    },
+    "alarm_rule": {
+      "fa": 0,
+      "fa_per_hour": 0.0
+    },
+    "alarm_total": {
+      "fa": 8,
+      "fa_per_hour": 0.8270833022219821
+    },
+    "alarm_total_episodes": 8,
+    "alarm_total_episodes_per_hour": 0.8270833022219821,
+    "alarm_total_clients": 7
+  },
+  "attack_val12": {
+    "benign_hours": 2.6116413888888887,
+    "per_variant": {
+      "L2-0": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 0.0016891891891891893,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0016891891891891893,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0,
+        "episodes": 1
+      },
+      "L2-seq": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 1.0,
+        "recall_cond": 0.0,
+        "recall_seq": 1.0,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0,
+        "episodes": 8
+      },
+      "L2-cond": {
+        "n_attack_windows": 1184,
+        "clients": 16,
+        "recall_total": 0.9670608108108109,
+        "recall_cond": 0.9670608108108109,
+        "recall_seq": 0.0008445945945945946,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0,
+        "episodes": 26
+      },
+      "L2-drift": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 0.7787162162162162,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.7787162162162162,
+        "recall_rule": 0.0,
+        "episodes": 10
+      },
+      "L2-takeover": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 1.0,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.0,
+        "recall_rule": 1.0,
+        "episodes": 8
+      }
+    },
+    "global": {
+      "recall_total": 0.7857545045045045,
+      "n_attack_windows": 3552,
+      "client_recall": 0.8541666666666666
+    },
+    "attack_clients_pre_change_fa": {
+      "windows": 1152,
+      "fa_windows": 0,
+      "fa_frac": 0.0
+    },
+    "benign_alarms": {
+      "alarm_cond": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_seq": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_drift": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_comb": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_rule": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_total": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_total_episodes": 0
+    },
+    "auc_by_variant": {
+      "L2-0": {
+        "auc": 0.48096836182773683,
+        "ci_low": 0.40088537134435576,
+        "ci_high": 0.5528888307696902,
+        "pr_auc": 0.25978257464835625
+      },
+      "L2-seq": {
+        "auc": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "pr_auc": 1.0
+      },
+      "L2-cond": {
+        "auc": 0.9971286983005733,
+        "ci_low": 0.995490443390834,
+        "ci_high": 0.9986303197728978,
+        "pr_auc": 0.9974507045512134
+      },
+      "L2-drift": {
+        "auc": 0.9447382396601146,
+        "ci_low": 0.9305017686365343,
+        "ci_high": 0.9626042679753618,
+        "pr_auc": 0.9367662524984621
+      },
+      "L2-takeover": {
+        "auc": 0.49321445024570026,
+        "ci_low": 0.42802531757609885,
+        "ci_high": 0.551075418458231,
+        "pr_auc": 0.26284643732196034
+      }
+    }
+  },
+  "criteria": {
+    "fa_val11_le_1": true,
+    "global_recall_ge_75": true,
+    "variant_recalls": {
+      "L2-0": 0.0016891891891891893,
+      "L2-seq": 1.0,
+      "L2-cond": 0.9670608108108109,
+      "L2-drift": 0.7787162162162162,
+      "L2-takeover": 1.0
+    },
+    "variant_checks": {
+      "L2-seq": true,
+      "L2-cond": true,
+      "L2-takeover": true,
+      "L2-drift": true
+    },
+    "confirmed": true
+  },
+  "note": "Confirmatorio Enmienda 41; cal10i-l congelados; val11 y attack_val12 nuevos; target cal 0.8 FA/h; metrica primaria FA/h en ventanas, secundaria episodios/h."
+}
