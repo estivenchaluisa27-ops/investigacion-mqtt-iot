@@ -960,3 +960,5 @@ Se reportan ambos; la decision usa `OP-iguala` y se reporta tambien `OP-0.8b`.
 **8. INT8.** Para la arquitectura seleccionada (3 semillas): conversion INT8 full-integer con 512 vectores representativos benignos de entrenamiento; paridad float/INT8 sobre benignos de calibracion (diferencia maxima/mediana de score, correlacion, acuerdo de alarma al umbral congelado) y tamano en bytes (medido del archivo) + parametros; se distingue memoria medida (archivo, tensores) de estimada (estado por cliente en la placa, arena TFLM no medida en esta prueba). Se indica que senales habria que calcular en la placa.
 
 **9. Estado.** Exploratoria con datos quemados; sin captura ni federado. Se registra y se hace commit antes de entrenar.
+
+**Nota de implementacion (previa al entrenamiento, 2027-01-01).** Si una feature tiene `sigma_f = 0` en calibracion (caso observado: `retain_ratio` constante 0 en benignos), la desviacion normalizada se define `0` si `x == base` y `clip = 4` si difiere; no se divide por cero. Las filas de entrenamiento/calibracion con `sigma = 0` no se descartan: la senal queda 0 en benigno y satura si hay cambio. El resto de definiciones no cambia.
