@@ -1,0 +1,208 @@
+{
+  "note": "Diagnostico con datos quemados; no confirma ni afirma superioridad. MQTT-HSD y su tau no se modificaron.",
+  "common_subset": {
+    "baseline_windows": 20,
+    "roll_windows": 4,
+    "first_valid_window_index": 23,
+    "rows_cal": 19456,
+    "rows_val": 4864,
+    "rows_atk": 4864,
+    "hours_cal": 29.11439111111111,
+    "hours_val": 7.42756
+  },
+  "methods": {
+    "MQTT-HSD": {
+      "tau": 0.9997430230765277,
+      "description": "congelado Enmienda 41"
+    },
+    "Alt-Z4": {
+      "signals": [
+        "payload_topic_eta2",
+        "topic_repeat_run_mean_frac",
+        "publish_rate",
+        "payload_len_mean"
+      ],
+      "baseline": "mediana primeras 20 ventanas por cliente",
+      "scale": {
+        "payload_topic_eta2": 0.04654155005861533,
+        "topic_repeat_run_mean_frac": 0.002831386535969426,
+        "publish_rate": 0.18537763129492643,
+        "payload_len_mean": 0.5368713615002151
+      },
+      "transform": "z=|x-base|/scale; z[:20]=NaN; media movil 4; max de 4 senales; OR regla",
+      "threshold": 3.101301576875661,
+      "threshold_procedure": "threshold_at_fa_per_hour sobre cal10i-l igualando FA/h realizada de HSD en el subconjunto comun"
+    }
+  },
+  "calibration_equal_fa": {
+    "hours": 29.11439111111111,
+    "HSD": {
+      "fa": 16,
+      "fa_per_hour": 0.5495564011261022
+    },
+    "Alt-Z4": {
+      "fa": 16,
+      "fa_per_hour": 0.5495564011261022,
+      "n_scored": 19456
+    }
+  },
+  "val11_fa": {
+    "hours": 7.42756,
+    "HSD": {
+      "fa": 7,
+      "hours": 7.42756,
+      "fa_per_hour": 0.9424360085950164,
+      "boot_low": 0.26108535432976854,
+      "boot_high": 1.8216146917609828
+    },
+    "Alt-Z4": {
+      "fa": 5,
+      "hours": 7.42756,
+      "fa_per_hour": 0.6731685775678689,
+      "boot_low": 0.0,
+      "boot_high": 1.6769977742905726
+    }
+  },
+  "attack_val12": {
+    "HSD": {
+      "window_recall_excl_L2_0": 0.9425675675675675,
+      "client_recall_excl_L2_0": {
+        "detected": 40,
+        "clients": 40,
+        "recall": 1.0,
+        "wilson_low": 0.9123783988027135,
+        "wilson_high": 1.0
+      },
+      "per_variant_client": {
+        "L2-cond": {
+          "detected": 16,
+          "clients": 16
+        },
+        "L2-drift": {
+          "detected": 8,
+          "clients": 8
+        },
+        "L2-seq": {
+          "detected": 8,
+          "clients": 8
+        },
+        "L2-takeover": {
+          "detected": 8,
+          "clients": 8
+        }
+      },
+      "L2_0_control": {
+        "windows": 592,
+        "detected_windows": 1,
+        "detected_clients": 1,
+        "clients": 8
+      }
+    },
+    "Alt-Z4": {
+      "window_recall_excl_L2_0": 0.9266891891891892,
+      "client_recall_excl_L2_0": {
+        "detected": 40,
+        "clients": 40,
+        "recall": 1.0,
+        "wilson_low": 0.9123783988027135,
+        "wilson_high": 1.0
+      },
+      "per_variant_client": {
+        "L2-cond": {
+          "detected": 16,
+          "clients": 16
+        },
+        "L2-drift": {
+          "detected": 8,
+          "clients": 8
+        },
+        "L2-seq": {
+          "detected": 8,
+          "clients": 8
+        },
+        "L2-takeover": {
+          "detected": 8,
+          "clients": 8
+        }
+      },
+      "L2_0_control": {
+        "windows": 592,
+        "detected_windows": 1,
+        "detected_clients": 1,
+        "clients": 8
+      }
+    }
+  },
+  "paired_window_fraction_excl_L2_0": {
+    "mean_HSD": 0.9425675675675678,
+    "mean_AltZ4": 0.9266891891891891,
+    "paired_diff_HSD_minus_AltZ4": {
+      "n_clients": 40,
+      "mean": 0.015878378378378383,
+      "median": 0.0,
+      "boot_low": 0.007432432432432435,
+      "boot_high": 0.02601351351351352,
+      "n_pos": 13,
+      "n_zero": 27,
+      "n_neg": 0
+    },
+    "client_bootstrap_ci95": "en paired_diff_HSD_minus_AltZ4 (remuestreo de clientes)",
+    "by_variant": {
+      "L2-cond": {
+        "mean_HSD": 0.9670608108108107,
+        "mean_AltZ4": 0.9535472972972973,
+        "n_clients": 16,
+        "paired_diff_mean": 0.013513513513513528
+      },
+      "L2-drift": {
+        "mean_HSD": 0.7787162162162162,
+        "mean_AltZ4": 0.7263513513513513,
+        "n_clients": 8,
+        "paired_diff_mean": 0.05236486486486486
+      },
+      "L2-seq": {
+        "mean_HSD": 1.0,
+        "mean_AltZ4": 1.0,
+        "n_clients": 8,
+        "paired_diff_mean": 0.0
+      },
+      "L2-takeover": {
+        "mean_HSD": 1.0,
+        "mean_AltZ4": 1.0,
+        "n_clients": 8,
+        "paired_diff_mean": 0.0
+      }
+    }
+  },
+  "paired_detection_delay_excl_L2_0": {
+    "definition": "retardo = ventana/tiempo desde primera ventana post-cambio hasta primera alarma; se comparan clientes detectados por ambos; IC95 bootstrap por cliente",
+    "clients_detected_by_both": 40,
+    "HSD_delay_windows_median": 1.0,
+    "AltZ4_delay_windows_median": 1.0,
+    "HSD_delay_seconds_median": 11.42,
+    "AltZ4_delay_seconds_median": 12.4315,
+    "paired_diff_windows_HSD_minus_AltZ4": {
+      "n_clients": 40,
+      "mean": -1.05,
+      "median": 0.0,
+      "boot_low": -2.025,
+      "boot_high": -0.325,
+      "n_pos": 1,
+      "n_zero": 27,
+      "n_neg": 12
+    },
+    "paired_diff_seconds_HSD_minus_AltZ4": {
+      "n_clients": 40,
+      "mean": -6.222025,
+      "median": 0.0,
+      "boot_low": -12.079902500000001,
+      "boot_high": -1.7965837500000021,
+      "n_pos": 1,
+      "n_zero": 27,
+      "n_neg": 12
+    },
+    "clients_HSD_faster_windows": 12,
+    "clients_equal_windows": 27,
+    "clients_HSD_slower_windows": 1
+  }
+}
