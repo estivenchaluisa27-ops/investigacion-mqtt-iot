@@ -43,6 +43,27 @@ out/fase1_v3_attack_val4/final_test/tap_events.jsonl
 out/fase1_v3_attack_val4/final_test/manifest.json
 out/fase1_v3_attack_val4/final_test/broker.log
 out/fase1_v3_attack_val4/final_test/windows_stride1.csv
+# Capturas v38-v42 (E4-E7 y campana Enmienda 42/43): crudos locales, se versionan resumen/ventanas
+out/fase1_v38_capture/*/tap_events.jsonl
+out/fase1_v38_capture/*/manifest.json
+out/fase1_v38_capture/*/broker.log
+out/fase1_v38_capture/*/windows_stride1.csv
+out/fase1_v39_capture/*/tap_events.jsonl
+out/fase1_v39_capture/*/manifest.json
+out/fase1_v39_capture/*/broker.log
+out/fase1_v39_capture/*/windows_stride1.csv
+out/fase1_v40_capture/*/tap_events.jsonl
+out/fase1_v40_capture/*/manifest.json
+out/fase1_v40_capture/*/broker.log
+out/fase1_v40_capture/*/windows_stride1.csv
+out/fase1_v41_capture/*/tap_events.jsonl
+out/fase1_v41_capture/*/manifest.json
+out/fase1_v41_capture/*/broker.log
+out/fase1_v41_capture/*/windows_stride1.csv
+out/fase1_v42_capture/*/tap_events.jsonl
+out/fase1_v42_capture/*/manifest.json
+out/fase1_v42_capture/*/broker.log
+out/fase1_v42_capture/*/windows_stride1.csv
 
 # Firmware ESP-IDF (artefactos generados localmente)
 firmware/build/

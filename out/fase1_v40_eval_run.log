@@ -1,0 +1,7 @@
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\src\fase1_v40_eval.py:86: RuntimeWarning: Mean of empty slice
+  z = np.nanmean(zmat, axis=0)
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\src\fase1_v40_eval.py:86: RuntimeWarning: Mean of empty slice
+  z = np.nanmean(zmat, axis=0)
+C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\src\fase1_v40_eval.py:86: RuntimeWarning: Mean of empty slice
+  z = np.nanmean(zmat, axis=0)
+[v40-eval] escrito en C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\out\fase1_v40_eval

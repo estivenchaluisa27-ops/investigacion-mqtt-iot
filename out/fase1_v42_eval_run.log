@@ -1,0 +1,10 @@
+{
+  "coverage_diff_ge_5pp": false,
+  "coverage_ci95_low_gt_0": true,
+  "fa_poisson_le_1_both": false,
+  "fa_delta_margin_le_0.25": true,
+  "coverage_success": false,
+  "fa_success": false,
+  "success": false,
+  "conclusion": "cobertura_sin_superioridad_demostrada; drift queda como hallazgo secundario"
+}
