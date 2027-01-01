@@ -1,0 +1,323 @@
+{
+  "plan": "fase1_v39_eval",
+  "enmienda": 39,
+  "parity": {
+    "cal10e": 0.0,
+    "cal10f": 0.0,
+    "val9": 0.0,
+    "attack_val10": 0.0
+  },
+  "rows": {
+    "cal10ef": 12672,
+    "val9": 6336,
+    "attack_val10": 6336
+  },
+  "cal_exposure_hours": 19.410442777777778,
+  "consistency": {
+    "attack_windows_total": 4752,
+    "attack_windows_post_change": 3552,
+    "attack_windows_label1": 3600,
+    "attack_post_change_label1": 3552,
+    "rows_by_role": {
+      "attack": 4752,
+      "benign_matched": 1188,
+      "benign_base": 396
+    }
+  },
+  "thresholds": {
+    "rows": 12672,
+    "clients": 128,
+    "hours": 19.410442777777778,
+    "target_fa_per_hour": 1.0,
+    "tau_comb": 1.0000000000000002,
+    "fa_cal": 0,
+    "fa_per_hour_cal": 0.0,
+    "u_threshold_cond": 1.0000000000000002,
+    "secondary_exploratory": {
+      "tau_window_cond_seq": 0.9997558792415981,
+      "fa_cal": 11,
+      "fa_per_hour_cal": 0.5667052589131789,
+      "drift_client_threshold_cal_max": 0.03745435924736396,
+      "drift_cal_clients": 128
+    }
+  },
+  "val9_benign": {
+    "hours": 9.264279166666666,
+    "windows": 6336,
+    "clients": 64,
+    "alarm_cond": {
+      "fa": 0,
+      "fa_per_hour": 0.0
+    },
+    "alarm_seq": {
+      "fa": 0,
+      "fa_per_hour": 0.0
+    },
+    "alarm_drift": {
+      "fa": 0,
+      "fa_per_hour": 0.0
+    },
+    "alarm_comb": {
+      "fa": 0,
+      "fa_per_hour": 0.0
+    },
+    "alarm_rule": {
+      "fa": 0,
+      "fa_per_hour": 0.0
+    },
+    "alarm_total": {
+      "fa": 0,
+      "fa_per_hour": 0.0
+    }
+  },
+  "attack_val10": {
+    "benign_hours": 2.345108888888889,
+    "per_variant": {
+      "L2-0": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 0.0,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0
+      },
+      "L2-seq": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 0.0,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0
+      },
+      "L2-cond": {
+        "n_attack_windows": 1184,
+        "clients": 16,
+        "recall_total": 0.0,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0
+      },
+      "L2-drift": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 0.0,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.0,
+        "recall_rule": 0.0
+      },
+      "L2-takeover": {
+        "n_attack_windows": 592,
+        "clients": 8,
+        "recall_total": 1.0,
+        "recall_cond": 0.0,
+        "recall_seq": 0.0,
+        "recall_drift": 0.0,
+        "recall_rule": 1.0
+      }
+    },
+    "global": {
+      "recall_total": 0.16666666666666666,
+      "n_attack_windows": 3552,
+      "client_recall": 0.16666666666666666
+    },
+    "attack_clients_pre_change_fa": {
+      "windows": 1152,
+      "fa_windows": 0,
+      "fa_frac": 0.0
+    },
+    "benign_alarms": {
+      "alarm_cond": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_seq": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_drift": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_comb": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_rule": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      },
+      "alarm_total": {
+        "fa": 0,
+        "fa_per_hour": 0.0
+      }
+    }
+  },
+  "secondary_exploratory": {
+    "window_cond_seq": {
+      "val9_benign": {
+        "hours": 9.264279166666666,
+        "windows": 6336,
+        "clients": 64,
+        "alarm_cond": {
+          "fa": 2,
+          "fa_per_hour": 0.21588295905374902
+        },
+        "alarm_seq": {
+          "fa": 1,
+          "fa_per_hour": 0.10794147952687451
+        },
+        "alarm_drift": {
+          "fa": 198,
+          "fa_per_hour": 21.372412946321152
+        },
+        "alarm_comb": {
+          "fa": 3,
+          "fa_per_hour": 0.32382443858062354
+        },
+        "alarm_rule": {
+          "fa": 0,
+          "fa_per_hour": 0.0
+        },
+        "alarm_total": {
+          "fa": 3,
+          "fa_per_hour": 0.32382443858062354
+        }
+      },
+      "attack_val10": {
+        "benign_hours": 2.345108888888889,
+        "per_variant": {
+          "L2-0": {
+            "n_attack_windows": 592,
+            "clients": 8,
+            "recall_total": 0.0,
+            "recall_cond": 0.0,
+            "recall_seq": 0.0,
+            "recall_drift": 0.125,
+            "recall_rule": 0.0
+          },
+          "L2-seq": {
+            "n_attack_windows": 592,
+            "clients": 8,
+            "recall_total": 1.0,
+            "recall_cond": 0.0,
+            "recall_seq": 1.0,
+            "recall_drift": 0.0,
+            "recall_rule": 0.0
+          },
+          "L2-cond": {
+            "n_attack_windows": 1184,
+            "clients": 16,
+            "recall_total": 0.9746621621621622,
+            "recall_cond": 0.9746621621621622,
+            "recall_seq": 0.0008445945945945946,
+            "recall_drift": 0.0,
+            "recall_rule": 0.0
+          },
+          "L2-drift": {
+            "n_attack_windows": 592,
+            "clients": 8,
+            "recall_total": 0.0,
+            "recall_cond": 0.0,
+            "recall_seq": 0.0,
+            "recall_drift": 1.0,
+            "recall_rule": 0.0
+          },
+          "L2-takeover": {
+            "n_attack_windows": 592,
+            "clients": 8,
+            "recall_total": 1.0,
+            "recall_cond": 0.0,
+            "recall_seq": 0.0,
+            "recall_drift": 0.0,
+            "recall_rule": 1.0
+          }
+        },
+        "global": {
+          "recall_total": 0.6582207207207207,
+          "n_attack_windows": 3552,
+          "client_recall": 0.6666666666666666
+        },
+        "attack_clients_pre_change_fa": {
+          "windows": 1152,
+          "fa_windows": 2,
+          "fa_frac": 0.001736111111111111
+        },
+        "benign_alarms": {
+          "alarm_cond": {
+            "fa": 2,
+            "fa_per_hour": 0.8528388636774981
+          },
+          "alarm_seq": {
+            "fa": 2,
+            "fa_per_hour": 0.8528388636774981
+          },
+          "alarm_drift": {
+            "fa": 99,
+            "fa_per_hour": 42.215523752036155
+          },
+          "alarm_comb": {
+            "fa": 4,
+            "fa_per_hour": 1.7056777273549961
+          },
+          "alarm_rule": {
+            "fa": 0,
+            "fa_per_hour": 0.0
+          },
+          "alarm_total": {
+            "fa": 4,
+            "fa_per_hour": 1.7056777273549961
+          }
+        }
+      }
+    },
+    "drift_client_rule": {
+      "threshold": 0.03745435924736396,
+      "val9_false_clients": 2,
+      "val9_clients": 64,
+      "val9_fa_windows": 198,
+      "val9_fa_per_hour": 21.372412946321152,
+      "attack_benign_false_clients": 1,
+      "attack_benign_clients": 16,
+      "attack_recall_by_variant": {
+        "L2-0": {
+          "clients": 8,
+          "recall": 0.125
+        },
+        "L2-seq": {
+          "clients": 8,
+          "recall": 0.0
+        },
+        "L2-cond": {
+          "clients": 16,
+          "recall": 0.0
+        },
+        "L2-drift": {
+          "clients": 8,
+          "recall": 1.0
+        },
+        "L2-takeover": {
+          "clients": 8,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "criteria": {
+    "fa_val9_le_1": true,
+    "global_recall_ge_80": false,
+    "detectable_variants_ge_70": false,
+    "variant_recalls": {
+      "L2-0": 0.0,
+      "L2-seq": 0.0,
+      "L2-cond": 0.0,
+      "L2-drift": 0.0,
+      "L2-takeover": 1.0
+    },
+    "confirmed": false
+  },
+  "note": "Confirmatorio Enmienda 39; cal10e+cal10f congelados; val9 y attack_val10 nuevos."
+}

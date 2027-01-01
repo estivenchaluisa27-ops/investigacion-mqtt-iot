@@ -1,0 +1,17 @@
+{
+  "rows": 12672,
+  "clients": 128,
+  "hours": 19.410442777777778,
+  "target_fa_per_hour": 1.0,
+  "tau_comb": 1.0000000000000002,
+  "fa_cal": 0,
+  "fa_per_hour_cal": 0.0,
+  "u_threshold_cond": 1.0000000000000002,
+  "secondary_exploratory": {
+    "tau_window_cond_seq": 0.9997558792415981,
+    "fa_cal": 11,
+    "fa_per_hour_cal": 0.5667052589131789,
+    "drift_client_threshold_cal_max": 0.03745435924736396,
+    "drift_cal_clients": 128
+  }
+}
