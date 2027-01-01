@@ -1041,3 +1041,84 @@ Evidencia: `src/fase1_v45_int8_diag.py`, `out/fase1_v45_ae9_int8/diagnostico.jso
 **Personalizacion (deslindada).** En este estudio con AE12 las 12 entradas son crudas: la unica personalizacion es el **umbral local tau_k por nodo**. Es distinta de la personalizacion de entradas del AE de 9 senales (Enmienda 44: mediana de las primeras 20 ventanas por cliente), que queda como resultado exploratorio y no entra en este estudio FL.
 
 **Parada.** Registrado y commiteado antes de entrenar. No se ejecuta ningun entrenamiento FL hasta autorizacion del usuario.
+
+## Enmienda 46 — CORREGIDA (reemplaza la Enmienda 46 del registro anterior; 2027-01-01 17:58 -05:00)
+
+**Estado: PRELIMINAR (datos ya vistos; sin entrenar FL; detenido antes de entrenar).** Este texto reemplaza integramente la Enmienda 46 anterior. Los datos son ya vistos (attack_test usado en Enmienda 11; conf42_ben_a/b/c, val11 en Enmienda 44; attack_val8..12/conf42_attack en Enmienda 44), por lo que todo resultado sera preliminar y no confirmatorio.
+
+**Cambios respecto a la version anterior (declarados):**
+1. Se añaden ataques que AE12 puede detectar (`attack_test`, Enmienda 10-11: familias flood, compromised, subscribe; mimetismo L0/L1/L2). La **metrica principal es AE solo, SIN la regla de topicos/namespace**; la regla y L2 se reportan aparte.
+2. Particion **no-IID definida con datos benignos** (perfil de tasa, payload y topicos, KMeans) y round-robin como **control IID**.
+3. Escaladores: **local propio** por nodo; **FedAvg con escalador agregado solo con conteos, medias y varianzas por nodo**.
+4. **K=5 principal y K=3 ablacion** (antes solo K=5). FedProx opcional solo si sobra tiempo.
+5. **tau_k a 0.8 FA/h principal y percentil 95 secundario** (cambio: la version anterior definia solo 0.8 FA/h).
+6. **Metrica principal fijada antes**: FedAvg - local, pareada por cliente, IC95, con umbrales de relevancia en cobertura y FA/h.
+7. Todo marcado como **preliminar** (datos ya vistos).
+
+### 1. Modelo (fijado, identico en local y FedAvg)
+
+AE12: 12 entradas del contrato `src/features.py` (publish_rate, subscribe_rate, inter_arrival_mean_ms, inter_arrival_std_ms, topic_len_mean, topic_depth_mean, distinct_topics, topic_entropy, qos_mean, retain_ratio, payload_len_mean, payload_len_std) -> 32 -> 16 -> 8 -> 16 -> 32 -> 12, ReLU, salida lineal, MSE, Adam 1e-3, batch 1024; 2 164 parametros. Es el AE12 del M4/placa. Se usa por la regla de Enmienda 45 (ae9_l no cumple paridad INT8).
+
+### 2. Datos (bloques quemados; solapes por client_id = 0)
+
+- Entrenamiento FL: `conf42_ben_a` (128 clientes, 51 072 ventanas, 76.71 h), solo benignos.
+- Calibracion de tau_k: `conf42_ben_c` (128 clientes, 51 072 ventanas, 76.61 h).
+- Prueba benigna: `conf42_ben_b + val11` (192 clientes nuevos, 57 408 ventanas, 88.93 h).
+- **Ataque principal (AE solo, sin regla):** `attack_test` (captura real de Enmienda 10-11): 90 clientes de ataque (30 flood, 30 compromised, 30 subscribe; 10 clientes por familia y variante L0/L1/L2), 700 ventanas de ataque (7-8 por cliente), 52 clientes benignos con 276 ventanas benignas dentro de la captura (secundario). Verificado: interseccion de clientes de ataque de attack_test con train/cal/prueba benigna = 0/0/0; clientes benignos de attack_test con train = 0; nunca se uso para entrenar (solo evaluacion en Enmienda 11).
+- **Aparte (no entra en la metrica principal):** ataque L2 `attack_val8..12 + conf42_attack` (clientes role=attack: 344; 288 detectables + 56 L2-0) con AE solo y con AE+regla; la regla `foreign_namespace_share > 0` se reporta por separado.
+- Solape: train & cal = 0, train & test = 0, cal & test = 0.
+
+### 3. Particion no-IID y tabla de heterogeneidad
+
+Perfil benigno por cliente MQTT = medianas, en sus ventanas benignas, de `[publish_rate, payload_len_mean, topic_entropy]` (tasa, payload, topicos). Estandarizado con media/desv de los 128 clientes de `conf42_ben_a`. Particion **no-IID**: KMeans (`random_state=42, n_init=10`) sobre el perfil 3D; nodos reetiquetados por media del centroide. **IID control**: round-robin por `client_id` ordenado. Clientes de calibracion y prueba benigna se asignan al centroide mas cercano del KMeans de entrenamiento (cada bloque se perfila solo con sus propios datos benignos; sin etiquetas). Ataque: clientes de attack_test ordenados por id y round-robin k = idx mod 5 -> 18 clientes/nodo, 140 ventanas de ataque/nodo (L0 48/nodo, L1 48/nodo, L2 44/nodo por ventana). L2 role=attack: round-robin por (ladder_variant, client_id) -> 69/69/69/69/68.
+
+**Tabla de heterogeneidad (medianas por cliente; datos benignos de entrenamiento `conf42_ben_a`, 128 clientes):**
+
+**No-IID K=5 (principal):**
+
+| Nodo | Clientes | Ventanas | Horas | publish_rate | payload_len_mean | distinct_topics | topic_entropy |
+|---|---|---|---|---|---|---|---|
+| 0 | 30 | 11 970 | 20.43 | 7.743 | 20.480 | 3 | 1.563 |
+| 1 | 30 | 11 970 | 20.14 | 7.820 | 20.690 | 4 | 1.965 |
+| 2 | 18 | 7 182 | 10.57 | 9.401 | 28.050 | 3 | 1.566 |
+| 3 | 22 | 8 778 | 9.20 | 12.948 | 21.550 | 3 | 1.566 |
+| 4 | 28 | 11 172 | 16.37 | 9.229 | 27.140 | 4 | 1.966 |
+
+eta^2 entre nodos: publish_rate **0.568** (Kruskal p=4.6e-12); payload_len_mean **0.686** (p=1.1e-17); distinct_topics **0.833**; topic_entropy **0.833** (p=1.7e-16). Dispersion cliente: sd entre clientes vs sd intra-cliente mediana: publish_rate 2.250 vs 0.208; payload_len_mean 3.874 vs 0.574; topic_entropy 0.201 vs 0.050. Conclusion: **los clientes si difieren lo suficiente**; nodos con perfiles marcadamente distintos (uno de alta tasa, dos de payload alto, dos de topicos 3 vs 4, etc.). Limitaciones declaradas: nodos de tamaños/horas desiguales (9.2-20.4 h train; cal 9.1-21.4 h, asignacion 25/31/27/22/23 clientes); los perfiles provienen de la configuracion de captura.
+
+**IID control (round-robin, K=5):** tamanos 26/26/26/25/25; medianas publish_rate 9.308/8.526/8.926/9.241/8.793; payload_len_mean 22.590/23.140/22.010/25.820/23.860; topic_entropy 1.566/1.962/1.965/1.964/1.963. eta^2: publish_rate 0.002 (p=0.99), payload_len_mean 0.063 (p=0.075), distinct_topics 0.020, topic_entropy 0.020 (p=0.74). Control IID sin diferencias relevantes entre nodos.
+
+**Ablacion no-IID K=3** (KMeans k=3): tamanos 46/51/31; medianas publish_rate 8.148/8.328/12.642; payload_len_mean 22.840/23.380/23.340; topic_entropy 1.565/1.966/1.963. eta^2: publish_rate 0.720, topic_entropy 0.757, payload_len_mean **0.006** (p=0.66: sin heterogeneidad en payload en K=3).
+
+### 4. Escaladores
+
+- **Local-only:** cada nodo k estandariza con su **propio escalador** (media y desv de las 12 features sobre T_k; desv < 1e-8 -> escala 1). Su calibracion C_k y sus clientes de prueba usan ese escalador.
+- **FedAvg:** el servidor agrega **solo estadisticos suficientes por nodo**: n_k, media_k, varianza_k (por feature) -> media global = sum(n_k * mu_k)/N; varianza global = sum(n_k * (var_k + (mu_k - mu)^2))/N. El escalador agregado resultante (sin ventanas crudas) se usa en todos los nodos para entrenar y para estandarizar C_k y la prueba. Se calcula una vez antes de entrenar desde las particiones de entrenamiento (K=5: N=51 072).
+
+### 5. Metodos y presupuesto
+
+- **Local-only:** por nodo k, AE12 inicializado con la semilla, entrenado solo con T_k: 20 epocas (Adam 1e-3, batch 1024, MSE).
+- **FedAvg:** modelo global inicializado con la semilla; 20 rondas: cada nodo parte de los pesos globales, entrena 1 epoca local en T_k (semilla de barajado seed*1000+r*10+k), el servidor promedia pesos ponderado por n_k; modelo global unico tras la ronda 20.
+- 3 semillas (42, 43, 44); misma particion fija; sin early stopping; sin elegir hiperparametros con datos de prueba; presupuesto igual de epocas por nodo (20).
+- **K=5 principal** (no-IID + control IID round-robin). **K=3 ablacion** (no-IID KMeans k=3). **FedProx (mu=0.01) opcional** solo si sobra tiempo, reportado como exploratorio no primario.
+- **tau_k (por nodo, sobre C_k):** principal = tie-aware `threshold_at_fa_per_hour` a **0.8 FA/h realizada**; secundario = **percentil 95** de los scores benignos de C_k. Alarma AE solo = score >= tau_k; alarma con regla = AE solo OR `foreign_namespace_share > 0` (solo para el reporte aparte).
+
+### 6. Metrica principal y criterios de relevancia (fijados antes de entrenar)
+
+- **AE solo, sin regla de topicos.**
+- **Cobertura primaria (attack_test):** para cada cliente de ataque c (90), cobertura_c = fraccion de sus ventanas de ataque (label=1) con alarma AE en su nodo (modelo del metodo y tau_k del nodo). Diferencia pareada FedAvg - local por cliente: d_c = media sobre las 3 semillas de (cov_FedAvg - cov_local); estimacion = media de d_c; **IC95 por bootstrap de clientes** (B=10 000, semilla 20270101). Se reportan por semilla, por familia (flood/compromised/subscribe) y por variante (L0/L1/L2), descriptivos.
+- **FA/h primaria:** AE solo, FA/h benigna realizada en `conf42_ben_b+val11` (192 clientes, 88.93 h; cada cliente usa tau_k de su nodo); **DeltaFA/h = FedAvg - local**, IC95 por bootstrap pareado de clientes benignos (B=10 000, semilla 20270101).
+- **Relevancia (fijada):**
+  - Cobertura: |Delta| >= **5 pp** y IC95 excluye 0 -> relevante (FedAvg mejor si Delta >= +5 pp con IC95 inf > 0; local mejor si Delta <= -5 pp con IC95 sup < 0); |Delta| < 5 pp = no relevante.
+  - FA/h: |Delta| >= **0.25 FA/h** y IC95 excluye 0 -> relevante; FedAvg se considera sin dano relevante en FA/h si IC95 sup de DeltaFA/h <= +0.25 FA/h.
+  - Veredicto conjunto predefinido: FedAvg relevante en cobertura sin dano relevante en FA/h si Delta >= +5 pp (IC95 inf > 0) y IC95 sup DeltaFA/h <= +0.25; local relevante si Delta <= -5 pp (IC95 sup < 0); en otro caso, sin diferencia relevante en cobertura (se reportan magnitud e IC). FA/h se juzga aparte con el umbral +/-0.25 FA/h (IC95).
+- **Secundarios:** tau_k p95; K=3; round-robin IID; AE+regla y L2 (aparte); por familia/variante; ventanas benignas de attack_test. Sin point-adjust; sin ajustes post hoc; sin rescate de la mejor semilla.
+- **Preliminar:** datos ya vistos -> todo resultado es preliminar y no confirmatorio; no sustituye el examen preregistrado.
+
+### 7. Personalizacion (deslindada)
+
+Con AE12 las 12 entradas son crudas: la unica personalizacion es el **umbral local tau_k por nodo**. Es distinta de la personalizacion de **entradas** del AE de 9 senales (Enmienda 44: linea base por cliente), que queda como resultado exploratorio y no entra en este estudio FL.
+
+### 8. Parada
+
+Registrado y commiteado antes de entrenar. **No se ejecuta ningun entrenamiento FL hasta autorizacion del usuario.** Evidencia de particiones: `src/fase1_v46_partition.py`, `out/fase1_v46_fl/partition.json`.
