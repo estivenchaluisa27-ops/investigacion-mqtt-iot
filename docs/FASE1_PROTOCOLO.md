@@ -1009,3 +1009,35 @@ Evidencia: `src/fase1_v45_int8_diag.py`, `out/fase1_v45_ae9_int8/diagnostico.jso
 - Si **S1 (INT8 estricto)** cumple (a) y (b) en las 3 semillas → `ae9_l` INT8 pasa al estudio.
 - Si **ninguno** de S1/S2 cumple → **se usa AE12 para el estudio** (FL, placa, energia) y `ae9_l` 9 senales queda como resultado exploratorio.
 - Si solo **S2 (16x8)** cumple: se reporta; el 16x8 no se sustituye por "INT8" en el estudio sin decision explicita (TFLM en ESP32-S3 tendria que soportar los kernels 16x8); por defecto aplica "si INT8 no cumple, AE12".
+
+## Enmienda 46 — Protocolo FL (local vs FedAvg, K=5, tau_k local, 3 semillas) — registro previo al entrenamiento (2027-01-01 17:40 -05:00)
+
+**Objeto y alcance.** Estudio exploratorio en banco controlado, datos quemados (sin captura, sin placa, sin energía): comparar **local-only** frente a **FedAvg**, con **umbral local tau_k por nodo** en ambos, usando **AE12** por la regla de Enmienda 45 (ae9_l no cumple paridad INT8 -> AE12 para el estudio). No se afirma superioridad: se reporta magnitud y IC. **Este protocolo se registra y se detiene antes de entrenar FL.**
+
+**Modelo fijado (identico en local y FedAvg).** AE12: 12 entradas del contrato `src/features.py` (publish_rate, subscribe_rate, inter_arrival_mean_ms, inter_arrival_std_ms, topic_len_mean, topic_depth_mean, distinct_topics, topic_entropy, qos_mean, retain_ratio, payload_len_mean, payload_len_std) -> Dense 32 -> 16 -> 8 -> 16 -> 32 -> 12, ReLU, salida lineal, MSE, Adam lr 1e-3, batch 1024. 2 164 parametros. Sin cambios de arquitectura entre metodos.
+
+**Datos (bloques quemados; solape por client_id comprobado = 0).**
+- Entrenamiento FL: `conf42_ben_a` (128 clientes b42a*, 51 072 ventanas, 76.71 h).
+- Calibracion de tau_k: `conf42_ben_c` (128 clientes b42c*, 51 072 ventanas, 76.61 h).
+- Prueba benigna: `conf42_ben_b + val11` (192 clientes nuevos: b42b*, zu*; 57 408 ventanas, 88.93 h).
+- Ataque: `attack_val8..12 + conf42_attack`, clientes `role == "attack"`: 344 clientes (L2-seq 64, L2-cond 96, L2-drift 64, L2-takeover 64, L2-0 56 control nulo; 288 detectables); ventanas post-cambio y metricas como en Enmienda 44.
+- Solape: train & cal = 0, train & test = 0, cal & test = 0 clientes.
+- Scaler global (media/desvio de las 12 features) ajustado **solo** en `conf42_ben_a` (51 072 ventanas) y compartido por todos los nodos y metodos; calibracion y prueba se estandarizan con ese scaler.
+
+**Particion K=5 fija (no depende de la semilla).** Clientes ordenados por id y asignados en ronda k = indice mod 5:
+- Entrenamiento: 26/26/26/25/25 clientes (T_k).
+- Calibracion: 26/26/26/25/25 clientes (C_k).
+- Prueba benigna: 192 clientes -> 39/39/38/38/38 nodos; cada cliente de prueba se evalua con el modelo y tau_k de su nodo.
+- Ataque: clientes role=attack ordenados por (ladder_variant, client_id) y en ronda k = indice mod 5 -> 69/69/69/69/68 (por variante: L2-cond 25/25/24/25/25, L2-drift 17/16/17/17/17, L2-seq 16/17/17/17/17, L2-takeover 17/17/17/17/16, L2-0 14/14/14/13/13). El mismo cliente se evalua con el modelo y tau_k de su nodo en ambos metodos.
+
+**Metodos (3 semillas: 42, 43, 44; misma particion).**
+- **Local-only:** por nodo k, AE12 inicializado con la semilla y entrenado solo en T_k: **R = 20 epocas** (Adam 1e-3, batch 1024, MSE, barajado). tau_k se calibra con C_k y los scores de su modelo_k.
+- **FedAvg:** modelo global inicializado con la semilla; **R = 20 rondas**: cada nodo parte de los pesos globales, entrena **1 epoca local** en T_k (Adam 1e-3, batch 1024, MSE, semilla de barajado seed*1000 + r*10 + k); el servidor promedia pesos ponderado por n_k (ventanas de T_k); tras la ronda 20 hay un modelo global unico. tau_k se calibra con C_k y los scores del modelo global.
+- Mismo presupuesto de epocas por nodo (20) en ambos metodos; sin early stopping; sin elegir hiperparametros con datos de prueba.
+- **tau_k (comun a ambos):** `threshold_at_fa_per_hour` tie-aware sobre las ventanas benignas de C_k con objetivo **0.8 FA/h realizada**; alarma = (score >= tau_k) OR `foreign_namespace_share > 0` (regla identica para todos, como en Enmienda 44).
+
+**Evaluacion y metricas.** Por semilla y metodo: cobertura global (excl. L2-0), cobertura por variante (L2-seq, L2-cond, L2-drift, L2-takeover), control L2-0, clientes detectados, retardo mediano en ventanas (desde primera ventana post-cambio hasta primera alarma), FA/h benigna realizada (pooled y por nodo; IC95 Poisson), ventanas benignas de bloques de ataque (secundario). Comparacion **pareada por cliente** FedAvg − local: delta de cobertura con bootstrap por cliente (B=10 000, semilla 20270101, IC95) y delta de FA/h benigna pareada. Se reportan las 3 semillas y media +/- DE entre semillas. Sin point-adjust; sin ajuste de umbral tras ver ataque; sin captura.
+
+**Personalizacion (deslindada).** En este estudio con AE12 las 12 entradas son crudas: la unica personalizacion es el **umbral local tau_k por nodo**. Es distinta de la personalizacion de entradas del AE de 9 senales (Enmienda 44: mediana de las primeras 20 ventanas por cliente), que queda como resultado exploratorio y no entra en este estudio FL.
+
+**Parada.** Registrado y commiteado antes de entrenar. No se ejecuta ningun entrenamiento FL hasta autorizacion del usuario.
