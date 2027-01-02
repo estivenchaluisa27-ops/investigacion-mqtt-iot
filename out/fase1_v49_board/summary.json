@@ -1,0 +1,274 @@
+{
+  "configs": {
+    "fedavg_s45_host_fp32_parity": {
+      "tflite_bytes": 11888,
+      "tau": {
+        "target_fa_per_hour": 0.8,
+        "cal_block": "conf42_ben_c",
+        "cal_windows": 51072,
+        "cal_hours": 76.61132166666665,
+        "tau_keras_tie_0p8": 3.5128157122612365,
+        "tau_tflite_tie_0p8": 3.5128158196451897,
+        "p95_keras": 1.0701163209584041,
+        "p95_tflite": 1.0701163486233807,
+        "cal_fa_keras": 61,
+        "cal_fa_tflite": 61,
+        "cal_coincidence": 1.0
+      },
+      "parity_b": {
+        "block": "conf42_ben_b",
+        "n": 51072,
+        "coincidence": 1.0,
+        "n_keras_alarm": 81,
+        "n_tflite_alarm": 81,
+        "keras_alarm_covered_by_tflite": 1.0,
+        "pearson": 0.9999999999999899,
+        "p99_abs_diff": 1.4289015371815601e-07,
+        "mean_abs_diff": 2.740822493836276e-08,
+        "max_abs_diff": 1.788432197002976e-06,
+        "criteria": {
+          "coincidence_ge_99_9": true,
+          "keras_alarm_covered_ge_95": true,
+          "pearson_ge_0_999": true
+        },
+        "pass": true
+      },
+      "pass": true
+    },
+    "fedavg_s45_int8_previous": {
+      "status": "sin paridad, solo referencia de coste",
+      "parity_b": {
+        "block": "conf42_ben_b",
+        "n": 51072,
+        "coincidence": 0.9997258771929824,
+        "n_fp32_alarm": 81,
+        "n_int8_alarm": 83,
+        "float_alarm_covered_by_int8": 0.9259259259259259,
+        "pearson": 0.9806358632682178,
+        "p99_abs_diff": 0.013123072978860065,
+        "mean_abs_diff": 0.00588182567940735,
+        "criteria": {
+          "coincidence_ge_99_9": true,
+          "float_alarm_covered_ge_95": false,
+          "pearson_ge_0_999": false
+        },
+        "pass": false
+      },
+      "pass_previous": false
+    },
+    "fedavg_s45_fp32_board": {
+      "status": "FP32 con paridad",
+      "flash_app_bin_bytes": 966832,
+      "flash_partition_free_bytes": 81744,
+      "tflite_bytes": 11888,
+      "arena_used_bytes": 1288,
+      "arena_reserved_bytes": 32768,
+      "heap_free_pre_bytes": 275571,
+      "heap_free_post_bytes": 275439,
+      "heap_init_delta_bytes": 132,
+      "sram_heap_peak_used_bytes": 132,
+      "sram_model_arena_plus_heap_bytes": 1420,
+      "stack_hwm_bytes_reported": 1044,
+      "wifi": "off",
+      "latency_n": 3000,
+      "latency_p50_us": 131.0,
+      "latency_p95_us": 132.0,
+      "latency_mean_us": 131.19933333333333,
+      "energy_reps": 3,
+      "energy_work_n": [
+        130343,
+        130325,
+        130325
+      ],
+      "golden_rc": 0,
+      "golden_score": 0.301455289,
+      "golden_expected": 0.301455379,
+      "board_parity": {
+        "model": "fedavg_s45",
+        "dtype": "fp32",
+        "n": 8192,
+        "blocks": {
+          "conf42_ben_c": 4096,
+          "conf42_ben_b": 4096
+        },
+        "max_abs_diff": 1.1481243582522893e-06,
+        "mean_abs_diff": 3.545604098530526e-08,
+        "p99_abs_diff": 1.6486017491934574e-07,
+        "pearson": 0.9999999999999882,
+        "n_diff_gt_1e-4": 0,
+        "criteria": {
+          "max_abs_diff_le_1e-4": true,
+          "pearson_ge_0_99999": true
+        },
+        "pass": true
+      }
+    },
+    "fedavg_s45_int8_board": {
+      "status": "sin paridad, solo referencia de coste",
+      "flash_app_bin_bytes": 964128,
+      "flash_partition_free_bytes": 84448,
+      "tflite_bytes": 9056,
+      "arena_used_bytes": 2108,
+      "arena_reserved_bytes": 32768,
+      "heap_free_pre_bytes": 275571,
+      "heap_free_post_bytes": 275439,
+      "heap_init_delta_bytes": 132,
+      "sram_heap_peak_used_bytes": 132,
+      "sram_model_arena_plus_heap_bytes": 2240,
+      "stack_hwm_bytes_reported": 724,
+      "wifi": "off",
+      "latency_n": 3000,
+      "latency_p50_us": 124.0,
+      "latency_p95_us": 125.0,
+      "latency_mean_us": 124.64833333333333,
+      "energy_reps": 3,
+      "energy_work_n": [
+        123751,
+        123646,
+        123726
+      ],
+      "golden_rc": 0,
+      "golden_score": 0.305594891,
+      "golden_expected": 0.305594921,
+      "board_parity": "no medida: INT8 sin paridad, solo referencia de coste"
+    },
+    "local_s42_n0_host_fp32_parity": {
+      "tflite_bytes": 11888,
+      "tau": {
+        "target_fa_per_hour": 0.8,
+        "cal_block": "conf42_ben_c",
+        "cal_windows": 51072,
+        "cal_hours": 76.61132166666665,
+        "tau_keras_tie_0p8": 4.1945329522599,
+        "tau_tflite_tie_0p8": 4.19453440966672,
+        "p95_keras": 3.098661507393347,
+        "p95_tflite": 3.098660634246517,
+        "cal_fa_keras": 61,
+        "cal_fa_tflite": 61,
+        "cal_coincidence": 1.0
+      },
+      "parity_b": {
+        "block": "conf42_ben_b",
+        "n": 51072,
+        "coincidence": 1.0,
+        "n_keras_alarm": 15,
+        "n_tflite_alarm": 15,
+        "keras_alarm_covered_by_tflite": 1.0,
+        "pearson": 0.9999999999998886,
+        "p99_abs_diff": 1.2327409672141523e-06,
+        "mean_abs_diff": 1.8882399983146405e-07,
+        "max_abs_diff": 6.552938577542022e-06,
+        "criteria": {
+          "coincidence_ge_99_9": true,
+          "keras_alarm_covered_ge_95": true,
+          "pearson_ge_0_999": true
+        },
+        "pass": true
+      },
+      "pass": true
+    },
+    "local_s42_n0_int8_previous": {
+      "status": "sin paridad, solo referencia de coste",
+      "parity_b": {
+        "block": "conf42_ben_b",
+        "n": 51072,
+        "coincidence": 0.9991972117794486,
+        "n_fp32_alarm": 15,
+        "n_int8_alarm": 54,
+        "float_alarm_covered_by_int8": 0.9333333333333333,
+        "pearson": 0.8156092684372811,
+        "p99_abs_diff": 0.12041279486566704,
+        "mean_abs_diff": 0.03530943862161953,
+        "criteria": {
+          "coincidence_ge_99_9": true,
+          "float_alarm_covered_ge_95": false,
+          "pearson_ge_0_999": false
+        },
+        "pass": false
+      },
+      "pass_previous": false
+    },
+    "local_s42_n0_fp32_board": {
+      "status": "FP32 con paridad",
+      "flash_app_bin_bytes": 966848,
+      "flash_partition_free_bytes": 81728,
+      "tflite_bytes": 11888,
+      "arena_used_bytes": 1288,
+      "arena_reserved_bytes": 32768,
+      "heap_free_pre_bytes": 275571,
+      "heap_free_post_bytes": 275439,
+      "heap_init_delta_bytes": 132,
+      "sram_heap_peak_used_bytes": 132,
+      "sram_model_arena_plus_heap_bytes": 1420,
+      "stack_hwm_bytes_reported": 1044,
+      "wifi": "off",
+      "latency_n": 3000,
+      "latency_p50_us": 131.0,
+      "latency_p95_us": 132.0,
+      "latency_mean_us": 131.20633333333333,
+      "energy_reps": 3,
+      "energy_work_n": [
+        130331,
+        130314,
+        130314
+      ],
+      "golden_rc": 0,
+      "golden_score": 1.705010891,
+      "golden_expected": 1.705010414,
+      "board_parity": {
+        "model": "local_s42_n0",
+        "dtype": "fp32",
+        "n": 8192,
+        "blocks": {
+          "conf42_ben_c": 4096,
+          "conf42_ben_b": 4096
+        },
+        "max_abs_diff": 4.254917826962412e-06,
+        "mean_abs_diff": 2.1494143201940425e-07,
+        "p99_abs_diff": 1.4024301408532836e-06,
+        "pearson": 0.9999999999999031,
+        "n_diff_gt_1e-4": 0,
+        "criteria": {
+          "max_abs_diff_le_1e-4": true,
+          "pearson_ge_0_99999": true
+        },
+        "pass": true
+      }
+    },
+    "local_s42_n0_int8_board": {
+      "status": "sin paridad, solo referencia de coste",
+      "flash_app_bin_bytes": 964128,
+      "flash_partition_free_bytes": 84448,
+      "tflite_bytes": 9056,
+      "arena_used_bytes": 2108,
+      "arena_reserved_bytes": 32768,
+      "heap_free_pre_bytes": 275571,
+      "heap_free_post_bytes": 275439,
+      "heap_init_delta_bytes": 132,
+      "sram_heap_peak_used_bytes": 132,
+      "sram_model_arena_plus_heap_bytes": 2240,
+      "stack_hwm_bytes_reported": 724,
+      "wifi": "off",
+      "latency_n": 3000,
+      "latency_p50_us": 119.0,
+      "latency_p95_us": 120.0,
+      "latency_mean_us": 119.58566666666667,
+      "energy_reps": 3,
+      "energy_work_n": [
+        118723,
+        118638,
+        118648
+      ],
+      "golden_rc": 0,
+      "golden_score": 1.709099412,
+      "golden_expected": 1.685624123,
+      "board_parity": "no medida: INT8 sin paridad, solo referencia de coste"
+    }
+  },
+  "notes": {
+    "int8_status": "sin paridad, solo referencia de coste",
+    "latency_scope": "solo infer_score_scaled; sin extraccion de features ni escalado raw",
+    "energy_status": "[[POR MEDIR]] sin INA219 conectado; firmware y marcadores listos",
+    "board": "ESP32-S3 N16R8 COM3, ESP-IDF v6.1.1, TFLM AE12"
+  }
+}

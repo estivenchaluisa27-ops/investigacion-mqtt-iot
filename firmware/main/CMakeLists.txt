@@ -3,6 +3,6 @@ idf_component_register(
     INCLUDE_DIRS "."
 )
 
-if("$ENV{MQTTSTF_CALIB}" STREQUAL "1")
-    target_compile_definitions(${COMPONENT_LIB} PRIVATE APP_TFLM_CALIB=1)
+if("$ENV{MQTTSTF_LAB}" STREQUAL "1")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE APP_TFLM_LAB=1)
 endif()

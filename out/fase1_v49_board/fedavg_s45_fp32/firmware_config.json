@@ -1,0 +1,26 @@
+{
+  "config": "fedavg_s45_fp32",
+  "model": "fedavg_s45",
+  "dtype": "fp32",
+  "is_int8": 0,
+  "tflite_source": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v49_fp32\\fedavg_s45_fp32.tflite",
+  "tflite_bytes": 11888,
+  "deploy_threshold": 3.5128158196451897,
+  "golden_expected_score": 0.3014553760305947,
+  "golden_scaled": [
+    -1.2408060790852493,
+    -2.286485329198755,
+    1.6509818725821996,
+    0.43496827312438624,
+    0.0,
+    0.0,
+    0.89332081590096,
+    0.7922617721851795,
+    -1.0959506194968722,
+    0.0,
+    1.792027863881167,
+    -0.26900729545443397
+  ],
+  "weight_values_version": "Enmienda 48 reconstruidos; no reentrenados",
+  "hidden_size": 12
+}

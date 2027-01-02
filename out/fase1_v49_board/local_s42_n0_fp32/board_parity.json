@@ -1,0 +1,19 @@
+{
+  "model": "local_s42_n0",
+  "dtype": "fp32",
+  "n": 8192,
+  "blocks": {
+    "conf42_ben_c": 4096,
+    "conf42_ben_b": 4096
+  },
+  "max_abs_diff": 4.254917826962412e-06,
+  "mean_abs_diff": 2.1494143201940425e-07,
+  "p99_abs_diff": 1.4024301408532836e-06,
+  "pearson": 0.9999999999999031,
+  "n_diff_gt_1e-4": 0,
+  "criteria": {
+    "max_abs_diff_le_1e-4": true,
+    "pearson_ge_0_99999": true
+  },
+  "pass": true
+}

@@ -1,0 +1,19 @@
+{
+  "model": "fedavg_s45",
+  "dtype": "fp32",
+  "n": 8192,
+  "blocks": {
+    "conf42_ben_c": 4096,
+    "conf42_ben_b": 4096
+  },
+  "max_abs_diff": 1.1481243582522893e-06,
+  "mean_abs_diff": 3.545604098530526e-08,
+  "p99_abs_diff": 1.6486017491934574e-07,
+  "pearson": 0.9999999999999882,
+  "n_diff_gt_1e-4": 0,
+  "criteria": {
+    "max_abs_diff_le_1e-4": true,
+    "pearson_ge_0_99999": true
+  },
+  "pass": true
+}

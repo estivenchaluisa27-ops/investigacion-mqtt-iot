@@ -1,0 +1,126 @@
+{
+  "model": "fedavg_s45",
+  "dtype": "int8",
+  "status": "sin paridad, solo referencia de coste",
+  "resource": {
+    "arena_used_bytes": 2108,
+    "arena_reserved_bytes": 32768,
+    "heap_free_pre_bytes": 275571,
+    "heap_free_post_bytes": 275439,
+    "heap_min_pre_bytes": 243540,
+    "heap_min_post_bytes": 243408,
+    "heap_init_delta_bytes": 132,
+    "sram_heap_peak_used_bytes": 132,
+    "stack_hwm_bytes_reported": 724,
+    "wifi": "off",
+    "boot": {
+      "model": "fedavg_s45_int8",
+      "int8": 1,
+      "arena_used": 2108,
+      "arena_size": 32768,
+      "heap_free_pre": 275571,
+      "heap_free_post": 275439,
+      "heap_min_pre": 243540,
+      "heap_min_post": 243408,
+      "stack_hwm": 724,
+      "wifi": "off"
+    },
+    "golden": {
+      "rc": 0,
+      "score": 0.305594891,
+      "expected": 0.305594921
+    },
+    "heap_min_delta_bytes": 132,
+    "sram_model_arena_plus_heap_bytes": 2240,
+    "main_task_stack_size_bytes": 3584,
+    "stack_peak_used_estimate_bytes": 2860
+  },
+  "latency": {
+    "n_total": 3000,
+    "reps": 3,
+    "per_rep_inferences": {
+      "1": 1000,
+      "2": 1000,
+      "3": 1000
+    },
+    "p50_us": 124.0,
+    "p95_us": 125.0,
+    "mean_us": 124.64833333333333,
+    "min_us": 124.0,
+    "max_us": 232.0,
+    "percentile_method": "numpy linear sobre relojes esp_timer_get_time por inferencia",
+    "firmware_lat_pooled": {
+      "rep": 0,
+      "n": 3000,
+      "p50_us": 124,
+      "p95_us": 125,
+      "mean_us": 124.648,
+      "min_us": 124,
+      "max_us": 232,
+      "duration_us": 373945
+    },
+    "firmware_lat_rep": [
+      {
+        "rep": 1,
+        "n": 1000,
+        "p50_us": 124,
+        "p95_us": 125,
+        "mean_us": 124.58,
+        "min_us": 124,
+        "max_us": 135,
+        "duration_us": 125754
+      },
+      {
+        "rep": 2,
+        "n": 1000,
+        "p50_us": 124,
+        "p95_us": 125,
+        "mean_us": 124.688,
+        "min_us": 124,
+        "max_us": 232,
+        "duration_us": 125851
+      },
+      {
+        "rep": 3,
+        "n": 1000,
+        "p50_us": 124,
+        "p95_us": 125,
+        "mean_us": 124.677,
+        "min_us": 124,
+        "max_us": 226,
+        "duration_us": 125847
+      }
+    ],
+    "scope": "solo infer_score_scaled (cuantizacion/descuantizacion + invoke + MSE); sin extraccion de features ni escalado raw"
+  },
+  "energy_markers": {
+    "reps": [
+      {
+        "rep": 1,
+        "idle_ms": 5000,
+        "duration_us": 123751,
+        "checksum": 1235250
+      },
+      {
+        "rep": 2,
+        "idle_ms": 5000,
+        "duration_us": 123646,
+        "checksum": 1540250
+      },
+      {
+        "rep": 3,
+        "idle_ms": 5000,
+        "duration_us": 123726,
+        "checksum": 1845250
+      }
+    ],
+    "status": "[[POR MEDIR]] sin INA219 conectado en esta estacion"
+  },
+  "flash": {
+    "app_bin_bytes": 964128,
+    "app_partition_bytes": 1048576,
+    "partition_free_bytes": 84448,
+    "app_bin_file_bytes": 964128,
+    "tflite_bytes": 9056
+  }
+}

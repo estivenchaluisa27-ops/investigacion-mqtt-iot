@@ -1,0 +1,93 @@
+{
+  "model": "local_s42_n0",
+  "tflite_fp32": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v49_fp32\\local_s42_n0_fp32.tflite",
+  "tflite_bytes": 11888,
+  "conversion": "TFLiteConverter.from_keras_model sin optimizaciones (FP32)",
+  "tflite_io": {
+    "input_shape": [
+      1,
+      12
+    ],
+    "input_dtype": "<class 'numpy.float32'>",
+    "output_shape": [
+      1,
+      12
+    ],
+    "output_dtype": "<class 'numpy.float32'>",
+    "n_outputs": 1,
+    "quantization": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "golden_recon": [
+      2.0926578044891357,
+      1.8696277141571045,
+      -2.0951919555664062,
+      -0.8320832848548889,
+      -0.07590240985155106,
+      0.012012587860226631,
+      0.16633588075637817,
+      0.484174907207489,
+      -0.7780007123947144,
+      -0.026260316371917725,
+      1.0715689659118652,
+      1.0955884456634521
+    ]
+  },
+  "golden_first_test": {
+    "input_scaled": [
+      -1.2394076078246883,
+      -2.8924617543358067,
+      1.534952453353409,
+      -0.012938886267146163,
+      0.0,
+      0.0,
+      7.158270809074561,
+      8.06532327030643,
+      -1.0384248333555002,
+      0.0,
+      4.129381996380328,
+      0.27353636084818034
+    ],
+    "score_keras": 1.7050108313181809,
+    "score_tflite_fp32": 1.7050104562508877
+  },
+  "tau": {
+    "target_fa_per_hour": 0.8,
+    "cal_block": "conf42_ben_c",
+    "cal_windows": 51072,
+    "cal_hours": 76.61132166666665,
+    "tau_keras_tie_0p8": 4.1945329522599,
+    "tau_tflite_tie_0p8": 4.19453440966672,
+    "p95_keras": 3.098661507393347,
+    "p95_tflite": 3.098660634246517,
+    "cal_fa_keras": 61,
+    "cal_fa_tflite": 61,
+    "cal_coincidence": 1.0
+  },
+  "parity_b": {
+    "block": "conf42_ben_b",
+    "n": 51072,
+    "coincidence": 1.0,
+    "n_keras_alarm": 15,
+    "n_tflite_alarm": 15,
+    "keras_alarm_covered_by_tflite": 1.0,
+    "pearson": 0.9999999999998886,
+    "p99_abs_diff": 1.2327409672141523e-06,
+    "mean_abs_diff": 1.8882399983146405e-07,
+    "max_abs_diff": 6.552938577542022e-06,
+    "criteria": {
+      "coincidence_ge_99_9": true,
+      "keras_alarm_covered_ge_95": true,
+      "pearson_ge_0_999": true
+    },
+    "pass": true
+  },
+  "note": "FP32 TFLite; sin cuantizacion; criterios Enmienda 48/49"
+}

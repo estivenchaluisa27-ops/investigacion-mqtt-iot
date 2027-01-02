@@ -86,3 +86,7 @@ out/fase1_v47_capture/attack_conf47/windows_stride1.csv
 out/fase1_v47_capture/attack_conf47/broker.log
 out/fase1_v47_capture/attack_conf47/manifest.json
 out/fase1_v47_capture/attack_conf47/attack_windows_stride50.csv
+
+# Muestras benignas derivadas para paridad PC/placa (reproducibles con src/fase1_v49_fp32.py)
+out/fase1_v48_int8/*_board_sample.csv
+out/fase1_v49_fp32/*_board_sample_fp32.csv

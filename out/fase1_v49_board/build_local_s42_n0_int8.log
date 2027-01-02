@@ -1,0 +1,417 @@
+[1/11] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build\bootloader" && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/bootloader/bootloader.bin""
+
+Bootloader binary size 0x50b0 bytes. 0x2f50 bytes (37%) free.
+
+
+[2/11] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/model_data.c.obj
+[3/11] No install step for 'bootloader'
+[4/11] Completed 'bootloader'
+[5/11] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[6/11] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/inference.cc.obj
+[7/11] Linking C static library esp-idf\main\libmain.a
+[8/11] Generating esp-idf/esp_system/ld/sections.ld
+Skipping linker script generation, section names unchanged
+
+[9/11] Linking CXX executable esp32s3_node.elf
+[10/11] Generating binary image from built executable
+esptool v5.7.0
+
+Creating ESP32-S3 image...
+
+Merged 3 ELF sections.
+
+Successfully created ESP32-S3 image.
+
+Generated C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/esp32s3_node.bin
+[11/11] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build" && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/partition_table/partition-table.bin" "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/esp32s3_node.bin""
+esp32s3_node.bin binary size 0xeb620 bytes. Smallest app partition is 0x100000 bytes. 0x149e0 bytes (8%) free.
+
+Adding "flash"'s dependency "all" to list of commands with default set of options.
+Executing action: all (aliases: build)
+Running ninja in directory 'C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build'
+Executing "ninja all"...
+Executing action: flash
+Running ninja in directory 'C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build'
+Executing "ninja flash"...
+[1/5] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build" && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/partition_table/partition-table.bin" "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/esp32s3_node.bin""
+
+esp32s3_node.bin binary size 0xeb620 bytes. Smallest app partition is 0x100000 bytes. 0x149e0 bytes (8%) free.
+
+
+[2/5] Performing build step for 'bootloader'
+
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Sebazzz\Documents\7MO SEMESTRE\INVESTIGACION\firmware\build\bootloader" && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/Espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Users/Sebazzz/Documents/7MO SEMESTRE/INVESTIGACION/firmware/build/bootloader/bootloader.bin""
+
+
+Bootloader binary size 0x50b0 bytes. 0x2f50 bytes (37%) free.
+
+
+
+[3/5] No install step for 'bootloader'
+
+[4/5] Completed 'bootloader'
+
+[4/5] Running utility command for flash
+
+esptool --chip esp32s3 -p COM3 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 80m --flash-size 16MB 0x0 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 esp32s3_node.bin --diff-with bootloader/bootloader_flashed.bin partition_table/partition-table_flashed.bin esp32s3_node_flashed.bin
+
+esptool v5.7.0
+
+Serial port COM3:
+
+Connecting....
+
+Connected to ESP32-S3 on COM3:
+
+Chip type:          ESP32-S3 (QFN56) (revision v0.2)
+
+Features:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 8MB (AP_3v3)
+
+Crystal frequency:  40MHz
+
+MAC:                f8:5b:1b:8d:83:dc
+
+
+
+Uploading stub flasher...
+
+Running stub flasher...
+
+Stub flasher running.
+
+Changing baud rate to 460800...
+
+Changed.
+
+
+
+Configuring flash size...
+
+
+
+Writing 'bootloader/bootloader.bin' at 0x00000000...
+
+SHA digest in image updated.
+
+SHA digest in image updated.
+
+No changed sectors found, verifying if data is in flash...
+
+'bootloader/bootloader.bin' at 0x00000000 verified.
+
+
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+
+No changed sectors found, verifying if data is in flash...
+
+'partition_table/partition-table.bin' at 0x00008000 verified.
+
+
+
+Writing 'esp32s3_node.bin' at 0x00010000...
+
+Changed data sectors found, fast reflashing...
+
+Reflashing 1 changed sector at 0x00010000...
+
+Flash will be erased from 0x00010000 to 0x00010fff...
+
+Compressed 4096 bytes to 1987...
+
+Writing at 0x00011000 ============================== 100.0% 1.94kB/1.94kB [0s] 
+
+Wrote 4096 bytes (1987 compressed) at 0x00010000 in 0.0 seconds (669.0 kbit/s).
+
+Reflashing 23 changed sectors at 0x00016000...
+
+Flash will be erased from 0x00016000 to 0x0002cfff...
+
+Compressed 94208 bytes to 34595...
+
+Writing at 0x00022b49 ==============                  47.4% 16.00kB/33.78kB [0s] 
+
+Writing at 0x0002c474 ============================    94.7% 32.00kB/33.78kB [0s] 
+
+Writing at 0x0002d000 ============================== 100.0% 33.78kB/33.78kB [0s] 
+
+Wrote 94208 bytes (34595 compressed) at 0x00016000 in 1.0 seconds (776.2 kbit/s).
+
+Reflashing 5 changed sectors at 0x0002e000...
+
+Flash will be erased from 0x0002e000 to 0x00032fff...
+
+Compressed 20480 bytes to 11517...
+
+Writing at 0x00033000 ============================== 100.0% 11.25kB/11.25kB [0s] 
+
+Wrote 20480 bytes (11517 compressed) at 0x0002e000 in 0.3 seconds (608.0 kbit/s).
+
+Reflashing 2 changed sectors at 0x00037000...
+
+Flash will be erased from 0x00037000 to 0x00038fff...
+
+Compressed 8192 bytes to 2856...
+
+Writing at 0x00039000 ============================== 100.0% 2.79kB/2.79kB [0s] 
+
+Wrote 8192 bytes (2856 compressed) at 0x00037000 in 0.1 seconds (918.6 kbit/s).
+
+Reflashing 2 changed sectors at 0x0003d000...
+
+Flash will be erased from 0x0003d000 to 0x0003efff...
+
+Compressed 8192 bytes to 5369...
+
+Writing at 0x0003f000 ============================== 100.0% 5.24kB/5.24kB [0s] 
+
+Wrote 8192 bytes (5369 compressed) at 0x0003d000 in 0.1 seconds (516.5 kbit/s).
+
+Reflashing 66 changed sectors at 0x00040000...
+
+Flash will be erased from 0x00040000 to 0x00081fff...
+
+Compressed 270336 bytes to 197510...
+
+Writing at 0x00045b03 ==                               8.3% 16.00kB/192.88kB [0s] 
+
+Writing at 0x0004b4ca ====>                           16.6% 32.00kB/192.88kB [0s] 
+
+Writing at 0x00050bb4 =======                         24.9% 48.00kB/192.88kB [1s] 
+
+Writing at 0x0005609e =========>                      33.2% 64.00kB/192.88kB [1s] 
+
+Writing at 0x0005bcce ============                    41.5% 80.00kB/192.88kB [1s] 
+
+Writing at 0x00061b0d ==============>                 49.8% 96.00kB/192.88kB [2s] 
+
+Writing at 0x000672fb =================               58.1% 112.00kB/192.88kB [2s] 
+
+Writing at 0x0006c467 ===================>            66.4% 128.00kB/192.88kB [3s] 
+
+Writing at 0x00071851 ======================          74.7% 144.00kB/192.88kB [3s] 
+
+Writing at 0x00076d30 ========================>       83.0% 160.00kB/192.88kB [3s] 
+
+Writing at 0x0007c682 ===========================     91.2% 176.00kB/192.88kB [4s] 
+
+Writing at 0x00081b50 =============================>  99.5% 192.00kB/192.88kB [4s] 
+
+Writing at 0x00082000 ============================== 100.0% 192.88kB/192.88kB [4s] 
+
+Wrote 270336 bytes (197510 compressed) at 0x00040000 in 4.6 seconds (466.7 kbit/s).
+
+Reflashing 1 changed sector at 0x00083000...
+
+Flash will be erased from 0x00083000 to 0x00083fff...
+
+Compressed 4096 bytes to 3366...
+
+Writing at 0x00084000 ============================== 100.0% 3.29kB/3.29kB [0s] 
+
+Wrote 4096 bytes (3366 compressed) at 0x00083000 in 0.1 seconds (400.6 kbit/s).
+
+Reflashing 1 changed sector at 0x00085000...
+
+Flash will be erased from 0x00085000 to 0x00085fff...
+
+Compressed 4096 bytes to 3150...
+
+Writing at 0x00086000 ============================== 100.0% 3.08kB/3.08kB [0s] 
+
+Wrote 4096 bytes (3150 compressed) at 0x00085000 in 0.1 seconds (426.0 kbit/s).
+
+Reflashing 1 changed sector at 0x00087000...
+
+Flash will be erased from 0x00087000 to 0x00087fff...
+
+Compressed 4096 bytes to 3284...
+
+Writing at 0x00088000 ============================== 100.0% 3.21kB/3.21kB [0s] 
+
+Wrote 4096 bytes (3284 compressed) at 0x00087000 in 0.1 seconds (410.2 kbit/s).
+
+Reflashing 1 changed sector at 0x0008c000...
+
+Flash will be erased from 0x0008c000 to 0x0008cfff...
+
+Compressed 4096 bytes to 3404...
+
+Writing at 0x0008d000 ============================== 100.0% 3.32kB/3.32kB [0s] 
+
+Wrote 4096 bytes (3404 compressed) at 0x0008c000 in 0.1 seconds (394.7 kbit/s).
+
+Reflashing 2 changed sectors at 0x0008e000...
+
+Flash will be erased from 0x0008e000 to 0x0008ffff...
+
+Compressed 8192 bytes to 6501...
+
+Writing at 0x00090000 ============================== 100.0% 6.35kB/6.35kB [0s] 
+
+Wrote 8192 bytes (6501 compressed) at 0x0008e000 in 0.2 seconds (418.6 kbit/s).
+
+Reflashing 5 changed sectors at 0x00091000...
+
+Flash will be erased from 0x00091000 to 0x00095fff...
+
+Compressed 20480 bytes to 16586...
+
+Writing at 0x00095f1f =============================>  98.8% 16.00kB/16.20kB [0s] 
+
+Writing at 0x00096000 ============================== 100.0% 16.20kB/16.20kB [0s] 
+
+Wrote 20480 bytes (16586 compressed) at 0x00091000 in 0.4 seconds (422.1 kbit/s).
+
+Reflashing 3 changed sectors at 0x00097000...
+
+Flash will be erased from 0x00097000 to 0x00099fff...
+
+Compressed 12288 bytes to 8614...
+
+Writing at 0x0009a000 ============================== 100.0% 8.41kB/8.41kB [0s] 
+
+Wrote 12288 bytes (8614 compressed) at 0x00097000 in 0.2 seconds (482.6 kbit/s).
+
+Reflashing 1 changed sector at 0x0009b000...
+
+Flash will be erased from 0x0009b000 to 0x0009bfff...
+
+Compressed 4096 bytes to 3252...
+
+Writing at 0x0009c000 ============================== 100.0% 3.18kB/3.18kB [0s] 
+
+Wrote 4096 bytes (3252 compressed) at 0x0009b000 in 0.1 seconds (411.3 kbit/s).
+
+Reflashing 1 changed sector at 0x0009e000...
+
+Flash will be erased from 0x0009e000 to 0x0009efff...
+
+Compressed 4096 bytes to 3238...
+
+Writing at 0x0009f000 ============================== 100.0% 3.16kB/3.16kB [0s] 
+
+Wrote 4096 bytes (3238 compressed) at 0x0009e000 in 0.1 seconds (410.1 kbit/s).
+
+Reflashing 1 changed sector at 0x000a0000...
+
+Flash will be erased from 0x000a0000 to 0x000a0fff...
+
+Compressed 4096 bytes to 3400...
+
+Writing at 0x000a1000 ============================== 100.0% 3.32kB/3.32kB [0s] 
+
+Wrote 4096 bytes (3400 compressed) at 0x000a0000 in 0.1 seconds (397.1 kbit/s).
+
+Reflashing 3 changed sectors at 0x000a2000...
+
+Flash will be erased from 0x000a2000 to 0x000a4fff...
+
+Compressed 12288 bytes to 9491...
+
+Writing at 0x000a5000 ============================== 100.0% 9.27kB/9.27kB [0s] 
+
+Wrote 12288 bytes (9491 compressed) at 0x000a2000 in 0.2 seconds (443.7 kbit/s).
+
+Reflashing 4 changed sectors at 0x000a6000...
+
+Flash will be erased from 0x000a6000 to 0x000a9fff...
+
+Compressed 16384 bytes to 12807...
+
+Writing at 0x000aa000 ============================== 100.0% 12.51kB/12.51kB [0s] 
+
+Wrote 16384 bytes (12807 compressed) at 0x000a6000 in 0.3 seconds (443.8 kbit/s).
+
+Reflashing 1 changed sector at 0x000ac000...
+
+Flash will be erased from 0x000ac000 to 0x000acfff...
+
+Compressed 4096 bytes to 3279...
+
+Writing at 0x000ad000 ============================== 100.0% 3.20kB/3.20kB [0s] 
+
+Wrote 4096 bytes (3279 compressed) at 0x000ac000 in 0.1 seconds (412.6 kbit/s).
+
+Reflashing 10 changed sectors at 0x000ae000...
+
+Flash will be erased from 0x000ae000 to 0x000b7fff...
+
+Compressed 40960 bytes to 30525...
+
+Writing at 0x000b340b ================                53.7% 16.00kB/29.81kB [0s] 
+
+Writing at 0x000b8000 ============================== 100.0% 29.81kB/29.81kB [0s] 
+
+Wrote 40960 bytes (30525 compressed) at 0x000ae000 in 0.7 seconds (457.5 kbit/s).
+
+Reflashing 2 changed sectors at 0x000ba000...
+
+Flash will be erased from 0x000ba000 to 0x000bbfff...
+
+Compressed 8192 bytes to 5649...
+
+Writing at 0x000bc000 ============================== 100.0% 5.52kB/5.52kB [0s] 
+
+Wrote 8192 bytes (5649 compressed) at 0x000ba000 in 0.1 seconds (482.7 kbit/s).
+
+Reflashing 1 changed sector at 0x000d8000...
+
+Flash will be erased from 0x000d8000 to 0x000d8fff...
+
+Compressed 4096 bytes to 3018...
+
+Writing at 0x000d9000 ============================== 100.0% 2.95kB/2.95kB [0s] 
+
+Wrote 4096 bytes (3018 compressed) at 0x000d8000 in 0.1 seconds (432.3 kbit/s).
+
+Reflashing 1 changed sector at 0x000e1000...
+
+Flash will be erased from 0x000e1000 to 0x000e1fff...
+
+Compressed 4096 bytes to 3130...
+
+Writing at 0x000e2000 ============================== 100.0% 3.06kB/3.06kB [0s] 
+
+Wrote 4096 bytes (3130 compressed) at 0x000e1000 in 0.1 seconds (425.3 kbit/s).
+
+Reflashing 3 changed sectors at 0x000f4000...
+
+Flash will be erased from 0x000f4000 to 0x000f6fff...
+
+Compressed 12288 bytes to 10205...
+
+Writing at 0x000f7000 ============================== 100.0% 9.97kB/9.97kB [0s] 
+
+Wrote 12288 bytes (10205 compressed) at 0x000f4000 in 0.2 seconds (406.9 kbit/s).
+
+Reflashing 1 changed sector at 0x000f8000...
+
+Flash will be erased from 0x000f8000 to 0x000f8fff...
+
+Compressed 4096 bytes to 3445...
+
+Writing at 0x000f9000 ============================== 100.0% 3.36kB/3.36kB [0s] 
+
+Wrote 4096 bytes (3445 compressed) at 0x000f8000 in 0.1 seconds (380.6 kbit/s).
+
+Reflashing 1 changed sector at 0x000fb000...
+
+Flash will be erased from 0x000fb000 to 0x000fbfff...
+
+Compressed 4096 bytes to 1265...
+
+Writing at 0x000fc000 ============================== 100.0% 1.24kB/1.24kB [0s] 
+
+Wrote 4096 bytes (1265 compressed) at 0x000fb000 in 0.0 seconds (799.1 kbit/s).
+
+Verifying written data...
+
+Hash of data verified.
+
+
+
+Hard resetting via RTS pin...
+
+Done

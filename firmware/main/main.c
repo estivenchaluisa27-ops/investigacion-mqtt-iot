@@ -44,6 +44,7 @@
 #include "cJSON.h"
 #include "features.h"
 #include "inference.h"
+#include "model_config.h"
 
 #if CONFIG_SPIRAM
 #include "esp_psram.h"
@@ -294,15 +295,15 @@ static void process_envelope(const char *json, int len)
     ESP_LOGI(TAG, "FEAT_B ntop=%.4f ent=%.4f qos=%.4f retain=%.4f plen=%.4f plen_std=%.4f",
              f[6], f[7], f[8], f[9], f[10], f[11]);
 
-    /* M4: inferencia TFLM INT8 y umbral p95 benigno medido en placa (out/tflm_calibration.json) */
+    /* M4: inferencia TFLM AE12 y umbral de despliegue generado en model_config.h */
     float score = 0.0f;
     int64_t t0 = esp_timer_get_time();
     int irc = infer_score_raw(f, &score);
     int64_t dt_us = esp_timer_get_time() - t0;
-    const float thr = 1.88351548f; /* tau calibrado en placa (pools Enmienda 20; val6 holdout) */
+    const float thr = DEPLOY_THRESHOLD;
     if (irc == 0) {
-        ESP_LOGI(TAG, "M4 score=%.6f thr=%.6f anomaly=%d infer_us=%lld",
-                 score, thr, score >= thr ? 1 : 0, (long long)dt_us);
+        ESP_LOGI(TAG, "M4 model=%s score=%.6f thr=%.6f anomaly=%d infer_us=%lld",
+                 MODEL_NAME, score, thr, score >= thr ? 1 : 0, (long long)dt_us);
     } else {
         ESP_LOGW(TAG, "M4 inferencia fallo rc=%d", irc);
     }
@@ -389,10 +390,19 @@ static void mqtt_start(void)
 }
 
 /* ------------------------------------------------------------------ */
-/* Modo calibracion TFLM por consola (solo build MQTTSTF_CALIB=1)      */
+/* Modo laboratorio TFLM por consola (build MQTTSTF_LAB=1)             */
+/* Comandos: lineas de 12 features escaladas -> SCORE; BENCH -> latencia */
+/* y marcadores IDLE/WORK para INA219; END -> LAB_DONE. Wi-Fi off.      */
 /* ------------------------------------------------------------------ */
-#ifdef APP_TFLM_CALIB
-static int calib_read_line(char *line, int cap)
+#ifdef APP_TFLM_LAB
+#define LAB_N_INFER 1000
+#define LAB_IDLE_MS 5000
+#define LAB_DIM 12
+
+static uint32_t s_lat[LAB_N_INFER];
+static uint32_t s_all_lat[LAB_N_INFER * 3];
+
+static int lab_read_line(char *line, int cap)
 {
     int n = 0;
     while (n < cap - 1) {
@@ -407,25 +417,117 @@ static int calib_read_line(char *line, int cap)
     return n;
 }
 
-static void calib_loop(void)
+static int lab_cmp_u32(const void *a, const void *b)
+{
+    uint32_t va = *(const uint32_t *)a;
+    uint32_t vb = *(const uint32_t *)b;
+    return (va > vb) - (va < vb);
+}
+
+static void lab_stats(const char *tag, int rep, uint32_t *v, int n, uint64_t duration_us)
+{
+    uint64_t sum = 0;
+    uint32_t vmin = v[0], vmax = v[0];
+    for (int i = 0; i < n; i++) {
+        sum += v[i];
+        if (v[i] < vmin) vmin = v[i];
+        if (v[i] > vmax) vmax = v[i];
+    }
+    qsort(v, (size_t)n, sizeof(uint32_t), lab_cmp_u32);
+    int i50 = (n * 50 + 99) / 100 - 1;
+    int i95 = (n * 95 + 99) / 100 - 1;
+    if (i50 < 0) i50 = 0;
+    if (i95 < 0) i95 = 0;
+    printf("%s rep=%d n=%d p50_us=%lu p95_us=%lu mean_us=%.3f min_us=%lu max_us=%lu duration_us=%llu\n",
+           tag, rep, n, (unsigned long)v[i50], (unsigned long)v[i95],
+           (double)sum / (double)n, (unsigned long)vmin, (unsigned long)vmax,
+           (unsigned long long)duration_us);
+    fflush(stdout);
+}
+
+static void lab_bench(void)
+{
+    float x[LAB_DIM];
+    for (int i = 0; i < LAB_DIM; i++) x[i] = kGoldenScaled[i];
+    float score = 0.0f;
+    uint32_t checksum = 0;
+    for (int i = 0; i < 50; i++) {
+        if (infer_score_scaled(x, &score) == 0) checksum += (uint32_t)(score * 1000.0f);
+    }
+    uint32_t heap_before = (uint32_t)heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+    int total = 0;
+    for (int rep = 1; rep <= 3; rep++) {
+        int64_t t0 = esp_timer_get_time();
+        for (int i = 0; i < LAB_N_INFER; i++) {
+            int64_t a = esp_timer_get_time();
+            int rc = infer_score_scaled(x, &score);
+            int64_t b = esp_timer_get_time();
+            s_lat[i] = (rc == 0) ? (uint32_t)(b - a) : 0;
+            if (rc == 0) checksum += (uint32_t)(score * 1000.0f);
+        }
+        int64_t t1 = esp_timer_get_time();
+        for (int i = 0; i < LAB_N_INFER; i++) s_all_lat[total + i] = s_lat[i];
+        total += LAB_N_INFER;
+        printf("LAT_RAW_BEGIN rep=%d\n", rep);
+        for (int i = 0; i < LAB_N_INFER; i++) {
+            printf("LAT_RAW rep=%d i=%d us=%lu\n", rep, i, (unsigned long)s_lat[i]);
+            if ((i & 15) == 15) vTaskDelay(1);
+        }
+        printf("LAT_RAW_END rep=%d\n", rep);
+        lab_stats("LAT_REP", rep, s_lat, LAB_N_INFER, (uint64_t)(t1 - t0));
+    }
+    uint64_t sum_all = 0;
+    for (int i = 0; i < total; i++) sum_all += s_all_lat[i];
+    lab_stats("LAT_POOLED", 0, s_all_lat, total, sum_all);
+    printf("LAT_DONE checksum=%lu heap_before=%lu heap_after=%lu\n",
+           (unsigned long)checksum, (unsigned long)heap_before,
+           (unsigned long)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
+    fflush(stdout);
+
+    for (int rep = 1; rep <= 3; rep++) {
+        printf("ENERGY_IDLE_START rep=%d ms=%d\n", rep, LAB_IDLE_MS);
+        fflush(stdout);
+        vTaskDelay(pdMS_TO_TICKS(LAB_IDLE_MS));
+        printf("ENERGY_IDLE_END rep=%d\n", rep);
+        fflush(stdout);
+        printf("ENERGY_WORK_START rep=%d n=%d\n", rep, LAB_N_INFER);
+        fflush(stdout);
+        int64_t w0 = esp_timer_get_time();
+        for (int i = 0; i < LAB_N_INFER; i++) {
+            if (infer_score_scaled(x, &score) == 0) checksum += (uint32_t)(score * 1000.0f);
+        }
+        int64_t w1 = esp_timer_get_time();
+        printf("ENERGY_WORK_END rep=%d duration_us=%llu checksum=%lu\n", rep,
+               (unsigned long long)(w1 - w0), (unsigned long)checksum);
+        fflush(stdout);
+    }
+    printf("BENCH_DONE\n");
+    fflush(stdout);
+}
+
+static void lab_loop(void)
 {
     char line[512];
     esp_err_t uerr = uart_driver_install(UART_NUM_0, 4096, 0, 0, NULL, 0);
-    ESP_LOGI(TAG, "CALIB uart_driver_install=%d", (int)uerr);
-    printf("CALIB_READY TFLM\n");
+    ESP_LOGI(TAG, "LAB uart_driver_install=%d", (int)uerr);
+    printf("LAB_READY TFLM model=%s int8=%d\n", MODEL_NAME, MODEL_IS_INT8);
     fflush(stdout);
     while (true) {
-        calib_read_line(line, sizeof(line));
+        lab_read_line(line, sizeof(line));
         if (strncmp(line, "END", 3) == 0) {
-            printf("CALIB_DONE\n");
+            printf("LAB_DONE\n");
             fflush(stdout);
             break;
         }
+        if (strncmp(line, "BENCH", 5) == 0) {
+            lab_bench();
+            continue;
+        }
         if (line[0] == '\0') continue;
-        float x[FEAT_DIM];
+        float x[12];
         char *p = line;
         bool ok = true;
-        for (int i = 0; i < FEAT_DIM; i++) {
+        for (int i = 0; i < 12; i++) {
             while (*p == ' ' || *p == ',' || *p == '\t') p++;
             if (*p == '\0') { ok = false; break; }
             char *endp = NULL;
@@ -455,25 +557,37 @@ void app_main(void)
     ESP_LOGI(TAG, "ESP-IDF %s | firmware nodo '%s'", esp_get_idf_version(), CONFIG_APP_NODE_ID);
     feat_window_init(&s_window);
     ESP_LOGI(TAG, "M3: ventana W=%d, d=%d caracteristicas", FEAT_WINDOW, FEAT_DIM);
+    uint32_t heap_pre = (uint32_t)heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+    uint32_t heap_min_pre = (uint32_t)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL);
     int irc = infer_init();
-    ESP_LOGI(TAG, "M4: infer_init rc=%d arena_usada=%d B", irc, infer_arena_used_bytes());
+    uint32_t heap_post = (uint32_t)heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+    uint32_t heap_min_post = (uint32_t)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL);
+    ESP_LOGI(TAG, "M4: infer_init rc=%d arena_usada=%d B model=%s int8=%d",
+             irc, infer_arena_used_bytes(), MODEL_NAME, MODEL_IS_INT8);
     if (irc == 0) {
-        static const float golden_scaled[FEAT_DIM] = {
-            0.26045048236846924f, -1.5268198251724243f, -0.44087815284729004f,
-            -1.1428349018096924f, 0.0f, 0.0f,
-            -1.3213155269622803f, -1.426010012626648f, 0.04295928031206131f,
-            0.0f, -0.7985120415687561f, -2.2388224601745605f
-        };
         float gscore = 0.0f;
-        int grc = infer_score_scaled(golden_scaled, &gscore);
-        ESP_LOGI(TAG, "M4 golden rc=%d score=%.8f (TFLite host~1.16913938)", grc, gscore);
+        int grc = infer_score_scaled(kGoldenScaled, &gscore);
+        ESP_LOGI(TAG, "M4 golden rc=%d model=%s score=%.9f expected=%.9f",
+                 grc, MODEL_NAME, gscore, (double)GOLDEN_EXPECTED_SCORE);
+        printf("LAB_GOLDEN rc=%d score=%.9f expected=%.9f\n", grc, (double)gscore,
+               (double)GOLDEN_EXPECTED_SCORE);
+        fflush(stdout);
     }
 
-#ifdef APP_TFLM_CALIB
+#ifdef APP_TFLM_LAB
+    printf("LAB_BOOT model=%s int8=%d arena_used=%d arena_size=%d heap_free_pre=%lu "
+           "heap_free_post=%lu heap_min_pre=%lu heap_min_post=%lu stack_hwm=%lu wifi=off\n",
+           MODEL_NAME, MODEL_IS_INT8, infer_arena_used_bytes(), 32768,
+           (unsigned long)heap_pre, (unsigned long)heap_post,
+           (unsigned long)heap_min_pre, (unsigned long)heap_min_post,
+           (unsigned long)uxTaskGetStackHighWaterMark(NULL));
+    fflush(stdout);
     if (irc == 0) {
-        calib_loop();
+        lab_loop();
         vTaskDelay(portMAX_DELAY);
     }
+#else
+    (void)heap_pre; (void)heap_post; (void)heap_min_pre; (void)heap_min_post;
 #endif
 
     esp_chip_info_t chip;

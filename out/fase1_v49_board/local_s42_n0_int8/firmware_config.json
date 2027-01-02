@@ -1,0 +1,26 @@
+{
+  "config": "local_s42_n0_int8",
+  "model": "local_s42_n0",
+  "dtype": "int8",
+  "is_int8": 1,
+  "tflite_source": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_int8\\local_s42_n0.tflite",
+  "tflite_bytes": 9056,
+  "deploy_threshold": 4.503189563751222,
+  "golden_expected_score": 1.685624122619629,
+  "golden_scaled": [
+    -1.2394076585769653,
+    -2.8924617767333984,
+    1.5349524021148682,
+    -0.01293888594955206,
+    0.0,
+    0.0,
+    7.158270835876465,
+    8.065322875976562,
+    -1.0384248495101929,
+    0.0,
+    4.129382133483887,
+    0.27353635430336
+  ],
+  "weight_values_version": "Enmienda 48 reconstruidos; no reentrenados",
+  "hidden_size": 12
+}
