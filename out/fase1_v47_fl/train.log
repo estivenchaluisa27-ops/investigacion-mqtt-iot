@@ -1,0 +1,228 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798850278.582493   18444 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798850281.252778   18444 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:5 out of the last 15 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x00000178FA4E2DE0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 15 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x00000178FE56A700> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 21 calls to <function Trainer._make_function.<locals>.one_step_on_data at 0x00000178842C9080> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 21 calls to <function Trainer._make_function.<locals>.one_step_on_data at 0x00000178842CA340> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+[noniid_K5 seed 42] done
+[noniid_K5 seed 43] done
+[noniid_K5 seed 44] done
+[noniid_K5 seed 45] done
+[noniid_K5 seed 46] done
+[noniid_K5 seed 47] done
+[noniid_K5 seed 48] done
+[noniid_K5 seed 49] done
+[noniid_K5 seed 50] done
+[noniid_K5 seed 51] done
+[noniid_K3 seed 42] done
+[noniid_K3 seed 43] done
+[noniid_K3 seed 44] done
+[noniid_K3 seed 45] done
+[noniid_K3 seed 46] done
+[noniid_K3 seed 47] done
+[noniid_K3 seed 48] done
+[noniid_K3 seed 49] done
+[noniid_K3 seed 50] done
+[noniid_K3 seed 51] done
+[iid_rr_K5 seed 42] done
+[iid_rr_K5 seed 43] done
+[iid_rr_K5 seed 44] done
+[iid_rr_K5 seed 45] done
+[iid_rr_K5 seed 46] done
+[iid_rr_K5 seed 47] done
+[iid_rr_K5 seed 48] done
+[iid_rr_K5 seed 49] done
+[iid_rr_K5 seed 50] done
+[iid_rr_K5 seed 51] done
+{
+  "enmienda": 47,
+  "status": "PRELIMINAR",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "rules": {
+    "target_fah": 0.8,
+    "delta_cov_min": 5.0,
+    "delta_fah_margin": 0.25,
+    "bootstrap": 10000,
+    "bootstrap_seed": 20270101
+  },
+  "counts": {
+    "noniid_K5|42|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|42|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|42|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|43|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|43|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|43|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|44|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|44|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|44|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|45|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|45|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|45|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|46|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|46|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|46|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|47|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|47|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|47|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|48|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|48|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|48|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|49|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|49|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|49|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|50|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|50|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|50|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|51|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|51|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K5|51|fedavg_local_scaler": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K3|42|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K3|42|fedavg": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noniid_K3|43|local": {
+      "attack_clients": 90,
+      "benign_clients": 128,
+      "nan": 0
+    },
+    "noni
+exit=0

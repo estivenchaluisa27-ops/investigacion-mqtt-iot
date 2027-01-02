@@ -375,7 +375,9 @@ def build_delta_tables(per_seed_rows: pd.DataFrame) -> dict:
                          values="value", aggfunc="mean")
     cov_rows = []
     for (cid, cell), row in pc.iterrows():
-        ds = {int(s): float(row[(s, "fedavg")] - row[(s, "local")]) for s in seeds}
+        # cobertura en fraccion 0-1 -> Delta en puntos porcentuales (pp)
+        ds = {int(s): 100.0 * float(row[(s, "fedavg")] - row[(s, "local")])
+              for s in seeds}
         cov_rows.append({"client_id": cid, "cell": cell,
                          "delta": float(np.mean(list(ds.values()))),
                          "per_seed": ds})
@@ -539,7 +541,16 @@ def run_study(seed_list=SEEDS, partitions=PARTITIONS, out_dir: Path = OUT,
                 taus += t
             print(f"[{pname} seed {seed}] done", flush=True)
 
-    per_seed = pd.DataFrame(rows)
+    return aggregate_study(pd.DataFrame(rows), taus, partitions, seed_list, out_dir)
+
+
+def aggregate_study(per_seed: pd.DataFrame, taus: list[dict],
+                    partitions=PARTITIONS, seed_list=SEEDS,
+                    out_dir: Path = OUT) -> dict:
+    """Agrega filas por semilla ya guardadas (sin entrenar ni puntuar)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    partitions = list(partitions)
+    seed_list = list(seed_list)
     # verificaciones de conteo
     counts = {}
     for pname in partitions:
@@ -555,10 +566,11 @@ def run_study(seed_list=SEEDS, partitions=PARTITIONS, out_dir: Path = OUT,
                     "nan": int(sm["value"].isna().sum())}
     per_seed.to_csv(out_dir / "per_seed_rows.csv", index=False)
     pd.DataFrame(taus).to_csv(out_dir / "tau_k.csv", index=False)
-    results = {"enmienda": 47, "status": "PRELIMINAR", "seeds": list(seed_list),
+    results = {"enmienda": 47, "status": "PRELIMINAR", "seeds": seed_list,
                "rules": {"target_fah": TARGET_FAH, "delta_cov_min": DELTA_COV_MIN,
                          "delta_fah_margin": DELTA_FAH_MARGIN,
-                         "bootstrap": N_BOOT, "bootstrap_seed": BOOT_SEED},
+                         "bootstrap": N_BOOT, "bootstrap_seed": BOOT_SEED,
+                         "coverage_units": "pp"},
                "counts": counts, "partitions": {}}
     for pname in partitions:
         sub = per_seed[per_seed["partition"] == pname]

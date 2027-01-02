@@ -139,10 +139,10 @@ def _synthetic_rows(delta_cov_by_cell: dict, delta_fa: float, seeds=(42, 43),
     for cell in ALL_CELLS:
         for i in range(n_cell):
             cid = f"{cell}-{i}"
-            d = delta_cov_by_cell.get(cell, 0.0)
+            d = delta_cov_by_cell.get(cell, 0.0)  # en pp
             for s in seeds:
                 loc = 0.5
-                fed = loc + d
+                fed = loc + d / 100.0
                 for m, v in (("local", loc), ("fedavg", fed)):
                     rows.append({"partition": "p", "seed": s, "method": m,
                                  "client_id": cid, "cell": cell, "node": 0,
@@ -191,8 +191,8 @@ class TestDeltasAndBootstrap(unittest.TestCase):
             for i in range(10):
                 cid = f"{cell}-{i}"
                 for s in (42, 43):
-                    d = rng.normal(2.0, 3.0)
-                    for m, v in (("local", 0.5), ("fedavg", 0.5 + d)):
+                    d = rng.normal(2.0, 3.0)  # pp
+                    for m, v in (("local", 0.5), ("fedavg", 0.5 + d / 100.0)):
                         rows.append({"seed": s, "method": m, "client_id": cid,
                                      "cell": cell, "metric": "coverage",
                                      "value": v, "hours": np.nan})
