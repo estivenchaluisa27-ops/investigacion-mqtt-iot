@@ -295,6 +295,22 @@ class TestEvalAlignment(unittest.TestCase):
         self.assertEqual(fad["b2"], 0.0)
 
 
+class TestLoadData(unittest.TestCase):
+    def test_post_windows_match_partition(self):
+        from src.fase1_v47_fl import NULL_CELL, PRIMARY_CELLS, load_data
+        d = load_data()
+        att = d["attack"]
+        self.assertEqual(att["client_id"].nunique(), 90)
+        self.assertEqual(int(att["is_post"].sum()), 765)
+        prim = att[att["is_post"] & (att["cell"] != NULL_CELL)]
+        self.assertEqual(int(prim.shape[0]), 682)
+        self.assertEqual(int(prim["client_id"].nunique()), 80)
+        self.assertEqual(set(att["cell"].unique()), set(PRIMARY_CELLS) | {NULL_CELL})
+        self.assertEqual(len(d["test"]), 51072)
+        self.assertEqual(len(d["cal"]), 51072)
+        self.assertEqual(len(d["train"]), 51072)
+
+
 class TestPartitionV47(unittest.TestCase):
     def setUp(self):
         self.part = json.loads(PARTITION.read_text(encoding="utf-8"))

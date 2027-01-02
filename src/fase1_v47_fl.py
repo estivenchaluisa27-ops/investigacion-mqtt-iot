@@ -151,12 +151,18 @@ def train_local_model(Ztr: np.ndarray, seed: int):
 
 
 def fedavg_round(global_weights: list[np.ndarray], node_Z: list[np.ndarray],
-                 node_n: list[int], seed: int, rnd: int) -> list[np.ndarray]:
-    """Una ronda: cada nodo parte de los pesos globales con Adam nuevo."""
+                 node_n: list[int], seed: int, rnd: int,
+                 node_models: list | None = None) -> list[np.ndarray]:
+    """Una ronda: cada nodo parte de los pesos globales con Adam nuevo.
+
+    Si se pasan `node_models` (una instancia por nodo, misma arquitectura) se
+    reutilizan: se sobreescriben los pesos con los globales y se recompila con
+    un Adam nuevo en cada ronda; el estado del optimizador no se conserva.
+    """
     local_weights = []
     for k, Z in enumerate(node_Z):
         _set_seed(seed * 1000 + rnd * 10 + k)
-        model = build_ae12()
+        model = node_models[k] if node_models is not None else build_ae12()
         model.set_weights(global_weights)
         _compile(model)  # Adam nuevo en cada nodo y ronda
         model.fit(Z, Z, epochs=EPOCHS_PER_ROUND, batch_size=BATCH, verbose=0,
@@ -170,8 +176,10 @@ def train_fedavg_model(node_Z: list[np.ndarray], node_n: list[int], seed: int):
     _set_seed(seed)
     model = build_ae12()
     weights = model.get_weights()
+    node_models = [build_ae12() for _ in range(len(node_Z))]
     for rnd in range(ROUNDS_FEDAVG):
-        weights = fedavg_round(weights, node_Z, node_n, seed, rnd)
+        weights = fedavg_round(weights, node_Z, node_n, seed, rnd,
+                               node_models=node_models)
     final = build_ae12()
     final.set_weights(weights)
     return final
@@ -200,9 +208,10 @@ def load_data() -> dict:
     att["client_id"] = att["client_id"].astype(str)
     meta = json.loads((ATTACK_DIR / "summary_conf47.json").read_text(encoding="utf-8"))
     pre = {c: int(v) for c, v in meta["pre_publishes"].items()}
+    f_idx_map = {c: p + (p - 1) // 25 for c, p in pre.items()}  # evento 0 de la fase post
     att = att.sort_values(["client_id", "window_start_ms"]).reset_index(drop=True)
     att["window_index"] = att.groupby("client_id").cumcount()
-    att["f_idx"] = att["client_id"].map(pre).fillna(-1).astype(int)
+    att["f_idx"] = att["client_id"].map(f_idx_map).fillna(-1).astype(int)
     att["is_post"] = (att["f_idx"] >= 0) & (att["window_index"] >= att["f_idx"] // 50)
     att["cell"] = att["family"].astype(str) + "|" + att["variant"].astype(str)
     att = att[att["role"] == "attack"].reset_index(drop=True)
@@ -461,6 +470,7 @@ def _eval_method(method_name: str, pname: str, seed: int, cal_scores: list,
 def run_study(seed_list=SEEDS, partitions=PARTITIONS, out_dir: Path = OUT,
               run_secondary: bool = True) -> dict:
     """Ejecuta el estudio FL completo (requiere autorizacion explicita)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
     part = json.loads(PARTITION.read_text(encoding="utf-8"))
     data = load_data()
     att, test, cal = data["attack"], data["test"], data["cal"]
