@@ -1,0 +1,35 @@
+{
+  "plan": "fase1_v2_final_test",
+  "seed": 20270301,
+  "clients": 106,
+  "messages_per_client": 2400,
+  "duration_s": 378.251,
+  "expected_publishes": 213685,
+  "captured_publishes": 213685,
+  "matched_publishes": 213685,
+  "publish_recovery_frac": 1.0,
+  "expected_subscribes": 8893,
+  "captured_subscribes": 8893,
+  "matched_subscribes": 8893,
+  "subscribe_recovery_frac": 1.0,
+  "worker_errors": [],
+  "tap_errors": [],
+  "alignment_mismatches": 0,
+  "feature_parity_max_abs_diff": 0.0,
+  "windows_stride50": 4397,
+  "windows_stride50_attack": 742,
+  "windows_stride50_benign": 3655,
+  "attack_windows_by_final_kind": {
+    "compromise_L2": 0,
+    "compromise_L1_sub": 0
+  },
+  "attack_windows_by_stratum": {
+    "1": 20,
+    "2-5": 268,
+    "6-10": 51,
+    "11-25": 17,
+    "26-49": 386,
+    "50": 0
+  },
+  "capture_ok": true
+}

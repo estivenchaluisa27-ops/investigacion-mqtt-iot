@@ -79,3 +79,10 @@ out/fase1_v44_ae/features/
 out/fase1_v44_ae/signals/
 out/fase1_v44_ae/models/
 out/fase1_v44_ae/int8/*.tflite
+
+# Enmienda 47: captura attack_conf47 (crudos locales, se versionan resumen/ventanas/verify)
+out/fase1_v47_capture/attack_conf47/tap_events.jsonl
+out/fase1_v47_capture/attack_conf47/windows_stride1.csv
+out/fase1_v47_capture/attack_conf47/broker.log
+out/fase1_v47_capture/attack_conf47/manifest.json
+out/fase1_v47_capture/attack_conf47/attack_windows_stride50.csv
