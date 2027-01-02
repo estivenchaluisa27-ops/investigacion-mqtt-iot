@@ -1194,3 +1194,37 @@ Perfil con **solo ventanas anteriores al primer evento de ataque**: mediana de `
 3. Comprobar `topic_len_mean = 14` y `topic_depth_mean = 3` en todas las ventanas, y que las cadencias de SUBSCRIBE y rafagas coinciden con la tabla.
 4. Aunque la criba pase, **no puntuar ventanas de ataque con ningun modelo** hasta autorizacion del entrenamiento.
 5. Reportar y PARA. No entrenar FL.
+
+## Enmienda 48 - Reconstruccion determinista de 2 modelos FL elegidos y despliegue INT8/ESP32-S3 (registro previo)
+
+**Estado: PRELIMINAR.** El FL de la Enmienda 47 esta cerrado. El usuario autorizo la opcion 1: reconstruir SOLO los dos modelos elegidos porque `src/fase1_v47_fl.py` no guardo pesos. No se anaden variantes ni se cambian arquitectura, datos, semillas ni hiperparametros. En adelante todo entrenamiento guarda sus pesos.
+
+### 1. Modelos a reconstruir (unicos)
+
+- **FedAvg:** particion `noniid_K5`, semilla **45**, escalador agregado de FedAvg (estadisticos suficientes n_k, mu_k, var_k de `conf42_ben_a`), 20 rondas x 1 epoca local por nodo, Adam nuevo por nodo y ronda, batch 1024, lr 1e-3, semilla de barajado `seed*1000 + r*10 + k`.
+- **Local-only:** particion `noniid_K5`, semilla **42**, **nodo 0**, escalador propio del nodo 0 (media/desv de T_0), 20 epocas, batch 1024, lr 1e-3.
+- Mismo codigo congelado (`src/fase1_v47_fl.py`), mismos datos (`conf42_ben_a`), mismas particiones (`out/fase1_v47_fl/partition_v47.json`) e hiperparametros. No se prueban otras semillas.
+
+### 2. Seleccion benigna (ya realizada, sin ataques)
+
+Regla: FedAvg con menor FA/h agrupado por horas en `conf42_ben_b` (128 clientes, 79.26 h) entre las 10 semillas -> semilla 45 (0.997 FA/h, 79/79.26 h). Local con menor FA/h agrupado por horas en `conf42_ben_b` de sus clientes asignados al nodo entre los 50 pares (semilla, nodo) -> semilla 42, nodo 0 (0.540 FA/h, 14/25.91 h). Empate: menor semilla (y menor nodo). **Declaracion:** la seleccion uso `conf42_ben_b`; por tanto su FA/h NO es una estimacion independiente para estos dos modelos (es la metrica que los selecciono).
+
+### 3. Guardado y verificacion inmediata (antes de INT8)
+
+- Guardar en `out/fase1_v48_deploy/`: modelo `.keras`, pesos por capa, escalador (media, desv, escala) y metadatos, tau_k por nodo (C_k) re-calibrado con el modelo reconstruido (tie-aware 0.8 FA/h y p95 descriptivo), y hashes SHA-256 del `.keras`, de los pesos concatenados, del escalador y de tau_k. Los hashes se escriben inmediatamente.
+- Verificar alarmas por cliente contra `out/fase1_v47_fl/per_seed_rows.csv` para el mismo particion/semilla/metodo: `fa_rate` en `conf42_ben_b` (128 clientes) y `coverage` en ventanas post-cambio de `attack_conf47` (solo como prueba de identidad del modelo; no para seleccion ni paridad). Para local, solo filas del nodo 0. Comparar tambien tau_k contra `tau_k.csv`.
+- Si alguna fila por cliente no coincide, **PARAR** y reportar las diferencias; no probar otras semillas.
+
+### 4. INT8, tau benigno y paridad (criterios fijados antes de ejecutar)
+
+- Cuantizacion post-entrenamiento full-integer INT8 (TFLite) de cada modelo reconstruido; dataset representativo 512 ventanas benignas de `conf42_ben_a` (muestra equiespaciada determinista, solo benigno); entrada y salida INT8.
+- tau FP32 y tau INT8 calibrados **solo con benignos** en `conf42_ben_c` (51 072 ventanas, 76.61 h), tie-aware a 0.8 FA/h en cada representacion; p95 descriptivo.
+- Paridad FP32 vs INT8 en `conf42_ben_b` (51 072 ventanas benignas): coincidencia de decision con cada tau >= 99.9 %; de las ventanas que alarman en FP32, >= 95 % alarman en INT8; Pearson de scores >= 0.999.
+- Paridad PC INT8 (TFLite) vs placa ESP32-S3 (TFLM) sobre muestra benigna (4 096 ventanas de `conf42_ben_c` + 4 096 de `conf42_ben_b`, indices equiespaciados): max abs diff <= 1e-4 y Pearson >= 0.99999.
+- **Si la paridad (FP32/INT8 o PC/placa) falla, reportar y PARAR.** Los ataques no se usan para seleccion ni paridad.
+
+### 5. Placa y firmware para INA219
+
+- Medir en ESP32-S3 (COM3): flash de la app (`idf.py size`), arena TFLM (`arena_used_bytes`), SRAM interna libre antes/despues de `infer_init`, latencia p50/p95 de `infer_score_scaled` sobre >= 1 000 inferencias por modelo.
+- Dejar firmware AE12 con modo bench/energia: Wi-Fi apagado (sin inicializar Wi-Fi/MQTT), 3 repeticiones de fase IDLE y fase WORK con 1 000 inferencias cada una y marcadores UART `ENERGY_IDLE_START/END` y `ENERGY_WORK_START/END` para sincronizar con INA219; el consumo se reporta como [[POR MEDIR]] si no hay INA219 conectado.
+- Todo resultado del despliegue es preliminar/no confirmatorio.
