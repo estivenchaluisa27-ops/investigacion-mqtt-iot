@@ -1,0 +1,16 @@
+{
+  "model": "local_s42_n0",
+  "partition": "noniid_K5",
+  "seed": 42,
+  "method": "local",
+  "node_filter": 0,
+  "rows_saved": 59,
+  "rows_recomputed": 59,
+  "rows_matched_keys": 59,
+  "missing_in_recomputed": [],
+  "missing_in_saved": [],
+  "n_mismatch_value": 0,
+  "max_abs_diff": 0.0,
+  "mismatches": [],
+  "pass": true
+}

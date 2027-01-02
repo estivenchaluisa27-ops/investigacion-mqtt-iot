@@ -1,0 +1,16 @@
+{
+  "model": "fedavg_s45",
+  "partition": "noniid_K5",
+  "seed": 45,
+  "method": "fedavg",
+  "node_filter": null,
+  "rows_saved": 218,
+  "rows_recomputed": 218,
+  "rows_matched_keys": 218,
+  "missing_in_recomputed": [],
+  "missing_in_saved": [],
+  "n_mismatch_value": 0,
+  "max_abs_diff": 0.0,
+  "mismatches": [],
+  "pass": true
+}

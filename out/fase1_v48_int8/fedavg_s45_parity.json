@@ -1,0 +1,123 @@
+{
+  "model": "fedavg_s45",
+  "tflite": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_int8\\fedavg_s45.tflite",
+  "tflite_bytes": 9056,
+  "representative": {
+    "block": "conf42_ben_a",
+    "n": 512,
+    "benign_only": true,
+    "sampling": "indices linspace(0, n_train-1, 512) equiespaciados"
+  },
+  "tflite_io": {
+    "input_shape": [
+      1,
+      12
+    ],
+    "input_dtype": "<class 'numpy.int8'>",
+    "input_quantization": [
+      0.029767319560050964,
+      -31
+    ],
+    "output_shape": [
+      1,
+      12
+    ],
+    "output_dtype": "<class 'numpy.int8'>",
+    "output_quantization": [
+      0.01991743966937065,
+      12
+    ],
+    "n_outputs": 1,
+    "golden_recon_q": [
+      -10,
+      -11,
+      40,
+      -21,
+      8,
+      17,
+      -1,
+      12,
+      15,
+      32,
+      42,
+      47
+    ]
+  },
+  "golden": {
+    "input_scaled": [
+      -1.2408061027526855,
+      -2.286485433578491,
+      1.6509819030761719,
+      0.4349682629108429,
+      0.0,
+      0.0,
+      0.8933207988739014,
+      0.7922617793083191,
+      -1.0959506034851074,
+      0.0,
+      1.7920278310775757,
+      -0.26900729537010193
+    ],
+    "input_q": [
+      -73,
+      -108,
+      24,
+      -16,
+      -31,
+      -31,
+      -1,
+      -4,
+      -68,
+      -31,
+      29,
+      -40
+    ],
+    "output_recon_q": [
+      -65,
+      -84,
+      109,
+      54,
+      13,
+      15,
+      30,
+      40,
+      -77,
+      10,
+      27,
+      -22
+    ],
+    "score_fp32": 0.30145528830730395,
+    "score_int8": 0.30559492111206055,
+    "score_int8_recomputed": 0.30559492111206055
+  },
+  "tau": {
+    "target_fa_per_hour": 0.8,
+    "cal_block": "conf42_ben_c",
+    "cal_windows": 51072,
+    "cal_hours": 76.61132166666665,
+    "tau_fp32_tie_0p8": 3.5128157122612365,
+    "tau_int8_tie_0p8": 4.525119304656983,
+    "p95_fp32": 1.0701163209584041,
+    "p95_int8": 1.0713574826717365,
+    "cal_fa_fp32": 61,
+    "cal_fa_int8": 61,
+    "cal_coincidence": 0.999608395989975
+  },
+  "parity_b": {
+    "block": "conf42_ben_b",
+    "n": 51072,
+    "coincidence": 0.9997258771929824,
+    "n_fp32_alarm": 81,
+    "n_int8_alarm": 83,
+    "float_alarm_covered_by_int8": 0.9259259259259259,
+    "pearson": 0.9806358632682178,
+    "p99_abs_diff": 0.013123072978860065,
+    "mean_abs_diff": 0.00588182567940735,
+    "criteria": {
+      "coincidence_ge_99_9": true,
+      "float_alarm_covered_ge_95": false,
+      "pearson_ge_0_999": false
+    },
+    "pass": false
+  }
+}

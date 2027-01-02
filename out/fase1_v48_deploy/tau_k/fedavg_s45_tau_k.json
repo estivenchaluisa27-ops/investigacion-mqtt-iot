@@ -1,0 +1,45 @@
+{
+  "model": "fedavg_s45",
+  "partition": "noniid_K5",
+  "seed": 45,
+  "method": "fedavg",
+  "target_fah": 0.8,
+  "cal_block": "conf42_ben_c",
+  "rows": [
+    {
+      "node": 0,
+      "tau_tie_0p8": 2.139567625240125,
+      "tau_p95": 0.7922469046703773,
+      "alarms_supported": 13,
+      "cal_hours": 16.785781666666665
+    },
+    {
+      "node": 1,
+      "tau_tie_0p8": 5.989879371536965,
+      "tau_p95": 0.47421038242896635,
+      "alarms_supported": 17,
+      "cal_hours": 21.401139166666667
+    },
+    {
+      "node": 2,
+      "tau_tie_0p8": 3.0629755301263026,
+      "tau_p95": 1.2417767271497022,
+      "alarms_supported": 12,
+      "cal_hours": 15.805111666666667
+    },
+    {
+      "node": 3,
+      "tau_tie_0p8": 3.7832456752913837,
+      "tau_p95": 1.1596949297614785,
+      "alarms_supported": 7,
+      "cal_hours": 9.067426944444446
+    },
+    {
+      "node": 4,
+      "tau_tie_0p8": 6.254114082843017,
+      "tau_p95": 1.1561359405944238,
+      "alarms_supported": 10,
+      "cal_hours": 13.551862222222221
+    }
+  ]
+}

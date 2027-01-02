@@ -1,0 +1,67 @@
+{
+  "model": "fedavg_s45",
+  "keras_file": {
+    "path": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_deploy\\models\\fedavg_s45.keras",
+    "sha256": "4d191ce708e3619868623080f02dd29f2ecf487a3279fbd5606224fa6e617287",
+    "bytes": 40679
+  },
+  "weights_npz": {
+    "path": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_deploy\\weights\\fedavg_s45_weights.npz",
+    "sha256": "80a818b84c0b8b2609f3652c949d0e169588621fa60cb92c2fda9ca10b3242e2"
+  },
+  "weights_logical": {
+    "sha256": "df79dd601db7dbb9c9c0bdee6228216c3a89f4394581d73d266c3db6ee1536ad",
+    "shapes": [
+      [
+        12,
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32,
+        12
+      ],
+      [
+        12
+      ]
+    ]
+  },
+  "scaler_file": {
+    "path": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_deploy\\scalers\\fedavg_s45_scaler.json",
+    "sha256": "58eb27ba74dd5b4031052d7f5d8ffeda5bc53aa74e544a863c62e36b040f9edb"
+  },
+  "tau_k_file": {
+    "path": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_deploy\\tau_k\\fedavg_s45_tau_k.json",
+    "sha256": "3aa0711ca62425a89e603c043dedc86c07df06e24a5c87211984bccae0ebad28"
+  }
+}

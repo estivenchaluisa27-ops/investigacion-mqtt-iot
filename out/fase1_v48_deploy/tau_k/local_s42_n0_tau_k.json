@@ -1,0 +1,18 @@
+{
+  "model": "local_s42_n0",
+  "partition": "noniid_K5",
+  "seed": 42,
+  "method": "local",
+  "node": 0,
+  "target_fah": 0.8,
+  "cal_block": "conf42_ben_c",
+  "rows": [
+    {
+      "node": 0,
+      "tau_tie_0p8": 1.3003832117448215,
+      "tau_p95": 0.22031855302541722,
+      "alarms_supported": 13,
+      "cal_hours": 16.785781666666665
+    }
+  ]
+}

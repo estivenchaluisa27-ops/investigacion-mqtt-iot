@@ -1,0 +1,67 @@
+{
+  "model": "local_s42_n0",
+  "keras_file": {
+    "path": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_deploy\\models\\local_s42_n0.keras",
+    "sha256": "29f268e21221216905c9bf7622cfefe492b0ba8f3ef006c5c1789a2d4bf90899",
+    "bytes": 69676
+  },
+  "weights_npz": {
+    "path": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_deploy\\weights\\local_s42_n0_weights.npz",
+    "sha256": "7f18aeda9a5171dc9f6b684c3ccd200ce4ca5b5f795e85ffa505a337f7c3e8e4"
+  },
+  "weights_logical": {
+    "sha256": "2e6d0ebdfa382f82c593a7e54e7adf2a432bbe11e013d81013dd4966945be6dd",
+    "shapes": [
+      [
+        12,
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32,
+        12
+      ],
+      [
+        12
+      ]
+    ]
+  },
+  "scaler_file": {
+    "path": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_deploy\\scalers\\local_s42_n0_scaler.json",
+    "sha256": "91bc17d5e291e6870e6407d38b8cb4d11c7dc30d00be1f065508733478e5db27"
+  },
+  "tau_k_file": {
+    "path": "C:\\Users\\Sebazzz\\Documents\\7MO SEMESTRE\\INVESTIGACION\\out\\fase1_v48_deploy\\tau_k\\local_s42_n0_tau_k.json",
+    "sha256": "0f90ddb2b248fe03f245f78081d4858037b2bc85edfef509aae7927a562bce75"
+  }
+}
